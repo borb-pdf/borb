@@ -72,15 +72,7 @@ class OperatorDP(Operator):
         """
         assert isinstance(operands[0], name)
         assert isinstance(operands[1], dict) or isinstance(operands[1], name)
-        tag: name = operands[0]
-        property_dictionary: typing.Dict[name, PDFType] = {}
-        if isinstance(operands[1], dict):
-            property_dictionary = operands[1]  # type: ignore[assignment]
-        if isinstance(operands[1], name):
-            property_dictionary = (
-                page.get("Resources", {}).get("Properties", {}).get(operands[0], {})
-            )
-        # TODO
+        # TODO ??
         pass
 
     def get_name(self) -> str:

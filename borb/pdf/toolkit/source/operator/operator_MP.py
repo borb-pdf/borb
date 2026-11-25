@@ -65,8 +65,7 @@ class OperatorMP(Operator):
         :param operands: A list of `PDFType` objects representing the operator's operands.
         """
         assert isinstance(operands[0], name)
-        # TODO
-        pass
+        # TODO ??
 
     def get_name(self) -> str:
         """

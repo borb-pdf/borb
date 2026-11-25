@@ -18,7 +18,7 @@ Refer to the PDF specification for more details on the ExtGState subdictionary a
 import typing
 
 from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType
+from borb.pdf.primitives import PDFType, name
 from borb.pdf.toolkit.source.operator.operator import Operator
 from borb.pdf.toolkit.source.operator.source import (
     Source,
@@ -70,8 +70,27 @@ class Operatorgs(Operator):
         :param source: The `Source` object managing the content stream.
         :param operands: A list of `PDFType` objects representing the operator's operands.
         """
-        # TODO
-        pass
+        dictName: typing.Any = operands[0]
+        assert isinstance(dictName, name)
+        ext_gstate: typing.Dict = page.get("Resources", {}).get("ExtGState", {})
+
+        state: typing.Dict = ext_gstate.get(operands[0], {})
+        if not isinstance(state, dict):
+            return
+
+        # dash_array, dash_phase
+        if "D" in state:
+            dash, phase = state["D"]
+            source.dash_array = list(dash)
+            source.dash_phase = phase
+
+        # line_cap_style
+        if "LC" in state:
+            source.line_cap_style = state["LC"]
+
+        # line_join_style
+        if "LJ" in state:
+            source.line_join_style = state["LJ"]
 
     def get_name(self) -> str:
         """

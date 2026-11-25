@@ -1,14 +1,17 @@
 import math
+import pathlib
 import unittest
 
 from borb.pdf.document_layout.slideshow import Slideshow
 from borb.pdf.layout_element.image.avatar import Avatar
 from borb.pdf.lipsum.lipsum import Lipsum
+from tests.test_case import TestCase
 
 
-class TestSlideshow(unittest.TestCase):
+class TestSlideshow(TestCase):
 
     def test_slideshow(self):
+        where_to: pathlib.Path = self.get_assets_dir() / "test_slideshow.pdf"
         (
             Slideshow()
             .append_title(subtitle="Dolor Sit Amet", title="Lorem Ipsum")
@@ -183,5 +186,5 @@ class TestSlideshow(unittest.TestCase):
                 text=Lipsum.generate_lorem_ipsum(500),
                 title=Lipsum.generate_lorem_ipsum(50),
             )
-            .save("assets/test_slideshow.pdf")
+            .save(where_to)
         )

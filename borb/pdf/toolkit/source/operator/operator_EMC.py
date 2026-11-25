@@ -70,8 +70,9 @@ class OperatorEMC(Operator):
         :param source: The `Source` object managing the content stream.
         :param operands: A list of `PDFType` objects representing the operator's operands.
         """
-        # TODO
-        pass
+        if not source.marked_content_stack:
+            raise ValueError("EMC encountered with no open marked-content sequence")
+        source.marked_content_stack.pop()
 
     def get_name(self) -> str:
         """

@@ -25,6 +25,7 @@ from borb.pdf.primitives import PDFType, name
 from borb.pdf.toolkit.source.operator.operator import Operator
 from borb.pdf.toolkit.source.operator.source import (
     Source,
+    MarkedContentType,
 )
 
 
@@ -76,18 +77,22 @@ class OperatorBDC(Operator):
         :param source: The `Source` object managing the content stream.
         :param operands: A list of `PDFType` objects representing the operator's operands.
         """
-        assert isinstance(operands[0], name)
-        assert isinstance(operands[1], dict) or isinstance(operands[1], name)
-        tag: name = operands[0]
-        property_dictionary: typing.Dict[name, PDFType] = {}
-        if isinstance(operands[1], dict):
-            property_dictionary = operands[1]  # type: ignore[assignment]
-        if isinstance(operands[1], name):
-            property_dictionary = (
-                page.get("Resources", {}).get("Properties", {}).get(operands[0], {})
+        tag: typing.Any = operands[0]
+        properties: typing.Any = operands[1]
+        assert isinstance(tag, name)
+        assert isinstance(properties, dict) or isinstance(properties, name)
+        if isinstance(properties, name):
+            properties = (
+                page.get("Resources", {}).get("Properties", {}).get(operands[1], {})
             )
-        # TODO
-        pass
+        assert isinstance(properties, dict)
+
+        source.marked_content_stack.append(
+            MarkedContentType(
+                tag=tag,
+                properties=properties,
+            )
+        )
 
     def get_name(self) -> str:
         """

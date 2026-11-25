@@ -21,10 +21,11 @@ Note:
 import typing
 
 from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType
+from borb.pdf.primitives import PDFType, name
 from borb.pdf.toolkit.source.operator.operator import Operator
 from borb.pdf.toolkit.source.operator.source import (
     Source,
+    MarkedContentType,
 )
 
 
@@ -76,8 +77,9 @@ class OperatorBMC(Operator):
         :param source: The `Source` object managing the content stream.
         :param operands: A list of `PDFType` objects representing the operator's operands.
         """
-        # TODO
-        pass
+        tag: typing.Any = operands[0]
+        assert isinstance(tag, name)
+        source.marked_content_stack.append(MarkedContentType(tag=tag, properties={}))
 
     def get_name(self) -> str:
         """

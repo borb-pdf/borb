@@ -2,12 +2,13 @@ import pathlib
 import unittest
 
 from borb.pdf.document_layout.a4_portrait_invoice import A4PortraitInvoice
+from tests.test_case import TestCase
 
 
-class TestA4PortraitInvoice(unittest.TestCase):
+class TestA4PortraitInvoice(TestCase):
 
     def test_a4_portrait_invoice(self):
-
+        where_to: pathlib.Path = self.get_assets_dir() / "test_a4_portrait_invoice.pdf"
         (
             (
                 A4PortraitInvoice()
@@ -71,5 +72,5 @@ class TestA4PortraitInvoice(unittest.TestCase):
                     "Cancellations are allowed within 24 hours. The seller is not responsible for indirect damages. "
                     "Any disputes will be governed by the laws of Texas. These terms may be updated at the seller's discretion."
                 )
-            ).save("assets/test_a4_portrait_invoice.pdf")
+            ).save(where_to)
         )

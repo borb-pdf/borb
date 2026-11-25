@@ -66,7 +66,8 @@ class OperatorID(Operator):
         :param source: The `Source` object managing the content stream.
         :param operands: A list of `PDFType` objects representing the operator's operands.
         """
-        # TODO
+        # TODO ??
+        # handled in operator_BI.py
         pass
 
     def get_name(self) -> str:

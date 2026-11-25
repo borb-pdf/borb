@@ -1,14 +1,17 @@
 import math
+import pathlib
 import unittest
 
 from borb.pdf.document_layout.a4_portrait import A4Portrait
 from borb.pdf.layout_element.image.avatar import Avatar
 from borb.pdf.lipsum.lipsum import Lipsum
+from tests.test_case import TestCase
 
 
-class TestA4Portrait(unittest.TestCase):
+class TestA4Portrait(TestCase):
 
     def test_a4_portrait(self):
+        where_to: pathlib.Path = self.get_assets_dir() / "test_a4_portrait.pdf"
         (
             A4Portrait()
             # avatar
@@ -186,5 +189,5 @@ class TestA4Portrait(unittest.TestCase):
                 title=Lipsum.generate_lorem_ipsum(50),
             )
             # save
-            .save("assets/test_a4_portrait.pdf")
+            .save(where_to)
         )

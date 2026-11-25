@@ -1,11 +1,14 @@
+import pathlib
 import unittest
 
 from borb.pdf import A4PortraitResume
+from tests.test_case import TestCase
 
 
-class TestA4PortraitResume(unittest.TestCase):
+class TestA4PortraitResume(TestCase):
 
     def test_a4_portrait_resume(self):
+        where_to: pathlib.Path = self.get_assets_dir() / "test_a4_portrait_resume.pdf"
         (
             A4PortraitResume()
             .set_name("Alex Johnson")
@@ -49,4 +52,4 @@ class TestA4PortraitResume(unittest.TestCase):
                 description="Built scalable backend systems for e-commerce platforms. Enhanced database efficiency, reducing query response times by 40%.",
                 tags=["java", "sql", "cloud computing"],
             )
-        ).save("assets/test_a4_portrait_resume.pdf")
+        ).save(where_to)

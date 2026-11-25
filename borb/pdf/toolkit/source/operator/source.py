@@ -13,6 +13,7 @@ The class can be extended to implement specific processing behaviors, enabling t
 ability to perform complex transformations on the page's content.
 """
 
+import collections
 import typing
 
 from borb.pdf.color.color import Color
@@ -29,6 +30,10 @@ PointType: typing.TypeAlias = typing.Tuple[float, float]  # x, y
 LineType: typing.TypeAlias = typing.Tuple[PointType, PointType]  # from_point, to_point
 ShapeType: typing.TypeAlias = typing.List[LineType]  # lines making up the shape
 GlyphType: typing.TypeAlias = typing.Tuple[bytes, str, float]  # bytes, text, width
+MarkedContentType = collections.namedtuple(
+    "MarkedContentType",
+    ["tag", "properties"],
+)
 
 
 class Source(Pipe):
@@ -217,27 +222,27 @@ class Source(Pipe):
             OperatorSingleQuote(),
             OperatorDoubleQuote(),
         ]
+        self.character_spacing: float = 0  # type: ignore[annotation-unchecked]
         self.color_rendering_intent: name = name("DeviceRGB")  # type: ignore[annotation-unchecked]
         self.dash_array: typing.List[int] = []  # type: ignore[annotation-unchecked]
         self.dash_phase: int = 0  # type: ignore[annotation-unchecked]
-        self.font_size: float = 0  # type: ignore[annotation-unchecked]
-        self.line_width: float = 0  # type: ignore[annotation-unchecked]
-        self.horizontal_scaling: float = 100  # type: ignore[annotation-unchecked]
-        self.word_spacing: float = 0  # type: ignore[annotation-unchecked]
-        self.character_spacing: float = 0  # type: ignore[annotation-unchecked]
         self.flatness_tolerance: float = 0  # type: ignore[annotation-unchecked]
+        self.font_size: float = 0  # type: ignore[annotation-unchecked]
+        self.font: Font = Standard14Fonts.get("Helvetica")  # type: ignore[annotation-unchecked]
         self.graphics_state_stack: typing.List[dict] = []  # type: ignore[annotation-unchecked]
+        self.horizontal_scaling: float = 100  # type: ignore[annotation-unchecked]
         self.is_in_compatibility_section: bool = False  # type: ignore[annotation-unchecked]
         self.leading: float = 0  # type: ignore[annotation-unchecked]
         self.line_cap_style: int = 0  # type: ignore[annotation-unchecked]
         self.line_join_style: int = 0  # type: ignore[annotation-unchecked]
+        self.line_width: float = 0  # type: ignore[annotation-unchecked]
+        self.marked_content_stack: typing.List[MarkedContentType] = []
         self.miter_limit: float = 0  # type: ignore[annotation-unchecked]
-        self.non_stroke_color: Color = X11Color.BLACK  # type: ignore[annotation-unchecked]
         self.non_stroke_color_space: name = name("DeviceRGB")  # type: ignore[annotation-unchecked]
+        self.non_stroke_color: Color = X11Color.BLACK  # type: ignore[annotation-unchecked]
         self.path: typing.List[ShapeType] = []  # type: ignore[annotation-unchecked]
-        self.stroke_color: Color = X11Color.BLACK  # type: ignore[annotation-unchecked]
         self.stroke_color_space: name = name("DeviceRGB")  # type: ignore[annotation-unchecked]
-        self.font: Font = Standard14Fonts.get("Helvetica")  # type: ignore[annotation-unchecked]
+        self.stroke_color: Color = X11Color.BLACK  # type: ignore[annotation-unchecked]
         self.text_line_matrix: typing.List[typing.List[float]] = [  # type: ignore[annotation-unchecked]
             [1.0, 0.0, 0.0],
             [0.0, 1.0, 0.0],
@@ -250,6 +255,7 @@ class Source(Pipe):
         ]
         self.text_rendering_mode: int = 0  # type: ignore[annotation-unchecked]
         self.text_rise: float = 0  # type: ignore[annotation-unchecked]
+        self.word_spacing: float = 0  # type: ignore[annotation-unchecked]
         self.transformation_matrix: typing.List[typing.List[float]] = [  # type: ignore[annotation-unchecked]
             [1.0, 0.0, 0.0],
             [0.0, 1.0, 0.0],
@@ -470,11 +476,16 @@ class Source(Pipe):
                     args += [operands.pop(-1)]  # type: ignore[list-item]
                 args.reverse()
                 # print(f'pos:{i}, op: {operator.get_name()}, args: {args}')
+                if operator.get_name() == "BI":
+                    operator.set_content_stream_bytes(content_stream_bytes)
+                    operator.set_content_stream_bytes_position(i)
                 operator.apply(
                     operands=args,  # type: ignore[arg-type]
                     page=page,
                     source=self,
                 )
+                if operator.get_name() == "BI":
+                    j = operator.get_content_stream_bytes_position()
                 i = j
                 continue
 
