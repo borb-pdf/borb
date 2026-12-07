@@ -9,6 +9,8 @@ and the content itself. This allows the event to be processed, analyzed, or modi
 components in the PDF processing pipeline.
 """
 
+import typing
+
 from borb.pdf.color.color import Color
 from borb.pdf.font.font import Font
 from borb.pdf.page import Page
@@ -30,44 +32,49 @@ class TextEvent(Event):
     #
     def __init__(
         self,
+        fill_color: Color,
+        font_size: float,
+        font: Font,
+        height: float,
+        page: Page,
         s: str,
+        stroke_color: Color,
+        text_rendering_mode: int,
+        width: float,
         x: float,
         y: float,
-        width: float,
-        height: float,
-        font: Font,
-        font_color: Color,
-        font_size: float,
-        page: Page,
     ):
         """
         Initialize a new instance of the TextEvent class.
 
-        This constructor creates a text event with the specified properties, defining the
-        content and appearance of a text string in a PDF document. The event includes
-        attributes such as the text content, position, dimensions, font, color, and associated
-        document and page.
+        This constructor creates a text event containing the information required to
+        render a text string on a specific PDF page, including its content, appearance,
+        position, and dimensions.
 
-        :param s:           The text string to be rendered. Represents the actual content of the text event.
-        :param x:           The x-coordinate in user space where the text will be placed. Specifies the horizontal starting point of the text.
-        :param y:           The y-coordinate in user space where the text will be placed. Specifies the vertical starting point of the text.
-        :param width:       The width of the text's bounding box in user space. Used for layout and alignment calculations.
-        :param height:      The height of the text's bounding box in user space. Useful for determining positioning relative to other content.
-        :param font:        The font used for rendering the text. Determines the style, weight, and typeface of the text.
-        :param font_color:  The color of the text. Defines the visual appearance of the text color.
-        :param font_size:   The size of the font used for rendering the text. Controls the scaling of the text content.
-        :param page:        The specific page of the document where the text is rendered. Defines the placement context for the event.
+        :param fill_color:          The fill color used to render the text.
+        :param font_size:           The size of the font.
+        :param font:                The font used to render the text.
+        :param height:              The height of the text bounding box in user space.
+        :param page:                The page on which the text is rendered.
+        :param s:                   The text string to be rendered.
+        :param stroke_color:        The stroke color used to render the text.
+        :param text_rendering_mode: The text rendering mode.
+        :param width:               The width of the text bounding box in user space.
+        :param x:                   The horizontal position of the text in user space.
+        :param y:                   The vertical position of the text in user space.
         """
         super().__init__()
+        self.__fill_color: Color = fill_color
+        self.__font_size: float = font_size
+        self.__font: Font = font
+        self.__height: float = height
         self.__page: Page = page
         self.__s: str = s
+        self.__stroke_color: Color = stroke_color
+        self.__text_rendering_mode: int = text_rendering_mode
+        self.__width: float = width
         self.__x: float = x
         self.__y: float = y
-        self.__width: float = width
-        self.__height: float = height
-        self.__font: Font = font
-        self.__font_color: Color = font_color
-        self.__font_size: float = font_size
 
     #
     # PRIVATE
@@ -77,6 +84,14 @@ class TextEvent(Event):
     # PUBLIC
     #
 
+    def get_fill_color(self) -> Color:
+        """
+        Get the fill color used to render the text.
+
+        :return: The text fill color.
+        """
+        return self.__fill_color
+
     def get_font(self) -> Font:
         """
         Retrieve the font used for the text event.
@@ -85,13 +100,22 @@ class TextEvent(Event):
         """
         return self.__font
 
-    def get_font_color(self) -> Color:
+    def get_font_color(self) -> typing.Optional[Color]:
         """
-        Retrieve the font color used for the text event.
+        Retrieve the effective font color used for the text event.
 
-        :return: A `Color` object representing the font color.
+        The returned color depends on the text rendering mode. When the text
+        is both filled and stroked, the fill color takes precedence.
+
+        :return: The effective font color, or None if the text is invisible.
         """
-        return self.__font_color
+        if self.__text_rendering_mode in (0, 4):
+            return self.__fill_color
+        if self.__text_rendering_mode in (1, 5):
+            return self.__stroke_color
+        if self.__text_rendering_mode in (2, 6):
+            return self.__fill_color
+        return None
 
     def get_font_size(self) -> float:
         """
@@ -116,6 +140,14 @@ class TextEvent(Event):
         :return: The page in the document where the text appears.
         """
         return self.__page
+
+    def get_stroke_color(self) -> Color:
+        """
+        Get the stroke color used to render the text.
+
+        :return: The text stroke color.
+        """
+        return self.__stroke_color
 
     def get_text(self) -> str:
         """

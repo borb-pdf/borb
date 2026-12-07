@@ -256,14 +256,16 @@ class OperatorTj(Operator):
 
         # Trigger event
         source.text(
+            fill_color=source.non_stroke_color,
+            font_size=effective_font_size,
+            font=source.font,
+            height=user_space_height,
             s=text_being_rendered,
+            stroke_color=source.stroke_color,
+            text_rendering_mode=source.text_rendering_mode,
+            width=user_space_width,
             x=x,
             y=y,
-            width=user_space_width,
-            height=user_space_height,
-            font=source.font,
-            font_color=source.stroke_color,
-            font_size=effective_font_size,
         )
 
         # Update text rendering location

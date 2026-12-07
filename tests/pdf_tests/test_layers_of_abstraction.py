@@ -109,5 +109,5 @@ class TestLayersOfAbstraction(TestCase):
 
     def test_build_pdf_using_template(self):
         A4Portrait().append_single_column_of_text("Hello World!").save(
-            "test_build_pdf_using_template.pdf"
+            self.get_assets_dir() / "test_build_pdf_using_template.pdf"
         )

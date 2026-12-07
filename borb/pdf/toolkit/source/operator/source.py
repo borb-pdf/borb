@@ -425,6 +425,7 @@ class Source(Pipe):
 
             # process things using FacadeVisitor
             operand_visitor._FacadeVisitor__source = b""  # type: ignore [attr-defined]
+            operand_visitor._FacadeVisitor__cache = {}  # type: ignore [attr-defined]
             operand_and_pos = operand_visitor.visit(content_stream_bytes[i:])
             if operand_and_pos is not None:
                 operands += [operand_and_pos[0]]
@@ -512,31 +513,33 @@ class Source(Pipe):
 
     def text(
         self,
+        fill_color: Color,
+        font_size: float,
+        font: Font,
+        height: float,
         s: str,
+        stroke_color: Color,
+        text_rendering_mode: int,
+        width: float,
         x: float,
         y: float,
-        width: float,
-        height: float,
-        font: Font,
-        font_color: Color,
-        font_size: float,
     ):
         """
-        Initiate the process of pushing a text event down the pipe.
+        Initiate the process of pushing a text event down the pipeline.
 
-        This method starts the flow of an event down the pipeline by creating and passing a
-        text-related event. The event is triggered by the invocation of this method, which
-        processes the given parameters to define the characteristics of the text to be
-        rendered on a page.
+        This method creates and forwards a text event containing the information
+        required to render a text string at the specified position.
 
-        :param s:           The text string to be displayed. This is the content that will be shown at the specified coordinates.
-        :param x:           The x-coordinate in user space where the text will be placed. This specifies the horizontal starting point of the text.
-        :param y:           The y-coordinate in user space where the text will be placed. This specifies the vertical starting point of the text.
-        :param width:       The width of the text string to be rendered. It may influence the positioning of subsequent elements.
-        :param height:      The height of the text string to be rendered, used for vertical alignment and positioning relative to other elements.
-        :param font:        The font to be used for rendering the text. This defines the style and design of the characters.
-        :param font_color:  The color to be used for the text. This parameter defines the text’s color, which will be applied based on the current graphics state.
-        :param font_size:   The size of the font to be applied to the text. This parameter determines the scale of the characters.
+        :param fill_color:          The fill color used to render the text.
+        :param font_size:           The size of the font.
+        :param font:                The font used to render the text.
+        :param height:              The height of the text string.
+        :param s:                   The text string to be rendered.
+        :param stroke_color:        The stroke color used to render the text.
+        :param text_rendering_mode: The text rendering mode.
+        :param width:               The width of the text string.
+        :param x:                   The horizontal position of the text in user space.
+        :param y:                   The vertical position of the text in user space.
         :return: None
         """
         next: typing.Optional[Pipe] = self.get_next()
@@ -547,14 +550,16 @@ class Source(Pipe):
         assert self.__page is not None
         next.process(
             TextEvent(
+                stroke_color=stroke_color,
+                fill_color=fill_color,
+                font_size=font_size,
+                font=font,
+                height=height,
+                page=self.__page,
                 s=s,
+                text_rendering_mode=text_rendering_mode,
+                width=width,
                 x=x,
                 y=y,
-                width=width,
-                height=height,
-                font=font,
-                font_color=font_color,
-                font_size=font_size,
-                page=self.__page,
             )
         )
