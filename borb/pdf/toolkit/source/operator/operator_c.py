@@ -80,6 +80,14 @@ class Operatorc(Operator):
         # return
         return line_segments
 
+    @staticmethod
+    def __apply_transformation_matrix(
+        x: float, y: float, matrix: typing.List[typing.List[float]]
+    ) -> typing.Tuple[float, float]:
+        x_transformed: float = x * matrix[0][0] + y * matrix[1][0] + matrix[2][0]
+        y_transformed: float = x * matrix[0][1] + y * matrix[1][1] + matrix[2][1]
+        return x_transformed, y_transformed
+
     #
     # PUBLIC
     #
@@ -113,6 +121,13 @@ class Operatorc(Operator):
         y2: typing.Union[float, int] = operands[3]
         x3: typing.Union[float, int] = operands[4]
         y3: typing.Union[float, int] = operands[5]
+
+        # transform
+        matrix: typing.List[typing.List[float]] = source.transformation_matrix
+        x1, y1 = Operatorc.__apply_transformation_matrix(x1, y1, matrix)
+        x2, y2 = Operatorc.__apply_transformation_matrix(x2, y2, matrix)
+        x3, y3 = Operatorc.__apply_transformation_matrix(x3, y3, matrix)
+
         last_shape: ShapeType = source.path[-1]
         last_line: LineType = last_shape[-1]
         last_point: PointType = last_line[-1]

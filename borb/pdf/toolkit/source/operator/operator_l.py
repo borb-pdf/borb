@@ -71,11 +71,17 @@ class Operatorl(Operator):
         assert isinstance(operands[1], float) or isinstance(operands[1], int)
         x: float = operands[0]
         y: float = operands[1]
+
+        # apply the transformation matrix
+        matrix: typing.List[typing.List[float]] = source.transformation_matrix
+        x_transformed: float = x * matrix[0][0] + y * matrix[1][0] + matrix[2][0]
+        y_transformed: float = x * matrix[0][1] + y * matrix[1][1] + matrix[2][1]
+
+        # append to path
         last_shape: ShapeType = source.path[-1]
         last_line: LineType = last_shape[-1]
         last_point: PointType = last_line[-1]
-        source.path[-1] += [(last_point, (x, y))]
-        pass
+        source.path[-1] += [(last_point, (x_transformed, y_transformed))]
 
     def get_name(self) -> str:
         """

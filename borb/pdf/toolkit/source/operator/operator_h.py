@@ -85,7 +85,6 @@ class Operatorh(Operator):
             return
         source.path[-1] += [(pn, p0)]
         source.path += []
-        pass
 
     def get_name(self) -> str:
         """

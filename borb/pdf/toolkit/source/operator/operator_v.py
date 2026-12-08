@@ -41,6 +41,14 @@ class Operatorv(Operator):
     #
 
     @staticmethod
+    def __apply_transformation_matrix(
+        x: float, y: float, matrix: typing.List[typing.List[float]]
+    ) -> typing.Tuple[float, float]:
+        x_transformed: float = x * matrix[0][0] + y * matrix[1][0] + matrix[2][0]
+        y_transformed: float = x * matrix[0][1] + y * matrix[1][1] + matrix[2][1]
+        return x_transformed, y_transformed
+
+    @staticmethod
     def __bezier(
         p0: PointType, p1: PointType, p2: PointType, p3: PointType
     ) -> typing.List[LineType]:
@@ -97,6 +105,13 @@ class Operatorv(Operator):
         y2: typing.Union[float, int] = operands[1]
         x3: typing.Union[float, int] = operands[2]
         y3: typing.Union[float, int] = operands[3]
+
+        # transform
+        matrix: typing.List[typing.List[float]] = source.transformation_matrix
+        x2, y2 = Operatorv.__apply_transformation_matrix(x2, y2, matrix)
+        x3, y3 = Operatorv.__apply_transformation_matrix(x3, y3, matrix)
+
+        # append
         last_shape: ShapeType = source.path[-1]
         last_line: LineType = last_shape[-1]
         last_point: PointType = last_line[-1]

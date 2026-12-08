@@ -70,8 +70,21 @@ class Operatorm(Operator):
         assert isinstance(operands[1], float) or isinstance(operands[1], int)
         x: typing.Union[float, int] = operands[0]
         y: typing.Union[float, int] = operands[1]
-        source.path += [[((x, y), (x, y))]]
-        pass
+
+        # apply the transformation matrix
+        matrix: typing.List[typing.List[float]] = source.transformation_matrix
+        x_transformed: float = x * matrix[0][0] + y * matrix[1][0] + matrix[2][0]
+        y_transformed: float = x * matrix[0][1] + y * matrix[1][1] + matrix[2][1]
+
+        # append to path
+        source.path += [
+            [
+                (
+                    (x_transformed, y_transformed),
+                    (x_transformed, y_transformed),
+                )
+            ]
+        ]
 
     def get_name(self) -> str:
         """

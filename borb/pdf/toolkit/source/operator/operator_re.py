@@ -158,13 +158,13 @@ class Operatorre(Operator):
             x=x + width,
             y=y,
         )
-        Operatorre.__apply_m(
+        Operatorre.__apply_l(
             page=page,
             source=source,
             x=x + width,
             y=y + height,
         )
-        Operatorre.__apply_m(
+        Operatorre.__apply_l(
             page=page,
             source=source,
             x=x,

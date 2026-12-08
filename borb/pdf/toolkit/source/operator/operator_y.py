@@ -61,6 +61,14 @@ class Operatory(Operator):
     #
 
     @staticmethod
+    def __apply_transformation_matrix(
+        x: float, y: float, matrix: typing.List[typing.List[float]]
+    ) -> typing.Tuple[float, float]:
+        x_transformed: float = x * matrix[0][0] + y * matrix[1][0] + matrix[2][0]
+        y_transformed: float = x * matrix[0][1] + y * matrix[1][1] + matrix[2][1]
+        return x_transformed, y_transformed
+
+    @staticmethod
     def __bezier(
         p0: PointType, p1: PointType, p2: PointType, p3: PointType
     ) -> typing.List[LineType]:
@@ -117,13 +125,19 @@ class Operatory(Operator):
         y1: typing.Union[float, int] = operands[1]
         x3: typing.Union[float, int] = operands[2]
         y3: typing.Union[float, int] = operands[3]
+
+        # transform
+        matrix: typing.List[typing.List[float]] = source.transformation_matrix
+        x1, y1 = Operatory.__apply_transformation_matrix(x1, y1, matrix)
+        x3, y3 = Operatory.__apply_transformation_matrix(x3, y3, matrix)
+
+        # append
         last_shape: ShapeType = source.path[-1]
         last_line: LineType = last_shape[-1]
         last_point: PointType = last_line[-1]
-        # TODO
-        # source.path[-1].extend(
-        #    Operatory.__bezier(p0=last_point, p1=last_point, p2=(x2, y2), p3=(x3, y3))
-        # )
+        source.path[-1].extend(
+            Operatory.__bezier(p0=last_point, p1=(x1, y1), p2=(x3, y3), p3=(x3, y3))
+        )
         pass
 
     def get_name(self) -> str:
