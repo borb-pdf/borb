@@ -53,6 +53,14 @@ class Operatorc(Operator):
     #
 
     @staticmethod
+    def __apply_transformation_matrix(
+        x: float, y: float, matrix: typing.List[typing.List[float]]
+    ) -> typing.Tuple[float, float]:
+        x_transformed: float = x * matrix[0][0] + y * matrix[1][0] + matrix[2][0]
+        y_transformed: float = x * matrix[0][1] + y * matrix[1][1] + matrix[2][1]
+        return x_transformed, y_transformed
+
+    @staticmethod
     def __bezier(
         p0: PointType, p1: PointType, p2: PointType, p3: PointType
     ) -> typing.List[LineType]:
@@ -79,14 +87,6 @@ class Operatorc(Operator):
 
         # return
         return line_segments
-
-    @staticmethod
-    def __apply_transformation_matrix(
-        x: float, y: float, matrix: typing.List[typing.List[float]]
-    ) -> typing.Tuple[float, float]:
-        x_transformed: float = x * matrix[0][0] + y * matrix[1][0] + matrix[2][0]
-        y_transformed: float = x * matrix[0][1] + y * matrix[1][1] + matrix[2][1]
-        return x_transformed, y_transformed
 
     #
     # PUBLIC

@@ -170,6 +170,7 @@ if __name__ == "__main__":
             "get_images.py",
             "google_true_type_font.py",
             "image.py",
+            "image_event.py",
             "license.py",
             "qr_code.py",
             "screenshot.py",
