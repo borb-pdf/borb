@@ -76,7 +76,7 @@ class GetImages(Sink):
                 "You can install it with 'pip install Pillow'."
             )
         return {
-            k: [PIL.Image.open(io.BytesIO(i.get_image())) for i in v]  # type: ignore[arg-type]
+            k: [i.get_image_as_pil_image() for i in v]  # type: ignore[arg-type]
             for k, v in self.__events_per_page.items()
         }
 

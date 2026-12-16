@@ -8,9 +8,12 @@ dimensions, position, the PDF image object, and other related information. It al
 the event to be processed or handled by other components in the PDF generation pipeline.
 """
 
+import typing
+
 from borb.pdf.page import Page
-from borb.pdf.primitives import name, PDFType
+from borb.pdf.primitives import name, PDFType, stream
 from borb.pdf.toolkit.event import Event
+from borb.pdf.visitor.read.compression.decode_stream import decode_stream
 
 
 class ImageEvent(Event):
@@ -59,6 +62,67 @@ class ImageEvent(Event):
     # PRIVATE
     #
 
+    def __get_indexed_cmyk_image(self) -> typing.Optional[typing.Any]:
+        """Return RGBA for a supported top-level image, or None for other formats."""
+        from PIL import Image
+
+        xobject = (
+            self.get_page()
+            .get("Resources", {})
+            .get("XObject", {})
+            .get(self.get_xobject_resource())
+        )
+        if not isinstance(xobject, stream) or xobject.get("Subtype") != "Image":
+            return None
+
+        space = xobject.get("ColorSpace")
+        if (
+            xobject.get("BitsPerComponent") != 8
+            or not isinstance(space, list)
+            or len(space) != 4
+            or space[:2] != ["Indexed", "DeviceCMYK"]
+            or xobject.get("Decode") not in (None, [0, 255])
+            or xobject.get("Mask") is not None
+            or xobject.get("SMask") is not None
+        ):
+            return None
+
+        hival, lookup = space[2:]
+        if not isinstance(hival, int) or not 0 <= hival <= 255:
+            raise ValueError(f"Invalid indexed palette size: {hival!r}")
+        if isinstance(lookup, stream):
+            palette_cmyk = decode_stream(lookup)["DecodedBytes"]
+        elif isinstance(lookup, bytes):
+            palette_cmyk = lookup
+        elif isinstance(lookup, str):
+            # borb 3.0.9 represents a hexadecimal PDF string as plain text.
+            palette_cmyk = bytes.fromhex(lookup)
+        else:
+            return None
+
+        count = hival + 1
+        if len(palette_cmyk) != 4 * count:
+            raise ValueError("Invalid DeviceCMYK palette length")
+        palette_rgb = Image.frombytes("CMYK", (count, 1), palette_cmyk).convert("RGB")
+
+        width, height = xobject.get("Width"), xobject.get("Height")
+        if (
+            not isinstance(width, int)
+            or not isinstance(height, int)
+            or min(width, height) < 1
+        ):
+            raise ValueError("Invalid indexed image dimensions")
+        pixels = width * height
+        if Image.MAX_IMAGE_PIXELS is not None and pixels > Image.MAX_IMAGE_PIXELS:
+            raise ValueError("Indexed image exceeds Pillow's pixel limit")
+
+        samples = decode_stream(xobject)["DecodedBytes"]
+        if len(samples) != pixels or max(samples) > hival:
+            raise ValueError("Invalid indexed image samples")
+        indexed = Image.frombytes("P", (width, height), samples)
+        indexed.putpalette(palette_rgb.tobytes())
+        return indexed.convert("RGBA")
+
     #
     # PUBLIC
     #
@@ -78,6 +142,37 @@ class ImageEvent(Event):
         :return: The image content or object associated with the event.
         """
         return self.__image
+
+    def get_image_as_pil_image(self) -> typing.Any:
+        """Return a new RGBA image; raise if no decoder succeeds."""
+        from PIL import UnidentifiedImageError
+        from PIL import Image
+        import io
+        import zlib
+
+        # IF the payload is not bytes
+        # THEN raise error
+        payload: typing.Any = self.get_image()
+        if not isinstance(payload, (bytes, bytearray)):
+            raise UnidentifiedImageError("ImageEvent payload is not bytes")
+
+        # TRY to open the payload as is
+        try:
+            with Image.open(io.BytesIO(payload)) as image:
+                image.load()
+                return image.convert("RGBA")
+        except (OSError, ValueError):
+            pass
+
+        # TRY to open as indexed cmyk image
+        try:
+            decoded = self.__get_indexed_cmyk_image()
+            if decoded is not None:
+                return decoded
+        except (OSError, ValueError, zlib.error):
+            pass
+
+        raise UnidentifiedImageError("No decoder could decode the ImageEvent payload")
 
     def get_page(self) -> Page:
         """

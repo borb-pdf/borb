@@ -3,7 +3,7 @@ import typing
 import unittest
 
 from borb.pdf import Document, PDF
-from tests.pdf_tests.visual_assert import VisualAssert
+from tests.visual_assert import VisualAssert
 
 
 class TestCase(unittest.TestCase):
