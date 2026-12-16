@@ -64,7 +64,7 @@ class ImageEvent(Event):
 
     def __get_indexed_cmyk_image(self) -> typing.Optional[typing.Any]:
         """Return RGBA for a supported top-level image, or None for other formats."""
-        from PIL import Image
+        from PIL import Image  # type: ignore[import-not-found]
 
         xobject = (
             self.get_page()

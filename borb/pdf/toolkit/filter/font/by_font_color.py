@@ -71,11 +71,14 @@ class ByFontColor(Pipe):
         """
         if not isinstance(event, TextEvent):
             return
+        font_color: typing.Optional[Color] = event.get_font_color()
+        if font_color is None:
+            return
 
         # IF the font_color does not match
         # THEN return
         # fmt: off
-        normalized_color_distance: float = ByFontColor.__dist(self.__font_color, event.get_font_color()) / ByFontColor.__dist(X11Color.BLACK, X11Color.WHITE)
+        normalized_color_distance: float = ByFontColor.__dist(self.__font_color, font_color) / ByFontColor.__dist(X11Color.BLACK, X11Color.WHITE)
         if normalized_color_distance > 0.05:
             return
         # fmt: on

@@ -89,8 +89,11 @@ class GetColors(Sink):
 
     def __count_text_event(self, e: TextEvent) -> None:
         page_nr: int = e.get_page_nr()
+        font_color: typing.Optional[Color] = e.get_font_color()
+        if font_color is None:
+            return
         nearest_color: typing.Tuple[int, int, int] = GetColors.__nearest_color(
-            c=e.get_font_color(),
+            c=font_color,
             cs=self.__number_of_colored_points_per_page[page_nr].keys(),
         )
         self.__number_of_colored_points_per_page[page_nr][nearest_color] += int(
