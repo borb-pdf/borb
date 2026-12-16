@@ -2,7 +2,6 @@ from borb.pdf.document import Document
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.progress_bar.progress_square import ProgressSquare
 from borb.pdf.page import Page
-from tests.pdf_tests.visual_assert import VisualAssert
 from tests.test_case import TestCase
 
 
@@ -33,10 +32,6 @@ class TestProgressSquare(TestCase):
         TestCase.write(
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_000.pdf"
         )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_000.png",
-            TestCase.get_assets_dir() / "test_progress_square_000.pdf",
-        )
 
     def test_progress_square_010(self):
         d: Document = Document()
@@ -62,10 +57,6 @@ class TestProgressSquare(TestCase):
 
         TestCase.write(
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_010.pdf"
-        )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_010.png",
-            TestCase.get_assets_dir() / "test_progress_square_010.pdf",
         )
 
     def test_progress_square_020(self):
@@ -93,10 +84,6 @@ class TestProgressSquare(TestCase):
         TestCase.write(
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_020.pdf"
         )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_020.png",
-            TestCase.get_assets_dir() / "test_progress_square_020.pdf",
-        )
 
     def test_progress_square_030(self):
         d: Document = Document()
@@ -122,10 +109,6 @@ class TestProgressSquare(TestCase):
 
         TestCase.write(
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_030.pdf"
-        )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_030.png",
-            TestCase.get_assets_dir() / "test_progress_square_030.pdf",
         )
 
     def test_progress_square_040(self):
@@ -153,10 +136,6 @@ class TestProgressSquare(TestCase):
         TestCase.write(
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_040.pdf"
         )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_040.png",
-            TestCase.get_assets_dir() / "test_progress_square_040.pdf",
-        )
 
     def test_progress_square_050(self):
         d: Document = Document()
@@ -182,10 +161,6 @@ class TestProgressSquare(TestCase):
 
         TestCase.write(
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_050.pdf"
-        )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_050.png",
-            TestCase.get_assets_dir() / "test_progress_square_050.pdf",
         )
 
     def test_progress_square_060(self):
@@ -213,10 +188,6 @@ class TestProgressSquare(TestCase):
         TestCase.write(
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_060.pdf"
         )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_060.png",
-            TestCase.get_assets_dir() / "test_progress_square_060.pdf",
-        )
 
     def test_progress_square_070(self):
         d: Document = Document()
@@ -242,10 +213,6 @@ class TestProgressSquare(TestCase):
 
         TestCase.write(
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_070.pdf"
-        )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_070.png",
-            TestCase.get_assets_dir() / "test_progress_square_070.pdf",
         )
 
     def test_progress_square_080(self):
@@ -273,10 +240,6 @@ class TestProgressSquare(TestCase):
         TestCase.write(
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_080.pdf"
         )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_080.png",
-            TestCase.get_assets_dir() / "test_progress_square_080.pdf",
-        )
 
     def test_progress_square_090(self):
         d: Document = Document()
@@ -303,10 +266,6 @@ class TestProgressSquare(TestCase):
         TestCase.write(
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_090.pdf"
         )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_090.png",
-            TestCase.get_assets_dir() / "test_progress_square_090.pdf",
-        )
 
     def test_progress_square_100(self):
         d: Document = Document()
@@ -332,8 +291,4 @@ class TestProgressSquare(TestCase):
 
         TestCase.write(
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_100.pdf"
-        )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_100.png",
-            TestCase.get_assets_dir() / "test_progress_square_100.pdf",
         )

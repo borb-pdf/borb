@@ -145,8 +145,8 @@ class ImageEvent(Event):
 
     def get_image_as_pil_image(self) -> typing.Any:
         """Return a new RGBA image; raise if no decoder succeeds."""
-        from PIL import UnidentifiedImageError
-        from PIL import Image
+        from PIL import UnidentifiedImageError  # type: ignore[import-not-found]
+        from PIL import Image  # type: ignore[import-not-found]
         import io
         import zlib
 

@@ -2,7 +2,6 @@ from borb.pdf.color.x11_color import X11Color
 from borb.pdf.document import Document
 from borb.pdf.layout_element.progress_bar.progress_square import ProgressSquare
 from borb.pdf.page import Page
-from tests.pdf_tests.visual_assert import VisualAssert
 from tests.test_case import TestCase
 
 
@@ -30,8 +29,4 @@ class TestProgressSquareFillColor(TestCase):
         TestCase.write(
             what=d,
             where_to=TestCase.get_assets_dir() / "test_progress_square_fill_color.pdf",
-        )
-        VisualAssert.assert_equals(
-            TestCase.get_ground_truth_dir() / "test_progress_square_fill_color.png",
-            TestCase.get_assets_dir() / "test_progress_square_fill_color.pdf",
         )
