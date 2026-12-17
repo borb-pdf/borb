@@ -154,7 +154,6 @@ class ImageEvent(Event):
 
     def __get_flate_black_matte_image(self) -> typing.Any:
         """Decode 8-bit Flate RGB preblended against a black matte."""
-
         from borb.pdf.primitives import stream
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -303,7 +302,6 @@ class ImageEvent(Event):
         self, *, masked: bool | None, read_png=None
     ) -> typing.Any:
         """Validate streams and assemble RGBA for the Flate fallbacks."""
-
         from borb.pdf.primitives import stream
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -411,8 +409,6 @@ class ImageEvent(Event):
     def __get_flate_wrapped_jpeg_image(self) -> typing.Any:
         """Decode an unmasked RGB JPEG wrapped in Flate."""
         from io import BytesIO
-
-        from borb.pdf.primitives import stream
         from PIL import Image  # type: ignore[import-not-found]
 
         obj = self.__get_image_xobject()
@@ -462,7 +458,6 @@ class ImageEvent(Event):
     def __get_image_directly(self) -> typing.Any:
         """Open a payload that Pillow recognizes as a standalone image."""
         import io
-
         from PIL import Image  # type: ignore[import-not-found]
 
         with Image.open(io.BytesIO(self.get_image())) as image:
@@ -536,7 +531,6 @@ class ImageEvent(Event):
 
     def __get_indexed_rgb_1bit_soft_mask_image(self) -> typing.Any:
         """Decode a 1-bit Indexed RGB tile with a larger 1-bit soft mask."""
-
         from borb.pdf.primitives import stream
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -617,8 +611,6 @@ class ImageEvent(Event):
 
     def __get_indexed_rgb_color_key_image(self) -> typing.Any:
         """Decode a packed Indexed RGB image with a color-key /Mask."""
-
-        from borb.pdf.primitives import stream
         from PIL import Image  # type: ignore[import-not-found]
 
         obj = self.__get_image_xobject()
@@ -694,8 +686,6 @@ class ImageEvent(Event):
 
     def __get_indexed_rgb_image(self) -> typing.Any:
         """Decode an unmasked, 8-bit Indexed image with a DeviceRGB palette."""
-
-        from borb.pdf.primitives import stream
         from PIL import Image  # type: ignore[import-not-found]
 
         obj = self.__get_image_xobject()
