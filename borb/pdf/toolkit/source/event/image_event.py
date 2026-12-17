@@ -460,7 +460,7 @@ class ImageEvent(Event):
         import io
         from PIL import Image  # type: ignore[import-not-found]
 
-        with Image.open(io.BytesIO(self.get_image())) as image:
+        with Image.open(io.BytesIO(self.get_image())) as image:  # type: ignore[arg-type]
             image.load()
             return image.convert("RGBA")
 
@@ -751,7 +751,7 @@ class ImageEvent(Event):
             raise ValueError("Image exceeds the Pillow pixel limit")
         return width, height
 
-    def __get_png_predictor_image(self) -> "Image.Image | None":
+    def __get_png_predictor_image(self) -> typing.Any:
         """Decode Predictor 15 in the color stream, soft mask, or both."""
         import zlib
         from io import BytesIO
