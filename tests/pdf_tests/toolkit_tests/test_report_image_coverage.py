@@ -34,7 +34,7 @@ class TestReportImageCoverage(TestCase):
         paths = sorted(
             path
             for path in self.FIRST_PAGE_PDF_DIR.glob("*.pdf")
-            if path.stem.isdigit() and int(path.stem) <= 145
+            if path.stem.isdigit() and int(path.stem) <= 300
         )
         self.assertTrue(paths, "No corpus PDFs found")
 
@@ -50,6 +50,12 @@ class TestReportImageCoverage(TestCase):
             "0051.pdf",
             "0135.pdf",
             "0139.pdf",
+            "0166.pdf",
+            "0237.pdf",
+            "0269.pdf",
+            "0275.pdf",
+            "0289.pdf",
+            "0299.pdf",
         ]
 
         for i, path in enumerate(paths):
