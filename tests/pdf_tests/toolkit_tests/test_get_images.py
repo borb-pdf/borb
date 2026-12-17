@@ -1,3 +1,4 @@
+import pathlib
 import random
 
 from borb.pdf import (
@@ -9,6 +10,7 @@ from borb.pdf import (
     Image,
     X11Color,
     Lipsum,
+    PDF,
 )
 from borb.pdf.toolkit.pipeline import Pipeline
 from borb.pdf.toolkit.sink.get_images import GetImages
@@ -17,6 +19,11 @@ from tests.test_case import TestCase
 
 
 class TestGetImages(TestCase):
+
+    # fmt: off
+    CORPUS_DIR: pathlib.Path = pathlib.Path("/home/joris-schellekens/Code/borb-pdf-corpus/")
+    FIRST_PAGE_PDF_DIR: pathlib.Path = CORPUS_DIR / "first-page-pdf"
+    # fmt: on
 
     def test_get_images(self):
 
@@ -63,3 +70,179 @@ class TestGetImages(TestCase):
         assert 0 in images
         assert isinstance(images[0], list)
         assert len(images[0]) > 0
+
+    def test_get_images_from_0013(self):
+        # This PDF contains a 1-bit CCITT Group 4 image.
+
+        # step 1: read PDF
+        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0013.pdf")
+
+        # step 2: process
+        images = Pipeline(
+            [
+                Source(),
+                GetImages(),
+            ]
+        ).process(d)
+
+        assert 0 in images
+        assert isinstance(images[0], list)
+        assert len(images[0]) == 1
+
+    def test_get_images_from_0017(self):
+        # This PDF contains a Flate-compressed Indexed CMYK image and a CMYK JPEG.
+
+        # step 1: read PDF
+        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0017.pdf")
+
+        # step 2: process
+        images = Pipeline(
+            [
+                Source(),
+                GetImages(),
+            ]
+        ).process(d)
+
+        assert 0 in images
+        assert isinstance(images[0], list)
+        assert len(images[0]) == 2
+
+    def test_get_images_from_0021(self):
+        # This PDF contains JPEGs and Flate-compressed RGB images with grayscale soft masks.
+
+        # step 1: read PDF
+        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0021.pdf")
+
+        # step 2: process
+        images = Pipeline(
+            [
+                Source(),
+                GetImages(),
+            ]
+        ).process(d)
+
+        assert 0 in images
+        assert isinstance(images[0], list)
+        assert len(images[0]) == 11
+
+    def test_get_images_from_0024(self):
+        # This PDF contains Flate-compressed RGB images with black-matte soft masks.
+
+        # step 1: read PDF
+        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0024.pdf")
+
+        # step 2: process
+        images = Pipeline(
+            [
+                Source(),
+                GetImages(),
+            ]
+        ).process(d)
+
+        assert 0 in images
+        assert isinstance(images[0], list)
+        assert len(images[0]) == 11
+
+    def test_get_images_from_0026(self):
+        # This PDF contains a Flate-compressed RGB image and a grayscale soft mask.
+        # Both streams use PNG Predictor 15.
+
+        # step 1: read PDF
+        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0026.pdf")
+
+        # step 2: process
+        images = Pipeline(
+            [
+                Source(),
+                GetImages(),
+            ]
+        ).process(d)
+
+        assert 0 in images
+        assert isinstance(images[0], list)
+        assert len(images[0]) == 1
+
+    def test_get_images_from_0037(self):
+        # This PDF contains an unmasked, Flate-compressed RGB image.
+
+        # step 1: read PDF
+        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0037.pdf")
+
+        # step 2: process
+        images = Pipeline(
+            [
+                Source(),
+                GetImages(),
+            ]
+        ).process(d)
+
+        assert 0 in images
+        assert isinstance(images[0], list)
+        assert len(images[0]) == 1
+
+    def test_get_images_from_0063(self):
+
+        # This PDF paints six 2-bit Indexed RGB images with a color-key mask
+        # and one grayscale JPEG.
+        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0063.pdf")
+
+        images = Pipeline(
+            [
+                Source(),
+                GetImages(),
+            ]
+        ).process(d)
+
+        assert 0 in images
+        assert isinstance(images[0], list)
+        assert len(images[0]) == 7
+
+    def test_get_images_from_0073(self):
+
+        # This PDF contains one RGB JPEG wrapped in Flate compression.
+        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0073.pdf")
+
+        images = Pipeline(
+            [
+                Source(),
+                GetImages(),
+            ]
+        ).process(d)
+
+        assert 0 in images
+        assert isinstance(images[0], list)
+        assert len(images[0]) == 1
+
+    def test_get_images_from_0107(self):
+        # This PDF contains a Flate-compressed Indexed RGB image.
+
+        # step 1: read PDF
+        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0107.pdf")
+
+        # step 2: process
+        images = Pipeline(
+            [
+                Source(),
+                GetImages(),
+            ]
+        ).process(d)
+
+        assert 0 in images
+        assert isinstance(images[0], list)
+        assert len(images[0]) == 1
+
+    def test_get_images_from_0116(self):
+
+        # This PDF contains 482 Flate-compressed ICCBased RGB strips and one JPEG.
+        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0116.pdf")
+
+        images = Pipeline(
+            [
+                Source(),
+                GetImages(),
+            ]
+        ).process(d)
+
+        assert 0 in images
+        assert isinstance(images[0], list)
+        assert len(images[0]) == 483
