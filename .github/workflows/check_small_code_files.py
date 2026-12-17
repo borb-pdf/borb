@@ -114,6 +114,7 @@ if __name__ == "__main__":
             "conformance_checks.py",
             "dict_visitor.py",
             "emoji.py",
+            "image_event.py",
             "layout_element.py",
             "line_art.py",
             "map.py",
