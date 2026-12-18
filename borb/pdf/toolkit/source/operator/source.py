@@ -330,6 +330,7 @@ class Source(Pipe):
             content_stream_bytes = decode_stream(page["Contents"]).get(
                 "DecodedBytes", b""
             )
+        content_stream_bytes = bytes(content_stream_bytes)
 
         # re-use the visitor(s)
         visitor: ContentStreamLevelFacadeVisitor = ContentStreamLevelFacadeVisitor()

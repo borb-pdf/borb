@@ -198,7 +198,8 @@ class hexstr(str):
 
         Interpret an unmatched final digit as a byte with that digit's value.
         """
-        return bytes([int(self[i : i + 2], 16) for i in range(0, len(self), 2)])
+        digits: str = self + "0" if len(self) % 2 else self
+        return bytes.fromhex(digits)
 
 
 class stream(dict):

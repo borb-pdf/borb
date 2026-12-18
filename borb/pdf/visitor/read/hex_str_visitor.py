@@ -4,7 +4,7 @@
 
 import typing
 
-from borb.pdf.primitives import PDFType
+from borb.pdf.primitives import PDFType, hexstr
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 
@@ -48,4 +48,4 @@ class HexStrVisitor(ReadVisitor):
             return None
 
         # return
-        return self.get_bytes()[i + 1 : j].decode(), j + 1
+        return hexstr(self.get_bytes()[i + 1 : j].decode("ascii")), j + 1
