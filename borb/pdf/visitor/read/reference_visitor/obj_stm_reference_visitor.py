@@ -27,6 +27,7 @@ import typing
 from borb.pdf.primitives import PDFType, reference, stream
 from borb.pdf.visitor.node_visitor import NodeVisitor
 from borb.pdf.visitor.read.compression.decode_stream import decode_stream
+from borb.pdf.visitor.read.read_visitor import ReadVisitor
 from borb.pdf.visitor.read.reference_visitor.generic_reference_visitor import (
     GenericReferenceVisitor,
 )
@@ -59,7 +60,7 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
     # CONSTRUCTOR
     #
 
-    def __init__(self, root: typing.Optional[NodeVisitor] = None) -> None:
+    def __init__(self, root: typing.Optional[ReadVisitor] = None) -> None:
         """
         Initialize a ReadVisitor instance.
 
@@ -81,7 +82,7 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
     def __get_references_related_to_parent_object_stream(
         self, object_nr: int
     ) -> typing.List[reference]:
-        return self.get_root().get_references_related_to_parent_object_stream(object_nr)
+        return self.get_root().get_references_related_to_parent_object_stream(object_nr)  # type: ignore[attr-defined]
 
     def __go_to_pseudo_root_visitor_and_visit(
         self, b: bytes
@@ -115,13 +116,13 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
             if isinstance(obj_to_scan, dict):
                 for k, v in obj_to_scan.items():
                     if isinstance(v, reference):
-                        obj_to_scan[k] = self.get_root().get_document_bound_reference(v)
+                        obj_to_scan[k] = self.get_root().get_document_bound_reference(v)  # type: ignore[attr-defined]
                     objs_to_scan += [v]
             if isinstance(obj_to_scan, list):
                 for k in range(0, len(obj_to_scan)):
                     if isinstance(obj_to_scan[k], reference):
                         v = obj_to_scan[k]
-                        obj_to_scan[k] = self.get_root().get_document_bound_reference(v)
+                        obj_to_scan[k] = self.get_root().get_document_bound_reference(v)  # type: ignore[attr-defined]
                 objs_to_scan += obj_to_scan
             if isinstance(obj_to_scan, reference):
                 refs_to_process += [obj_to_scan]

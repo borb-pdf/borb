@@ -69,7 +69,7 @@ class GenericReferenceVisitor(ReadVisitor):
         return self.get_root().get_document_bound_reference(r)  # type: ignore[attr-defined]
 
     def _is_being_resolved(self, r: reference) -> bool:
-        return self.get_root().get_reference_is_being_resolved(r)   # type: ignore[attr-defined]
+        return self.get_root().get_reference_is_being_resolved(r)  # type: ignore[attr-defined]
 
     def _mark_as_being_resolved(self, r: reference) -> None:
         return self.get_root().mark_reference_as_being_resolved(r)  # type: ignore[attr-defined]

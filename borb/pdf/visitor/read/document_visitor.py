@@ -127,7 +127,7 @@ class DocumentVisitor(ReadVisitor):
             # as this would only trigger another compressed_xref_visitor
             from borb.pdf.visitor.read.dict_visitor import DictVisitor
 
-            dict_visitor: DictVisitor = self.get_root().get_child_by_class(DictVisitor)
+            dict_visitor: DictVisitor = self.get_root().get_child_by_class(DictVisitor)  # type: ignore[attr-defined]
             trailer_dictionary_and_j = dict_visitor.visit(start_of_trailer_dict_pos)
         else:
             start_of_trailer_dict_pos = PDFBytes.next_start_of_dictionary(

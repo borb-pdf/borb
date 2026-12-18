@@ -42,7 +42,7 @@ class DeferredReferenceVisitor(ReadVisitor):
     # CONSTRUCTOR
     #
 
-    def __init__(self, root: typing.Optional[NodeVisitor] = None) -> None:
+    def __init__(self, root: typing.Optional[ReadVisitor] = None) -> None:
         """
         Initialize a ReadVisitor instance.
 

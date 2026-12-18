@@ -24,6 +24,7 @@ import typing
 
 from borb.pdf.primitives import PDFType, reference
 from borb.pdf.visitor.node_visitor import NodeVisitor
+from borb.pdf.visitor.read.read_visitor import ReadVisitor
 from borb.pdf.visitor.read.reference_visitor.generic_reference_visitor import (
     GenericReferenceVisitor,
 )
@@ -54,7 +55,7 @@ class NoOpReferenceVisitor(GenericReferenceVisitor):
     # CONSTRUCTOR
     #
 
-    def __init__(self, root: typing.Optional[NodeVisitor] = None) -> None:
+    def __init__(self, root: typing.Optional[ReadVisitor] = None) -> None:
         """
         Initialize a ReadVisitor instance.
 
