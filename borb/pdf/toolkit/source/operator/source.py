@@ -24,6 +24,9 @@ from borb.pdf.primitives import PDFType, name, stream
 from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.pipe import Pipe
 from borb.pdf.visitor.read.compression.decode_stream import decode_stream
+from borb.pdf.visitor.read.facade.content_stream_level_facade_visitor import (
+    ContentStreamLevelFacadeVisitor,
+)
 
 PointType: typing.TypeAlias = typing.Tuple[float, float]  # x, y
 LineType: typing.TypeAlias = typing.Tuple[PointType, PointType]  # from_point, to_point
@@ -393,40 +396,15 @@ class Source(Pipe):
             )
 
         # re-use the visitor(s)
-        from borb.pdf.visitor.read.bool_visitor import BoolVisitor
-        from borb.pdf.visitor.read.dict_visitor import DictVisitor
-        from borb.pdf.visitor.read.float_visitor import FloatVisitor
-        from borb.pdf.visitor.read.hex_str_visitor import HexStrVisitor
-        from borb.pdf.visitor.read.int_visitor import IntVisitor
-        from borb.pdf.visitor.read.list_visitor import ListVisitor
-        from borb.pdf.visitor.read.name_visitor import NameVisitor
-        from borb.pdf.visitor.read.facade_visitor import FacadeVisitor
-        from borb.pdf.visitor.read.str_visitor import StrVisitor
-
-        operand_visitor: FacadeVisitor = FacadeVisitor()
-        operand_visitor._FacadeVisitor__visitors = [  # type: ignore [attr-defined]
-            # aggregation types
-            DictVisitor(root=operand_visitor),
-            ListVisitor(root=operand_visitor),
-            # primitive types
-            StrVisitor(root=operand_visitor),
-            HexStrVisitor(root=operand_visitor),
-            NameVisitor(root=operand_visitor),
-            BoolVisitor(root=operand_visitor),
-            FloatVisitor(root=operand_visitor),
-            IntVisitor(root=operand_visitor),
-        ]
-
+        visitor: ContentStreamLevelFacadeVisitor = ContentStreamLevelFacadeVisitor()
         operands: typing.List[
             typing.Union[PDFType, typing.Literal[b"<<"], typing.Literal[b"["]]
         ] = []
         i: int = 0
         while i < len(content_stream_bytes):
 
-            # process things using FacadeVisitor
-            operand_visitor._FacadeVisitor__source = b""  # type: ignore [attr-defined]
-            operand_visitor._FacadeVisitor__cache = {}  # type: ignore [attr-defined]
-            operand_and_pos = operand_visitor.visit(content_stream_bytes[i:])
+            # process things using DocumentLevelFacadeVisitor
+            operand_and_pos = visitor.visit(content_stream_bytes[i:])
             if operand_and_pos is not None:
                 operands += [operand_and_pos[0]]
                 i += operand_and_pos[1]

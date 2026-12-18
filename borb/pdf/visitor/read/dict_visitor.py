@@ -463,7 +463,7 @@ class DictVisitor(ReadVisitor):
 
             # read a key
             if expect_key:
-                previous_key_and_i = self.root_generic_visit(i)
+                previous_key_and_i = self.go_to_root_visitor_and_visit(i)
                 assert previous_key_and_i is not None
                 assert isinstance(previous_key_and_i[0], name)
                 previous_key, i = previous_key_and_i  # type: ignore[assignment]
@@ -472,7 +472,7 @@ class DictVisitor(ReadVisitor):
 
             # read a value (could be anything)
             if not expect_key:
-                previous_value_and_i = self.root_generic_visit(i)
+                previous_value_and_i = self.go_to_root_visitor_and_visit(i)
                 assert previous_value_and_i is not None
                 assert previous_key is not None
                 previous_value, i = previous_value_and_i

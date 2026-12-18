@@ -91,7 +91,7 @@ class ListVisitor(ReadVisitor):
                 i += 1
                 continue
 
-            val_and_i = self.root_generic_visit(i)
+            val_and_i = self.go_to_root_visitor_and_visit(i)
             assert val_and_i is not None
             val, i = val_and_i
             retval += [val]

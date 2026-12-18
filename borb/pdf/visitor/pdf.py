@@ -60,10 +60,12 @@ class PDF:
         with open(where_from, "rb") as pdf_file_handle:
             bts = pdf_file_handle.read()
 
-        # instantiate FacadeVisitor
-        from borb.pdf.visitor.read.facade_visitor import FacadeVisitor
+        # instantiate DocumentLevelFacadeVisitor
+        from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
 
-        rv = FacadeVisitor()
+        rv = DocumentLevelFacadeVisitor()
         document_and_index = rv.visit(bts)
         if document_and_index is None:
             return None
@@ -100,7 +102,7 @@ class PDF:
         :param what:        the document to be stored
         :return:    None
         """
-        # instantiate FacadeVisitor
+        # instantiate DocumentLevelFacadeVisitor
         from borb.pdf.visitor.write_new.facade_visitor import FacadeVisitor
 
         rv: FacadeVisitor = FacadeVisitor()

@@ -142,6 +142,9 @@ class TestReadCorpus(unittest.TestCase):
     @unittest.skipIf(True, "Only used for debugging")
     def test_read_single_pdf(self):
 
-        d: Document = PDF.read(where_from="/home/joris-schellekens/Downloads/68192.pdf")
-        print(d.get_number_of_pages())
-        print(d.get_page(0))
+        d: Document = PDF.read(where_from=TestReadCorpus.FIRST_PAGE_PDF_DIR / "0001.pdf")
+
+        # get text
+        txt0: str = (
+            Pipeline([Source(), GetText()]).process(d.get_page(0)).get(0, "")
+        )

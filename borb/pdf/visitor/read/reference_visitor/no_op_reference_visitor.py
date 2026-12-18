@@ -60,11 +60,11 @@ class NoOpReferenceVisitor(GenericReferenceVisitor):
 
         This constructor initializes the `ReadVisitor` class, which is a visitor
         for processing PDF nodes. The visitor may optionally be given a reference
-        to a root visitor (`FacadeVisitor`) to delegate the processing of PDF nodes.
+        to a root visitor (`DocumentLevelFacadeVisitor`) to delegate the processing of PDF nodes.
         The root visitor serves as the main controller for node traversal, and this
         class allows for interaction with that root instance.
 
-        :param root: An optional reference to the root visitor (`FacadeVisitor`)
+        :param root: An optional reference to the root visitor (`DocumentLevelFacadeVisitor`)
                      which will be used to delegate the visiting of PDF nodes.
         """
         super().__init__(root=root)
@@ -132,13 +132,5 @@ class NoOpReferenceVisitor(GenericReferenceVisitor):
             return None
         i += 1
 
-        # ALWAYS swap out the reference for the document bound reference
-        ref: typing.Optional[reference] = self._get_document_bound_reference(
-            reference(object_nr=object_nr, generation_nr=generation_nr)
-        )
-        assert (
-            ref is not None
-        ), f"Unable to retrieve document-bound reference for {object_nr} {generation_nr} R."
-
         # return
-        return ref, i
+        return reference(object_nr=object_nr, generation_nr=generation_nr), i

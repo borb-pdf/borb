@@ -3,7 +3,7 @@
 """
 Visitor class for traversing and processing a PDF document tree.
 
-`FacadeVisitor` implements the visitor pattern to traverse a PDF document
+`DocumentLevelFacadeVisitor` implements the visitor pattern to traverse a PDF document
 and process different types of nodes within the document. It coordinates
 the execution of specialized visitor classes that handle various aspects
 of the PDF, such as objects, references, dictionaries, and primitive types.
@@ -27,19 +27,14 @@ import typing
 
 from borb.pdf.primitives import PDFType, reference
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
-from borb.pdf.visitor.read.reference_visitor.byte_offset_reference_visitor import (
-    ByteOffsetReferenceVisitor,
-)
-from borb.pdf.visitor.read.reference_visitor.obj_stm_reference_visitor import (
-    ObjStmReferenceVisitor,
-)
+from borb.pdf.visitor.read.facade.facade_visitor import FacadeVisitor
 
 
-class FacadeVisitor(ReadVisitor):
+class DocumentLevelFacadeVisitor(FacadeVisitor):
     """
     Visitor class for traversing and processing a PDF document tree.
 
-    `FacadeVisitor` implements the visitor pattern to traverse a PDF document
+    `DocumentLevelFacadeVisitor` implements the visitor pattern to traverse a PDF document
     and process different types of nodes within the document. It coordinates
     the execution of specialized visitor classes that handle various aspects
     of the PDF, such as objects, references, dictionaries, and primitive types.
@@ -64,9 +59,9 @@ class FacadeVisitor(ReadVisitor):
 
     def __init__(self):
         """
-        Initialize the FacadeVisitor instance and set up the necessary visitors for processing a PDF document.
+        Initialize the DocumentLevelFacadeVisitor instance and set up the necessary visitors for processing a PDF document.
 
-        This constructor initializes the `FacadeVisitor` by setting up an empty
+        This constructor initializes the `DocumentLevelFacadeVisitor` by setting up an empty
         list of cross-reference tables (`__xref_tables`), loading required
         visitor classes, and creating a list of visitors to handle different
         parts of the PDF document. It also initializes an empty `__source`
@@ -74,7 +69,7 @@ class FacadeVisitor(ReadVisitor):
 
         The visitor classes are responsible for handling different aspects of the
         PDF document, including processing objects, dictionaries, lists, strings,
-        and primitive types. The `FacadeVisitor` acts as the central coordinator
+        and primitive types. The `DocumentLevelFacadeVisitor` acts as the central coordinator
         for dispatching PDF nodes to the appropriate visitor.
         """
         super().__init__(root=None)
@@ -93,6 +88,12 @@ class FacadeVisitor(ReadVisitor):
         from borb.pdf.visitor.read.compressed_xref_visitor import CompressedXRefVisitor
         from borb.pdf.visitor.read.null_visitor import NullVisitor
         from borb.pdf.visitor.read.date_str_visitor import DateStrVisitor
+        from borb.pdf.visitor.read.reference_visitor.byte_offset_reference_visitor import (
+            ByteOffsetReferenceVisitor,
+        )
+        from borb.pdf.visitor.read.reference_visitor.obj_stm_reference_visitor import (
+            ObjStmReferenceVisitor,
+        )
 
         self.__visitors: typing.List[ReadVisitor] = [  # type: ignore[annotation-unchecked]
             DocumentVisitor(root=self),
@@ -139,6 +140,61 @@ class FacadeVisitor(ReadVisitor):
     # PUBLIC
     #
 
+    def append_to_xref(
+        self, refs: typing.List[reference]
+    ) -> "DocumentLevelFacadeVisitor":
+        self.__xref.extend(refs)
+        return self
+
+    def get_bytes(self) -> bytes:
+        """
+        Retrieve the raw PDF byte data being processed.
+
+        This method returns the PDF byte data that the root visitor (`DocumentLevelFacadeVisitor`)
+        is currently processing. The byte data is stored and managed by the root visitor
+        and can be accessed through this method. It allows subclasses of `ReadVisitor`
+        to access the PDF content for further processing or analysis.
+
+        :return: The raw PDF byte data as a `bytes` object.
+        """
+        return self.__source
+
+    def get_child_by_class(self, cls: typing.Type) -> typing.Optional[ReadVisitor]:
+        for c in self.__visitors:
+            if isinstance(c, cls):
+                return c
+        return None
+
+    def get_document_bound_reference(self, r: reference) -> typing.Optional[reference]:
+        for xref_table_entry in self.__xref[::-1]:
+            if (
+                xref_table_entry.get_object_nr() == r.get_object_nr()
+                and xref_table_entry.get_generation_nr() == r.get_generation_nr()
+            ):
+                return xref_table_entry
+        return None
+
+    def get_reference_is_being_resolved(self, r: reference) -> bool:
+        return id(r) in self.__references_being_resolved
+
+    def get_references_related_to_parent_object_stream(
+        self, parent_object_stream_object_nr: int
+    ) -> typing.List[reference]:
+        refs: typing.List[reference] = []
+        for xref_table_entry in self.__xref[::-1]:  # type: ignore[attr-defined]
+            if (
+                xref_table_entry.get_parent_stream_object_nr()
+                == parent_object_stream_object_nr
+            ):
+                refs += [xref_table_entry]
+        return refs
+
+    def mark_reference_as_being_resolved(
+        self, r: reference
+    ) -> "DocumentLevelFacadeVisitor":
+        self.__references_being_resolved.add(id(r))
+        return self
+
     def visit(
         self, node: typing.Union[bytes, PDFType]
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
@@ -155,7 +211,7 @@ class FacadeVisitor(ReadVisitor):
         :return:        True if the visitor processed the node False otherwise
         """
         if (
-            isinstance(self, FacadeVisitor)
+            isinstance(self, DocumentLevelFacadeVisitor)
             and isinstance(node, bytes)
             and self.__source == b""
         ):
@@ -164,7 +220,7 @@ class FacadeVisitor(ReadVisitor):
             node = 0
         if isinstance(node, int) and node in self.__cache:
             return self.__cache[node]
-        # print(f'stack depth: {FacadeVisitor.__get_stack_size()}, byte pos: {node}')
+        # print(f'stack depth: {DocumentLevelFacadeVisitor.__get_stack_size()}, byte pos: {node}')
         for v in self.__visitors:
             if v is self:
                 continue

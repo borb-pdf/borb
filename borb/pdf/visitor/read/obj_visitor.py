@@ -121,7 +121,7 @@ class ObjVisitor(ReadVisitor):
             i += 1
 
         # read object
-        obj_or_dict_and_i = self.root_generic_visit(i)
+        obj_or_dict_and_i = self.go_to_root_visitor_and_visit(i)
         assert obj_or_dict_and_i is not None
         obj_or_dict, i = obj_or_dict_and_i
 

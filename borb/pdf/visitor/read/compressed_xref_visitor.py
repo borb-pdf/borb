@@ -283,7 +283,7 @@ class CompressedXRefVisitor(XRefVisitor):
                 )
 
         # add to (root) xref tables
-        self._ReadVisitor__parent._FacadeVisitor__xref += xref  # type: ignore[attr-defined]
+        self.get_root().append_to_xref(xref)  # type: ignore[attr-defined]
 
         # IF the /Prev key has been set
         # THEN process the previous xref as well
@@ -294,7 +294,7 @@ class CompressedXRefVisitor(XRefVisitor):
                                                                            default_value=None)
         if prev is not None:
             assert isinstance(prev, int)
-            self.root_generic_visit(prev)
+            self.go_to_root_visitor_and_visit(prev)
         # fmt: on
 
         # return

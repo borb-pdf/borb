@@ -40,7 +40,10 @@ class TestOpenCorpus(unittest.TestCase):
 
             # known errors
             # fmt: off
-            if pdf_file.name in ["0605.pdf"]:
+            if pdf_file.name in [
+                "0069.pdf", # encrypted
+                "0076.pdf", # ill-formed PDF
+                "0605.pdf"]:
                 continue
             # fmt: on
 
@@ -95,5 +98,5 @@ class TestOpenCorpus(unittest.TestCase):
 
     # @unittest.skip
     def test_open_single_file_from_corpus(self):
-        d = PDF.read(where_from=TestOpenCorpus.CORPUS_DIRECTORY / "0004.pdf")
+        d = PDF.read(where_from=TestOpenCorpus.CORPUS_DIRECTORY / "0069.pdf")
         d.get_page(0)

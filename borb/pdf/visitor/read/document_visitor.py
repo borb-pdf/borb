@@ -111,7 +111,7 @@ class DocumentVisitor(ReadVisitor):
         # fmt: on
 
         # process (first) xref
-        xref_and_j = self.root_generic_visit(start_of_xref)
+        xref_and_j = self.go_to_root_visitor_and_visit(start_of_xref)
         assert xref_and_j is not None
         xref, j = xref_and_j
 
@@ -127,21 +127,13 @@ class DocumentVisitor(ReadVisitor):
             # as this would only trigger another compressed_xref_visitor
             from borb.pdf.visitor.read.dict_visitor import DictVisitor
 
-            dict_visitor: DictVisitor = next(
-                iter(
-                    [
-                        x
-                        for x in self._ReadVisitor__parent._FacadeVisitor__visitors  # type: ignore[attr-defined]
-                        if isinstance(x, DictVisitor)
-                    ]
-                )
-            )
+            dict_visitor: DictVisitor = self.get_root().get_child_by_class(DictVisitor)
             trailer_dictionary_and_j = dict_visitor.visit(start_of_trailer_dict_pos)
         else:
             start_of_trailer_dict_pos = PDFBytes.next_start_of_dictionary(
                 pdf_bytes=self.get_bytes(), start=j
             )
-            trailer_dictionary_and_j = self.root_generic_visit(
+            trailer_dictionary_and_j = self.go_to_root_visitor_and_visit(
                 start_of_trailer_dict_pos
             )
 
@@ -156,7 +148,7 @@ class DocumentVisitor(ReadVisitor):
         from borb.pdf.document import Document
 
         retval: Document = Document()
-        retval["XRef"] = self._ReadVisitor__parent._FacadeVisitor__xref  # type: ignore[attr-defined]
+        retval["XRef"] = self.get_root()._DocumentLevelFacadeVisitor__xref  # type: ignore[attr-defined]
         retval["Trailer"] = trailer_dictionary
 
         # handle recursive references

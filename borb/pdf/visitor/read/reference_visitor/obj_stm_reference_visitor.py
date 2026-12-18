@@ -27,7 +27,6 @@ import typing
 from borb.pdf.primitives import PDFType, reference, stream
 from borb.pdf.visitor.node_visitor import NodeVisitor
 from borb.pdf.visitor.read.compression.decode_stream import decode_stream
-from borb.pdf.visitor.read.read_visitor import ReadVisitor
 from borb.pdf.visitor.read.reference_visitor.generic_reference_visitor import (
     GenericReferenceVisitor,
 )
@@ -82,54 +81,18 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
     def __get_references_related_to_parent_object_stream(
         self, object_nr: int
     ) -> typing.List[reference]:
-        # go to root visitor
-        root_visitor: ReadVisitor = self
-        while root_visitor._ReadVisitor__parent is not None:  # type: ignore[attr-defined]
-            root_visitor = root_visitor._ReadVisitor__parent  # type: ignore[attr-defined]
+        return self.get_root().get_references_related_to_parent_object_stream(object_nr)
 
-        # loop over its xref(s) in reverse order
-        refs = []
-        for xref_table_entry in root_visitor._FacadeVisitor__xref[::-1]:  # type: ignore[attr-defined]
-            if xref_table_entry.get_parent_stream_object_nr() == object_nr:
-                refs += [xref_table_entry]
+    def __go_to_pseudo_root_visitor_and_visit(self, b: bytes) -> typing.Tuple[PDFType, int]:
 
-        # return
-        return refs
-
-    def __root_generic_visit_bytes(self, b: bytes) -> typing.Tuple[PDFType, int]:
-
-        # build a copy of the FacadeVisitor
-        from borb.pdf.visitor.read.facade_visitor import FacadeVisitor
-
-        obj_stm_root_visitor: FacadeVisitor = FacadeVisitor()
-
-        # remove the ByteOffsetReferenceVisitor
-        from borb.pdf.visitor.read.reference_visitor.byte_offset_reference_visitor import (
-            ByteOffsetReferenceVisitor,
+        # build a copy of the DocumentLevelFacadeVisitor
+        from borb.pdf.visitor.read.facade.obj_stream_level_facade_visitor import (
+            ObjectStreamLevelFacadeVisitor,
         )
 
-        obj_stm_root_visitor._FacadeVisitor__visitors = [  # type: ignore[attr-defined]
-            x
-            for x in obj_stm_root_visitor._FacadeVisitor__visitors  # type: ignore[attr-defined]
-            if not isinstance(x, ByteOffsetReferenceVisitor)
-        ]
-
-        # replace the ObjStmReferenceVisitor
-        from borb.pdf.visitor.read.reference_visitor.no_op_reference_visitor import (
-            NoOpReferenceVisitor,
+        obj_stm_root_visitor: ObjectStreamLevelFacadeVisitor = (
+            ObjectStreamLevelFacadeVisitor()
         )
-
-        obj_stm_root_visitor._FacadeVisitor__visitors = [  # type: ignore[attr-defined]
-            (
-                x
-                if not isinstance(x, ObjStmReferenceVisitor)
-                else NoOpReferenceVisitor(root=obj_stm_root_visitor)
-            )
-            for x in obj_stm_root_visitor._FacadeVisitor__visitors  # type: ignore[attr-defined]
-        ]
-
-        # chain it in the hierarchy
-        obj_stm_root_visitor._ReadVisitor__parent = self._ReadVisitor__parent  # type: ignore[attr-defined]
 
         # call visit
         retval_and_blank = obj_stm_root_visitor.visit(b)
@@ -148,9 +111,15 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
                 continue
             objs_scanned += [obj_to_scan]
             if isinstance(obj_to_scan, dict):
-                for _, v in obj_to_scan.items():
+                for k, v in obj_to_scan.items():
+                    if isinstance(v, reference):
+                        obj_to_scan[k] = self.get_root().get_document_bound_reference(v)
                     objs_to_scan += [v]
             if isinstance(obj_to_scan, list):
+                for k in range(0, len(obj_to_scan)):
+                    if isinstance(obj_to_scan[k], reference):
+                        v = obj_to_scan[k]
+                        obj_to_scan[k] = self.get_root().get_document_bound_reference(v)
                 objs_to_scan += obj_to_scan
             if isinstance(obj_to_scan, reference):
                 refs_to_process += [obj_to_scan]
@@ -163,7 +132,7 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
 
         # lookup these references
         for ref in refs_to_process:
-            self.root_generic_visit(node=ref)  # type: ignore[arg-type]
+            self.go_to_root_visitor_and_visit(node=ref)  # type: ignore[arg-type]
 
         # return
         return retval_and_blank
@@ -215,7 +184,7 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
         # fmt: off
         parent_ref_byte_offset: typing.Optional[int] = parent_ref.get_byte_offset()
         assert parent_ref_byte_offset is not None, f"Reference {node} does not point to a byte-offset."
-        parent_stream_obj_and_blank = self.root_generic_visit(parent_ref_byte_offset)
+        parent_stream_obj_and_blank = self.go_to_root_visitor_and_visit(parent_ref_byte_offset)
         assert parent_stream_obj_and_blank is not None, f"Reference {node} points to a (parent) stream object reference, which did not resolve to an object."
         parent_stream_obj, _ = parent_stream_obj_and_blank
         assert isinstance(parent_stream_obj, stream), f"Reference {node} points to a (parent) stream object reference, which did not resolve to a stream object."
@@ -256,7 +225,7 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
                 object_stm_bytes_without_header = object_stm_bytes_without_header[1:]
                 continue
 
-            referenced_object_and_i = self.__root_generic_visit_bytes(
+            referenced_object_and_i = self.__go_to_pseudo_root_visitor_and_visit(
                 object_stm_bytes_without_header
             )
             if referenced_object_and_i is None:

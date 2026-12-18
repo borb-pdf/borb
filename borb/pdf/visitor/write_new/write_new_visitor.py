@@ -62,7 +62,7 @@ class WriteNewVisitor(NodeVisitor):
         if root is None:
             return self
 
-        # IF the root is not a FacadeVisitor
+        # IF the root is not a DocumentLevelFacadeVisitor
         # THEN return
         from borb.pdf.visitor.write_new.facade_visitor import FacadeVisitor
 
@@ -90,7 +90,7 @@ class WriteNewVisitor(NodeVisitor):
         if root is None:
             return self
 
-        # IF the root is not a FacadeVisitor
+        # IF the root is not a DocumentLevelFacadeVisitor
         # THEN return
         from borb.pdf.visitor.write_new.facade_visitor import FacadeVisitor
 
@@ -117,7 +117,7 @@ class WriteNewVisitor(NodeVisitor):
         if root is None:
             return self
 
-        # IF the root is not a FacadeVisitor
+        # IF the root is not a DocumentLevelFacadeVisitor
         # THEN return
         from borb.pdf.visitor.write_new.facade_visitor import FacadeVisitor
 
@@ -185,7 +185,7 @@ class WriteNewVisitor(NodeVisitor):
         Delegate the visiting of a PDF node to the root visitor.
 
         This method checks if a root visitor instance is set and whether it is of
-        the type `FacadeVisitor`. If so, it invokes the `generic_visit` method of
+        the type `DocumentLevelFacadeVisitor`. If so, it invokes the `generic_visit` method of
         the root visitor, passing the specified node for processing. This allows
         for a centralized approach to handling PDF node traversal through the
         root visitor.

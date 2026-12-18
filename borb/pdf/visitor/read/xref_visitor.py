@@ -113,7 +113,7 @@ class XRefVisitor(ReadVisitor):
                 skipped_space = True
 
         try:
-            retval_and_i = self.root_generic_visit(i)
+            retval_and_i = self.go_to_root_visitor_and_visit(i)
             if retval_and_i is None:
                 return default_value
             return retval_and_i[0]

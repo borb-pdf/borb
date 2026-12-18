@@ -55,11 +55,11 @@ class ByteOffsetReferenceVisitor(GenericReferenceVisitor):
 
         This constructor initializes the `ReadVisitor` class, which is a visitor
         for processing PDF nodes. The visitor may optionally be given a reference
-        to a root visitor (`FacadeVisitor`) to delegate the processing of PDF nodes.
+        to a root visitor (`DocumentLevelFacadeVisitor`) to delegate the processing of PDF nodes.
         The root visitor serves as the main controller for node traversal, and this
         class allows for interaction with that root instance.
 
-        :param root: An optional reference to the root visitor (`FacadeVisitor`)
+        :param root: An optional reference to the root visitor (`DocumentLevelFacadeVisitor`)
                      which will be used to delegate the visiting of PDF nodes.
         """
         super().__init__(root=root)
@@ -91,7 +91,7 @@ class ByteOffsetReferenceVisitor(GenericReferenceVisitor):
         self._mark_as_being_resolved(node)
 
         # visit the byte offset
-        referenced_object_and_blank = self.root_generic_visit(node_byte_offset)
+        referenced_object_and_blank = self.go_to_root_visitor_and_visit(node_byte_offset)
         if referenced_object_and_blank is None:
             # fmt: off
             logger = logging.getLogger(__name__)
