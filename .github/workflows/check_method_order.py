@@ -1,8 +1,9 @@
+import ast
 import collections
 import pathlib
 import re
+import tokenize
 import typing
-import sys
 
 WarningType = collections.namedtuple(
     "WarningType",
@@ -25,15 +26,64 @@ class CheckSomethingTemplate:
         self,
         root: pathlib.Path,
         known_exceptions: typing.List[typing.Union[pathlib.Path, str]],
-    ):
-        self.__root: pathlib.Path = root
+    ) -> None:
+        self.__known_exceptions = known_exceptions
+        self.__number_of_files_checked = 0
+        self.__root = root
         self.__warnings: typing.List[WarningType] = []
-        self.__number_of_files_checked: int = 0
-        self.__known_exceptions: typing.List[pathlib.Path] = known_exceptions
 
     #
     # PRIVATE
     #
+
+    def __check_scope(self, file: pathlib.Path, prefix: str, scope: ast.AST) -> None:
+        definitions = sorted(self.__definitions_in(scope), key=lambda node: node.lineno)
+        functions = [
+            node
+            for node in definitions
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+        ]
+        expected = sorted(
+            functions,
+            key=lambda node: (
+                (
+                    0
+                    if isinstance(scope, ast.ClassDef) and node.name == "__init__"
+                    else 1 if node.name.startswith("_") else 2
+                ),
+                node.name,
+            ),
+        )
+        expected_positions = {
+            node: position for position, node in enumerate(expected, start=1)
+        }
+
+        for position, node in enumerate(functions, start=1):
+            expected_position = expected_positions[node]
+            if position != expected_position:
+                self.__warnings.append(
+                    WarningType(
+                        file=file,
+                        function=f"{prefix}{node.name}",
+                        line_number=node.lineno,
+                        text=f"Should be at position {expected_position} in its scope.",
+                    )
+                )
+
+        for node in definitions:
+            self.__check_scope(file=file, prefix=f"{prefix}{node.name}.", scope=node)
+
+    @staticmethod
+    def __definitions_in(
+        scope: ast.AST,
+    ) -> typing.Iterator[
+        typing.Union[ast.AsyncFunctionDef, ast.ClassDef, ast.FunctionDef]
+    ]:
+        for child in ast.iter_child_nodes(scope):
+            if isinstance(child, (ast.AsyncFunctionDef, ast.ClassDef, ast.FunctionDef)):
+                yield child
+            else:
+                yield from CheckSomethingTemplate.__definitions_in(child)
 
     #
     # PUBLIC
@@ -46,135 +96,48 @@ class CheckSomethingTemplate:
         return self.__warnings
 
     def perform_check_on_directory(self) -> None:
-        stk_todo = [self.__root]
-        stk_done = []
-        while len(stk_todo) > 0:
-            f = stk_todo.pop(0)
-            if f.is_dir():
+        excluded_paths = {
+            entry
+            for entry in self.__known_exceptions
+            if isinstance(entry, pathlib.Path)
+        }
+        excluded_patterns = [
+            re.compile(entry)
+            for entry in self.__known_exceptions
+            if isinstance(entry, str)
+        ]
 
-                # IF we have reached the /.github directory
-                # THEN do not delve into it
-                if f.name == ".github":
-                    continue
+        files: typing.List[pathlib.Path] = []
+        pending = [self.__root]
+        while pending:
+            path = pending.pop()
+            if path.is_dir():
+                if path.name not in {".github", ".venv", "tests"}:
+                    pending.extend(path.iterdir())
+            elif (
+                path.suffix == ".py"
+                and path not in excluded_paths
+                and not any(pattern.match(path.name) for pattern in excluded_patterns)
+            ):
+                files.append(path)
 
-                # IF we have reached the /.venv directory
-                # THEN do not delve into it
-                if f.name == ".venv":
-                    continue
-
-                # IF we have reached the /tests directory
-                # THEN do not delve into it
-                if f.name == "tests":
-                    continue
-                stk_todo += [subdir for subdir in f.iterdir()]
-            else:
-                if f.name.endswith(".py"):
-                    stk_done += [f]
-
-        # filter out known_exceptions
-        # fmt: off
-        known_exceptions_01 = [x for x in self.__known_exceptions if isinstance(x, pathlib.Path)]
-        known_exceptions_02 = [re.compile(x) for x in self.__known_exceptions if isinstance(x, str)]
-        stk_done = [x for x in stk_done if x not in known_exceptions_01]
-        stk_done = [x for x in stk_done if not any([y.match(x.name) is not None for y in known_exceptions_02])]
-        # fmt: on
-
-        # perform_check_on_file for each item in stk_done
-        stk_done.sort(key=lambda x: x.name)
-        for f in stk_done:
-            self.perform_check_on_file(f)
+        for file in sorted(files, key=lambda path: (path.name, str(path))):
+            self.perform_check_on_file(file)
 
     def perform_check_on_file(self, file: pathlib.Path) -> None:
         self.__number_of_files_checked += 1
-        lines: typing.List[typing.Tuple[int, str]] = []
         try:
-            with open(file, "r") as fh:
-                lines = [(i, x) for i, x in enumerate(fh.readlines())]
-        except:
-            return
-
-        # find only the method definitions
-        lines = [(i, x.strip()) for i, x in lines]
-        lines = [(i, x) for i, x in lines if x.startswith("def ")]
-        lines = [(i, x[4 : x.find("(")]) for i, x in lines]
-
-        # determine how the methods ought to be sorted
-        # fmt: off
-        lines_sorted = []
-        lines_sorted += sorted([(i, x) for i, x in lines if x.startswith("__init__")], key=lambda y: y[1])
-        lines_sorted += sorted([(i, x) for i, x in lines if x.startswith("_") and not x.startswith("__init__")], key=lambda y: y[1])
-        lines_sorted += sorted([(i, x) for i, x in lines if not x.startswith("_") and not x.startswith("__init__")], key=lambda y: y[1])
-        # fmt: on
-
-        if len(lines) != len(lines_sorted):
-            self.__warnings += [
+            with tokenize.open(str(file)) as handle:
+                tree = ast.parse(handle.read(), filename=str(file))
+        except (OSError, SyntaxError, UnicodeError) as error:
+            self.__warnings.append(
                 WarningType(
                     file=file,
-                    line_number=0,
                     function=None,
-                    text=f"Unable to perform sort",
+                    line_number=getattr(error, "lineno", None),
+                    text=f"Unable to check file: {error}",
                 )
-            ]
+            )
             return
 
-        for i in range(0, len(lines)):
-            if lines[i] != lines_sorted[i]:
-                self.__warnings += [
-                    WarningType(
-                        file=file,
-                        function=lines[i][1],
-                        line_number=lines[i][0],
-                        text=f"This should be the {lines_sorted.index(lines[i])}th method.",
-                    )
-                ]
-
-
-if __name__ == "__main__":
-    checker = CheckSomethingTemplate(
-        root=pathlib.Path(sys.argv[1]),
-        known_exceptions=[
-            "fixed_column_width_table.py",
-            "get_regular_expression.py",
-            "get_text.py",
-            "lzw_decode.py",
-            "primitives.py",
-            "regex.py",
-            "table.py",
-        ],
-    )
-    checker.perform_check_on_directory()
-    warnings: typing.List[WarningType] = checker.get_warnings()
-
-    # IF everything passed
-    # THEN display pass text
-    if len(warnings) == 0:
-        print(
-            f"Finished checking {checker.get_number_of_files_checked()} file(s), everything OK"
-        )
-
-    # IF there are warnings
-    # THEN display them
-    if len(warnings) > 0:
-        print(
-            f"Finished checking {checker.get_number_of_files_checked()} file(s), found {len(warnings)} warnings:"
-        )
-        for w in warnings:
-            if (
-                w.file is not None
-                and w.function is not None
-                and w.line_number is not None
-                and w.text is not None
-            ):
-                print(f"{w.file}:{w.function}:{w.line_number} {w.text}")
-                continue
-            if w.file is not None and w.line_number is not None and w.text is not None:
-                print(f"{w.file}:{w.line_number} {w.text}")
-                continue
-            if w.file is not None and w.text is not None:
-                print(f"{w.file} {w.text}")
-                continue
-            if w.file is not None:
-                print(f"{w.file}")
-                continue
-
-        sys.exit(1)
+        self.__check_scope(file=file, prefix="", scope=tree)
