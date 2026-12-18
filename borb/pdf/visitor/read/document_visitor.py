@@ -82,7 +82,7 @@ class DocumentVisitor(ReadVisitor):
         # IF the first bytes of the file do not start with '%PDF-'
         # THEN (left) trim the source until it starts as such
         if pdf_start_byte_pos != 0:
-            self._ReadVisitor__parent._FacadeVisitor__source = self._ReadVisitor__parent._FacadeVisitor__source[pdf_start_byte_pos:]    # type: ignore[attr-defined]
+            self.get_root()._DocumentLevelFacadeVisitor__source = self.get_root()._DocumentLevelFacadeVisitor__source[pdf_start_byte_pos:]    # type: ignore[attr-defined]
         # fmt: on
 
         # go to end of file to find 'EOF'
