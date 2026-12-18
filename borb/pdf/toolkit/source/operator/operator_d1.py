@@ -1,29 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The 'd1' operator: Set width and bounding box information for the glyph and declare that the glyph description specifies only shape, not colour.
+"""Handle the 'd1' PDF operator.
 
-The 'd1' operator is used in Type 3 fonts within a PDF content stream to define the width and bounding box of a glyph,
-and to indicate that the glyph description specifies only the shape of the glyph, not its colour. Specifically, the
-operator sets the horizontal displacement (wx) of the glyph in the glyph coordinate system, which must be consistent
-with the corresponding width in the font's Widths array, while the vertical displacement (wy) is set to 0.
-
-In addition to width information, this operator also defines the bounding box for the glyph, specified by the lower-left
-corner (llx, lly) and the upper-right corner (urx, ury). This bounding box should be large enough to enclose the entire
-glyph, including any marks that result from executing the glyph's description. If the bounding box is too small and marks
-fall outside of it, the result is unpredictable.
-
-This operator is used when the glyph's colour is determined by the graphics state and not specified within the glyph's
-description. As such, the glyph description should not execute any operators that set colour or colour-related parameters;
-any such operators will be ignored. Additionally, the glyph description should not include an image, though an image mask
-is acceptable.
-
-This operator must only be used in a content stream found in a Type 3 font's CharProcs dictionary.
-
-Note:
-    - The 'd1' operator name ends with the digit '1', distinguishing it from the 'd0' operator.
-    - The bounding box must be large enough to fully enclose the glyph. If marks fall outside this box, the result is unpredictable.
-    - For more details on glyph positioning and metrics, refer to PDF specification section 9.2.4, "Glyph Positioning and Metrics."
+The six operands specify two widths and the bounding-box coordinates.
 """
 
 import typing
@@ -37,30 +16,10 @@ from borb.pdf.toolkit.source.operator.source import (
 
 
 class Operatord1(Operator):
-    """
-    The 'd1' operator: Set width and bounding box information for the glyph and declare that the glyph description specifies only shape, not colour.
+    """Handler for the 'd1' PDF operator.
 
-    The 'd1' operator is used in Type 3 fonts within a PDF content stream to define the width and bounding box of a glyph,
-    and to indicate that the glyph description specifies only the shape of the glyph, not its colour. Specifically, the
-    operator sets the horizontal displacement (wx) of the glyph in the glyph coordinate system, which must be consistent
-    with the corresponding width in the font's Widths array, while the vertical displacement (wy) is set to 0.
-
-    In addition to width information, this operator also defines the bounding box for the glyph, specified by the lower-left
-    corner (llx, lly) and the upper-right corner (urx, ury). This bounding box should be large enough to enclose the entire
-    glyph, including any marks that result from executing the glyph's description. If the bounding box is too small and marks
-    fall outside of it, the result is unpredictable.
-
-    This operator is used when the glyph's colour is determined by the graphics state and not specified within the glyph's
-    description. As such, the glyph description should not execute any operators that set colour or colour-related parameters;
-    any such operators will be ignored. Additionally, the glyph description should not include an image, though an image mask
-    is acceptable.
-
-    This operator must only be used in a content stream found in a Type 3 font's CharProcs dictionary.
-
-    Note:
-        - The 'd1' operator name ends with the digit '1', distinguishing it from the 'd0' operator.
-        - The bounding box must be large enough to fully enclose the glyph. If marks fall outside this box, the result is unpredictable.
-        - For more details on glyph positioning and metrics, refer to PDF specification section 9.2.4, "Glyph Positioning and Metrics."
+    In PDF, this operator is used to specify a Type 3 glyph width and bounding
+    box.
     """
 
     #
@@ -81,17 +40,7 @@ class Operatord1(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """
-        Apply the operator's logic to the given `Page`.
-
-        This method executes the operator using the provided operands, applying its
-        effects to the specified `Page` via the `Source` processor. Subclasses should
-        override this method to implement specific operator behavior.
-
-        :param page: The `Page` object to which the operator is applied.
-        :param source: The `Source` object managing the content stream.
-        :param operands: A list of `PDFType` objects representing the operator's operands.
-        """
+        """Validate the width and bounding box operands without updating glyph metrics."""
         assert isinstance(operands[0], float) or isinstance(operands[0], int)
         assert isinstance(operands[1], float) or isinstance(operands[1], int)
         assert isinstance(operands[2], float) or isinstance(operands[2], int)
@@ -108,23 +57,9 @@ class Operatord1(Operator):
         pass
 
     def get_name(self) -> str:
-        """
-        Retrieve the name of the operator.
-
-        The name is a string identifier that corresponds to the operator
-        in a PDF content stream (e.g., "BT" for Begin Text or "q" for Save Graphics State).
-
-        :return: The name of the operator as a string.
-        """
+        """Return the operator token 'd1'."""
         return "d1"
 
     def get_number_of_operands(self) -> int:
-        """
-        Retrieve the expected number of operands for this operator.
-
-        The number of operands varies depending on the operator's purpose. For example,
-        some operators might require no operands, while others may require multiple.
-
-        :return: The number of operands expected by this operator as an integer.
-        """
+        """Return 6; this operator takes six operands."""
         return 6

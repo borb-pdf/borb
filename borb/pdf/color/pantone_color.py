@@ -1,16 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a color defined by the Pantone Matching System (PMS).
-
-Pantone LLC, headquartered in Carlstadt, New Jersey, is renowned for its
-proprietary Pantone Matching System (PMS), a standardized color space used
-across various industries, including graphic design, fashion design, product
-design, printing, and manufacturing. The PMS facilitates effective color
-management from design to production in both physical and digital formats,
-accommodating a range of materials such as coated and uncoated papers,
-cotton, polyester, nylon, and plastics.
-"""
+"""Define named colors in the PantoneColor palette."""
 
 import typing
 
@@ -19,17 +9,7 @@ from borb.pdf.color.hex_color import HexColor
 
 
 class PantoneColor:
-    """
-    Represents a color defined by the Pantone Matching System (PMS).
-
-    Pantone LLC, headquartered in Carlstadt, New Jersey, is renowned for its
-    proprietary Pantone Matching System (PMS), a standardized color space used
-    across various industries, including graphic design, fashion design, product
-    design, printing, and manufacturing. The PMS facilitates effective color
-    management from design to production in both physical and digital formats,
-    accommodating a range of materials such as coated and uncoated papers,
-    cotton, polyester, nylon, and plastics.
-    """
+    """Store named palette colors as class attributes."""
 
     #
     # CONSTRUCTOR
@@ -2381,18 +2361,11 @@ class PantoneColor:
 
     @staticmethod
     def get_matching_color(color: Color) -> typing.Tuple[str, Color]:
-        """
-        Find the closest Pantone color that visually matches the given color.
+        """Return the name and color of the nearest palette entry.
 
-        This method accepts a `Color` object and determines the closest
-        `PantoneColor` based on visual similarity. It returns a tuple
-        containing the name of the closest matching Pantone color and
-        the corresponding `PantoneColor` object.
+        Distance is the sum of squared differences between RGB channels.
 
-        :param color: The `Color` object to match.
-        :return: A tuple containing the name of the closest
-                 Pantone color and the corresponding
-                 PantoneColor object.
+        :param color: The color to match.
         """
         from borb.pdf.color.rgb_color import RGBColor
 

@@ -1,24 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-NoOpReferenceVisitor is a specialized visitor that deliberately does not resolve references.
-
-This visitor is used when a reference should be recognized but left unresolved during
-a particular pass, for example to prevent infinite recursion or cycles in the object
-graph. It acts as a placeholder in multi-pass reference resolution pipelines, allowing
-other visitors to safely traverse the PDF document without triggering dereferencing
-for certain references.
-
-Typical use cases include:
-- Skipping resolution of references inside object streams during the first pass
-- Deferring resolution to a later pass such as SecondPassReferenceVisitor
-- Acting as a safe “no-op” handler in traversal pipelines where reference resolution
-  is conditionally applied
-
-NoOpReferenceVisitor does not modify the document, return resolved objects, or otherwise
-perform any action on the references it encounters. Its role is purely structural and
-protective within the reference resolution framework.
-"""
+"""Parse indirect references without resolving their targets."""
 
 import typing
 
@@ -31,42 +13,16 @@ from borb.pdf.visitor.read.reference_visitor.generic_reference_visitor import (
 
 
 class NoOpReferenceVisitor(GenericReferenceVisitor):
-    """
-    NoOpReferenceVisitor is a specialized visitor that deliberately does not resolve references.
-
-    This visitor is used when a reference should be recognized but left unresolved during
-    a particular pass, for example to prevent infinite recursion or cycles in the object
-    graph. It acts as a placeholder in multi-pass reference resolution pipelines, allowing
-    other visitors to safely traverse the PDF document without triggering dereferencing
-    for certain references.
-
-    Typical use cases include:
-    - Skipping resolution of references inside object streams during the first pass
-    - Deferring resolution to a later pass such as SecondPassReferenceVisitor
-    - Acting as a safe “no-op” handler in traversal pipelines where reference resolution
-      is conditionally applied
-
-    NoOpReferenceVisitor does not modify the document, return resolved objects, or otherwise
-    perform any action on the references it encounters. Its role is purely structural and
-    protective within the reference resolution framework.
-    """
+    """Parse indirect references without resolving their targets."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, root: typing.Optional[ReadVisitor] = None) -> None:
-        """
-        Initialize a ReadVisitor instance.
+        """Initialize the reference visitor with an optional parent.
 
-        This constructor initializes the `ReadVisitor` class, which is a visitor
-        for processing PDF nodes. The visitor may optionally be given a reference
-        to a root visitor (`DocumentLevelFacadeVisitor`) to delegate the processing of PDF nodes.
-        The root visitor serves as the main controller for node traversal, and this
-        class allows for interaction with that root instance.
-
-        :param root: An optional reference to the root visitor (`DocumentLevelFacadeVisitor`)
-                     which will be used to delegate the visiting of PDF nodes.
+        :param root: The immediate parent visitor, if any.
         """
         super().__init__(root=root)
 
@@ -81,17 +37,9 @@ class NoOpReferenceVisitor(GenericReferenceVisitor):
     def visit(
         self, node: typing.Union[int, PDFType]
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Read an indirect reference without resolving its target.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return the reference and the next offset, or None if no reference is read.
         """
         if not isinstance(node, int):
             return None

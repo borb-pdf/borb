@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A visitor class for handling the writing or persistence of dictionary objects within the PDF structure.
-
-This class is responsible for traversing and processing nodes containing dictionaries
-in the PDF document tree. It ensures that key-value pairs in the dictionaries are correctly
-written or exported, handling the necessary formatting and encoding required for PDF
-dictionaries.
-"""
+"""Write a PDF dictionary to the output buffer."""
 
 import typing
 
@@ -16,14 +9,7 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class DictVisitor(WriteNewVisitor):
-    """
-    A visitor class for handling the writing or persistence of dictionary objects within the PDF structure.
-
-    This class is responsible for traversing and processing nodes containing dictionaries
-    in the PDF document tree. It ensures that key-value pairs in the dictionaries are correctly
-    written or exported, handling the necessary formatting and encoding required for PDF
-    dictionaries.
-    """
+    """Write a PDF dictionary to the output buffer."""
 
     #
     # CONSTRUCTOR
@@ -38,17 +24,9 @@ class DictVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> bool:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Write a PDF dictionary to the output buffer.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         # check whether we have a dict
         if not isinstance(node, dict):

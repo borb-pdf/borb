@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a watermark to be applied to PDF documents, inheriting from the Image class.
-
-This class is designed to handle the addition of watermarks (typically semi-transparent images or text) to PDF files.
-It extends the functionality of the `Image` class, allowing for customization of watermark properties such as opacity,
-size, and position.
-"""
+"""Rotated text rendered as a watermark image without reserving layout space."""
 
 import typing
 
@@ -18,13 +12,7 @@ from borb.pdf.page import Page
 
 
 class Watermark(LayoutElement):
-    """
-    Represents a watermark to be applied to PDF documents, inheriting from the Image class.
-
-    This class is designed to handle the addition of watermarks (typically semi-transparent images or text) to PDF files.
-    It extends the functionality of the `Image` class, allowing for customization of watermark properties such as opacity,
-    size, and position.
-    """
+    """Rotated text rendered as a watermark image without reserving layout space."""
 
     #
     # CONSTRUCTOR
@@ -60,42 +48,17 @@ class Watermark(LayoutElement):
         transparency: float = 0.6,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a full-page watermark to be applied on the PDF.
+        """Configure the text and appearance of a page watermark.
 
-        This constructor sets up the watermark text, its appearance, and its positioning
-        across the entire page. You can customize the angle, font size, colors, margins,
-        padding, and transparency to achieve the desired visual effect. The watermark
-        will overlay the content of the PDF, making it suitable for branding or marking
-        documents as confidential.
+        The background, border, alignment, margin, and padding arguments are
+        currently unused. The transparency value is stored, but rendering uses
+        the image generator's default.
 
-        :param text:                   The text to display as the watermark.
-        :param angle_in_degrees:      The angle at which the watermark text is displayed (default is 45).
-        :param background_color:       Optional background color for the watermark.
-        :param border_color:           Optional border color for the watermark.
-        :param border_dash_pattern:    Dash pattern used for the borderlines of the watermark.
-        :param border_dash_phase:      Phase offset for the dash pattern in the borders.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:    Width of the bottom border of the watermark.
-        :param border_width_left:      Width of the left border of the watermark.
-        :param border_width_right:     Width of the right border of the watermark.
-        :param border_width_top:       Width of the top border of the watermark.
-        :param font_color:             Color of the watermark text (default is RED).
-        :param font_size:              Size of the watermark text (default is 24).
-        :param horizontal_alignment:    Horizontal alignment of the watermark (default is LEFT).
-        :param margin_bottom:          Space between the watermark and the element below it.
-        :param margin_left:            Space between the watermark and the left page margin.
-        :param margin_right:           Space between the watermark and the right page margin.
-        :param margin_top:             Space between the watermark and the element above it.
-        :param padding_bottom:         Padding inside the watermark at the bottom.
-        :param padding_left:           Padding inside the watermark on the left side.
-        :param padding_right:          Padding inside the watermark on the right side.
-        :param padding_top:            Padding inside the watermark at the top.
-        :param transparency:           Transparency level of the watermark (default is 0.6).
-        :param vertical_alignment:      Vertical alignment of the watermark (default is TOP).
+        :param text: Text to display.
+        :param angle_in_degrees: Rotation of the text, in degrees.
+        :param font_color: Color of the text.
+        :param font_size: Font size passed to the image generator.
+        :param transparency: Requested transparency as a fraction.
         """
         self.__angle_in_degrees: int = angle_in_degrees
         self.__font_color: Color = font_color
@@ -176,28 +139,20 @@ class Watermark(LayoutElement):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Return (0, 0) so the watermark reserves no layout space.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         return 0, 0
 
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the watermark relative to the page, without reserving layout space.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # useful constant(s)
         x: int = page.get_size()[0] // 10

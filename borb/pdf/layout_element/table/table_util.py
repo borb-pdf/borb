@@ -58,8 +58,7 @@ class TableUtil:
         padding_top: int = 0,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ) -> "Table":
-        """
-        Create a `Table` instance from 2D tabular data.
+        """Create a `Table` instance from 2D tabular data.
 
         The `from_2d_data` method is a static method that generates a table from a 2D list of data,
         allowing for customization of font size, alignment, padding,
@@ -67,21 +66,21 @@ class TableUtil:
         This method simplifies the creation of tables for PDF documents
         by converting raw data into a structured table format.
 
-        :param tabular_data:            A 2D list of values where each sublist represents a row of data.
-        :param font_size:               The font size for the table text. Default is 12.
-        :param header_col:              A boolean indicating if the first column should be treated as a header.
+        :param tabular_data: A 2D list of values where each sublist represents a row of data.
+        :param font_size: The font size for the table text. Default is 12.
+        :param header_col: A boolean indicating if the first column should be treated as a header.
                                         Default is False.
-        :param header_row:              A boolean indicating if the first row should be treated as a header.
+        :param header_row: A boolean indicating if the first row should be treated as a header.
                                         Default is True.
-        :param horizontal_alignment:    Specifies the horizontal alignment of table content.
+        :param horizontal_alignment: Specifies the horizontal alignment of table content.
                                         Can be LEFT, MIDDLE, or RIGHT. Default is LEFT.
-        :param padding_bottom:          The amount of padding to apply to the bottom of each cell. Default is 0.
-        :param padding_left:            The amount of padding to apply to the left of each cell. Default is 0.
-        :param padding_right:           The amount of padding to apply to the right of each cell. Default is 0.
-        :param padding_top:             The amount of padding to apply to the top of each cell. Default is 0.
-        :param vertical_alignment:      Specifies the vertical alignment of table content.
+        :param padding_bottom: The amount of padding to apply to the bottom of each cell. Default is 0.
+        :param padding_left: The amount of padding to apply to the left of each cell. Default is 0.
+        :param padding_right: The amount of padding to apply to the right of each cell. Default is 0.
+        :param padding_top: The amount of padding to apply to the top of each cell. Default is 0.
+        :param vertical_alignment: Specifies the vertical alignment of table content.
                                         Can be TOP, MIDDLE, or BOTTOM. Default is TOP.
-        :return:                        Self, allowing for method chaining
+        :return: Self, allowing for method chaining
         """
         nof_rows: int = len(tabular_data)
         nof_cols: int = len(tabular_data[0])

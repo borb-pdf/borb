@@ -1,14 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a squiggly text markup annotation.
-
-Squiggly annotations (PDF 1.4) appear as jagged underlines in the text of a document.
-They can also function as highlights, underlines, or strikeouts, which are supported in
-earlier versions (PDF 1.3). When opened, they display a pop-up window containing the text
-of the associated note. Table 179 shows the annotation dictionary entries specific to these
-types of annotations.
-"""
+"""Annotation that marks text with a squiggly underline."""
 
 import typing
 
@@ -22,15 +14,7 @@ from borb.pdf.primitives import name, stream
 
 
 class SquigglyAnnotation(Annotation):
-    """
-    Represents a squiggly text markup annotation.
-
-    Squiggly annotations (PDF 1.4) appear as jagged underlines in the text of a document.
-    They can also function as highlights, underlines, or strikeouts, which are supported in
-    earlier versions (PDF 1.3). When opened, they display a pop-up window containing the text
-    of the associated note. Table 179 shows the annotation dictionary entries specific to these
-    types of annotations.
-    """
+    """Annotation that marks text with a squiggly underline."""
 
     #
     # CONSTRUCTOR
@@ -61,35 +45,34 @@ class SquigglyAnnotation(Annotation):
         stroke_color: Color = X11Color.YELLOW_MUNSELL,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a SquigglyAnnotation object, which represents a squiggly underline annotation in a PDF document.
+        """Initialize a SquigglyAnnotation object, which represents a squiggly underline annotation in a PDF document.
 
         This annotation is often used to highlight text with a wavy or squiggly underline for indicating
         focus areas, errors, or emphasis. It includes properties to customize appearance, positioning, and size.
         The stroke color is typically set to yellow but can be customized.
 
-        :param background_color:        The background color of the annotation. Defaults to None (transparent).
-        :param border_color:            The color of the annotation's border. Defaults to None.
-        :param border_dash_pattern:     A list specifying the dash pattern for the border. Defaults to an empty list (solid border).
-        :param border_dash_phase:       The phase offset for the border dash pattern. Defaults to 0.
-        :param border_width_bottom:     The width of the bottom border of the annotation. Defaults to 0.
-        :param border_width_left:       The width of the left border of the annotation. Defaults to 0.
-        :param border_width_right:      The width of the right border of the annotation. Defaults to 0.
-        :param border_width_top:        The width of the top border of the annotation. Defaults to 0.
-        :param contents:                Optional text content to be displayed with the annotation. Defaults to None.
-        :param horizontal_alignment:    The horizontal alignment of the annotation (e.g., left, center, right). Defaults to LEFT.
-        :param line_width:              The width of the squiggly line stroke. Defaults to 1.
-        :param margin_bottom:           The bottom margin of the annotation. Defaults to 0.
-        :param margin_left:             The left margin of the annotation. Defaults to 0.
-        :param margin_right:            The right margin of the annotation. Defaults to 0.
-        :param margin_top:              The top margin of the annotation. Defaults to 0.
-        :param padding_bottom:          The bottom padding inside the annotation, between the content and the border. Defaults to 0.
-        :param padding_left:            The left padding inside the annotation. Defaults to 0.
-        :param padding_right:           The right padding inside the annotation. Defaults to 0.
-        :param padding_top:             The top padding inside the annotation. Defaults to 0.
-        :param size:                    A tuple specifying the width and height of the annotation. Defaults to (100, 100).
-        :param stroke_color:            The color of the squiggly line (default is yellow). Defaults to X11Color.YELLOW_MUNSELL.
-        :param vertical_alignment:      The vertical alignment of the annotation (e.g., top, middle, bottom). Defaults to TOP.
+        :param background_color: The background color of the annotation. Defaults to None (transparent).
+        :param border_color: The color of the annotation's border. Defaults to None.
+        :param border_dash_pattern: A list specifying the dash pattern for the border. Defaults to an empty list (solid border).
+        :param border_dash_phase: The phase offset for the border dash pattern. Defaults to 0.
+        :param border_width_bottom: The width of the bottom border of the annotation. Defaults to 0.
+        :param border_width_left: The width of the left border of the annotation. Defaults to 0.
+        :param border_width_right: The width of the right border of the annotation. Defaults to 0.
+        :param border_width_top: The width of the top border of the annotation. Defaults to 0.
+        :param contents: Optional text content to be displayed with the annotation. Defaults to None.
+        :param horizontal_alignment: The horizontal alignment of the annotation (e.g., left, center, right). Defaults to LEFT.
+        :param line_width: The width of the squiggly line stroke. Defaults to 1.
+        :param margin_bottom: The bottom margin of the annotation. Defaults to 0.
+        :param margin_left: The left margin of the annotation. Defaults to 0.
+        :param margin_right: The right margin of the annotation. Defaults to 0.
+        :param margin_top: The top margin of the annotation. Defaults to 0.
+        :param padding_bottom: The bottom padding inside the annotation, between the content and the border. Defaults to 0.
+        :param padding_left: The left padding inside the annotation. Defaults to 0.
+        :param padding_right: The right padding inside the annotation. Defaults to 0.
+        :param padding_top: The top padding inside the annotation. Defaults to 0.
+        :param size: A tuple specifying the width and height of the annotation. Defaults to (100, 100).
+        :param stroke_color: The color of the squiggly line (default is yellow). Defaults to X11Color.YELLOW_MUNSELL.
+        :param vertical_alignment: The vertical alignment of the annotation (e.g., top, middle, bottom). Defaults to TOP.
         """
         assert line_width >= 0, "The line_width must be a non-negative value."
         super().__init__(
@@ -189,14 +172,10 @@ class SquigglyAnnotation(Annotation):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Place the squiggly annotation and set its quadrilateral coordinates.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         super().paint(available_space=available_space, page=page)
 

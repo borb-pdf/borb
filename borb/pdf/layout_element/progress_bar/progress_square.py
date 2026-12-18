@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a progress bar element for visualizing task completion within a PDF document.
-
-This class is designed to display a horizontal progress bar that reflects the completion
-status of a task or process within a PDF layout. The progress bar can be customized for
-appearance, size, and percentage completion.
-"""
+"""Square whose filled width represents progress toward a maximum."""
 
 import typing
 
@@ -17,13 +11,7 @@ from borb.pdf.layout_element.progress_bar.progress_bar import ProgressBar
 
 
 class ProgressSquare(ProgressBar):
-    """
-    Represents a progress bar element for visualizing task completion within a PDF document.
-
-    This class is designed to display a horizontal progress bar that reflects the completion
-    status of a task or process within a PDF layout. The progress bar can be customized for
-    appearance, size, and percentage completion.
-    """
+    """Square whose filled width represents progress toward a maximum."""
 
     #
     # CONSTRUCTOR
@@ -59,41 +47,35 @@ class ProgressSquare(ProgressBar):
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
         width: int = 15,
     ):
-        """
-        Initialize a ProgressBar object with customizable attributes.
+        """Initialize a square progress indicator.
 
-        The `ProgressBar` class represents a visual progress bar, which can be customized in terms of value,
-        size, color, alignment, and margins.
-        It supports defining the progress level (`value`),
-        appearance (such as fill color, stroke color, and border settings),
-        and positioning (via padding, margin, and alignment).
-
-        :param value:               The current progress value (e.g., 40 out of 100).
-        :param max_value:           The maximum value of the progress bar, default is 100.
-        :param stroke_color:        The color of the bar's stroke or outline, default is `X11Color.LIGHT_STEEL_BLUE`.
-        :param fill_color:          The color used to fill the progress bar, default is `X11Color.GAINSBORO`.
-        :param background_color:    Optional background color for the progress bar, defaults to None.
-        :param border_color:        Optional border color for the progress bar, defaults to None.
+        :param value: The current progress value (e.g., 40 out of 100).
+        :param max_value: The maximum value of the indicator, default is 100.
+        :param stroke_color: The color of the indicator's stroke or outline, default is `X11Color.LIGHT_STEEL_BLUE`.
+        :param fill_color: The color used to fill the indicator, default is `X11Color.GAINSBORO`.
+        :param background_color: Optional background color for the indicator, defaults to None.
+        :param border_color: Optional border color for the indicator, defaults to None.
         :param border_dash_pattern: A list specifying dash patterns for the border, default is an empty list (no dashes).
-        :param border_dash_phase:   An integer representing the phase of the border dash pattern, default is 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
+        :param border_dash_phase: An integer representing the phase of the border dash pattern, default is 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
         :param border_width_bottom: The bottom border width, default is 0.
-        :param border_width_left:   The left border width, default is 0.
-        :param border_width_right:  The right border width, default is 0.
-        :param border_width_top:    The top border width, default is 0.
-        :param horizontal_alignment: Horizontal alignment of the progress bar, default is `LayoutElement.HorizontalAlignment.LEFT`.
-        :param margin_bottom:       The bottom margin in points, default is 0.
-        :param margin_left:         The left margin in points, default is 0.
-        :param margin_right:        The right margin in points, default is 0.
-        :param margin_top:          The top margin in points, default is 0.
-        :param padding_bottom:      The bottom padding in points, default is 0.
-        :param padding_left:        The left padding in points, default is 0.
-        :param padding_right:       The right padding in points, default is 0.
-        :param padding_top:         The top padding in points, default is 0.
-        :param vertical_alignment:  Vertical alignment of the progress bar, default is `LayoutElement.VerticalAlignment.TOP`.
+        :param border_width_left: The left border width, default is 0.
+        :param border_width_right: The right border width, default is 0.
+        :param border_width_top: The top border width, default is 0.
+        :param horizontal_alignment: Horizontal alignment of the indicator, default is `LayoutElement.HorizontalAlignment.LEFT`.
+        :param margin_bottom: The bottom margin in points, default is 0.
+        :param margin_left: The left margin in points, default is 0.
+        :param margin_right: The right margin in points, default is 0.
+        :param margin_top: The top margin in points, default is 0.
+        :param padding_bottom: The bottom padding in points, default is 0.
+        :param padding_left: The left padding in points, default is 0.
+        :param padding_right: The right padding in points, default is 0.
+        :param padding_top: The top padding in points, default is 0.
+        :param vertical_alignment: Vertical alignment of the indicator, default is `LayoutElement.VerticalAlignment.TOP`.
+        :param width: Width and height of the square in points.
         """
         super().__init__(
             value=value,

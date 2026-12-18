@@ -1,21 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The `ByteOffsetReferenceVisitor` class resolves indirect PDF references using byte offsets.
-
-This visitor performs a first-pass resolution of indirect object references by locating
-objects directly via their byte offsets in the PDF file. It operates on the physical
-structure of the document rather than the fully constructed object graph, allowing it
-to resolve references deterministically without triggering recursive traversal.
-
-Any references that cannot be resolved safely or completely during this phase are
-intentionally left unresolved and deferred to later passes, such as the
-`SecondPassReferenceVisitor`, which operates on the fully constructed document graph.
-
-This visitor is a critical component of the multi-pass reference resolution strategy,
-ensuring that structurally addressable references are resolved early while maintaining
-correctness and avoiding infinite recursion.
-"""
+"""Resolve indirect references to file offsets."""
 
 import logging
 import typing
@@ -29,39 +14,16 @@ from borb.pdf.visitor.read.reference_visitor.generic_reference_visitor import (
 
 
 class ByteOffsetReferenceVisitor(GenericReferenceVisitor):
-    """
-    The `ByteOffsetReferenceVisitor` class resolves indirect PDF references using byte offsets.
-
-    This visitor performs a first-pass resolution of indirect object references by locating
-    objects directly via their byte offsets in the PDF file. It operates on the physical
-    structure of the document rather than the fully constructed object graph, allowing it
-    to resolve references deterministically without triggering recursive traversal.
-
-    Any references that cannot be resolved safely or completely during this phase are
-    intentionally left unresolved and deferred to later passes, such as the
-    `SecondPassReferenceVisitor`, which operates on the fully constructed document graph.
-
-    This visitor is a critical component of the multi-pass reference resolution strategy,
-    ensuring that structurally addressable references are resolved early while maintaining
-    correctness and avoiding infinite recursion.
-    """
+    """Resolve indirect references to file offsets."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, root: typing.Optional[ReadVisitor] = None) -> None:
-        """
-        Initialize a ReadVisitor instance.
+        """Initialize the reference visitor with an optional parent.
 
-        This constructor initializes the `ReadVisitor` class, which is a visitor
-        for processing PDF nodes. The visitor may optionally be given a reference
-        to a root visitor (`DocumentLevelFacadeVisitor`) to delegate the processing of PDF nodes.
-        The root visitor serves as the main controller for node traversal, and this
-        class allows for interaction with that root instance.
-
-        :param root: An optional reference to the root visitor (`DocumentLevelFacadeVisitor`)
-                     which will be used to delegate the visiting of PDF nodes.
+        :param root: The immediate parent visitor, if any.
         """
         super().__init__(root=root)
 

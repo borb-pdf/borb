@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a barcode image for embedding in a PDF document.
-
-The Barcode class is designed to handle barcode images that can be embedded into a PDF document.
-It inherits from the Image class, thus gaining all methods and attributes related to image handling in the PDF,
-while adding specific functionality for encoding and displaying barcode data.
-"""
+"""Image containing a barcode."""
 
 import enum
 import math
@@ -20,13 +14,7 @@ from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class Barcode(Image):
-    """
-    Represents a barcode image for embedding in a PDF document.
-
-    The Barcode class is designed to handle barcode images that can be embedded into a PDF document.
-    It inherits from the Image class, thus gaining all methods and attributes related to image handling in the PDF,
-    while adding specific functionality for encoding and displaying barcode data.
-    """
+    """Image containing a barcode."""
 
     #
     # CONSTRUCTOR
@@ -83,8 +71,7 @@ class Barcode(Image):
         stroke_color: Color = X11Color.BLACK,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize the Barcode object with the specified data and configuration.
+        """Initialize the Barcode object with the specified data and configuration.
 
         The `Barcode` class represents a barcode image generated from the provided
         data and type. This constructor initializes the barcode's attributes,
@@ -94,32 +81,32 @@ class Barcode(Image):
         and alignment. This class inherits from the `Image` class, allowing it
         to be used as an image component in different layouts or documents.
 
-        :param barcode_data:            A string containing the data to be encoded in the barcode.
-        :param barcode_type:            An instance of `BarcodeType` that specifies the type of barcode to be generated (e.g., QR Code, UPC, EAN).
-        :param background_color:        An optional color for the barcode's background. Defaults to white (X11Color.WHITE).
-        :param border_color:            An optional color for the barcode's border. Defaults to None (no border).
-        :param border_dash_pattern:     A list of integers representing the dash pattern for the border (if applicable). Defaults to an empty  list (solid line).
-        :param border_dash_phase:       An integer that specifies the phase offset of the dashed border pattern. Defaults to 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     The width of the bottom border. Defaults to 0.
-        :param border_width_left:       The width of the left border. Defaults to 0.
-        :param border_width_right:      The width of the right border. Defaults to 0.
-        :param border_width_top:        The width of the top border. Defaults to 0.
-        :param horizontal_alignment:    An instance of `LayoutElement.HorizontalAlignment` that determines the horizontal alignment of the barcode. Defaults to left alignment.
-        :param margin_bottom:           The bottom margin for the barcode layout. Defaults to 0.
-        :param margin_left:             The left margin for the barcode layout. Defaults to 0.
-        :param margin_right:            The right margin for the barcode layout. Defaults to 0.
-        :param margin_top:              The top margin for the barcode layout. Defaults to 0.
-        :param padding_bottom:          The bottom padding within the barcode layout. Defaults to 0.
-        :param padding_left:            The left padding within the barcode layout. Defaults to 0.
-        :param padding_right:           The right padding within the barcode layout. Defaults to 0.
-        :param padding_top:             The top padding within the barcode layout. Defaults to 0.
-        :param stroke_color:            The color of the barcode's bars. Defaults to black (X11Color.BLACK).
-        :param size:                    An optional tuple specifying the width and height of the barcode image.
-        :param vertical_alignment:      An instance of `LayoutElement.VerticalAlignment` that determines the vertical alignment of the barcode. Defaults to top alignment.
+        :param barcode_data: A string containing the data to be encoded in the barcode.
+        :param barcode_type: An instance of `BarcodeType` that specifies the type of barcode to be generated (e.g., QR Code, UPC, EAN).
+        :param background_color: An optional color for the barcode's background. Defaults to white (X11Color.WHITE).
+        :param border_color: An optional color for the barcode's border. Defaults to None (no border).
+        :param border_dash_pattern: A list of integers representing the dash pattern for the border (if applicable). Defaults to an empty  list (solid line).
+        :param border_dash_phase: An integer that specifies the phase offset of the dashed border pattern. Defaults to 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: The width of the bottom border. Defaults to 0.
+        :param border_width_left: The width of the left border. Defaults to 0.
+        :param border_width_right: The width of the right border. Defaults to 0.
+        :param border_width_top: The width of the top border. Defaults to 0.
+        :param horizontal_alignment: An instance of `LayoutElement.HorizontalAlignment` that determines the horizontal alignment of the barcode. Defaults to left alignment.
+        :param margin_bottom: The bottom margin for the barcode layout. Defaults to 0.
+        :param margin_left: The left margin for the barcode layout. Defaults to 0.
+        :param margin_right: The right margin for the barcode layout. Defaults to 0.
+        :param margin_top: The top margin for the barcode layout. Defaults to 0.
+        :param padding_bottom: The bottom padding within the barcode layout. Defaults to 0.
+        :param padding_left: The left padding within the barcode layout. Defaults to 0.
+        :param padding_right: The right padding within the barcode layout. Defaults to 0.
+        :param padding_top: The top padding within the barcode layout. Defaults to 0.
+        :param stroke_color: The color of the barcode's bars. Defaults to black (X11Color.BLACK).
+        :param size: An optional tuple specifying the width and height of the barcode image.
+        :param vertical_alignment: An instance of `LayoutElement.VerticalAlignment` that determines the vertical alignment of the barcode. Defaults to top alignment.
         """
         super().__init__(
             bytes_path_pil_image_or_url=Barcode.__get_image(

@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A visitor class for handling the writing or persistence of `bool` objects in the PDF structure.
-
-This class is designed to traverse and process nodes containing `bool` data within the
-PDF document structure. It extends the functionality of `WriteNewVisitor` by providing
-specific methods to handle the writing of boolean values, ensuring proper formatting
-and storage within the PDF.
-"""
+"""Write a Boolean as the PDF keyword true or false."""
 
 import typing
 
@@ -15,14 +8,7 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class BoolVisitor(WriteNewVisitor):
-    """
-    A visitor class for handling the writing or persistence of `bool` objects in the PDF structure.
-
-    This class is designed to traverse and process nodes containing `bool` data within the
-    PDF document structure. It extends the functionality of `WriteNewVisitor` by providing
-    specific methods to handle the writing of boolean values, ensuring proper formatting
-    and storage within the PDF.
-    """
+    """Write a Boolean as the PDF keyword true or false."""
 
     #
     # CONSTRUCTOR
@@ -37,17 +23,9 @@ class BoolVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> bool:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Write a Boolean as the PDF keyword true or false.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         if not isinstance(node, bool):
             return False

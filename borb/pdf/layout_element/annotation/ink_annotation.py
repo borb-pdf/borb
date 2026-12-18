@@ -1,14 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents an ink annotation in a PDF document.
-
-An ink annotation (PDF 1.3) represents a freehand “scribble” composed of one or more
-disjoint paths. When opened, it displays a pop-up window containing the text of the
-associated note.
-
-Table 182 shows the annotation dictionary entries specific to this type of annotation.
-"""
+"""Annotation that stores one or more ink paths."""
 
 import math
 import typing
@@ -23,15 +15,7 @@ from borb.pdf.primitives import name
 
 
 class InkAnnotation(Annotation):
-    """
-    Represents an ink annotation in a PDF document.
-
-    An ink annotation (PDF 1.3) represents a freehand “scribble” composed of one or more
-    disjoint paths. When opened, it displays a pop-up window containing the text of the
-    associated note.
-
-    Table 182 shows the annotation dictionary entries specific to this type of annotation.
-    """
+    """Annotation that stores one or more ink paths."""
 
     #
     # CONSTRUCTOR
@@ -62,32 +46,31 @@ class InkAnnotation(Annotation):
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a new `InkAnnotation` object for rendering freehand ink annotations in a PDF.
+        """Initialize a new `InkAnnotation` object for rendering freehand ink annotations in a PDF.
 
         This constructor allows customization of various layout and style properties
         for the ink annotation, such as shape, background color, borders, size, contents,
         and alignment. These properties define the appearance and positioning of the ink
         annotation within the PDF page.
 
-        :param shape:                    The `Shape` object that defines the ink strokes of the annotation.
-        :param background_color:         Optional background color for the ink annotation container.
-        :param border_color:             Optional border color for the annotation container.
-        :param border_dash_pattern:      Dash pattern used for the annotation border lines.
-        :param border_dash_phase:        Phase offset for the dash pattern in the annotation borders.
-        :param border_width_bottom:      Width of the bottom border of the annotation container.
-        :param border_width_left:        Width of the left border of the annotation container.
-        :param border_width_right:       Width of the right border of the annotation container.
-        :param border_width_top:         Width of the top border of the annotation container.
-        :param contents:                 Optional text content for the annotation.
-        :param horizontal_alignment:     Horizontal alignment of the annotation (default is LEFT).
-        :param padding_bottom:           Padding inside the annotation container at the bottom.
-        :param padding_left:             Padding inside the annotation container on the left side.
-        :param padding_right:            Padding inside the annotation container on the right side.
-        :param padding_top:              Padding inside the annotation container at the top.
-        :param size:                     Tuple representing the width and height of the annotation.
-        :param stroke_color:             Color of the ink strokes (default is BLACK).
-        :param vertical_alignment:       Vertical alignment of the annotation (default is TOP).
+        :param shape: The `Shape` object that defines the ink strokes of the annotation.
+        :param background_color: Optional background color for the ink annotation container.
+        :param border_color: Optional border color for the annotation container.
+        :param border_dash_pattern: Dash pattern used for the annotation border lines.
+        :param border_dash_phase: Phase offset for the dash pattern in the annotation borders.
+        :param border_width_bottom: Width of the bottom border of the annotation container.
+        :param border_width_left: Width of the left border of the annotation container.
+        :param border_width_right: Width of the right border of the annotation container.
+        :param border_width_top: Width of the top border of the annotation container.
+        :param contents: Optional text content for the annotation.
+        :param horizontal_alignment: Horizontal alignment of the annotation (default is LEFT).
+        :param padding_bottom: Padding inside the annotation container at the bottom.
+        :param padding_left: Padding inside the annotation container on the left side.
+        :param padding_right: Padding inside the annotation container on the right side.
+        :param padding_top: Padding inside the annotation container at the top.
+        :param size: Tuple representing the width and height of the annotation.
+        :param stroke_color: Color of the ink strokes (default is BLACK).
+        :param vertical_alignment: Vertical alignment of the annotation (default is TOP).
         """
         self.__shape: Shape = shape.scale_to_fit(size=size)
         super().__init__(
@@ -140,14 +123,10 @@ class InkAnnotation(Annotation):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Place the ink annotation and translate its paths into page coordinates.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         super().paint(available_space=available_space, page=page)
 

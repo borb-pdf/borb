@@ -1,18 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The 'gs' operator: Set graphics state parameters.
+"""Handle the 'gs' PDF operator.
 
-This operator modifies the graphics state by applying parameters from a specified graphics
-state dictionary. The `dictName` operand must be a name object referencing an entry in the
-ExtGState subdictionary of the current resource dictionary.
-
-Graphics state parameters can include settings such as line width, line cap style, miter
-limit, transparency, and other rendering properties.
-
-Introduced in PDF 1.2.
-
-Refer to the PDF specification for more details on the ExtGState subdictionary and its usage.
+The operand names an entry in the ExtGState resources.
 """
 
 import typing
@@ -26,19 +16,10 @@ from borb.pdf.toolkit.source.operator.source import (
 
 
 class Operatorgs(Operator):
-    """
-    The 'gs' operator: Set graphics state parameters.
+    """Handler for the 'gs' PDF operator.
 
-    This operator modifies the graphics state by applying parameters from a specified graphics
-    state dictionary. The `dictName` operand must be a name object referencing an entry in the
-    ExtGState subdictionary of the current resource dictionary.
-
-    Graphics state parameters can include settings such as line width, line cap style, miter
-    limit, transparency, and other rendering properties.
-
-    Introduced in PDF 1.2.
-
-    Refer to the PDF specification for more details on the ExtGState subdictionary and its usage.
+    In PDF, this operator is used to apply a named graphics state parameter
+    dictionary.
     """
 
     #
@@ -59,38 +40,14 @@ class Operatorgs(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """
-        Apply the operator's logic to the given `Page`.
-
-        This method executes the operator using the provided operands, applying its
-        effects to the specified `Page` via the `Source` processor. Subclasses should
-        override this method to implement specific operator behavior.
-
-        :param page: The `Page` object to which the operator is applied.
-        :param source: The `Source` object managing the content stream.
-        :param operands: A list of `PDFType` objects representing the operator's operands.
-        """
+        """Accept the operator without applying the named graphics state."""
         # TODO
         pass
 
     def get_name(self) -> str:
-        """
-        Retrieve the name of the operator.
-
-        The name is a string identifier that corresponds to the operator
-        in a PDF content stream (e.g., "BT" for Begin Text or "q" for Save Graphics State).
-
-        :return: The name of the operator as a string.
-        """
+        """Return the operator token 'gs'."""
         return "gs"
 
     def get_number_of_operands(self) -> int:
-        """
-        Retrieve the expected number of operands for this operator.
-
-        The number of operands varies depending on the operator's purpose. For example,
-        some operators might require no operands, while others may require multiple.
-
-        :return: The number of operands expected by this operator as an integer.
-        """
+        """Return 1; this operator takes one operand."""
         return 1

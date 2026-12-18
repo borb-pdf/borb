@@ -1,10 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Plot existing benchmarks (JSON) results.
-
-Displays the results of existing benchmark tests as a stacked bar chart.
-"""
+"""Plot saved benchmark results."""
 
 import json
 import pathlib

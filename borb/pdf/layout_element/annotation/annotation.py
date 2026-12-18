@@ -1,14 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a PDF annotation, which supports various standard annotation types.
-
-PDF supports several standard annotation types, as listed in Table 169. This class describes
-these types and their functionalities in detail. The values in the first column of Table 169
-correspond to the annotation dictionary's Subtype entry. Additionally, the third column indicates
-whether the annotation is a markup annotation, as detailed in Section 12.5.6.2, “Markup Annotations.”
-This class also provides information about the value of the Contents entry for different annotation types.
-"""
+"""Base element for positioning PDF annotations."""
 
 import functools
 import typing
@@ -21,15 +13,7 @@ from borb.pdf.primitives import name
 
 
 class Annotation(LayoutElement, dict):
-    """
-    Represents a PDF annotation, which supports various standard annotation types.
-
-    PDF supports several standard annotation types, as listed in Table 169. This class describes
-    these types and their functionalities in detail. The values in the first column of Table 169
-    correspond to the annotation dictionary's Subtype entry. Additionally, the third column indicates
-    whether the annotation is a markup annotation, as detailed in Section 12.5.6.2, “Markup Annotations.”
-    This class also provides information about the value of the Contents entry for different annotation types.
-    """
+    """Base element for positioning PDF annotations."""
 
     #
     # CONSTRUCTOR
@@ -60,36 +44,35 @@ class Annotation(LayoutElement, dict):
         stroke_color: typing.Optional[Color] = None,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a new `Annotation` object for rendering annotations in a PDF document.
+        """Initialize a new `Annotation` object for rendering annotations in a PDF document.
 
         This constructor allows customization of various properties related to the
         annotation's appearance and layout, including background color, border styles,
         padding, size, contents, and alignment. These properties are essential for
         defining how the annotation will be presented within the PDF.
 
-        :param background_color:         Optional background color for the annotation.
-        :param border_color:             Optional border color for the annotation.
-        :param border_dash_pattern:      Dash pattern used for the annotation's border lines.
-        :param border_dash_phase:        Phase offset for the dash pattern in the annotation borders.
-        :param border_width_bottom:      Width of the bottom border of the annotation.
-        :param border_width_left:        Width of the left border of the annotation.
-        :param border_width_right:       Width of the right border of the annotation.
-        :param border_width_top:         Width of the top border of the annotation.
-        :param contents:                 Optional text content for the annotation.
-        :param fill_color:               Optional fill color for the annotation.
-        :param horizontal_alignment:      Horizontal alignment of the annotation (default is LEFT).
-        :param margin_bottom:           Space between the annotation and the element below it.
-        :param margin_left:             Space between the annotation and the left page margin.
-        :param margin_right:            Space between the annotation and the right page margin.
-        :param margin_top:              Space between the annotation and the element above it.
-        :param padding_bottom:           Padding inside the annotation at the bottom.
-        :param padding_left:             Padding inside the annotation on the left side.
-        :param padding_right:            Padding inside the annotation on the right side.
-        :param padding_top:              Padding inside the annotation at the top.
-        :param size:                     Tuple representing the width and height of the annotation.
-        :param stroke_color:             Optional color for the annotation's stroke (default is None).
-        :param vertical_alignment:        Vertical alignment of the annotation (default is TOP).
+        :param background_color: Optional background color for the annotation.
+        :param border_color: Optional border color for the annotation.
+        :param border_dash_pattern: Dash pattern used for the annotation border lines.
+        :param border_dash_phase: Phase offset for the dash pattern in the annotation borders.
+        :param border_width_bottom: Width of the bottom border of the annotation.
+        :param border_width_left: Width of the left border of the annotation.
+        :param border_width_right: Width of the right border of the annotation.
+        :param border_width_top: Width of the top border of the annotation.
+        :param contents: Optional text content for the annotation.
+        :param fill_color: Optional fill color for the annotation.
+        :param horizontal_alignment: Horizontal alignment of the annotation (default is LEFT).
+        :param margin_bottom: Space between the annotation and the element below it.
+        :param margin_left: Space between the annotation and the left page margin.
+        :param margin_right: Space between the annotation and the right page margin.
+        :param margin_top: Space between the annotation and the element above it.
+        :param padding_bottom: Padding inside the annotation at the bottom.
+        :param padding_left: Padding inside the annotation on the left side.
+        :param padding_right: Padding inside the annotation on the right side.
+        :param padding_top: Padding inside the annotation at the top.
+        :param size: Tuple representing the width and height of the annotation.
+        :param stroke_color: Optional color for the annotation's stroke (default is None).
+        :param vertical_alignment: Vertical alignment of the annotation (default is TOP).
         """
         super().__init__(
             background_color=background_color,
@@ -192,14 +175,10 @@ class Annotation(LayoutElement, dict):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Return the annotation size plus padding. The available space is unused.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         return (
             self.__size[0] + self.get_padding_left() + self.get_padding_right(),
@@ -209,14 +188,10 @@ class Annotation(LayoutElement, dict):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Position the annotation and register it with the page.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # calculate width and height
         w: int = self.__size[0] + self.get_padding_left() + self.get_padding_right()

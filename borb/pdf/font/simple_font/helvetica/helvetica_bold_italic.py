@@ -1,15 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents the Helvetica Bold Italic typeface and its properties.
-
-The Helvetica Bold Italic typeface is a widely used sans-serif font known for its
-clean and modern appearance. This class is typically used to render text in PDF
-documents where Helvetica Bold Italic is required.
-
-It provides access to font-specific properties such as width, height, and character
-mapping.
-"""
+"""Provide the built-in metrics for the Helvetica-BoldOblique PDF font."""
 
 import typing
 
@@ -19,32 +10,14 @@ from borb.pdf.primitives import name
 
 
 class HelveticaBoldItalic(StandardType1Font):
-    """
-    Represents the Helvetica Bold Italic typeface and its properties.
-
-    The Helvetica Bold Italic typeface is a widely used sans-serif font known for its
-    clean and modern appearance. This class is typically used to render text in PDF
-    documents where Helvetica Bold Italic is required.
-
-    It provides access to font-specific properties such as width, height, and character
-    mapping.
-    """
+    """Represent the standard PDF font Helvetica-BoldOblique."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize the Helvetica-BoldOblique (BoldItalic) font object with its specific attributes.
-
-        The `HelveticaBoldItalic` class represents the Helvetica-BoldOblique font,
-        a Type1 bold italic variant of the Helvetica font.
-        This constructor sets the font's base attributes, including its encoding, font type,
-        and width for various Unicode characters.
-        The font uses proportional spacing and combines bold and italic styling,
-        making it ideal for headings or highlighted content that needs both emphasis and a slanted appearance.
-        """
+        """Initialize the PDF font dictionary and width table for Helvetica-BoldOblique."""
         super().__init__()
         self["BaseFont"] = name("Helvetica-BoldOblique")
         self["Encoding"] = name("WinAnsiEncoding")
@@ -69,17 +42,12 @@ class HelveticaBoldItalic(StandardType1Font):
         font_size: float = 12,
         word_spacing: float = 0,
     ) -> int:
-        """
-        Return the total width of a text string when rendered with the font at a specific size.
+        """Measure the text advance in points and round up.
 
-        This function calculates the width of the given text string when rendered with the font
-        at the specified font size.
-
-        :param font_size:           The font size to be used for rendering.
-        :param text:                The text string to calculate the width for.
-        :param word_spacing:        The word spacing to be used for rendering
-        :param character_spacing:   The character spacing to be used for rendering
-        :return:                    The width (in points) of the text in the specified font size.
+        :param text: Text to measure.
+        :param character_spacing: Additional spacing between characters before scaling.
+        :param font_size: Font size in points.
+        :param word_spacing: Additional spacing for spaces before scaling.
         """
         if self.get("FontDescriptor", {}).get("Widths", None) is not None:
             return super().get_width(

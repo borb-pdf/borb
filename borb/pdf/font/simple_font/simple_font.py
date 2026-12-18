@@ -1,15 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a simple font and its properties in a PDF document.
-
-The `SimpleFont` class encapsulates the basic characteristics of a font used in PDF
-documents. It provides common properties and methods for working with fonts, such as
-character mappings, font metrics, and rendering capabilities. This class serves as the
-foundation for more specialized font classes (e.g., `Type1Font`), offering basic font
-functionality while allowing for more specific implementations. Simple fonts are used
-in a variety of contexts, from basic text rendering to complex document layouts.
-"""
+"""Measure text using PDF simple-font metrics."""
 
 import typing
 
@@ -18,32 +9,14 @@ from borb.pdf.primitives import name
 
 
 class SimpleFont(Font):
-    """
-    Represents a simple font and its properties in a PDF document.
-
-    The `SimpleFont` class encapsulates the basic characteristics of a font used in PDF
-    documents. It provides common properties and methods for working with fonts, such as
-    character mappings, font metrics, and rendering capabilities. This class serves as the
-    foundation for more specialized font classes (e.g., `Type1Font`), offering basic font
-    functionality while allowing for more specific implementations. Simple fonts are used
-    in a variety of contexts, from basic text rendering to complex document layouts.
-    """
+    """Provide single-byte font metrics and character mappings."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize a SimpleFont instance.
-
-        The `SimpleFont` class represents a base class for simple fonts in a PDF. Simple fonts
-        use a single-byte encoding for character codes, with support for character mapping through
-        encodings, differences, or CMaps.
-
-        This constructor initializes the font with default properties, allowing it to be customized
-        or extended to represent specific font types.
-        """
+        """Initialize the common font dictionary and character-code caches."""
         super().__init__()
 
     #
@@ -61,17 +34,12 @@ class SimpleFont(Font):
         font_size: float = 12,
         word_spacing: float = 0,
     ) -> int:
-        """
-        Return the total width of a text string when rendered with the font at a specific size.
+        """Measure the text advance in points and round up.
 
-        This function calculates the width of the given text string when rendered with the font
-        at the specified font size.
-
-        :param font_size:           The font size to be used for rendering.
-        :param text:                The text string to calculate the width for.
-        :param word_spacing:        The word spacing to be used for rendering
-        :param character_spacing:   The character spacing to be used for rendering
-        :return:                    The width (in points) of the text in the specified font size.
+        :param text: Text to measure.
+        :param character_spacing: Additional spacing between characters before scaling.
+        :param font_size: Font size in points.
+        :param word_spacing: Additional spacing for spaces before scaling.
         """
         # first char
         first_char: int = self.get("FirstChar", 0)

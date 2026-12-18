@@ -1,14 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a button form element in a PDF document.
-
-The `Button` class is used to create interactive buttons within PDF forms,
-allowing users to trigger specific actions, such as submitting the form,
-resetting fields, or navigating to different sections of the document.
-Buttons enhance user interactivity and improve the overall functionality
-of PDF forms.
-"""
+"""Button field for a PDF form."""
 
 import typing
 
@@ -24,15 +16,7 @@ from borb.pdf.primitives import PDFType, name, stream
 
 
 class Button(FormField):
-    """
-    Represents a button form element in a PDF document.
-
-    The `Button` class is used to create interactive buttons within PDF forms,
-    allowing users to trigger specific actions, such as submitting the form,
-    resetting fields, or navigating to different sections of the document.
-    Buttons enhance user interactivity and improve the overall functionality
-    of PDF forms.
-    """
+    """Button field for a PDF form."""
 
     #
     # CONSTRUCTOR
@@ -69,37 +53,36 @@ class Button(FormField):
         value: str = "",
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a Button component, representing a button form field that can be inserted into a PDF document.
+        """Configure a button field and its label.
 
-        :param text:                    The text shown on the (javascript) Button
-        :param background_color:        Optional; The background color of the text box. If None, the background is transparent.
-        :param border_color:            Optional; The color of the border around the text box. If None, no border will be drawn.
-        :param border_dash_pattern:     A list of integers defining the dash pattern for the border. For example, [5, 3] creates a dashed border.
-        :param border_dash_phase:       The phase at which the dash pattern should start. Defaults to 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     The width of the bottom border in pixels. Defaults to 0 (no bottom border).
-        :param border_width_left:       The width of the left border in pixels. Defaults to 0 (no left border).
-        :param border_width_right:      The width of the right border in pixels. Defaults to 0 (no right border).
-        :param border_width_top:        The width of the top border in pixels. Defaults to 0 (no top border).
-        :param default_value:           The default text that appears in the text box when no user input is provided.
-        :param field_name:              Optional; The name of the text field. This can be used to identify the field within the PDF.
-        :param font_color:              The color of the text within the text box. Defaults to black.
-        :param font_size:               The size of the font used for the text within the text box. Defaults to 12.
-        :param horizontal_alignment:    Defines the horizontal alignment of the text. Can be LEFT, CENTER, or RIGHT. Defaults to LEFT.
-        :param margin_bottom:           The bottom margin of the text box in pixels. Defaults to 0.
-        :param margin_left:             The left margin of the text box in pixels. Defaults to 0.
-        :param margin_right:            The right margin of the text box in pixels. Defaults to 0.
-        :param margin_top:              The top margin of the text box in pixels. Defaults to 0.
-        :param padding_bottom:          The bottom padding inside the text box in pixels. Defaults to 0.
-        :param padding_left:            The left padding inside the text box in pixels. Defaults to 0.
-        :param padding_right:           The right padding inside the text box in pixels. Defaults to 0.
-        :param padding_top:             The top padding inside the text box in pixels. Defaults to 0.
-        :param value:                   The current value (text content) of the text box. Defaults to an empty string.
-        :param vertical_alignment:      Defines the vertical alignment of the text. Can be TOP, MIDDLE, or BOTTOM. Defaults to TOP.
+        :param text: The text shown on the (javascript) Button
+        :param background_color: Optional; The background color of the button. If None, the background is transparent.
+        :param border_color: Optional; The color of the border around the button. If None, no border will be drawn.
+        :param border_dash_pattern: A list of integers defining the dash pattern for the border. For example, [5, 3] creates a dashed border.
+        :param border_dash_phase: The phase at which the dash pattern should start. Defaults to 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Bottom border width in points. Defaults to 1.
+        :param border_width_left: Left border width in points. Defaults to 1.
+        :param border_width_right: Right border width in points. Defaults to 1.
+        :param border_width_top: Top border width in points. Defaults to 1.
+        :param default_value: The default text that appears in the button when no user input is provided.
+        :param field_name: Optional; The name of the text field. This can be used to identify the field within the PDF.
+        :param font_color: The color of the text within the button. Defaults to black.
+        :param font_size: The size of the font used for the text within the button. Defaults to 12.
+        :param horizontal_alignment: Defines the horizontal alignment of the text. Can be LEFT, CENTER, or RIGHT. Defaults to LEFT.
+        :param margin_bottom: The bottom margin of the button in points. Defaults to 0.
+        :param margin_left: The left margin of the button in points. Defaults to 0.
+        :param margin_right: The right margin of the button in points. Defaults to 0.
+        :param margin_top: The top margin of the button in points. Defaults to 0.
+        :param padding_bottom: Bottom padding in points. Defaults to 7.
+        :param padding_left: Left padding in points. Defaults to 7.
+        :param padding_right: Right padding in points. Defaults to 7.
+        :param padding_top: Top padding in points. Defaults to 7.
+        :param value: The current value (text content) of the button. Defaults to an empty string.
+        :param vertical_alignment: Defines the vertical alignment of the text. Can be TOP, MIDDLE, or BOTTOM. Defaults to TOP.
         """
         assert (
             field_name is None or len(field_name) > 0
@@ -241,14 +224,10 @@ class Button(FormField):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Measure the button label using a chunk configured with the button styling.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         from borb.pdf.layout_element.text.chunk import Chunk
 
@@ -272,14 +251,10 @@ class Button(FormField):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the button and position its widget when a widget has been created.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # init self._widget_dictionary
         # fmt: off

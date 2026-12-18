@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a chart generated using Matplotlib for insertion into a PDF document.
-
-The Chart class allows users to embed Matplotlib plots as LayoutElement objects in PDF
-documents. It inherits from the Image class, enabling the conversion of Matplotlib figures
-into images that can be placed within the layout of the PDF.
-"""
+"""Chart image generated from a Matplotlib figure."""
 
 import io
 import typing
@@ -17,13 +11,7 @@ from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class Chart(Image):
-    """
-    Represents a chart generated using Matplotlib for insertion into a PDF document.
-
-    The Chart class allows users to embed Matplotlib plots as LayoutElement objects in PDF
-    documents. It inherits from the Image class, enabling the conversion of Matplotlib figures
-    into images that can be placed within the layout of the PDF.
-    """
+    """Chart image generated from a Matplotlib figure."""
 
     #
     # CONSTRUCTOR
@@ -52,8 +40,7 @@ class Chart(Image):
         size: typing.Optional[typing.Tuple[int, int]] = None,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize the Chart object to wrap around a matplotlib plot with specified attributes.
+        """Initialize the Chart object to wrap around a matplotlib plot with specified attributes.
 
         The `Chart` class serves as a wrapper around the matplotlib plotting library,
         enabling users to create and customize plots easily.
@@ -63,26 +50,26 @@ class Chart(Image):
         These attributes dictate how the chart is rendered and displayed,
         providing flexibility for different visual presentations.
 
-        :param matplotlib_plt:          The matplotlib plotting module used to create the chart. This should be an instance of matplotlib.pyplot.
-        :param background_color:        Optional color for the chart background. Default is None.
-        :param border_color:            Optional color for the border around the chart. Default is None.
-        :param border_dash_pattern:     A list defining the dash pattern for the border. Default is an empty list.
-        :param border_dash_phase:       The phase offset for the dash pattern. Default is 0.
-        :param border_width_bottom:     Width of the border at the bottom of the chart. Default is 0.
-        :param border_width_left:       Width of the border on the left side of the chart. Default is 0.
-        :param border_width_right:      Width of the border on the right side of the chart. Default is 0.
-        :param border_width_top:        Width of the border at the top of the chart. Default is 0.
-        :param horizontal_alignment:    Alignment of the chart horizontally within its layout. Default is LayoutElement.HorizontalAlignment.LEFT.
-        :param margin_bottom:           Bottom margin for spacing around the chart. Default is 0.
-        :param margin_left:             Left margin for spacing around the chart. Default is 0.
-        :param margin_right:            Right margin for spacing around the chart. Default is 0.
-        :param margin_top:              Top margin for spacing around the chart. Default is 0.
-        :param padding_bottom:          Padding at the bottom of the chart. Default is 0.
-        :param padding_left:            Padding on the left side of the chart. Default is 0.
-        :param padding_right:           Padding on the right side of the chart. Default is 0.
-        :param padding_top:             Padding at the top of the chart. Default is 0.
-        :param size:                    Optional tuple specifying the dimensions of the chart as (width, height). Default is None.
-        :param vertical_alignment:      Alignment of the chart vertically within its layout. Default is LayoutElement.VerticalAlignment.TOP.
+        :param matplotlib_plt: The matplotlib plotting module used to create the chart. This should be an instance of matplotlib.pyplot.
+        :param background_color: Optional color for the chart background. Default is None.
+        :param border_color: Optional color for the border around the chart. Default is None.
+        :param border_dash_pattern: A list defining the dash pattern for the border. Default is an empty list.
+        :param border_dash_phase: The phase offset for the dash pattern. Default is 0.
+        :param border_width_bottom: Width of the border at the bottom of the chart. Default is 0.
+        :param border_width_left: Width of the border on the left side of the chart. Default is 0.
+        :param border_width_right: Width of the border on the right side of the chart. Default is 0.
+        :param border_width_top: Width of the border at the top of the chart. Default is 0.
+        :param horizontal_alignment: Alignment of the chart horizontally within its layout. Default is LayoutElement.HorizontalAlignment.LEFT.
+        :param margin_bottom: Bottom margin for spacing around the chart. Default is 0.
+        :param margin_left: Left margin for spacing around the chart. Default is 0.
+        :param margin_right: Right margin for spacing around the chart. Default is 0.
+        :param margin_top: Top margin for spacing around the chart. Default is 0.
+        :param padding_bottom: Padding at the bottom of the chart. Default is 0.
+        :param padding_left: Padding on the left side of the chart. Default is 0.
+        :param padding_right: Padding on the right side of the chart. Default is 0.
+        :param padding_top: Padding at the top of the chart. Default is 0.
+        :param size: Optional tuple specifying the dimensions of the chart as (width, height). Default is None.
+        :param vertical_alignment: Alignment of the chart vertically within its layout. Default is LayoutElement.VerticalAlignment.TOP.
         """
         super().__init__(
             bytes_path_pil_image_or_url=Chart.__get_image(

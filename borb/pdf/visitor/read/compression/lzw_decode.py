@@ -1,16 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A class to handle LZW (Lempel-Ziv-Welch) compression decoding in the context of PDF data.
-
-LZW is a lossless data compression algorithm that is used in various contexts, including PDF image
-compression. This class provides functionality to decode data that has been compressed using LZW,
-which is commonly used for handling image data and other compressed content in a PDF file.
-
-The decoding process involves reversing the LZW encoding algorithm to restore the original, uncompressed
-data from the encoded byte sequence. This class can be used for handling compressed data streams
-within a PDF document, including but not limited to image streams, object data, and other binary content.
-"""
+"""Expand LZW-compressed PDF stream data."""
 
 import typing
 
@@ -29,14 +19,13 @@ class bitarray:
     #
 
     def __init__(self, input: bytes):
-        """
-        Initialize an instance of the class with the provided byte input.
+        """Initialize an instance of the class with the provided byte input.
 
         This constructor sets up an internal buffer and other variables to handle the processing
         of the byte sequence (`input`). It prepares the object to manage and manipulate the byte
         stream in subsequent operations.
 
-        :param input:   The input byte sequence to be processed.
+        :param input: The input byte sequence to be processed.
                         This is typically raw data to be manipulated, decoded, or analyzed within the class.
         """
         self._buffer: typing.List[int] = []
@@ -57,19 +46,9 @@ class bitarray:
     #
 
     def next(self, n: int) -> int:
-        """
-        Read the next `n` bits from the input and returns them as an integer.
+        """Read the next n bits as an integer, most significant bit first.
 
-        This method retrieves the specified number of bits from the current position
-        in the bit stream. If the internal buffer does not contain enough bits,
-        additional bytes are read from the source to ensure `n` bits are available.
-        The retrieved bits are then removed from the buffer.
-
-        :param n:   The number of bits to retrieve.
-        :return:    The next `n` bits from the input, represented as an integer.
-                    If there are not enough bits, the method returns a default value.
-
-        :raises ValueError: If the input contains invalid binary data that cannot be processed.
+        Return the configured default if the bits cannot be read.
         """
         try:
             while n > len(self._buffer):
@@ -82,17 +61,7 @@ class bitarray:
 
 
 class LZWDecode:
-    """
-    A class to handle LZW (Lempel-Ziv-Welch) compression decoding in the context of PDF data.
-
-    LZW is a lossless data compression algorithm that is used in various contexts, including PDF image
-    compression. This class provides functionality to decode data that has been compressed using LZW,
-    which is commonly used for handling image data and other compressed content in a PDF file.
-
-    The decoding process involves reversing the LZW encoding algorithm to restore the original, uncompressed
-    data from the encoded byte sequence. This class can be used for handling compressed data streams
-    within a PDF document, including but not limited to image streams, object data, and other binary content.
-    """
+    """Expand LZW-compressed PDF stream data."""
 
     #
     # CONSTRUCTOR
@@ -141,16 +110,10 @@ class LZWDecode:
     #
 
     def decode(self, input: bytes):
-        """
-        Decode data compressed using the LZW algorithm.
+        """Decode an LZW stream until the end-of-data code.
 
-        This method reverses the LZW compression algorithm, transforming a compressed byte stream back into
-        its original, uncompressed form. LZW (Lempel-Ziv-Welch) is a lossless compression algorithm widely
-        used in PDF for compressing image and data streams. It uses a dictionary-based approach to replace
-        repetitive patterns in the data with shorter codes.
-
-        :param bytes_in: The LZW-compressed byte sequence that will be decoded.
-        :return: The decompressed byte sequence after applying the LZW algorithm to the input data.
+        :param input: LZW-compressed bytes.
+        :return: The decompressed data.
         """
         # output
         bytes_out: bytearray = bytearray()

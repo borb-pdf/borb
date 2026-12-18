@@ -1,15 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a heading element in a PDF document.
-
-The `Heading` class is designed to create and manage heading elements
-within a PDF document. It not only defines the visual properties of the
-heading (such as size and style) but also ensures that the heading entries
-are correctly set in the PDF outline data structure. This functionality
-is crucial for enabling PDF reading software to display the headings
-in a structured and navigable manner, improving document accessibility.
-"""
+"""Heading elements that populate the document outline."""
 
 import typing
 
@@ -23,16 +14,7 @@ from borb.pdf.table_of_contents import TableOfContents
 
 
 class Heading(Paragraph):
-    """
-    Represents a heading element in a PDF document.
-
-    The `Heading` class is designed to create and manage heading elements
-    within a PDF document. It not only defines the visual properties of the
-    heading (such as size and style) but also ensures that the heading entries
-    are correctly set in the PDF outline data structure. This functionality
-    is crucial for enabling PDF reading software to display the headings
-    in a structured and navigable manner, improving document accessibility.
-    """
+    """Heading that adds an outline entry and, if present, a contents entry."""
 
     #
     # CONSTRUCTOR
@@ -70,8 +52,7 @@ class Heading(Paragraph):
         text_alignment: LayoutElement.TextAlignment = LayoutElement.TextAlignment.LEFT,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a Heading object for a PDF document.
+        """Initialize a Heading object for a PDF document.
 
         The `Heading` class represents a heading element in the PDF document, combining the functionality of a
         `Paragraph` with special behavior for updating the PDF's internal structure to support a navigable
@@ -82,33 +63,33 @@ class Heading(Paragraph):
         contribution to the document outline. The `level` parameter defines the hierarchy of the heading, where
         smaller numbers (e.g., 1) represent higher levels in the hierarchy (like H1, H2, etc.).
 
-        :param text:                   The text content of the heading.
-        :param outline_level:          The level of the heading in the document hierarchy (default is 0).
-        :param font:                   The font to use for the heading text (default is None, to be determined by outline_level).
-        :param font_size:              The size of the font for the heading (default is None, to be determined by outline_level).
-        :param font_color:             The color of the heading text (default is None, to be determined by outline_level).
-        :param background_color:       The background color behind the heading (optional).
-        :param border_color:           The color of the heading's border (optional).
-        :param border_dash_pattern:    The dash pattern for the heading's border (default is solid).
-        :param border_dash_phase:      The phase of the dash pattern for the border (default is 0).
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:    The width of the bottom border (default is 0).
-        :param border_width_left:      The width of the left border (default is 0).
-        :param border_width_right:     The width of the right border (default is 0).
-        :param border_width_top:       The width of the top border (default is 0).
-        :param horizontal_alignment:   The horizontal alignment of the heading text (default is left-aligned).
-        :param margin_bottom:          The margin below the heading (default is 10).
-        :param margin_left:            The margin to the left of the heading (default is 0).
-        :param margin_right:           The margin to the right of the heading (default is 0).
-        :param margin_top:             The margin above the heading (default is 10).
-        :param padding_bottom:         The padding below the heading text (default is 0).
-        :param padding_left:           The padding to the left of the heading text (default is 0).
-        :param padding_right:          The padding to the right of the heading text (default is 0).
-        :param padding_top:            The padding above the heading text (default is 0).
-        :param vertical_alignment:     The vertical alignment of the heading text (default is top-aligned).
+        :param text: The text content of the heading.
+        :param outline_level: The level of the heading in the document hierarchy (default is 0).
+        :param font: The font to use for the heading text (default is None, to be determined by outline_level).
+        :param font_size: The size of the font for the heading (default is None, to be determined by outline_level).
+        :param font_color: The color of the heading text (default is None, to be determined by outline_level).
+        :param background_color: The background color behind the heading (optional).
+        :param border_color: The color of the heading's border (optional).
+        :param border_dash_pattern: The dash pattern for the heading's border (default is solid).
+        :param border_dash_phase: The phase of the dash pattern for the border (default is 0).
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: The width of the bottom border (default is 0).
+        :param border_width_left: The width of the left border (default is 0).
+        :param border_width_right: The width of the right border (default is 0).
+        :param border_width_top: The width of the top border (default is 0).
+        :param horizontal_alignment: The horizontal alignment of the heading text (default is left-aligned).
+        :param margin_bottom: The margin below the heading (default is 0).
+        :param margin_left: The margin to the left of the heading (default is 0).
+        :param margin_right: The margin to the right of the heading (default is 0).
+        :param margin_top: The margin above the heading (default is 0).
+        :param padding_bottom: The padding below the heading text (default is 0).
+        :param padding_left: The padding to the left of the heading text (default is 0).
+        :param padding_right: The padding to the right of the heading text (default is 0).
+        :param padding_top: The padding above the heading text (default is 0).
+        :param vertical_alignment: The vertical alignment of the heading text (default is top-aligned).
         """
         super().__init__(
             text=text,
@@ -233,14 +214,12 @@ class Heading(Paragraph):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the heading and add a document outline entry.
 
-        This function renders the layout element within the given available space on the specified page.
+        If the document contains a table of contents, also append an entry there.
 
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update. It must belong to a document.
         """
         super().paint(available_space=available_space, page=page)
 

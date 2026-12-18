@@ -1,11 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A Sink that processes PDF rendering events to extract and track colors used in a document.
-
-This class listens to events in the PDF processing pipeline and extracts a limited number
-of unique colors based on the specified maximum threshold.
-"""
+"""Estimate text and shape colors by page."""
 
 import typing
 
@@ -20,25 +15,16 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class GetColors(Sink):
-    """
-    A Sink that processes PDF rendering events to extract and track colors used in a document.
-
-    This class listens to events in the PDF processing pipeline and extracts a limited number
-    of unique colors based on the specified maximum threshold.
-    """
+    """Estimate text and shape colors by page."""
 
     #
     # CONSTRUCTOR
     #
     def __init__(self, max_number_of_colors: int = 64):
-        """
-        Initialize the GetColors sink.
+        """Set the color limit and initialize the per-page counters.
 
-        This constructor sets the maximum number of colors that will be tracked
-        when processing a PDF document.
-
-        :param max_number_of_colors: The maximum number of unique colors to track (default: 64).
-                                     Must be a positive integer.
+        :param max_number_of_colors: The maximum number of unique colors to track
+            (default: 64). Must be a positive integer.
         """
         super().__init__()
         assert max_number_of_colors > 0
@@ -130,28 +116,16 @@ class GetColors(Sink):
     #
 
     def get_output(self) -> typing.Any:
-        """
-        Retrieve the aggregated results from the pipeline.
-
-        This method should be overridden by subclasses to provide the specific output
-        collected by the `Sink`. By default, it returns `None`, indicating that no
-        aggregation or processing has been implemented.
-
-        :return: The aggregated output from the pipeline, or `None` if not implemented.
-        """
+        """Return nonzero color counts keyed by zero-based page index and RGB tuple."""
         return {
             k0: {k1: v1 for k1, v1 in v0.items() if v1 != 0}
             for k0, v0 in self.__number_of_colored_points_per_page.items()
         }
 
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
+        """Accumulate color estimates from text and shape events.
 
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
+        Image pixels are not counted.
         """
         page_nr: int = event.get_page_nr()
         if page_nr not in self.__number_of_colored_points_per_page:

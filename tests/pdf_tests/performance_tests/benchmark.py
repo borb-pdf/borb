@@ -29,11 +29,10 @@ Sed at ante eu turpis dignissim rutrum.
 
 
 def median(xs: typing.List[float]) -> float:
-    """
-    Calculate the median of a list of numbers.
+    """Calculate the median of a list of numbers.
 
-    :param xs:      The list of numbers.
-    :returns:       The median.
+    :param xs: The list of numbers.
+    :return: The median.
     """
     sorted_xs: typing.List[float] = sorted(xs)
     middle: int = len(sorted_xs) // 2

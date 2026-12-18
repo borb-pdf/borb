@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A group of layout elements arranged in a circular pattern with specified sizes.
-
-This class represents a collection of `LayoutElement` objects, each positioned along
-a circular path with predefined sizes. It extends `LayoutElement` and supports rendering
-onto a `Page` while respecting layout properties such as alignment, margins, padding, and borders.
-"""
+"""Group of layout elements positioned around a circle."""
 
 import math
 import typing
@@ -18,13 +12,7 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 
 
 class CircularLayoutElementGroup(LayoutElementGroup):
-    """
-    A group of layout elements arranged in a circular pattern with specified sizes.
-
-    This class represents a collection of `LayoutElement` objects, each positioned along
-    a circular path with predefined sizes. It extends `LayoutElement` and supports rendering
-    onto a `Page` while respecting layout properties such as alignment, margins, padding, and borders.
-    """
+    """Group of layout elements positioned around a circle."""
 
     #
     # CONSTRUCTOR
@@ -57,37 +45,36 @@ class CircularLayoutElementGroup(LayoutElementGroup):
         sizes: typing.Optional[typing.List[typing.Tuple[int, int]]] = None,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a new CircularLayoutElementGroup object for rendering a group of LayoutElements in a PDF.
+        """Initialize a new CircularLayoutElementGroup object for rendering a group of LayoutElements in a PDF.
 
         This constructor allows customization of various layout and style properties
         for the group, such as margins, padding, borders, and alignment. These properties
         define the appearance and positioning of the group within the PDF page.
 
-        :param layout_elements:         The LayoutElement objects in this group
-        :param background_color:        Optional background color for the list container.
-        :param border_color:            Optional border color for the list container.
-        :param border_dash_pattern:     Dash pattern used for the list borderlines.
-        :param border_dash_phase:       Phase offset for the dash pattern in the list borders.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     Width of the bottom border of the element.
-        :param border_width_left:       Width of the left border of the element.
-        :param border_width_right:      Width of the right border of the element.
-        :param border_width_top:        Width of the top border of the element.
-        :param horizontal_alignment:    Horizontal alignment of the element (default is LEFT).
-        :param margin_bottom:           Space between the list and the element below it.
-        :param margin_left:             Space between the list and the left page margin.
-        :param margin_right:            Space between the list and the right page margin.
-        :param margin_top:              Space between the list and the element above it.
-        :param padding_bottom:          Padding inside the list container at the bottom.
-        :param padding_left:            Padding inside the list container on the left side.
-        :param padding_right:           Padding inside the list container on the right side.
-        :param padding_top:             Padding inside the list container at the top.
-        :param sizes:                   The (absolute) sizes of the LayoutElements in this group
-        :param vertical_alignment:      Vertical alignment of the element (default is TOP).
+        :param layout_elements: The LayoutElement objects in this group
+        :param background_color: Optional background color for the list container.
+        :param border_color: Optional border color for the list container.
+        :param border_dash_pattern: Dash pattern used for the list borderlines.
+        :param border_dash_phase: Phase offset for the dash pattern in the list borders.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the bottom border of the element.
+        :param border_width_left: Width of the left border of the element.
+        :param border_width_right: Width of the right border of the element.
+        :param border_width_top: Width of the top border of the element.
+        :param horizontal_alignment: Horizontal alignment of the element (default is LEFT).
+        :param margin_bottom: Space between the list and the element below it.
+        :param margin_left: Space between the list and the left page margin.
+        :param margin_right: Space between the list and the right page margin.
+        :param margin_top: Space between the list and the element above it.
+        :param padding_bottom: Padding inside the list container at the bottom.
+        :param padding_left: Padding inside the list container on the left side.
+        :param padding_right: Padding inside the list container on the right side.
+        :param padding_top: Padding inside the list container at the top.
+        :param sizes: The (absolute) sizes of the LayoutElements in this group
+        :param vertical_alignment: Vertical alignment of the element (default is TOP).
         """
         # IF sizes is None
         # THEN calculate sizes (assuming all layout_elements are Paragraphs)

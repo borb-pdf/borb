@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a QR code image that can be embedded in a PDF document.
-
-The `QRCode` class is designed to represent QR code images that can be embedded into a
-PDF document. Since it inherits from the `Image` class, it inherits all methods and
-attributes related to image handling in the PDF, while adding specific functionality
-for encoding and displaying QR code data.
-"""
+"""Image containing a QR code."""
 
 import enum
 import math
@@ -21,14 +14,7 @@ from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class QRCode(Image):
-    """
-    Represents a QR code image that can be embedded in a PDF document.
-
-    The `QRCode` class is designed to represent QR code images that can be embedded into a
-    PDF document. Since it inherits from the `Image` class, it inherits all methods and
-    attributes related to image handling in the PDF, while adding specific functionality
-    for encoding and displaying QR code data.
-    """
+    """Image containing a QR code."""
 
     class QRCodeType(enum.Enum):
         """
@@ -74,40 +60,39 @@ class QRCode(Image):
         stroke_color: Color = X11Color.BLACK,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a QR code object with specific layout and styling options.
+        """Initialize a QR code object with specific layout and styling options.
 
         This constructor creates a QR code based on the provided `qr_code_data`, along with
         additional customization options like the QR code type, border properties, alignment,
         margins, padding, and more. It allows for flexible control over how the QR code will
         be displayed within a PDF layout.
 
-        :param qr_code_data:            The data to be encoded within the QR code, typically a string representing a URL, text, or other information.
-        :param qr_code_type:            The type of QR code to generate, such as `QRCodeType.REGULAR`. Defaults to `QRCodeType.REGULAR`.
-        :param background_color:        The background color of the QR code. Defaults to white.
-        :param border_color:            The color of the border around the QR code, if any.
-        :param border_dash_pattern:     A list of integers defining the dash pattern of the border.
-        :param border_dash_phase:       The phase offset for the dash pattern of the border.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     The width of the bottom border.
-        :param border_width_left:       The width of the left border.
-        :param border_width_right:      The width of the right border.
-        :param border_width_top:        The width of the top border.
-        :param horizontal_alignment:    Specifies how the QR code should be horizontally aligned within its container.
-        :param margin_bottom:           The bottom margin around the QR code.
-        :param margin_left:             The left margin around the QR code.
-        :param margin_right:            The right margin around the QR code.
-        :param margin_top:              The top margin around the QR code.
-        :param padding_bottom:          The bottom padding inside the QR code container.
-        :param padding_left:            The left padding inside the QR code container.
-        :param padding_right:           The right padding inside the QR code container.
-        :param padding_top:             The top padding inside the QR code container.
-        :param size:                    The size of the QR code in (width, height) format. If not provided, the size will be automatically calculated based on the content.
-        :param stroke_color:            The color used to draw the QR code.
-        :param vertical_alignment:      Specifies how the QR code should be vertically aligned within its container.
+        :param qr_code_data: The data to be encoded within the QR code, typically a string representing a URL, text, or other information.
+        :param qr_code_type: The type of QR code to generate, such as `QRCodeType.REGULAR`. Defaults to `QRCodeType.REGULAR`.
+        :param background_color: The background color of the QR code. Defaults to white.
+        :param border_color: The color of the border around the QR code, if any.
+        :param border_dash_pattern: A list of integers defining the dash pattern of the border.
+        :param border_dash_phase: The phase offset for the dash pattern of the border.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: The width of the bottom border.
+        :param border_width_left: The width of the left border.
+        :param border_width_right: The width of the right border.
+        :param border_width_top: The width of the top border.
+        :param horizontal_alignment: Specifies how the QR code should be horizontally aligned within its container.
+        :param margin_bottom: The bottom margin around the QR code.
+        :param margin_left: The left margin around the QR code.
+        :param margin_right: The right margin around the QR code.
+        :param margin_top: The top margin around the QR code.
+        :param padding_bottom: The bottom padding inside the QR code container.
+        :param padding_left: The left padding inside the QR code container.
+        :param padding_right: The right padding inside the QR code container.
+        :param padding_top: The top padding inside the QR code container.
+        :param size: The size of the QR code in (width, height) format. If not provided, the size will be automatically calculated based on the content.
+        :param stroke_color: The color used to draw the QR code.
+        :param vertical_alignment: Specifies how the QR code should be vertically aligned within its container.
         """
         super().__init__(
             bytes_path_pil_image_or_url=QRCode.__get_image(

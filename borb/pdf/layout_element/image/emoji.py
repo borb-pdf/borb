@@ -1,33 +1,13 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents an emoji, a logogram or ideogram used in electronic messages and web pages.
-
-Emojis serve to provide emotional cues that are often missing from typed conversation.
-Examples of emojis include 😃, 🧘🏻‍♂️, 🌍, 🍞, 🚗, 📞, 🎉, ♥️, 🍆, and 🏁.
-They encompass various genres, including facial expressions, common objects, places, types of weather, and animals.
-
-Unlike emoticons, which are typographic representations of emotions, emojis are graphical images.
-The term "emoji" strictly refers to pictures that can be represented as encoded characters,
-though it is sometimes extended to include messaging stickers.
-"""
+"""Lookup for built-in emoji graphics."""
 
 from borb.pdf.layout_element.image.emoji_a_k import EmojiAK
 from borb.pdf.layout_element.image.emoji_l_z import EmojiLZ
 
 
 class Emoji:
-    """
-    Represents an emoji, a logogram or ideogram used in electronic messages and web pages.
-
-    Emojis serve to provide emotional cues that are often missing from typed conversation.
-    Examples of emojis include 😃, 🧘🏻‍♂️, 🌍, 🍞, 🚗, 📞, 🎉, ♥️, 🍆, and 🏁.
-    They encompass various genres, including facial expressions, common objects, places, types of weather, and animals.
-
-    Unlike emoticons, which are typographic representations of emotions, emojis are graphical images.
-    The term "emoji" strictly refers to pictures that can be represented as encoded characters,
-    though it is sometimes extended to include messaging stickers.
-    """
+    """Lookup for built-in emoji graphics."""
 
     #
     # CONSTRUCTOR

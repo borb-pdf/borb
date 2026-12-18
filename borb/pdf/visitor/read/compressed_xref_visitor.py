@@ -1,19 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Visitor class for processing compressed cross-reference (XRef) tables in a PDF.
-
-The `CompressedXRefVisitor` class extends `ReadVisitor` and is responsible for
-reading and interpreting compressed XRef tables in PDF files. Compressed XRefs
-store references to PDF objects in a more compact form than traditional
-uncompressed XRef tables, and are commonly used in newer PDF versions to reduce
-file size.
-
-This visitor identifies and processes the compressed XRef structure, extracting
-and mapping object locations for later retrieval during document parsing. It
-traverses the PDF structure to locate and interpret object information, aiding
-in building the PDF object tree for decoding and rendering purposes.
-"""
+"""Read and register entries from a PDF cross-reference stream."""
 
 import typing
 
@@ -23,20 +10,7 @@ from borb.pdf.visitor.read.xref_visitor import XRefVisitor
 
 
 class CompressedXRefVisitor(XRefVisitor):
-    """
-    Visitor class for processing compressed cross-reference (XRef) tables in a PDF.
-
-    The `CompressedXRefVisitor` class extends `ReadVisitor` and is responsible for
-    reading and interpreting compressed XRef tables in PDF files. Compressed XRefs
-    store references to PDF objects in a more compact form than traditional
-    uncompressed XRef tables, and are commonly used in newer PDF versions to reduce
-    file size.
-
-    This visitor identifies and processes the compressed XRef structure, extracting
-    and mapping object locations for later retrieval during document parsing. It
-    traverses the PDF structure to locate and interpret object information, aiding
-    in building the PDF object tree for decoding and rendering purposes.
-    """
+    """Read and register entries from a PDF cross-reference stream."""
 
     __DICT_OPEN_BRACKETS = b"<<"
 
@@ -52,17 +26,9 @@ class CompressedXRefVisitor(XRefVisitor):
     # PUBLIC
     #
     def visit(self, node: typing.Any) -> typing.Optional[typing.Any]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Read a cross-reference stream and register its entries.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return the parsed value and next byte offset, or None if not recognized.
         """
         if not isinstance(node, int):
             return None

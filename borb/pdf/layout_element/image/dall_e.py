@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents an AI-generated image that can be inserted into a PDF document.
-
-The DallE class inherits from the Image class in the PDF library, allowing users to insert
-AI-generated images directly into PDF documents. Users provide a prompt, which is sent to
-the DALL·E API, and the generated image is retrieved and embedded in the PDF.
-"""
+"""Image element backed by an OpenAI image-generation request."""
 
 import os
 import typing
@@ -17,13 +11,7 @@ from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class DallE(Image):
-    """
-    Represents an AI-generated image that can be inserted into a PDF document.
-
-    The DallE class inherits from the Image class in the PDF library, allowing users to insert
-    AI-generated images directly into PDF documents. Users provide a prompt, which is sent to
-    the DALL·E API, and the generated image is retrieved and embedded in the PDF.
-    """
+    """Image element backed by an OpenAI image-generation request."""
 
     #
     # CONSTRUCTOR
@@ -56,38 +44,37 @@ class DallE(Image):
         size: typing.Optional[typing.Tuple[int, int]] = None,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize the DAllE object representing an image generated from a user-specified prompt.
+        """Initialize the DAllE object representing an image generated from a user-specified prompt.
 
         The `DAllE` class allows users to generate images based on textual descriptions using OpenAI's DALL·E model.
         This constructor initializes the attributes required for the image generation process,
         including the prompt, optional background and border colors, layout options, and size specifications.
         These attributes influence how the image is rendered and displayed within the application.
 
-        :param prompt:                  The textual description that will be sent to DALL·E to generate the image.
-        :param background_color:        Optional color for the background of the image. Default is None.
-        :param border_color:            Optional color for the border surrounding the image. Default is None.
-        :param border_dash_pattern:     A list defining the dash pattern for the border. Default is an empty list.
-        :param border_dash_phase:       The phase offset for the dash pattern. Default is 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     Width of the border at the bottom of the image. Default is 0.
-        :param border_width_left:       Width of the border on the left side of the image. Default is 0.
-        :param border_width_right:      Width of the border on the right side of the image. Default is 0.
-        :param border_width_top:        Width of the border at the top of the image. Default is 0.
-        :param horizontal_alignment:    Alignment of the image horizontally within its layout. Default is LayoutElement.HorizontalAlignment.LEFT.
-        :param margin_bottom:           Bottom margin for spacing around the image. Default is 0.
-        :param margin_left:             Left margin for spacing around the image. Default is 0.
-        :param margin_right:            Right margin for spacing around the image. Default is 0.
-        :param margin_top:              Top margin for spacing around the image. Default is 0.
-        :param padding_bottom:          Padding at the bottom of the image. Default is 0.
-        :param padding_left:            Padding on the left side of the image. Default is 0.
-        :param padding_right:           Padding on the right side of the image. Default is 0.
-        :param padding_top:             Padding at the top of the image. Default is 0.
-        :param size:                    Optional tuple specifying the dimensions of the image as (width, height). Default is None.
-        :param vertical_alignment:      Alignment of the image vertically within its layout. Default is LayoutElement.VerticalAlignment.TOP.
+        :param prompt: The textual description that will be sent to DALL·E to generate the image.
+        :param background_color: Optional color for the background of the image. Default is None.
+        :param border_color: Optional color for the border surrounding the image. Default is None.
+        :param border_dash_pattern: A list defining the dash pattern for the border. Default is an empty list.
+        :param border_dash_phase: The phase offset for the dash pattern. Default is 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the border at the bottom of the image. Default is 0.
+        :param border_width_left: Width of the border on the left side of the image. Default is 0.
+        :param border_width_right: Width of the border on the right side of the image. Default is 0.
+        :param border_width_top: Width of the border at the top of the image. Default is 0.
+        :param horizontal_alignment: Alignment of the image horizontally within its layout. Default is LayoutElement.HorizontalAlignment.LEFT.
+        :param margin_bottom: Bottom margin for spacing around the image. Default is 0.
+        :param margin_left: Left margin for spacing around the image. Default is 0.
+        :param margin_right: Right margin for spacing around the image. Default is 0.
+        :param margin_top: Top margin for spacing around the image. Default is 0.
+        :param padding_bottom: Padding at the bottom of the image. Default is 0.
+        :param padding_left: Padding on the left side of the image. Default is 0.
+        :param padding_right: Padding on the right side of the image. Default is 0.
+        :param padding_top: Padding at the top of the image. Default is 0.
+        :param size: Optional tuple specifying the dimensions of the image as (width, height). Default is None.
+        :param vertical_alignment: Alignment of the image vertically within its layout. Default is LayoutElement.VerticalAlignment.TOP.
         """
         super().__init__(
             bytes_path_pil_image_or_url=DallE.__get_image(

@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A class for retrieving TrueType fonts using the Google Font API.
-
-This class provides functionality to download and manage TrueType fonts by
-specifying their names. It facilitates interaction with the Google Font API
-to access font resources.
-"""
+"""Load TrueType fonts through the Google Fonts API."""
 
 import pathlib
 import typing
@@ -15,13 +9,7 @@ from borb.pdf.font.font import Font
 
 
 class GoogleTrueTypeFont:
-    """
-    A class for retrieving TrueType fonts using the Google Font API.
-
-    This class provides functionality to download and manage TrueType fonts by
-    specifying their names. It facilitates interaction with the Google Font API
-    to access font resources.
-    """
+    """Download and load the regular font file for a Google Fonts family."""
 
     #
     # CONSTRUCTOR
@@ -129,12 +117,13 @@ class GoogleTrueTypeFont:
 
     @staticmethod
     def from_google_font_api(name: str) -> typing.Optional[Font]:
-        """
-        Retrieve a TrueType font by its name using the Google Font API.
+        """Download and load the regular TrueType font for the named family.
 
-        :param name:    The name of the font to retrieve.
-        :return:        An instance of the Font class representing the requested TrueType font,
-                        or None if the font could not be found or downloaded.
+        Requires the GOOGLE_FONTS_API_KEY environment variable and requests.
+
+        :raises AssertionError: If no API key is configured or a download
+            cannot be completed.
+        :raises ImportError: If requests is unavailable.
         """
         from borb.pdf.font.simple_font.true_type.true_type_font import TrueTypeFont
 

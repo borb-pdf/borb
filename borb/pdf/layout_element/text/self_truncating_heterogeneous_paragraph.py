@@ -1,23 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A paragraph that dynamically truncates its content to fit within layout constraints.
-
-This class extends :class:`HeterogeneousParagraph` to support automatic truncation
-when text exceeds a specified width and/or height. The truncation process uses a
-binary search strategy to determine the maximum number of chunks that fit within
-the available layout space, ensuring the paragraph never overflows its container.
-
-When truncation occurs, a designated truncation chunk (defaulting to an ellipsis,
-i.e., ``"..."``) is appended at the cutoff point. The rest of the paragraph is
-omitted from rendering. This makes the component suitable for dynamic or
-data-driven layouts where available space may vary, such as in table cells,
-labels, or UI overlays.
-
-Layout constraints may be provided explicitly via ``max_width`` and ``max_height``,
-or inherited from the rendering context’s available space. All standard paragraph
-styling parameters—alignment, padding, margins, and line spacing—are preserved.
-"""
+"""Paragraph of styled chunks that selects a truncation point when measured."""
 
 import functools
 import typing
@@ -29,24 +12,7 @@ from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousPa
 
 
 class SelfTruncatingHeterogeneousParagraph(HeterogeneousParagraph):
-    """
-    A paragraph that dynamically truncates its content to fit within layout constraints.
-
-    This class extends :class:`HeterogeneousParagraph` to support automatic truncation
-    when text exceeds a specified width and/or height. The truncation process uses a
-    binary search strategy to determine the maximum number of chunks that fit within
-    the available layout space, ensuring the paragraph never overflows its container.
-
-    When truncation occurs, a designated truncation chunk (defaulting to an ellipsis,
-    i.e., ``"..."``) is appended at the cutoff point. The rest of the paragraph is
-    omitted from rendering. This makes the component suitable for dynamic or
-    data-driven layouts where available space may vary, such as in table cells,
-    labels, or UI overlays.
-
-    Layout constraints may be provided explicitly via ``max_width`` and ``max_height``,
-    or inherited from the rendering context’s available space. All standard paragraph
-    styling parameters—alignment, padding, margins, and line spacing—are preserved.
-    """
+    """Paragraph of styled chunks that selects a truncation point when measured."""
 
     #
     # CONSTRUCTOR
@@ -85,8 +51,7 @@ class SelfTruncatingHeterogeneousParagraph(HeterogeneousParagraph):
         truncation_chunk: typing.Optional[Chunk] = None,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a self-truncating heterogeneous paragraph.
+        """Initialize a self-truncating heterogeneous paragraph.
 
         The paragraph automatically truncates its content based on available
         layout space, appending a truncation chunk (defaulting to "...") when
@@ -97,10 +62,10 @@ class SelfTruncatingHeterogeneousParagraph(HeterogeneousParagraph):
         :param border_color: The color of the paragraph border.
         :param border_dash_pattern: The dash pattern for the border, if any.
         :param border_dash_phase: The phase offset for the border dash pattern.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
         :param border_width_bottom: The width of the bottom border.
         :param border_width_left: The width of the left border.
         :param border_width_right: The width of the right border.
@@ -215,14 +180,10 @@ class SelfTruncatingHeterogeneousParagraph(HeterogeneousParagraph):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Choose a truncation point and measure the resulting paragraph.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         # monkey-patching
         self._HeterogeneousParagraph__get_lines = self.__get_lines

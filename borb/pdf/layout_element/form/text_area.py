@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a text area form element in a PDF document.
-
-The `TextArea` class is used to create and manage multi-line text input fields
-within PDF forms. Text areas allow users to enter larger blocks of text, making
-them suitable for comments, descriptions, or any input requiring more space than
-a single-line text field can provide.
-"""
+"""Multiline text field for a PDF form."""
 
 import typing
 
@@ -23,14 +16,7 @@ from borb.pdf.primitives import PDFType, name, stream
 
 
 class TextArea(FormField):
-    """
-    Represents a text area form element in a PDF document.
-
-    The `TextArea` class is used to create and manage multi-line text input fields
-    within PDF forms. Text areas allow users to enter larger blocks of text, making
-    them suitable for comments, descriptions, or any input requiring more space than
-    a single-line text field can provide.
-    """
+    """Multiline text field for a PDF form."""
 
     #
     # CONSTRUCTOR
@@ -66,37 +52,36 @@ class TextArea(FormField):
         value: str = "",
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a TextArea component, representing a text area form field that can be inserted into a PDF document.
+        """Initialize a TextArea component, representing a text area form field that can be inserted into a PDF document.
 
-        :param background_color:        Optional; The background color of the text area. If None, the background is transparent.
-        :param border_color:            Optional; The color of the border around the text area. If None, no border will be drawn.
-        :param border_dash_pattern:     A list of integers defining the dash pattern for the border. For example, [5, 3] creates a dashed border.
-        :param border_dash_phase:       The phase at which the dash pattern should start. Defaults to 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     The width of the bottom border in pixels. Defaults to 0 (no bottom border).
-        :param border_width_left:       The width of the left border in pixels. Defaults to 0 (no left border).
-        :param border_width_right:      The width of the right border in pixels. Defaults to 0 (no right border).
-        :param border_width_top:        The width of the top border in pixels. Defaults to 0 (no top border).
-        :param default_value:           The default text that appears in the text area when no user input is provided.
-        :param field_name:              Optional; The name of the text field. This can be used to identify the field within the PDF.
-        :param font_color:              The color of the text within the text area. Defaults to black.
-        :param font_size:               The size of the font used for the text within the text area. Defaults to 12.
-        :param horizontal_alignment:    Defines the horizontal alignment of the text. Can be LEFT, CENTER, or RIGHT. Defaults to LEFT.
-        :param margin_bottom:           The bottom margin of the text area in pixels. Defaults to 0.
-        :param margin_left:             The left margin of the text area in pixels. Defaults to 0.
-        :param margin_right:            The right margin of the text area in pixels. Defaults to 0.
-        :param margin_top:              The top margin of the text area in pixels. Defaults to 0.
-        :param number_of_lines:         The number of visible lines in the text area. Defaults to 5.
-        :param padding_bottom:          The bottom padding inside the text area in pixels. Defaults to 0.
-        :param padding_left:            The left padding inside the text area in pixels. Defaults to 0.
-        :param padding_right:           The right padding inside the text area in pixels. Defaults to 0.
-        :param padding_top:             The top padding inside the text area in pixels. Defaults to 0.
-        :param value:                   The current value (text content) of the text area. Defaults to an empty string.
-        :param vertical_alignment:      Defines the vertical alignment of the text. Can be TOP, MIDDLE, or BOTTOM. Defaults to TOP.
+        :param background_color: Optional; The background color of the text area. If None, the background is transparent.
+        :param border_color: Optional; The color of the border around the text area. If None, no border will be drawn.
+        :param border_dash_pattern: A list of integers defining the dash pattern for the border. For example, [5, 3] creates a dashed border.
+        :param border_dash_phase: The phase at which the dash pattern should start. Defaults to 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Bottom border width in points. Defaults to 1.
+        :param border_width_left: Left border width in points. Defaults to 1.
+        :param border_width_right: Right border width in points. Defaults to 1.
+        :param border_width_top: Top border width in points. Defaults to 1.
+        :param default_value: The default text that appears in the text area when no user input is provided.
+        :param field_name: Optional; The name of the text field. This can be used to identify the field within the PDF.
+        :param font_color: The color of the text within the text area. Defaults to black.
+        :param font_size: The size of the font used for the text within the text area. Defaults to 12.
+        :param horizontal_alignment: Defines the horizontal alignment of the text. Can be LEFT, CENTER, or RIGHT. Defaults to LEFT.
+        :param margin_bottom: The bottom margin of the text area in points. Defaults to 0.
+        :param margin_left: The left margin of the text area in points. Defaults to 0.
+        :param margin_right: The right margin of the text area in points. Defaults to 0.
+        :param margin_top: The top margin of the text area in points. Defaults to 0.
+        :param number_of_lines: The number of visible lines in the text area. Defaults to 5.
+        :param padding_bottom: The bottom padding inside the text area in points. Defaults to 0.
+        :param padding_left: The left padding inside the text area in points. Defaults to 0.
+        :param padding_right: The right padding inside the text area in points. Defaults to 0.
+        :param padding_top: The top padding inside the text area in points. Defaults to 0.
+        :param value: The current value (text content) of the text area. Defaults to an empty string.
+        :param vertical_alignment: Defines the vertical alignment of the text. Can be TOP, MIDDLE, or BOTTOM. Defaults to TOP.
         """
         assert (
             field_name is None or len(field_name) > 0
@@ -201,14 +186,13 @@ class TextArea(FormField):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Return the available width or 64 points, whichever is greater.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
+        The height is the configured line count times 1.2 times the font size,
+        truncated to an integer, plus vertical padding.
 
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         return (
             max(available_space[0], 64),
@@ -220,14 +204,10 @@ class TextArea(FormField):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the field and position its multiline widget when one exists.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # init self._widget_dictionary
         # fmt: off

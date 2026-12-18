@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A filter class for processing PDF page content streams, specifically targeting text content rendered in a specified font size.
-
-This filter identifies and processes text elements based on their font size, allowing selective
-extraction or manipulation of text segments that match a given size. `ByFontSize` is useful for
-handling content where text size denotes hierarchy or emphasis, such as headings, subheadings, or
-body text in structured documents.
-"""
+"""Filter text events by a font-size range."""
 
 import typing
 
@@ -17,14 +10,7 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class ByFontSize(Pipe):
-    """
-    A filter class for processing PDF page content streams, specifically targeting text content rendered in a specified font size.
-
-    This filter identifies and processes text elements based on their font size, allowing selective
-    extraction or manipulation of text segments that match a given size. `ByFontSize` is useful for
-    handling content where text size denotes hierarchy or emphasis, such as headings, subheadings, or
-    body text in structured documents.
-    """
+    """Filter text events by a font-size range."""
 
     #
     # CONSTRUCTOR
@@ -35,11 +21,12 @@ class ByFontSize(Pipe):
         max_font_size: typing.Optional[int] = None,
         min_font_size: typing.Optional[int] = None,
     ):
-        """
-        Initialize a new instance of the `ByFontSize` filter.
+        """Set the inclusive range of accepted font sizes.
 
-        :param max_font_size: The maximum font size to filter for. Defaults to the largest possible integer if not specified.
-        :param min_font_size: The minimum font size to filter for. Defaults to 0 if not specified.
+        :param max_font_size: The maximum font size to filter for. Defaults to the
+            largest possible integer if not specified.
+        :param min_font_size: The minimum font size to filter for. Defaults to 0 if
+            not specified.
         """
         super().__init__()
         self.__max_font_size: int = max_font_size or (2**32)
@@ -53,14 +40,7 @@ class ByFontSize(Pipe):
     # PUBLIC
     #
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
-
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
-        """
+        """Forward text events whose font size falls within the inclusive range."""
         if not isinstance(event, TextEvent):
             return
 

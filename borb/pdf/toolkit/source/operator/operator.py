@@ -1,19 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a generic superclass for PDF operators.
-
-Operators in a PDF content stream define specific actions or transformations
-that modify the appearance or content of a PDF page. Examples include setting
-text properties, drawing graphics, or manipulating the graphics state.
-
-The `Operator` class provides a base structure for implementing various PDF operators,
-including methods for retrieving the operator's name, determining the number of
-expected operands, and applying the operator's logic.
-
-Subclasses should override the `apply` method to implement the specific behavior of
-each operator.
-"""
+"""Define the base class for PDF content-stream operator handlers."""
 
 import typing
 
@@ -23,20 +10,7 @@ from borb.pdf.toolkit.source.operator.source import Source
 
 
 class Operator:
-    """
-    Represents a generic superclass for PDF operators.
-
-    Operators in a PDF content stream define specific actions or transformations
-    that modify the appearance or content of a PDF page. Examples include setting
-    text properties, drawing graphics, or manipulating the graphics state.
-
-    The `Operator` class provides a base structure for implementing various PDF operators,
-    including methods for retrieving the operator's name, determining the number of
-    expected operands, and applying the operator's logic.
-
-    Subclasses should override the `apply` method to implement the specific behavior of
-    each operator.
-    """
+    """Base class for handlers of PDF content-stream operators."""
 
     #
     # CONSTRUCTOR
@@ -56,37 +30,20 @@ class Operator:
         page: Page,
         source: Source,
     ) -> None:
-        """
-        Apply the operator's logic to the given `Page`.
+        """Apply the operator to the source state or emit events.
 
-        This method executes the operator using the provided operands, applying its
-        effects to the specified `Page` via the `Source` processor. Subclasses should
-        override this method to implement specific operator behavior.
+        The base implementation does nothing. Override it in concrete handlers.
 
-        :param page: The `Page` object to which the operator is applied.
-        :param source: The `Source` object managing the content stream.
-        :param operands: A list of `PDFType` objects representing the operator's operands.
+        :param operands: Parsed operands in content-stream order.
+        :param page: Page whose content is being processed.
+        :param source: Processor holding the current graphics and text state.
         """
         pass
 
     def get_name(self) -> str:
-        """
-        Retrieve the name of the operator.
-
-        The name is a string identifier that corresponds to the operator
-        in a PDF content stream (e.g., "BT" for Begin Text or "q" for Save Graphics State).
-
-        :return: The name of the operator as a string.
-        """
+        """Return the operator token, or an empty string in the base implementation."""
         return ""
 
     def get_number_of_operands(self) -> int:
-        """
-        Retrieve the expected number of operands for this operator.
-
-        The number of operands varies depending on the operator's purpose. For example,
-        some operators might require no operands, while others may require multiple.
-
-        :return: The number of operands expected by this operator as an integer.
-        """
+        """Return the expected operand count, which defaults to zero."""
         return 0

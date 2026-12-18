@@ -1,16 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A class representing a horizontal list layout where each item contains an image and optional text, arranged in a horizontal row.
-
-The `HorizontalPictureList` class is designed to create a horizontally aligned list of items, with each item
-displaying a picture and accompanying text. This layout is useful for document generation, presentations, or
-visual media where horizontally structured image-text pairs are required, such as in product showcases, galleries,
-or team member profiles.
-
-This layout provides a visually cohesive format for presenting collections of items in a left-to-right arrangement,
-ideal for content that benefits from a compact horizontal design.
-"""
+"""Diagram that places pictures and text in a row."""
 
 import typing
 
@@ -29,17 +19,7 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 
 
 class HorizontalPictureList:
-    """
-    A class representing a horizontal list layout where each item contains an image and optional text, arranged in a horizontal row.
-
-    The `HorizontalPictureList` class is designed to create a horizontally aligned list of items, with each item
-    displaying a picture and accompanying text. This layout is useful for document generation, presentations, or
-    visual media where horizontally structured image-text pairs are required, such as in product showcases, galleries,
-    or team member profiles.
-
-    This layout provides a visually cohesive format for presenting collections of items in a left-to-right arrangement,
-    ideal for content that benefits from a compact horizontal design.
-    """
+    """Diagram that places pictures and text in a row."""
 
     #
     # CONSTRUCTOR

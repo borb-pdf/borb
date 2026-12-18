@@ -1,14 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a table layout element in a PDF document.
-
-The `Table` class serves as a common superclass for both fixed and flexible
-column tables, providing shared functionality and attributes essential for
-managing tabular data within PDF documents. This class enables the
-organization and presentation of data in a structured format, allowing
-for the rendering of complex layouts.
-"""
+"""Grid of layout elements with support for row and column spans."""
 
 import functools
 import typing
@@ -20,19 +12,10 @@ from borb.pdf.page import Page
 
 
 class Table(LayoutElement):
-    """
-    Represents a table layout element in a PDF document.
-
-    The `Table` class serves as a common superclass for both fixed and flexible
-    column tables, providing shared functionality and attributes essential for
-    managing tabular data within PDF documents. This class enables the
-    organization and presentation of data in a structured format, allowing
-    for the rendering of complex layouts.
-    """
+    """Grid of layout elements with support for row and column spans."""
 
     class TableCell(LayoutElement):
-        """
-        Represents a cell within a table in a PDF document.
+        """Represent a cell within a table in a PDF document.
 
         The `TableCell` class is used to define individual cells in a table structure.
         Each cell can contain various layout elements, such as text, images, or other
@@ -71,8 +54,7 @@ class Table(LayoutElement):
             row_span: int = 1,
             vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
         ):
-            """
-            Initialize the TableCell object with specific attributes for layout and appearance.
+            """Initialize the TableCell object with specific attributes for layout and appearance.
 
             The `TableCell` class represents an individual cell within a table structure,
             allowing for customization of its layout and visual properties.
@@ -80,31 +62,31 @@ class Table(LayoutElement):
             span across columns and rows, background and border colors, margin and padding settings, and alignment options.
             This flexibility makes it suitable for various table designs and presentations.
 
-            :param e:                       The layout element contained within this table cell, typically a visual or textual component.
-            :param column_span:             The number of columns that this cell spans. Default is 1.
-            :param row_span:                The number of rows that this cell spans. Default is 1.
-            :param background_color:        Optional background color for the cell. Default is None.
-            :param border_color:            Optional border color for the cell. Default is X11Color.BLACK.
-            :param border_dash_pattern:     A list defining the dash pattern for the cell's border. Default is an empty list.
-            :param border_dash_phase:       The phase offset for the dash pattern of the cell's border. Default is 0.
-            :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-            :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-            :param border_radius_top_left:      Radius of the top left border of the element.
-            :param border_radius_top_right:     Radius of the top right border of the element.
-            :param border_width_bottom:     Width of the bottom border of the cell. Default is 1.
-            :param border_width_left:       Width of the left border of the cell. Default is 1.
-            :param border_width_right:      Width of the right border of the cell. Default is 1.
-            :param border_width_top:        Width of the top border of the cell. Default is 1.
-            :param horizontal_alignment:    Horizontal alignment of the content within the cell. Default is LayoutElement.HorizontalAlignment.LEFT.
-            :param margin_bottom:           Bottom margin for spacing around the cell. Default is 0.
-            :param margin_left:             Left margin for spacing around the cell. Default is 0.
-            :param margin_right:            Right margin for spacing around the cell. Default is 0.
-            :param margin_top:              Top margin for spacing around the cell. Default is 0.
-            :param padding_bottom:          Padding at the bottom of the cell. Default is 5.
-            :param padding_left:            Padding on the left side of the cell. Default is 5.
-            :param padding_right:           Padding on the right side of the cell. Default is 5.
-            :param padding_top:             Padding at the top of the cell. Default is 5.
-            :param vertical_alignment:      Vertical alignment of the content within the cell. Default is LayoutElement.VerticalAlignment.TOP.
+            :param e: The layout element contained within this table cell, typically a visual or textual component.
+            :param column_span: The number of columns that this cell spans. Default is 1.
+            :param row_span: The number of rows that this cell spans. Default is 1.
+            :param background_color: Optional background color for the cell. Default is None.
+            :param border_color: Optional border color for the cell. Default is X11Color.BLACK.
+            :param border_dash_pattern: A list defining the dash pattern for the cell's border. Default is an empty list.
+            :param border_dash_phase: The phase offset for the dash pattern of the cell's border. Default is 0.
+            :param border_radius_bottom_left: Radius of the bottom left border of the element.
+            :param border_radius_bottom_right: Radius of the bottom right border of the element.
+            :param border_radius_top_left: Radius of the top left border of the element.
+            :param border_radius_top_right: Radius of the top right border of the element.
+            :param border_width_bottom: Width of the bottom border of the cell. Default is 1.
+            :param border_width_left: Width of the left border of the cell. Default is 1.
+            :param border_width_right: Width of the right border of the cell. Default is 1.
+            :param border_width_top: Width of the top border of the cell. Default is 1.
+            :param horizontal_alignment: Horizontal alignment of the content within the cell. Default is LayoutElement.HorizontalAlignment.LEFT.
+            :param margin_bottom: Bottom margin for spacing around the cell. Default is 0.
+            :param margin_left: Left margin for spacing around the cell. Default is 0.
+            :param margin_right: Right margin for spacing around the cell. Default is 0.
+            :param margin_top: Top margin for spacing around the cell. Default is 0.
+            :param padding_bottom: Padding at the bottom of the cell. Default is 0.
+            :param padding_left: Padding on the left side of the cell. Default is 0.
+            :param padding_right: Padding on the right side of the cell. Default is 0.
+            :param padding_top: Padding at the top of the cell. Default is 0.
+            :param vertical_alignment: Vertical alignment of the content within the cell. Default is LayoutElement.VerticalAlignment.TOP.
             """
             super().__init__(
                 background_color=background_color,
@@ -168,14 +150,10 @@ class Table(LayoutElement):
         def get_size(
             self, available_space: typing.Tuple[int, int]
         ) -> typing.Tuple[int, int]:
-            """
-            Calculate and return the size of the layout element based on available space.
+            """Measure the cell contents and include the cell padding.
 
-            This function uses the available space to compute the size (width, height)
-            of the layout element in points.
-
-            :param available_space: Tuple representing the available space (width, height).
-            :return:                Tuple containing the size (width, height) in points.
+            :param available_space: Available (width, height) in points.
+            :return: Element (width, height) in points.
             """
             w, h = self.__inner_layout_element.get_size(
                 available_space=(
@@ -195,14 +173,10 @@ class Table(LayoutElement):
         def paint(
             self, available_space: typing.Tuple[int, int, int, int], page: Page
         ) -> None:
-            """
-            Render the layout element onto the provided page using the available space.
+            """Draw the cell contents and record the padded cell bounds.
 
-            This function renders the layout element within the given available space on the specified page.
-
-            :param available_space: A tuple representing the available space (left, top, right, bottom).
-            :param page:            The Page object on which to render the LayoutElement.
-            :return:                None.
+            :param available_space: Placement box as (x, y, width, height), in points.
+            :param page: Page to update.
             """
             self._paint_background_and_borders(page=page, rectangle=available_space)
             self.__inner_layout_element.paint(
@@ -267,38 +241,37 @@ class Table(LayoutElement):
         padding_top: int = 0,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a new `Table` object for rendering a structured table in a PDF document.
+        """Initialize a new `Table` object for rendering a structured table in a PDF document.
 
         This constructor allows customization of the table's dimensions and appearance,
         including the number of rows and columns, background and border colors, padding,
         and alignment. These properties are essential for defining how the table will be
         presented within the PDF, ensuring a clear and organized layout.
 
-        :param number_of_rows:           The number of rows in the table.
-        :param number_of_columns:        The number of columns in the table.
-        :param background_color:         Optional background color for the table.
-        :param border_color:             Optional border color for the table.
-        :param border_dash_pattern:      Dash pattern used for the table's borderlines.
-        :param border_dash_phase:        Phase offset for the dash pattern in the table borders.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:      Width of the bottom border of the table.
-        :param border_width_left:        Width of the left border of the table.
-        :param border_width_right:       Width of the right border of the table.
-        :param border_width_top:         Width of the top border of the table.
-        :param horizontal_alignment:      Horizontal alignment of the table (default is LEFT).
-        :param margin_bottom:            Space between the table and the element below it.
-        :param margin_left:              Space between the table and the left page margin.
-        :param margin_right:             Space between the table and the right page margin.
-        :param margin_top:               Space between the table and the element above it.
-        :param padding_bottom:           Padding inside the table at the bottom.
-        :param padding_left:             Padding inside the table on the left side.
-        :param padding_right:            Padding inside the table on the right side.
-        :param padding_top:              Padding inside the table at the top.
-        :param vertical_alignment:        Vertical alignment of the table (default is TOP).
+        :param number_of_rows: The number of rows in the table.
+        :param number_of_columns: The number of columns in the table.
+        :param background_color: Optional background color for the table.
+        :param border_color: Optional border color for the table.
+        :param border_dash_pattern: Dash pattern used for the table's borderlines.
+        :param border_dash_phase: Phase offset for the dash pattern in the table borders.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the bottom border of the table.
+        :param border_width_left: Width of the left border of the table.
+        :param border_width_right: Width of the right border of the table.
+        :param border_width_top: Width of the top border of the table.
+        :param horizontal_alignment: Horizontal alignment of the table (default is LEFT).
+        :param margin_bottom: Space between the table and the element below it.
+        :param margin_left: Space between the table and the left page margin.
+        :param margin_right: Space between the table and the right page margin.
+        :param margin_top: Space between the table and the element above it.
+        :param padding_bottom: Padding inside the table at the bottom.
+        :param padding_left: Padding inside the table on the left side.
+        :param padding_right: Padding inside the table on the right side.
+        :param padding_top: Padding inside the table at the top.
+        :param vertical_alignment: Vertical alignment of the table (default is TOP).
         """
         assert number_of_rows > 0
         assert number_of_columns > 0
@@ -347,15 +320,14 @@ class Table(LayoutElement):
     #
 
     def append_layout_element(self, layout_element: LayoutElement) -> "Table":
-        """
-        Add a LayoutElement to the table.
+        """Add a LayoutElement to the table.
 
         This method appends a specified LayoutElement (such as a TableCell, Row, or other
         layout component) to the table. The element will be positioned according to the
         current table layout rules.
 
-        :param layout_element:   The LayoutElement to be added to the table.
-        :return:    The Table instance, allowing for method chaining.
+        :param layout_element: The LayoutElement to be added to the table.
+        :return: The Table instance, allowing for method chaining.
         """
         e2: Table.TableCell = (
             layout_element
@@ -379,17 +351,9 @@ class Table(LayoutElement):
         return self
 
     def get_column(self, column: int) -> typing.List[TableCell]:
-        """
-        Retrieve all cells in the specified column, accounting for column spans.
+        """Return all cells that occupy the zero-based column, including spans.
 
-        This method returns a list of TableCell objects that belong to the specified column.
-        It takes into consideration any column spans that may affect the layout, ensuring that
-        cells spanning multiple columns are included correctly.
-
-        :param column: The index of the column from which to retrieve the cells (0-based).
-        :return: A list of TableCell objects in the specified column, including those
-                 that span multiple columns.
-        :raises IndexError: If the specified column index is out of bounds.
+        Return an empty list if no cells occupy the column.
         """
         return [
             k
@@ -398,17 +362,9 @@ class Table(LayoutElement):
         ]
 
     def get_row(self, row: int) -> typing.List[TableCell]:
-        """
-        Retrieve all cells in the specified row, accounting for row spans.
+        """Return all cells that occupy the zero-based row, including spans.
 
-        This method returns a list of TableCell objects that belong to the specified row.
-        It considers any row spans that may affect the layout, ensuring that cells
-        spanning multiple rows are included correctly.
-
-        :param row: The index of the row from which to retrieve the cells (0-based).
-        :return:    A list of TableCell objects in the specified row, including those
-                    that span multiple rows.
-        :raises IndexError: If the specified row index is out of bounds.
+        Return an empty list if no cells occupy the row.
         """
         return [
             k
@@ -417,14 +373,13 @@ class Table(LayoutElement):
         ]
 
     def no_borders(self) -> "Table":
-        """
-        Remove all borders from the table.
+        """Remove all borders from the table.
 
         This method sets the border styles of the table and its cells to
         be invisible, providing a clean and borderless appearance. It can
         be useful when a minimalist design is preferred.
 
-        :return:    Self
+        :return: Self
         """
         for e in self.__inner_layout_elements:
             e._LayoutElement__border_width_bottom = 0  # type: ignore[attr-defined]
@@ -496,18 +451,17 @@ class Table(LayoutElement):
         padding_right: int,
         padding_top: int,
     ) -> "Table":
-        """
-        Set the padding for all cells in the table.
+        """Set the padding for all cells in the table.
 
         This method applies the specified padding values to all cells in the table,
         affecting the space between the content of each cell and its boundary.
         The padding is applied individually for each side: top, bottom, left, and right.
 
-        :param padding_bottom:  The amount of padding (in pixels) to apply to the bottom of each cell.
-        :param padding_left:    The amount of padding (in pixels) to apply to the left side of each cell.
-        :param padding_right:   The amount of padding (in pixels) to apply to the right side of each cell.
-        :param padding_top:     The amount of padding (in pixels) to apply to the top of each cell.
-        :return:                Self, allowing for method chaining
+        :param padding_bottom: The amount of padding (in points) to apply to the bottom of each cell.
+        :param padding_left: The amount of padding (in points) to apply to the left side of each cell.
+        :param padding_right: The amount of padding (in points) to apply to the right side of each cell.
+        :param padding_top: The amount of padding (in points) to apply to the top of each cell.
+        :return: Self, allowing for method chaining
         """
         for e in self.__inner_layout_elements:
             e._LayoutElement__padding_bottom = padding_bottom  # type: ignore[attr-defined]
@@ -521,15 +475,14 @@ class Table(LayoutElement):
         even_row_color: typing.Optional[Color] = X11Color.LIGHT_GRAY,
         odd_row_color: typing.Optional[Color] = None,
     ) -> "Table":
-        """
-        Apply a striped color pattern to the rows of the table.
+        """Apply a striped color pattern to the rows of the table.
 
         This method sets the background colors for even and odd rows in the
         table to enhance readability. By default, even rows are colored
         light gray, while odd rows can be set to a custom color. If no color
         is provided for odd rows, they will remain uncolored.
-        :param even_row_color:  The background color for even rows. Defaults to X11Color.LIGHT_GRAY.
-        :param odd_row_color:   The background color for odd rows. Defaults to None.
+        :param even_row_color: The background color for even rows. Defaults to X11Color.LIGHT_GRAY.
+        :param odd_row_color: The background color for odd rows. Defaults to None.
         """
         for i in range(0, self.__number_of_rows):
             c: typing.Optional[Color] = (

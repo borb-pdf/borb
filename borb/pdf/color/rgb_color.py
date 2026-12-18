@@ -1,52 +1,27 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents an RGB color space based on the additive RGB color model.
-
-This class defines a color space that employs RGB primaries, characterized by
-the chromaticities of red, green, and blue. It can produce any color within the
-2D triangle formed by these primary colors (excluding factors like transfer function
-and white point).
-
-The primary colors are specified using their CIE 1931 color space chromaticity
-coordinates (x, y), linking them to human-visible colors.
-
-RGB stands for red, green, and blue.
-"""
+"""Represent RGB colors and convert them to other formats."""
 
 from borb.pdf.color.color import Color
 
 
 class RGBColor(Color):
-    """
-    Represents an RGB color space based on the additive RGB color model.
-
-    This class defines a color space that employs RGB primaries, characterized by
-    the chromaticities of red, green, and blue. It can produce any color within the
-    2D triangle formed by these primary colors (excluding factors like transfer function
-    and white point).
-
-    The primary colors are specified using their CIE 1931 color space chromaticity
-    coordinates (x, y), linking them to human-visible colors.
-
-    RGB stands for red, green, and blue.
-    """
+    """Store red, green, and blue channels in the range 0 to 255."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, red: int = 0, green: int = 0, blue: int = 0):
-        """
-        Initialize an RGBColor object with specified red, green, and blue values.
+        """Initialize an RGBColor object with specified red, green, and blue values.
 
         The `RGBColor` class represents a color using the RGB (Red, Green, Blue) model,
         where each component (red, green, blue) is an integer ranging from 0 to 255.
         The color is defined by these three values, which control the intensity of each component.
 
-        :param red:     The intensity of the red component, default is 0. Must be between 0 and 255.
-        :param green:   The intensity of the green component, default is 0. Must be between 0 and 255.
-        :param blue:    The intensity of the blue component, default is 0. Must be between 0 and 255.
+        :param red: The intensity of the red component, default is 0. Must be between 0 and 255.
+        :param green: The intensity of the green component, default is 0. Must be between 0 and 255.
+        :param blue: The intensity of the blue component, default is 0. Must be between 0 and 255.
         """
         super().__init__()
         # fmt: off
@@ -67,8 +42,7 @@ class RGBColor(Color):
     #
 
     def get_blue(self) -> int:
-        """
-        Retrieve the blue component of the RGB color.
+        """Return the blue component of the RGB color.
 
         This method returns the blue component as an integer in the range [0, 255].
 
@@ -77,8 +51,7 @@ class RGBColor(Color):
         return self.__blue
 
     def get_green(self) -> int:
-        """
-        Retrieve the green component of the RGB color.
+        """Return the green component of the RGB color.
 
         This method returns the green component as an integer in the range [0, 255].
 
@@ -87,8 +60,7 @@ class RGBColor(Color):
         return self.__green
 
     def get_red(self) -> int:
-        """
-        Retrieve the red component of the RGB color.
+        """Return the red component of the RGB color.
 
         This method returns the red component as an integer in the range [0, 255].
 
@@ -150,13 +122,5 @@ class RGBColor(Color):
         return HSVColor(hue=h, saturation=s, value=v)
 
     def to_rgb_color(self) -> "RGBColor":
-        """
-        Convert the current color representation to RGB format.
-
-        This method transforms the current color into an equivalent RGB (Red, Green, Blue)
-        representation. It returns a new RGBColor object containing the RGB components of
-        the current color.
-
-        :return: A new RGBColor object representing the current color in RGB format.
-        """
+        """Return this color unchanged."""
         return self

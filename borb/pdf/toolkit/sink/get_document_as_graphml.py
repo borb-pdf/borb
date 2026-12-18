@@ -1,20 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A sink class that converts a PDF document into a GraphML representation.
-
-The `GetDocumentAsGraphML` class serves as a sink at the end of the PDF processing pipeline
-and is responsible for converting the document's structure into a GraphML file. This allows
-for visualizing the PDF as a graph, where elements such as text, shapes, or images are
-represented as nodes and their relationships as edges.
-
-This conversion enables easy debugging and analysis of the PDF structure, making it useful
-for identifying issues in PDF generation or processing. The resulting GraphML file can be
-opened with graph editing tools for further inspection and manipulation.
-
-This class does not modify the PDF content but simply extracts its structural relationships
-for GraphML representation.
-"""
+"""Write the PDF object graph to a GraphML file."""
 
 import collections
 import pathlib
@@ -31,37 +17,14 @@ GraphNodeType = collections.namedtuple(
 
 
 class GetDocumentAsGraphML(Sink):
-    """
-    A sink class that converts a PDF document into a GraphML representation.
-
-    The `GetDocumentAsGraphML` class serves as a sink at the end of the PDF processing pipeline
-    and is responsible for converting the document's structure into a GraphML file. This allows
-    for visualizing the PDF as a graph, where elements such as text, shapes, or images are
-    represented as nodes and their relationships as edges.
-
-    This conversion enables easy debugging and analysis of the PDF structure, making it useful
-    for identifying issues in PDF generation or processing. The resulting GraphML file can be
-    opened with graph editing tools for further inspection and manipulation.
-
-    This class does not modify the PDF content but simply extracts its structural relationships
-    for GraphML representation.
-    """
+    """Write the PDF object graph to a GraphML file."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, where_to: typing.Union[str, pathlib.Path]):
-        """
-        Initialize a `GetDocumentAsGraphML` instance.
-
-        The `GetDocumentAsGraphML` class acts as a sink in the PDF processing pipeline, converting
-        the document's structure into a GraphML representation. This constructor initializes the
-        internal data structures needed to capture and organize PDF elements for graph-based analysis.
-
-        The extracted GraphML representation enables debugging and visualization of the PDF’s structure,
-        facilitating the identification of relationships between elements.
-        """
+        """Set the destination for GraphML output."""
         super().__init__()
         self.__document: typing.Optional[Document] = None
         self.__where_to: pathlib.Path = (
@@ -77,15 +40,7 @@ class GetDocumentAsGraphML(Sink):
     #
 
     def get_output(self) -> typing.Any:
-        """
-        Retrieve the aggregated results from the pipeline.
-
-        This method should be overridden by subclasses to provide the specific output
-        collected by the `Sink`. By default, it returns `None`, indicating that no
-        aggregation or processing has been implemented.
-
-        :return: The aggregated output from the pipeline, or `None` if not implemented.
-        """
+        """Write the remembered document graph to the configured path as GraphML."""
         # process using stack
         graph: typing.Dict[int, GraphNodeType] = {}
         todo: typing.List[typing.Tuple[PDFType, PDFType]] = [(None, self.__document)]  # type: ignore[list-item]
@@ -343,12 +298,5 @@ class GetDocumentAsGraphML(Sink):
             fh.write(graphml_str)
 
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
-
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
-        """
+        """Remember the document referenced by the event."""
         self.__document = event.get_document()

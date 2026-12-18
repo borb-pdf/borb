@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A class providing an aesthetically pleasing way to represent a list of string objects (tags) on the pages of a PDF.
-
-The `Tags` class is designed to visually format and arrange tags, such as skills, interests, or keywords,
-in a coherent and appealing layout. Each tag is styled with customizable colors, font sizes, and padding,
-making it suitable for use in documents like resumes, portfolios, or brochures.
-"""
+"""Layout of text labels presented as tags."""
 
 import typing
 
@@ -18,13 +12,7 @@ from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousPa
 
 
 class Tags:
-    """
-    A class providing an aesthetically pleasing way to represent a list of string objects (tags) on the pages of a PDF.
-
-    The `Tags` class is designed to visually format and arrange tags, such as skills, interests, or keywords,
-    in a coherent and appealing layout. Each tag is styled with customizable colors, font sizes, and padding,
-    making it suitable for use in documents like resumes, portfolios, or brochures.
-    """
+    """Layout of text labels presented as tags."""
 
     #
     # CONSTRUCTOR

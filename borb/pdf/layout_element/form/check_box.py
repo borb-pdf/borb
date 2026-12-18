@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a checkbox form element in a PDF document.
-
-The `CheckBox` class is used to create and manage checkbox fields within PDF forms.
-Checkboxes allow users to make binary choices, typically represented as checked or
-unchecked. This class facilitates the configuration and rendering of checkbox elements
-in interactive PDF forms.
-"""
+"""Checkbox field for a PDF form."""
 
 import typing
 
@@ -23,14 +16,7 @@ from borb.pdf.primitives import name, stream, PDFType
 
 
 class CheckBox(FormField):
-    """
-    Represents a checkbox form element in a PDF document.
-
-    The `CheckBox` class is used to create and manage checkbox fields within PDF forms.
-    Checkboxes allow users to make binary choices, typically represented as checked or
-    unchecked. This class facilitates the configuration and rendering of checkbox elements
-    in interactive PDF forms.
-    """
+    """Checkbox field for a PDF form."""
 
     #
     # CONSTRUCTOR
@@ -64,17 +50,16 @@ class CheckBox(FormField):
         value: bool = False,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a CheckBox form field, representing a selectable checkbox in a PDF form.
+        """Initialize a CheckBox form field, representing a selectable checkbox in a PDF form.
 
         :param background_color: Background color of the checkbox area.
         :param border_color: Border color for the checkbox.
         :param border_dash_pattern: Dash pattern for the checkbox border.
         :param border_dash_phase: Starting phase for the dashed border.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
         :param border_width_bottom: Width of the bottom border.
         :param border_width_left: Width of the left border.
         :param border_width_right: Width of the right border.
@@ -230,14 +215,10 @@ class CheckBox(FormField):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Return the checkbox size from its font size and padding.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         return (
             self.__font_size + self.get_padding_left() + self.get_padding_right(),
@@ -247,14 +228,10 @@ class CheckBox(FormField):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the checkbox and position its widget when a widget has been created.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # init self._widget_dictionary
         # fmt: off

@@ -1,22 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents the size of a page in a PDF document.
-
-The `PageSize` class allows for the definition and management of page dimensions,
-including width and height. This class is essential for specifying page sizes and
-ensuring consistent layouts across different pages within a PDF document.
-"""
+"""Define standard page dimensions."""
 
 
 class PageSize:
-    """
-    Represents the size of a page in a PDF document.
-
-    The `PageSize` class allows for the definition and management of page dimensions,
-    including width and height. This class is essential for specifying page sizes and
-    ensuring consistent layouts across different pages within a PDF document.
-    """
+    """List standard page dimensions in points."""
 
     #
     # CONSTRUCTOR

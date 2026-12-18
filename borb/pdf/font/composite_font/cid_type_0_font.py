@@ -1,22 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a CIDFont Type 0 in a PDF.
-
-The `CIDType0Font` class models a CIDFont of Type 0, a descendant font type used in
-composite fonts within PDF documents. CIDFonts (Character Identifier Fonts) are designed
-to support large glyph sets through the use of CIDs, which are numeric glyph identifiers
-that decouple character codes from glyph representations.
-
-CIDType0 fonts are typically used for representing CJK (Chinese, Japanese, Korean) scripts
-and other large character sets where the traditional 8-bit font encodings are insufficient.
-These fonts are used in conjunction with a CMap that defines the mapping between character
-codes and CIDs.
-
-This class extends the `Font` base class with additional mechanisms for handling CID
-mappings, font descriptors, and system-specific attributes essential for rendering
-multi-byte encoded text.
-"""
+"""Provide width lookup for PDF CIDFont Type 0."""
 
 import typing
 
@@ -24,23 +8,7 @@ from borb.pdf.font.font import Font
 
 
 class CIDType0Font(Font):
-    """
-    Represents a CIDFont Type 0 in a PDF.
-
-    The `CIDType0Font` class models a CIDFont of Type 0, a descendant font type used in
-    composite fonts within PDF documents. CIDFonts (Character Identifier Fonts) are designed
-    to support large glyph sets through the use of CIDs, which are numeric glyph identifiers
-    that decouple character codes from glyph representations.
-
-    CIDType0 fonts are typically used for representing CJK (Chinese, Japanese, Korean) scripts
-    and other large character sets where the traditional 8-bit font encodings are insufficient.
-    These fonts are used in conjunction with a CMap that defines the mapping between character
-    codes and CIDs.
-
-    This class extends the `Font` base class with additional mechanisms for handling CID
-    mappings, font descriptors, and system-specific attributes essential for rendering
-    multi-byte encoded text.
-    """
+    """Represent a CIDFont Type 0 and its width metrics."""
 
     #
     # CONSTRUCTOR
@@ -61,17 +29,15 @@ class CIDType0Font(Font):
         font_size: float = 12,
         word_spacing: float = 0,
     ) -> int:
-        """
-        Return the total width of a text string when rendered with the font at a specific size.
+        """Measure text using the CID font's width table.
 
-        This function calculates the width of the given text string when rendered with the font
-        at the specified font size.
+        If the W table is absent, return DW directly (1000 by default).
+        Otherwise, compute the advance in points and round up.
 
-        :param font_size:           The font size to be used for rendering.
-        :param text:                The text (cid and their corresponding character name) to calculate the width for.
-        :param word_spacing:        The word spacing to be used for rendering
-        :param character_spacing:   The character spacing to be used for rendering
-        :return:                    The width (in points) of the text in the specified font size.
+        :param text: Pairs of a CID and its associated glyph name.
+        :param character_spacing: Spacing between characters.
+        :param font_size: Font size in points.
+        :param word_spacing: Additional spacing for spaces.
         """
         # Default value: none (the DW value shall be used for all glyphs).
         if "W" not in self:

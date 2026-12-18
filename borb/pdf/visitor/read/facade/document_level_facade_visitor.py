@@ -1,26 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Visitor class for traversing and processing a PDF document tree.
-
-`DocumentLevelFacadeVisitor` implements the visitor pattern to traverse a PDF document
-and process different types of nodes within the document. It coordinates
-the execution of specialized visitor classes that handle various aspects
-of the PDF, such as objects, references, dictionaries, and primitive types.
-This class serves as the root visitor for handling and dispatching nodes
-to the appropriate handler, allowing for efficient and extensible parsing
-and processing of a PDF document.
-
-Key responsibilities:
-- Initializes a list of specialized visitors for processing various parts
-  of the PDF document (e.g., objects, dictionaries, strings, etc.).
-- Provides a `generic_visit` method that serves as the default entry point
-  for traversing the document. This method dispatches nodes to the correct
-  visitor for handling based on the type of node.
-- Handles the overall traversal of the PDF document using a set of visitor
-  classes, which process each part of the document as defined by the PDF
-  specification.
-"""
+"""Dispatch reads for complete PDF documents."""
 
 import logging
 import typing
@@ -31,47 +11,14 @@ from borb.pdf.visitor.read.facade.facade_visitor import FacadeVisitor
 
 
 class DocumentLevelFacadeVisitor(FacadeVisitor):
-    """
-    Visitor class for traversing and processing a PDF document tree.
-
-    `DocumentLevelFacadeVisitor` implements the visitor pattern to traverse a PDF document
-    and process different types of nodes within the document. It coordinates
-    the execution of specialized visitor classes that handle various aspects
-    of the PDF, such as objects, references, dictionaries, and primitive types.
-    This class serves as the root visitor for handling and dispatching nodes
-    to the appropriate handler, allowing for efficient and extensible parsing
-    and processing of a PDF document.
-
-    Key responsibilities:
-    - Initializes a list of specialized visitors for processing various parts
-      of the PDF document (e.g., objects, dictionaries, strings, etc.).
-    - Provides a `generic_visit` method that serves as the default entry point
-      for traversing the document. This method dispatches nodes to the correct
-      visitor for handling based on the type of node.
-    - Handles the overall traversal of the PDF document using a set of visitor
-      classes, which process each part of the document as defined by the PDF
-      specification.
-    """
+    """Dispatch PDF reads and own the document's bytes, xref entries, and cache."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize the DocumentLevelFacadeVisitor instance and set up the necessary visitors for processing a PDF document.
-
-        This constructor initializes the `DocumentLevelFacadeVisitor` by setting up an empty
-        list of cross-reference tables (`__xref_tables`), loading required
-        visitor classes, and creating a list of visitors to handle different
-        parts of the PDF document. It also initializes an empty `__source`
-        byte string, which will be populated during traversal.
-
-        The visitor classes are responsible for handling different aspects of the
-        PDF document, including processing objects, dictionaries, lists, strings,
-        and primitive types. The `DocumentLevelFacadeVisitor` acts as the central coordinator
-        for dispatching PDF nodes to the appropriate visitor.
-        """
+        """Register the document read visitors and initialize parsing state."""
         super().__init__(root=None)
         from borb.pdf.visitor.read.read_visitor import ReadVisitor
         from borb.pdf.visitor.read.document_visitor import DocumentVisitor
@@ -148,16 +95,7 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         return self
 
     def get_bytes(self) -> bytes:
-        """
-        Retrieve the raw PDF byte data being processed.
-
-        This method returns the PDF byte data that the root visitor (`DocumentLevelFacadeVisitor`)
-        is currently processing. The byte data is stored and managed by the root visitor
-        and can be accessed through this method. It allows subclasses of `ReadVisitor`
-        to access the PDF content for further processing or analysis.
-
-        :return: The raw PDF byte data as a `bytes` object.
-        """
+        """Return the PDF bytes bound to this visitor."""
         return self.__source
 
     def get_child_by_class(self, cls: typing.Type) -> typing.Optional[ReadVisitor]:
@@ -212,17 +150,10 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
     def visit(
         self, node: typing.Union[bytes, PDFType]
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Dispatch a document read to the first child that returns a result.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Pass source bytes for the initial read, or pass an offset or reference for
+        dispatch within the bound document. Return the child's result or None.
         """
         if (
             isinstance(self, DocumentLevelFacadeVisitor)

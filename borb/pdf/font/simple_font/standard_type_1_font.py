@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a standard Type1 font and its properties.
+"""Represent a standard Type1 font and its properties.
 
 The `StandardType1Font` class encapsulates the characteristics of a standard Type1 font,
 a widely used font format in PDF documents. This class is a specialized extension of the
@@ -15,8 +14,7 @@ from borb.pdf.font.simple_font.type_1_font import Type1Font
 
 
 class StandardType1Font(Type1Font):
-    """
-    Represents a standard Type1 font and its properties.
+    """Represent a standard Type1 font and its properties.
 
     The `StandardType1Font` class encapsulates the characteristics of a standard Type1 font,
     a widely used font format in PDF documents. This class is a specialized extension of the

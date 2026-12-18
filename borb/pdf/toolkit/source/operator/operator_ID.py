@@ -1,17 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The 'ID' operator: Begin the image data for an inline image object.
-
-This operator marks the beginning of the image data stream for an inline image object
-within a PDF content stream. It is used to specify the raw image data that will be
-embedded directly within the content stream.
-
-The inline image data follows this operator and should be in a format that can be
-processed by the inline image operator 'EI', which ends the image data sequence.
-
-Refer to the PDF specification for more details on inline images.
-"""
+"""Handle the 'ID' PDF operator."""
 
 import typing
 
@@ -24,17 +13,9 @@ from borb.pdf.toolkit.source.operator.source import (
 
 
 class OperatorID(Operator):
-    """
-    The 'ID' operator: Begin the image data for an inline image object.
+    """Handler for the 'ID' PDF operator.
 
-    This operator marks the beginning of the image data stream for an inline image object
-    within a PDF content stream. It is used to specify the raw image data that will be
-    embedded directly within the content stream.
-
-    The inline image data follows this operator and should be in a format that can be
-    processed by the inline image operator 'EI', which ends the image data sequence.
-
-    Refer to the PDF specification for more details on inline images.
+    In PDF, this operator is used to begin inline image data.
     """
 
     #
@@ -55,38 +36,14 @@ class OperatorID(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """
-        Apply the operator's logic to the given `Page`.
-
-        This method executes the operator using the provided operands, applying its
-        effects to the specified `Page` via the `Source` processor. Subclasses should
-        override this method to implement specific operator behavior.
-
-        :param page: The `Page` object to which the operator is applied.
-        :param source: The `Source` object managing the content stream.
-        :param operands: A list of `PDFType` objects representing the operator's operands.
-        """
+        """Accept the inline image data marker without reading image data."""
         # TODO
         pass
 
     def get_name(self) -> str:
-        """
-        Retrieve the name of the operator.
-
-        The name is a string identifier that corresponds to the operator
-        in a PDF content stream (e.g., "BT" for Begin Text or "q" for Save Graphics State).
-
-        :return: The name of the operator as a string.
-        """
+        """Return the operator token 'ID'."""
         return "ID"
 
     def get_number_of_operands(self) -> int:
-        """
-        Retrieve the expected number of operands for this operator.
-
-        The number of operands varies depending on the operator's purpose. For example,
-        some operators might require no operands, while others may require multiple.
-
-        :return: The number of operands expected by this operator as an integer.
-        """
+        """Return 0; this operator takes zero operands."""
         return 0

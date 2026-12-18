@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a paragraph composed of homogeneous text.
-
-The `HomogeneousParagraph` class is used to create a paragraph where all
-text shares the same styling properties, such as font, size, and color.
-Unlike `HeterogeneousParagraph`, the text in this paragraph is uniform
-and does not vary in style between different parts of the paragraph.
-"""
+"""Paragraph with uniform text styling."""
 
 import typing
 
@@ -21,14 +14,7 @@ from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousPa
 
 
 class HomogeneousParagraph(HeterogeneousParagraph):
-    """
-    Represents a paragraph composed of homogeneous text.
-
-    The `HomogeneousParagraph` class is used to create a paragraph where all
-    text shares the same styling properties, such as font, size, and color.
-    Unlike `HeterogeneousParagraph`, the text in this paragraph is uniform
-    and does not vary in style between different parts of the paragraph.
-    """
+    """Paragraph with uniform text styling."""
 
     #
     # CONSTRUCTOR
@@ -68,43 +54,42 @@ class HomogeneousParagraph(HeterogeneousParagraph):
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
         word_spacing: float = 0,
     ):
-        """
-        Initialize a HomogeneousParagraph object with uniform text properties.
+        """Initialize a HomogeneousParagraph object with uniform text properties.
 
         The `HomogeneousParagraph` class represents a paragraph consisting of
         a single text string, allowing for uniform styling across the entire
         paragraph. This class is useful for simple text content that requires
         consistent formatting, such as color and font size.
 
-        :param text:                    The text content of the paragraph, which will be displayed with uniform styling.
-        :param font_color:              The color of the font. Defaults to black (X11Color.BLACK).
-        :param font_size:               The size of the font in points. Defaults to 12.
-        :param font:                    An optional font object. If not provided, a default font will be used.
-        :param background_color:        Optional background color for the paragraph. Defaults to None.
-        :param fixed_leading:           Optional fixed leading (line spacing) for the paragraph. If provided, it will override multiplied leading.
-        :param multiplied_leading:      The factor by which to multiply the font size to calculate line spacing. Default is 1.2.
-        :param text_alignment:          The alignment of the text within the paragraph. Defaults to left alignment.
-        :param border_color:            Optional color for the border of the paragraph. Defaults to None.
-        :param border_dash_pattern:     List defining the dash pattern for the border. Defaults to an empty list.
-        :param border_dash_phase:       Phase offset for the dash pattern. Defaults to 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     Width of the bottom border. Defaults to 0.
-        :param border_width_left:       Width of the left border. Defaults to 0.
-        :param border_width_right:      Width of the right border. Defaults to 0.
-        :param border_width_top:        Width of the top border. Defaults to 0.
-        :param horizontal_alignment:    Alignment of the paragraph within its containing element. Defaults to left alignment.
-        :param margin_bottom:           Bottom margin around the paragraph. Defaults to 0.
-        :param margin_left:             Left margin around the paragraph. Defaults to 0.
-        :param margin_right:            Right margin around the paragraph. Defaults to 0.
-        :param margin_top:              Top margin around the paragraph. Defaults to 0.
-        :param padding_bottom:          Padding inside the bottom of the paragraph. Defaults to 0.
-        :param padding_left:            Padding inside the left of the paragraph. Defaults to 0.
-        :param padding_right:           Padding inside the right of the paragraph. Defaults to 0.
-        :param padding_top:             Padding inside the top of the paragraph. Defaults to 0.
-        :param vertical_alignment:      Alignment of the paragraph within its containing element vertically. Defaults to top alignment.
+        :param text: The text content of the paragraph, which will be displayed with uniform styling.
+        :param font_color: The color of the font. Defaults to black (X11Color.BLACK).
+        :param font_size: The size of the font in points. Defaults to 12.
+        :param font: An optional font object. If not provided, a default font will be used.
+        :param background_color: Optional background color for the paragraph. Defaults to None.
+        :param fixed_leading: Optional fixed leading (line spacing) for the paragraph. If provided, it will override multiplied leading.
+        :param multiplied_leading: The factor by which to multiply the font size to calculate line spacing. Default is 1.2.
+        :param text_alignment: The alignment of the text within the paragraph. Defaults to left alignment.
+        :param border_color: Optional color for the border of the paragraph. Defaults to None.
+        :param border_dash_pattern: List defining the dash pattern for the border. Defaults to an empty list.
+        :param border_dash_phase: Phase offset for the dash pattern. Defaults to 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the bottom border. Defaults to 0.
+        :param border_width_left: Width of the left border. Defaults to 0.
+        :param border_width_right: Width of the right border. Defaults to 0.
+        :param border_width_top: Width of the top border. Defaults to 0.
+        :param horizontal_alignment: Alignment of the paragraph within its containing element. Defaults to left alignment.
+        :param margin_bottom: Bottom margin around the paragraph. Defaults to 0.
+        :param margin_left: Left margin around the paragraph. Defaults to 0.
+        :param margin_right: Right margin around the paragraph. Defaults to 0.
+        :param margin_top: Top margin around the paragraph. Defaults to 0.
+        :param padding_bottom: Padding inside the bottom of the paragraph. Defaults to 0.
+        :param padding_left: Padding inside the left of the paragraph. Defaults to 0.
+        :param padding_right: Padding inside the right of the paragraph. Defaults to 0.
+        :param padding_top: Padding inside the top of the paragraph. Defaults to 0.
+        :param vertical_alignment: Alignment of the paragraph within its containing element vertically. Defaults to top alignment.
         """
         super().__init__(
             chunks=[

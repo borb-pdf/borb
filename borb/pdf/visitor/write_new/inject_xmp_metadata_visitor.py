@@ -1,19 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A visitor class that injects XMP metadata into a PDF document.
-
-This class extends `WriteNewVisitor` and is responsible for adding XMP metadata
-to PDF documents. It follows the visitor design pattern and can be used to
-traverse a PDF document's nodes and inject metadata based on the document's
-conformance level. The metadata is injected only once per session to avoid
-redundant changes.
-
-The XMP metadata injection includes information such as the document's
-producer, keywords, creation date, author, title, and more, with the format
-conforming to Adobe's XMP specification. The class also ensures that the
-metadata injection complies with the document's conformance level (e.g., PDF/A).
-"""
+"""Add XMP metadata when the requested conformance requires it."""
 
 import typing
 
@@ -23,20 +10,7 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class InjectXMPMetadataVisitor(WriteNewVisitor):
-    """
-    A visitor class that injects XMP metadata into a PDF document.
-
-    This class extends `WriteNewVisitor` and is responsible for adding XMP metadata
-    to PDF documents. It follows the visitor design pattern and can be used to
-    traverse a PDF document's nodes and inject metadata based on the document's
-    conformance level. The metadata is injected only once per session to avoid
-    redundant changes.
-
-    The XMP metadata injection includes information such as the document's
-    producer, keywords, creation date, author, title, and more, with the format
-    conforming to Adobe's XMP specification. The class also ensures that the
-    metadata injection complies with the document's conformance level (e.g., PDF/A).
-    """
+    """Add XMP metadata when the requested conformance requires it."""
 
     #
     # CONSTRUCTOR
@@ -156,17 +130,9 @@ class InjectXMPMetadataVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> typing.Optional[typing.Any]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Add XMP metadata when the requested conformance requires it.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         # check whether this is a document
         from borb.pdf.document import Document

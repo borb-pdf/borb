@@ -1,16 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a text annotation, often referred to as a "sticky note" in the PDF document.
-
-When closed, the annotation appears as an icon; when opened, it displays a pop-up window containing the
-text of the note. The font and size of the text are determined by the conforming reader.
-
-Text annotations do not scale or rotate with the page; they behave as if the NoZoom and NoRotate
-annotation flags (see Table 165) are always set.
-
-Table 172 shows the annotation dictionary entries specific to this type of annotation.
-"""
+"""Sticky-note annotation for a PDF page."""
 
 import typing
 
@@ -21,17 +11,7 @@ from borb.pdf.primitives import name
 
 
 class TextAnnotation(Annotation):
-    """
-    Represents a text annotation, often referred to as a "sticky note" in the PDF document.
-
-    When closed, the annotation appears as an icon; when opened, it displays a pop-up window containing the
-    text of the note. The font and size of the text are determined by the conforming reader.
-
-    Text annotations do not scale or rotate with the page; they behave as if the NoZoom and NoRotate
-    annotation flags (see Table 165) are always set.
-
-    Table 172 shows the annotation dictionary entries specific to this type of annotation.
-    """
+    """Sticky-note annotation for a PDF page."""
 
     #
     # CONSTRUCTOR

@@ -1,14 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Visitor class for reading and parsing string objects in a PDF byte stream.
-
-`StrVisitor` extends `ReadVisitor` to identify and process string objects
-within a PDF, converting them into Python strings. Using the visitor pattern,
-`StrVisitor` traverses PDF nodes, extracting and decoding string values
-according to the PDF specification, allowing for structured handling of
-text content in the document.
-"""
+"""Read parenthesized PDF strings."""
 
 import typing
 
@@ -17,15 +9,7 @@ from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 
 class StrVisitor(ReadVisitor):
-    """
-    Visitor class for reading and parsing string objects in a PDF byte stream.
-
-    `StrVisitor` extends `ReadVisitor` to identify and process string objects
-    within a PDF, converting them into Python strings. Using the visitor pattern,
-    `StrVisitor` traverses PDF nodes, extracting and decoding string values
-    according to the PDF specification, allowing for structured handling of
-    text content in the document.
-    """
+    """Read parenthesized PDF strings."""
 
     __STR_CLOSE_BRACKET = b")"
     __STR_OPEN_BRACKET = b"("
@@ -45,17 +29,11 @@ class StrVisitor(ReadVisitor):
     def visit(
         self, node: typing.Union[int, PDFType]
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Read a parenthesized PDF string from a byte offset.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
+        Return the parsed string as Latin-1 text.
 
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return the parsed value and next byte offset, or None if not recognized.
         """
         if not isinstance(node, int):
             return None

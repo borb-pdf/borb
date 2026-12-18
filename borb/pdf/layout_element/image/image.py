@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents an image that can be embedded in a PDF layout.
-
-The `Image` class provides flexible options for specifying an image source. The image
-can be supplied through a URL, image bytes, a `pathlib.Path`, or a `PIL.Image`
-object. This class allows for seamless integration of images into PDF layouts.
-"""
+"""Image element for embedding a picture on a PDF page."""
 
 import io
 import pathlib
@@ -19,13 +13,7 @@ from borb.pdf.primitives import name, stream
 
 
 class Image(LayoutElement):
-    """
-    Represents an image that can be embedded in a PDF layout.
-
-    The `Image` class provides flexible options for specifying an image source. The image
-    can be supplied through a URL, image bytes, a `pathlib.Path`, or a `PIL.Image`
-    object. This class allows for seamless integration of images into PDF layouts.
-    """
+    """Image element for embedding a picture on a PDF page."""
 
     #
     # CONSTRUCTOR
@@ -60,8 +48,7 @@ class Image(LayoutElement):
         size: typing.Optional[typing.Tuple[int, int]] = None,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize an Image object for use in a PDF document.
+        """Initialize an Image object for use in a PDF document.
 
         The `Image` class represents an image that can be added to a PDF document. This constructor allows
         the user to specify the source of the image in various formats (bytes, file path, PIL image, or URL),
@@ -72,30 +59,30 @@ class Image(LayoutElement):
                                             a file path (`pathlib.Path`),
                                             a PIL image object (`PIL.Image`),
                                             or a URL as a string.
-        :param background_color:            The background color behind the image (optional).
-        :param border_color:                The color of the image's border (optional).
-        :param border_dash_pattern:         A list of integers defining the dash pattern for the border (default is solid).
-        :param border_dash_phase:           The phase of the dash pattern for the border (default is 0).
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:         The width of the bottom border (default is 0).
-        :param border_width_left:           The width of the left border (default is 0).
-        :param border_width_right:          The width of the right border (default is 0).
-        :param border_width_top:            The width of the top border (default is 0).
-        :param horizontal_alignment:        The horizontal alignment of the image (default is left-aligned).
-        :param margin_bottom:               The margin below the image (default is 0).
-        :param margin_left:                 The margin to the left of the image (default is 0).
-        :param margin_right:                The margin to the right of the image (default is 0).
-        :param margin_top:                  The margin above the image (default is 0).
-        :param padding_bottom:              The padding below the image (default is 0).
-        :param padding_left:                The padding to the left of the image (default is 0).
-        :param padding_right:               The padding to the right of the image (default is 0).
-        :param padding_top:                 The padding above the image (default is 0).
-        :param size:                        A tuple defining the width and height of the image (optional).
+        :param background_color: The background color behind the image (optional).
+        :param border_color: The color of the image's border (optional).
+        :param border_dash_pattern: A list of integers defining the dash pattern for the border (default is solid).
+        :param border_dash_phase: The phase of the dash pattern for the border (default is 0).
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: The width of the bottom border (default is 0).
+        :param border_width_left: The width of the left border (default is 0).
+        :param border_width_right: The width of the right border (default is 0).
+        :param border_width_top: The width of the top border (default is 0).
+        :param horizontal_alignment: The horizontal alignment of the image (default is left-aligned).
+        :param margin_bottom: The margin below the image (default is 0).
+        :param margin_left: The margin to the left of the image (default is 0).
+        :param margin_right: The margin to the right of the image (default is 0).
+        :param margin_top: The margin above the image (default is 0).
+        :param padding_bottom: The padding below the image (default is 0).
+        :param padding_left: The padding to the left of the image (default is 0).
+        :param padding_right: The padding to the right of the image (default is 0).
+        :param padding_top: The padding above the image (default is 0).
+        :param size: A tuple defining the width and height of the image (optional).
                                             If not provided, the image will maintain its original dimensions.
-        :param vertical_alignment:          The vertical alignment of the image (default is top-aligned).
+        :param vertical_alignment: The vertical alignment of the image (default is top-aligned).
         """
         super().__init__(
             background_color=background_color,
@@ -243,14 +230,10 @@ class Image(LayoutElement):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Load the image if needed and return its configured size plus padding.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         self.__get_image()
         assert self.__size is not None
@@ -262,14 +245,10 @@ class Image(LayoutElement):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the image using the alignment and padding of this element.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # resources
         if "Resources" not in page:

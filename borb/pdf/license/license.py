@@ -1,10 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A class to represent and manage software licenses.
-
-This class provides functionality to verify, retrieve, and manage the state of a software license.
-"""
+"""Create and register software licenses."""
 
 import datetime
 import pathlib
@@ -12,11 +8,7 @@ import typing
 
 
 class License:
-    """
-    A class to represent and manage software licenses.
-
-    This class provides functionality to verify, retrieve, and manage the state of a software license.
-    """
+    """Store information from the registered software license."""
 
     __BORB_PUBLIC_KEYS: typing.List[bytes] = [b"""-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvC5Daxt1u0DdxjvHrcpr
@@ -162,8 +154,7 @@ TQIDAQAB
 
     @staticmethod
     def get_add_ons() -> typing.List[str]:
-        """
-        Retrieve the add-ons associated with the registered license.
+        """Return the add-ons associated with the registered license.
 
         :return: The names of the add-ons, or empty typing.List[str] if the license is not registered.
         """
@@ -171,8 +162,7 @@ TQIDAQAB
 
     @staticmethod
     def get_company() -> typing.Optional[str]:
-        """
-        Retrieve the company associated with the registered license.
+        """Return the company associated with the registered license.
 
         :return: The name (of the company), or None if the license is not registered.
         """
@@ -180,8 +170,7 @@ TQIDAQAB
 
     @staticmethod
     def get_max_date() -> typing.Optional[datetime.datetime]:
-        """
-        Retrieve the (max) date until which the license is valid.
+        """Return the (max) date until which the license is valid.
 
         :return: The (max) date, or None if the license is not registered.
         """
@@ -189,8 +178,7 @@ TQIDAQAB
 
     @staticmethod
     def get_max_version() -> typing.Optional["Version"]:
-        """
-        Retrieve the (max) version of the software that the license is valid for.
+        """Return the (max) version of the software that the license is valid for.
 
         :return: The version object, or None if the license is not registered.
         """
@@ -198,8 +186,7 @@ TQIDAQAB
 
     @staticmethod
     def get_min_date() -> typing.Optional[datetime.datetime]:
-        """
-        Retrieve the (min) date from which the license is valid.
+        """Return the (min) date from which the license is valid.
 
         :return: The (min) date, or None if the license is not registered.
         """
@@ -207,8 +194,7 @@ TQIDAQAB
 
     @staticmethod
     def get_name() -> typing.Optional[str]:
-        """
-        Retrieve the name of the individual associated with the registered license.
+        """Return the name of the individual associated with the registered license.
 
         :return: The name (of the person), or None if the license is not registered.
         """
@@ -216,12 +202,11 @@ TQIDAQAB
 
     @staticmethod
     def register(where_from: typing.Union[str, pathlib.Path]) -> bool:
-        """
-        Register an entity based on the specified source location.
+        """Register a license from an existing file after verifying its signature.
 
-        :param where_from:  The source location from which to register.
-                            Can be a string representing a file path or a `pathlib.Path` object.
-        :return: True if the registration is successful, False otherwise.
+        :param where_from: The path to the license file.
+        :return: True if the license is registered, otherwise False.
+        :raises ImportError: If cryptography is not installed.
         """
         # IF where_from is a str
         # THEN we convert it into a pathlib.Path

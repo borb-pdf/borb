@@ -1,18 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a layout for organizing content into multiple columns on a PDF page.
-
-The `MultiColumnLayout` class provides a flexible way to arrange content in
-multiple columns, such as two, three, or more, depending on the needs of the
-document. It is designed to manage the flow of text and other elements across
-these columns, ensuring proper alignment and balance. Content automatically
-flows from one column to the next and, if necessary, across pages.
-
-This layout is ideal for presenting structured information in a visually
-appealing manner, improving readability and allowing for an even distribution
-of content on the page.
-"""
+"""Arrange elements in columns, advancing to the next page when needed."""
 
 import typing
 
@@ -29,19 +17,7 @@ from borb.pdf.page_layout.page_layout import PageLayout
 
 
 class MultiColumnLayout(PageLayout):
-    """
-    Represents a layout for organizing content into multiple columns on a PDF page.
-
-    The `MultiColumnLayout` class provides a flexible way to arrange content in
-    multiple columns, such as two, three, or more, depending on the needs of the
-    document. It is designed to manage the flow of text and other elements across
-    these columns, ensuring proper alignment and balance. Content automatically
-    flows from one column to the next and, if necessary, across pages.
-
-    This layout is ideal for presenting structured information in a visually
-    appealing manner, improving readability and allowing for an even distribution
-    of content on the page.
-    """
+    """Arrange elements in columns, advancing to the next page when needed."""
 
     #
     # CONSTRUCTOR
@@ -57,20 +33,17 @@ class MultiColumnLayout(PageLayout):
         margin_top: typing.Optional[int] = None,
         number_of_columns: int = 2,
     ):
-        """
-        Initialize the MultiColumnLayout with the specified page and number of columns.
+        """Initialize a column layout for the supplied page.
 
-        The `MultiColumnLayout` constructor sets up a layout that organizes content
-        into multiple columns on the provided PDF page.
-        This layout is designed to facilitate the presentation of information
-        in a structured and visually appealing manner.
-        It automatically calculates the dimensions and margins for the specified number of columns,
-        ensuring that content flows smoothly across the columns while maintaining appropriate spacing.
+        Specify positive values to override the default margins.
 
-        :param page:                An instance of the `Page` class that represents the page where the multi-column layout will be applied.
-                                    This instance provides the dimensions necessary for layout configuration.
-        :param number_of_columns:   An integer that specifies the number of columns for the layout.
-                                    The default value is 2, but it can be adjusted to accommodate different content requirements.
+        :param page: Initial page.
+        :param inter_column_margin: Gap between columns in points; defaults to 14.
+        :param margin_bottom: Bottom margin in points; defaults to 10% of page height.
+        :param margin_left: Left margin in points; defaults to 10% of page width.
+        :param margin_right: Right margin in points; defaults to 10% of page width.
+        :param margin_top: Top margin in points; defaults to 10% of page height.
+        :param number_of_columns: Number of columns; must be positive.
         """
         self.__page: Page = page
         self.__page_width, self._page_height = page.get_size()
@@ -136,16 +109,9 @@ class MultiColumnLayout(PageLayout):
     def append_layout_element(
         self, layout_element: LayoutElement
     ) -> "MultiColumnLayout":
-        """
-        Append a layout element to the multi-column layout.
+        """Place an element, moving to the next column or page if needed.
 
-        This method adds the specified layout element, such as text, images, or other
-        visual components, to the current multi-column layout. The element is
-        positioned within the available columns and will flow from one column to
-        the next if needed, maintaining the structured layout of the content.
-
-        :param layout_element:   the LayoutElement to be added
-        :return:    Self, this allows for method-chaining
+        The element must fit in an empty column. Return this layout for chaining.
         """
         # IF no margin_top is specified
         # THEN calculate one
@@ -223,16 +189,7 @@ class MultiColumnLayout(PageLayout):
         assert False
 
     def next_column(self) -> "MultiColumnLayout":
-        """
-        Move to the next column in the layout, adding a new page if necessary.
-
-        This method manages the transition to the next column in a multi-column layout.
-        If there are no more columns on the current page, a new page is added,
-        and the column index is reset to the first column. The layout manager
-        updates its internal state to reflect the transition.
-
-        :return: The updated MultiColumnLayout instance.
-        """
+        """Advance one column, adding a page if needed, and return this layout."""
         self.__previous_element_column += 1
         # IF we ran out of columns
         # THEN add the next Page, and reset
@@ -245,14 +202,10 @@ class MultiColumnLayout(PageLayout):
         return self
 
     def next_page(self) -> "MultiColumnLayout":
-        """
-        Add a new page to the layout and reset column tracking.
+        """Append a page of the same size and return this layout.
 
-        This method handles transitioning to a new page in the multi-column layout.
-        It appends a new page to the associated document, resets the column index,
-        and updates the internal layout state to reflect the change.
-
-        :return: The updated MultiColumnLayout instance.
+        The current page must belong to a document. Placement resumes at the
+        first column of the new page.
         """
         doc: typing.Optional[Document] = self.__page.get_document()
         assert doc is not None

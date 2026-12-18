@@ -45,18 +45,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a downward arrow.
+        """Return a Shape object depicting a downward arrow.
 
         This function creates and returns a Shape object that visually represents
         a downward-pointing arrow.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -84,18 +83,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a leftward arrow.
+        """Return a Shape object depicting a leftward arrow.
 
         This function creates and returns a Shape object that visually represents
         a leftward-pointing arrow.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -123,18 +121,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a rightward arrow.
+        """Return a Shape object depicting a rightward arrow.
 
         This function creates and returns a Shape object that visually represents
         a rightward-pointing arrow.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -162,18 +159,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an upward arrow.
+        """Return a Shape object depicting an upward arrow.
 
         This function creates and returns a Shape object that visually represents
         an upward-pointing arrow.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -201,18 +197,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an (ink) blob.
+        """Return a Shape object depicting an (ink) blob.
 
         This function creates and returns a Shape object that visually represents
         an (ink) blob.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         import math
         import random
@@ -247,18 +242,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a circle.
+        """Return a Shape object depicting a circle.
 
         This function creates and returns a Shape object that visually represents
         a circle.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -639,18 +633,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a cross.
+        """Return a Shape object depicting a cross.
 
         This function creates and returns a Shape object that visually represents
         a cross.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -684,19 +677,18 @@ class LineArt:
         number_of_iterations: int = 5,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a Heighway dragon curve.
+        """Return a Shape object depicting a Heighway dragon curve.
 
         This function creates and returns a Shape object that visually represents
         a Heighway dragon (also known as the Harter–Heighway dragon, or the Jurassic Park dragon)
 
-        :param number_of_iterations:    the number of iterations used to draw the curve (default 5)
-        :param stroke_color:            the color in which to draw the Shape
-        :param fill_color:              the color in which to fill the Shape
-        :param line_width:              the line width of the Shape
-        :param dash_pattern:            the dash pattern to be used when drawing the Shape
-        :param dash_phase:              the dash phase to be used when starting to draw the Shape
-        :return:                        a Shape
+        :param number_of_iterations: the number of iterations used to draw the curve (default 5)
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         seq: typing.List[int] = [1]
         for _ in range(0, number_of_iterations):
@@ -750,18 +742,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a five-pointed star.
+        """Return a Shape object depicting a five-pointed star.
 
         This function creates and returns a Shape object that visually represents
         a five-pointed star.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.n_pointed_star(
             number_of_points=5,
@@ -780,18 +771,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an card vertex (in flowcharts).
+        """Return a Shape object depicting an card vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a card vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -816,18 +806,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a collate vertex (in flowcharts).
+        """Return a Shape object depicting a collate vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a collate vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -852,18 +841,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an data vertex (in flowcharts).
+        """Return a Shape object depicting an data vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a data vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -888,18 +876,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a database vertex (in flowcharts).
+        """Return a Shape object depicting a database vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a database vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -1640,18 +1627,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an decision vertex (in flowcharts).
+        """Return a Shape object depicting an decision vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a decision vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -1676,18 +1662,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a delay vertex (in flowcharts).
+        """Return a Shape object depicting a delay vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a delay vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -1890,18 +1875,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a direct data vertex (in flowcharts).
+        """Return a Shape object depicting a direct data vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a direct data vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.flowchart_database(
             dash_pattern=dash_pattern,
@@ -1919,18 +1903,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an display vertex (in flowcharts).
+        """Return a Shape object depicting an display vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a display vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -2134,18 +2117,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a document vertex (in flowcharts).
+        """Return a Shape object depicting a document vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a document vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -2408,18 +2390,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an extract vertex (in flowcharts).
+        """Return a Shape object depicting an extract vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         an extract vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -2443,18 +2424,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an internal storage vertex (in flowcharts).
+        """Return a Shape object depicting an internal storage vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         an internal storage vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -2486,18 +2466,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a loop limit vertex (in flowcharts).
+        """Return a Shape object depicting a loop limit vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a loop limit vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -2524,18 +2503,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a manual input vertex (in flowcharts).
+        """Return a Shape object depicting a manual input vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a manual input vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -2560,18 +2538,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a manual operation vertex (in flowcharts).
+        """Return a Shape object depicting a manual operation vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a manual operation vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -2596,18 +2573,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a merge vertex (in flowcharts).
+        """Return a Shape object depicting a merge vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a merge vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -2631,18 +2607,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a multiple documents vertex (in flowcharts).
+        """Return a Shape object depicting a multiple documents vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a multiple documents vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -2912,18 +2887,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an off page reference vertex (in flowcharts).
+        """Return a Shape object depicting an off page reference vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         an off page reference vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -2949,18 +2923,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an on page reference vertex (in flowcharts).
+        """Return a Shape object depicting an on page reference vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         an on page reference vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.circle(
             dash_pattern=dash_pattern,
@@ -2978,18 +2951,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a logical OR vertex (in flowcharts).
+        """Return a Shape object depicting a logical OR vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a logical OR vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -3374,18 +3346,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a paper tape vertex (in flowcharts).
+        """Return a Shape object depicting a paper tape vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a paper tape vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -3886,18 +3857,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a predefined document vertex (in flowcharts).
+        """Return a Shape object depicting a predefined document vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a predefined document vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -4164,18 +4134,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a predefined process vertex (in flowcharts).
+        """Return a Shape object depicting a predefined process vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a predefined process vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -4206,18 +4175,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a preparation vertex (in flowcharts).
+        """Return a Shape object depicting a preparation vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a preparation vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -4244,18 +4212,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a process vertex (in flowcharts).
+        """Return a Shape object depicting a process vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a process vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -4280,18 +4247,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an ISO-9000 process vertex (in flowcharts).
+        """Return a Shape object depicting an ISO-9000 process vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         an ISO-9000 process vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -4318,18 +4284,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a sequential data vertex (in flowcharts).
+        """Return a Shape object depicting a sequential data vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a sequential data vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -4672,18 +4637,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a sort vertex (in flowcharts).
+        """Return a Shape object depicting a sort vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a sort vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -4710,18 +4674,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a stored data vertex (in flowcharts).
+        """Return a Shape object depicting a stored data vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a stored data vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -5102,18 +5065,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a summing junction vertex (in flowcharts).
+        """Return a Shape object depicting a summing junction vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a summing junction vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -5498,18 +5460,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a termination vertex (in flowcharts).
+        """Return a Shape object depicting a termination vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a termination vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -5890,18 +5851,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a transport vertex (in flowcharts).
+        """Return a Shape object depicting a transport vertex (in flowcharts).
 
         This function creates and returns a Shape object that visually represents
         a transport vertex (in flowcharts).
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.arrow_right(
             dash_pattern=dash_pattern,
@@ -5919,18 +5879,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a four-pointed star.
+        """Return a Shape object depicting a four-pointed star.
 
         This function creates and returns a Shape object that visually represents
         a four-pointed star.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.n_pointed_star(
             number_of_points=4,
@@ -5950,19 +5909,18 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a fraction of a circle.
+        """Return a Shape object depicting a fraction of a circle.
 
         This function creates and returns a Shape object that visually represents
         a fraction of a circle.
 
-        :param angle_in_degrees:    the fraction of the circle to draw
-        :param stroke_color:        the color in which to draw the Shape
-        :param fill_color:          the color in which to fill the Shape
-        :param line_width:          the line width of the Shape
-        :param dash_pattern:        the dash pattern to be used when drawing the Shape
-        :param dash_phase:          the dash phase to be used when starting to draw the Shape
-        :return:                    a Shape
+        :param angle_in_degrees: the fraction of the circle to draw
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         assert 1 <= angle_in_degrees <= 360
         if angle_in_degrees == 360:
@@ -5995,18 +5953,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting half of a circle.
+        """Return a Shape object depicting half of a circle.
 
         This function creates and returns a Shape object that visually represents
         half of a circle.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.fraction_of_circle(
             angle_in_degrees=180,
@@ -6025,18 +5982,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a heart.
+        """Return a Shape object depicting a heart.
 
         This function creates and returns a Shape object that visually represents
         a heart.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -6418,18 +6374,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a heptagon.
+        """Return a Shape object depicting a heptagon.
 
         This function creates and returns a Shape object that visually represents
         a heptagon.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.n_gon(
             number_of_sides=7,
@@ -6448,18 +6403,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a hexagon.
+        """Return a Shape object depicting a hexagon.
 
         This function creates and returns a Shape object that visually represents
         a hexagon.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.n_gon(
             number_of_sides=6,
@@ -6478,18 +6432,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an isosceles triangle.
+        """Return a Shape object depicting an isosceles triangle.
 
         This function creates and returns a Shape object that visually represents
         an isosceles triangle.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.n_gon(
             number_of_sides=3,
@@ -6510,20 +6463,19 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a lissajours figure.
+        """Return a Shape object depicting a lissajours figure.
 
         This function creates and returns a Shape object that visually represents
         a lissajours figure.
 
         :param x_frequency:
         :param y_frequency:
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         coords_0: typing.List[typing.Tuple[float, float]] = [
             (
@@ -6551,19 +6503,18 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a regular n-gon.
+        """Return a Shape object depicting a regular n-gon.
 
         This function creates and returns a Shape object that visually represents
         a regular n-gon.
 
         :param number_of_sides: the number of vertices in the n-gon
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         assert isinstance(number_of_sides, int)
         assert number_of_sides >= 3
@@ -6593,19 +6544,18 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an n-pointed star.
+        """Return a Shape object depicting an n-pointed star.
 
         This function creates and returns a Shape object that visually represents
         an n-pointed star.
 
-        :param number_of_points:    the number of vertices in the star
-        :param stroke_color:        the color in which to draw the Shape
-        :param fill_color:          the color in which to fill the Shape
-        :param line_width:          the line width of the Shape
-        :param dash_pattern:        the dash pattern to be used when drawing the Shape
-        :param dash_phase:          the dash phase to be used when starting to draw the Shape
-        :return:                    a Shape
+        :param number_of_points: the number of vertices in the star
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         assert isinstance(number_of_points, int)
         assert number_of_points >= 3
@@ -6637,19 +6587,18 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an n-toothed gear.
+        """Return a Shape object depicting an n-toothed gear.
 
         This function creates and returns a Shape object that visually represents
         an n-toothed gear.
 
         :param number_of_teeth: the number of gear teeth
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         assert isinstance(number_of_teeth, int)
         assert number_of_teeth >= 3
@@ -6688,18 +6637,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting an octagon.
+        """Return a Shape object depicting an octagon.
 
         This function creates and returns a Shape object that visually represents
         an octagon.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.n_gon(
             number_of_sides=8,
@@ -6718,18 +6666,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a parallelogram.
+        """Return a Shape object depicting a parallelogram.
 
         This function creates and returns a Shape object that visually represents
         a parallelogram.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -6754,18 +6701,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a pentagon.
+        """Return a Shape object depicting a pentagon.
 
         This function creates and returns a Shape object that visually represents
         a pentagon.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.n_gon(
             number_of_sides=5,
@@ -6784,18 +6730,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a rectangle.
+        """Return a Shape object depicting a rectangle.
 
         This function creates and returns a Shape object that visually represents
         a rectangle.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -6822,20 +6767,19 @@ class LineArt:
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
         vertical_scale: int = 10,
     ) -> Shape:
-        """
-        Return a Shape object depicting a rectangular maze.
+        """Return a Shape object depicting a rectangular maze.
 
         This function creates and returns a Shape object that visually represents
         a rectangular maze.
 
-        :param horizontal_scale:    the horizontal number of cells (a parameter of the maze generation algorithm)
-        :param vertical_scale:      the vertical number of cells (a parameter of the maze generation algorithm)
-        :param stroke_color:        the color in which to draw the Shape
-        :param fill_color:          the color in which to fill the Shape
-        :param line_width:          the line width of the Shape
-        :param dash_pattern:        the dash pattern to be used when drawing the Shape
-        :param dash_phase:          the dash phase to be used when starting to draw the Shape
-        :return:                    a Shape
+        :param horizontal_scale: the horizontal number of cells (a parameter of the maze generation algorithm)
+        :param vertical_scale: the vertical number of cells (a parameter of the maze generation algorithm)
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         import random
 
@@ -6972,18 +6916,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a right-angled triangle.
+        """Return a Shape object depicting a right-angled triangle.
 
         This function creates and returns a Shape object that visually represents
         a right-angled triangle.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[(0.0, 0.0), (0, 100), (100, 0), (0, 0)],
@@ -7002,18 +6945,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a six-pointed star.
+        """Return a Shape object depicting a six-pointed star.
 
         This function creates and returns a Shape object that visually represents
         a six-pointed star.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.n_pointed_star(
             number_of_points=6,
@@ -7032,18 +6974,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a square.
+        """Return a Shape object depicting a square.
 
         This function creates and returns a Shape object that visually represents
         a square.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[(0.0, 0.0), (0, 100), (100, 100), (100, 0), (0, 0)],
@@ -7062,18 +7003,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a sticky note.
+        """Return a Shape object depicting a sticky note.
 
         This function creates and returns a Shape object that visually represents
         a sticky note.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[
@@ -7102,18 +7042,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting three quarters of a circle.
+        """Return a Shape object depicting three quarters of a circle.
 
         This function creates and returns a Shape object that visually represents
         three quarters of a circle.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return LineArt.fraction_of_circle(
             angle_in_degrees=270,
@@ -7132,18 +7071,17 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """
-        Return a Shape object depicting a trapezoid.
+        """Return a Shape object depicting a trapezoid.
 
         This function creates and returns a Shape object that visually represents
         a trapezoid.
 
-        :param stroke_color:    the color in which to draw the Shape
-        :param fill_color:      the color in which to fill the Shape
-        :param line_width:      the line width of the Shape
-        :param dash_pattern:    the dash pattern to be used when drawing the Shape
-        :param dash_phase:      the dash phase to be used when starting to draw the Shape
-        :return:                a Shape
+        :param stroke_color: the color in which to draw the Shape
+        :param fill_color: the color in which to fill the Shape
+        :param line_width: the line width of the Shape
+        :param dash_pattern: the dash pattern to be used when drawing the Shape
+        :param dash_phase: the dash phase to be used when starting to draw the Shape
+        :return: a Shape
         """
         return Shape(
             coordinates=[(0.0, 0.0), (19, 100), (81, 100), (100, 0), (0, 0)],

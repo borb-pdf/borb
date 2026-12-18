@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A `Sink` implementation that extracts text matching a regular expression from a PDF.
-
-This class processes `TextEvent` objects, reconstructs textual content per page, and
-applies a specified regular expression to identify matches. For each match, metadata
-such as bounding boxes, font properties, and the regex match object are stored.
-"""
+"""Find regular-expression matches in reconstructed page text."""
 
 import collections
 import typing
@@ -22,28 +16,17 @@ MatchType = collections.namedtuple(
 
 
 class GetRegularExpression(Sink):
-    """
-    A `Sink` implementation that extracts text matching a regular expression from a PDF.
-
-    This class processes `TextEvent` objects, reconstructs textual content per page, and
-    applies a specified regular expression to identify matches. For each match, metadata
-    such as bounding boxes, font properties, and the regex match object are stored.
-    """
+    """Find regular-expression matches in reconstructed page text."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, pattern: typing.Union[str, "re.Pattern"]):  # type: ignore[name-defined]
-        """
-        Initialize the `GetRegularExpression` sink with a given regular expression pattern.
+        """Set the pattern used to find matches.
 
-        This constructor sets up internal data structures to store text events and their
-        corresponding matches per page. The provided pattern is compiled into a `re.Pattern`
-        object if it is passed as a string.
-
-        :param pattern: The regular expression pattern used for text extraction.
-                        Can be a compiled `re.Pattern` or a string that will be compiled.
+        :param pattern: The regular expression pattern used for text extraction. Can
+            be a compiled `re.Pattern` or a string that will be compiled.
         """
         super().__init__()
         self.__events_per_page: typing.Dict[int, typing.List[TextEvent]] = {}
@@ -63,26 +46,11 @@ class GetRegularExpression(Sink):
     #
 
     def get_output(self) -> typing.Any:
-        """
-        Retrieve the aggregated results from the pipeline.
-
-        This method should be overridden by subclasses to provide the specific output
-        collected by the `Sink`. By default, it returns `None`, indicating that no
-        aggregation or processing has been implemented.
-
-        :return: The aggregated output from the pipeline, or `None` if not implemented.
-        """
+        """Return match records keyed by zero-based page index."""
         return self.__matches_per_page
 
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
-
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
-        """
+        """Accumulate nonblank text and recompute the matches for its page."""
         if not isinstance(event, TextEvent):
             return
 

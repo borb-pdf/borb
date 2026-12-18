@@ -1,15 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents the Symbol typeface and its properties.
-
-The Symbol typeface is a widely used symbol font that provides a collection of
-special characters and symbols. This class is typically used to render text in PDF
-documents where the Symbol font is required.
-
-It provides access to font-specific properties such as width, height, and character
-mapping.
-"""
+"""Provide the built-in metrics for the Symbol PDF font."""
 
 import typing
 
@@ -19,30 +10,14 @@ from borb.pdf.primitives import name
 
 
 class Symbol(StandardType1Font):
-    """
-    Represents the Symbol typeface and its properties.
-
-    The Symbol typeface is a widely used symbol font that provides a collection of
-    special characters and symbols. This class is typically used to render text in PDF
-    documents where the Symbol font is required.
-
-    It provides access to font-specific properties such as width, height, and character
-    mapping.
-    """
+    """Represent the standard PDF font Symbol."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize a Symbol font representation.
-
-        The `Symbol` class is used to represent the Symbol font in a document.
-        It initializes various attributes associated with the font, including type, subtype, base font name,
-        and encoding.
-        Additionally, it sets up mappings for character IDs to Unicode values and their respective widths.
-        """
+        """Initialize the PDF font dictionary and width table for Symbol."""
         super().__init__()
         self["Type"] = name("Font")
         self["Subtype"] = name("Type1")
@@ -67,17 +42,12 @@ class Symbol(StandardType1Font):
         font_size: float = 12,
         word_spacing: float = 0,
     ) -> int:
-        """
-        Return the total width of a text string when rendered with the font at a specific size.
+        """Measure the text advance in points and round up.
 
-        This function calculates the width of the given text string when rendered with the font
-        at the specified font size.
-
-        :param font_size:           The font size to be used for rendering.
-        :param text:                The text string to calculate the width for.
-        :param word_spacing:        The word spacing to be used for rendering
-        :param character_spacing:   The character spacing to be used for rendering
-        :return:                    The width (in points) of the text in the specified font size.
+        :param text: Text to measure.
+        :param character_spacing: Additional spacing between characters before scaling.
+        :param font_size: Font size in points.
+        :param word_spacing: Additional spacing for spaces before scaling.
         """
         if self.get("FontDescriptor", {}).get("Widths", None) is not None:
             return super().get_width(

@@ -1,16 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A sink class that captures image events from the PDF content pipeline.
-
-The `GetImages` class sits at the end of the PDF processing pipeline, serving as a sink to
-capture and store any image events that pass through the pipeline. It collects image-related
-data, such as image objects, their positions, and dimensions, enabling further processing or
-extraction of image content from the PDF document.
-
-This class does not alter the content stream but rather listens for image-related events
-and stores them for future use or analysis.
-"""
+"""Collect image events and decode them with Pillow."""
 
 import io
 import typing
@@ -21,31 +11,14 @@ from borb.pdf.toolkit.source.event.image_event import ImageEvent
 
 
 class GetImages(Sink):
-    """
-    A sink class that captures image events from the PDF content pipeline.
-
-    The `GetImages` class sits at the end of the PDF processing pipeline, serving as a sink to
-    capture and store any image events that pass through the pipeline. It collects image-related
-    data, such as image objects, their positions, and dimensions, enabling further processing or
-    extraction of image content from the PDF document.
-
-    This class does not alter the content stream but rather listens for image-related events
-    and stores them for future use or analysis.
-    """
+    """Collect image events and decode them with Pillow."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize a `GetImages` instance.
-
-        The `GetImages` class acts as a sink in the PDF processing pipeline, collecting and
-        organizing image-related events (`ImageEvent`) from a PDF document. This constructor
-        initializes the internal data structure used to store these events, grouped by the page
-        on which they occur.
-        """
+        """Initialize the per-page image collection."""
         super().__init__()
         self.__events_per_page: typing.Dict[int, typing.List[ImageEvent]] = {}  # type: ignore[annotation-unchecked]
 
@@ -58,14 +31,10 @@ class GetImages(Sink):
     #
 
     def get_output(self) -> typing.Any:
-        """
-        Retrieve the aggregated results from the pipeline.
+        """Return decoded Pillow RGBA images keyed by zero-based page index.
 
-        This method should be overridden by subclasses to provide the specific output
-        collected by the `Sink`. By default, it returns `None`, indicating that no
-        aggregation or processing has been implemented.
-
-        :return: The aggregated output from the pipeline, or `None` if not implemented.
+        :raises ImportError: If Pillow is not installed.
+        :raises PIL.UnidentifiedImageError: If an image cannot be decoded.
         """
         # PIL.Image
         try:
@@ -81,14 +50,7 @@ class GetImages(Sink):
         }
 
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
-
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
-        """
+        """Collect image events by page and ignore other events."""
         if not isinstance(event, ImageEvent):
             return
 

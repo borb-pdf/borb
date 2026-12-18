@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Event triggered when a shape is filled on a page.
-
-This event represents the action of filling a shape on a PDF page. It holds all the
-necessary data to describe the shape, its fill color, and whether the even-odd rule
-is used for determining which areas to fill. The event encapsulates information that
-can be used by other components to process or render the filled shape on the page.
-"""
+"""Define events for filled paths in page content."""
 
 from borb.pdf.color.color import Color
 from borb.pdf.page import Page
@@ -16,14 +9,7 @@ from borb.pdf.toolkit.source.operator.source import ShapeType
 
 
 class ShapeFillEvent(Event):
-    """
-    Event triggered when a shape is filled on a page.
-
-    This event represents the action of filling a shape on a PDF page. It holds all the
-    necessary data to describe the shape, its fill color, and whether the even-odd rule
-    is used for determining which areas to fill. The event encapsulates information that
-    can be used by other components to process or render the filled shape on the page.
-    """
+    """Path, fill color, and winding rule for a fill operation."""
 
     #
     # CONSTRUCTOR
@@ -35,14 +21,13 @@ class ShapeFillEvent(Event):
         shape: ShapeType,
         use_even_odd_rule: bool,
     ):
-        """
-        Initialize a ShapeFillEvent instance.
+        """Store the filled path, fill color, and winding rule.
 
         :param fill_color: The color used to fill the shape.
         :param page: The page on which the shape is being filled.
         :param shape: The shape being filled.
         :param use_even_odd_rule: Flag indicating whether the even-odd rule is used
-                                   for filling the shape.
+            for filling the shape.
         """
         super().__init__()
         self.__fill_color: Color = fill_color
@@ -59,69 +44,37 @@ class ShapeFillEvent(Event):
     #
 
     def get_fill_color(self) -> Color:
-        """
-        Return the color used to fill the shape.
-
-        :return: The color used for filling the shape.
-        """
+        """Return the fill color."""
         return self.__fill_color
 
     def get_height(self) -> float:
-        """
-        Return the height of the shape's bounding box.
-
-        :return: The height of the bounding box for the shape.
-        """
+        """Return the height of the shape bounding box."""
         return (
             max([max(line[0][1], line[1][1]) for line in self.__shape]) - self.get_y()
         )
 
     def get_page(self) -> Page:
-        """
-        Return the page where the shape is placed.
-
-        :return: The page in the document where the shape appears.
-        """
+        """Return the page associated with the fill event."""
         return self.__page
 
     def get_shape(self) -> ShapeType:
-        """
-        Return the shape being filled.
-
-        :return: The shape that is being filled.
-        """
+        """Return the filled shape."""
         return self.__shape
 
     def get_use_even_odd_rule(self) -> bool:
-        """
-        Return whether the even-odd rule is used for determining the fill area.
-
-        :return: True if the even-odd rule is used, False otherwise.
-        """
+        """Return whether the fill uses the even-odd rule."""
         return self.__use_even_odd_rule
 
     def get_width(self) -> float:
-        """
-        Return the width of the shape's bounding box.
-
-        :return: The width of the bounding box for the shape.
-        """
+        """Return the width of the shape bounding box."""
         return (
             max([max(line[0][0], line[1][0]) for line in self.__shape]) - self.get_x()
         )
 
     def get_x(self) -> float:
-        """
-        Return the minimum x-coordinate of the shape's bounding box.
-
-        :return: The minimum x-coordinate of the bounding box for the shape.
-        """
+        """Return the minimum x-coordinate of the shape bounding box."""
         return min([min(line[0][0], line[1][0]) for line in self.__shape])
 
     def get_y(self) -> float:
-        """
-        Return the minimum y-coordinate of the shape's bounding box.
-
-        :return: The minimum y-coordinate of the bounding box for the shape.
-        """
+        """Return the minimum y-coordinate of the shape bounding box."""
         return min([min(line[0][1], line[1][1]) for line in self.__shape])

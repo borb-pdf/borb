@@ -1,21 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Visitor that writes referenced PDF objects in 'obj ... endobj' form.
-
-This class is part of the PDF serialization pipeline in borb. It handles
-objects that are indirectly referenced (i.e., those with an object number
-and generation number) and emits their serialized representation in
-accordance with the PDF specification.
-
-It expects each visited node to be an instance of `ReferencedObjectType`,
-which bundles a `reference` with its associated `PDFType` object.
-
-The output follows this structure:
-    <object_nr> <generation_nr> obj
-    <serialized object>
-    endobj
-"""
+"""Write a referenced object in obj/endobj form."""
 
 import typing
 
@@ -24,22 +9,7 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class ReferencedObjectVisitor(WriteNewVisitor):
-    """
-    Visitor that writes referenced PDF objects in 'obj ... endobj' form.
-
-    This class is part of the PDF serialization pipeline in borb. It handles
-    objects that are indirectly referenced (i.e., those with an object number
-    and generation number) and emits their serialized representation in
-    accordance with the PDF specification.
-
-    It expects each visited node to be an instance of `ReferencedObjectType`,
-    which bundles a `reference` with its associated `PDFType` object.
-
-    The output follows this structure:
-        <object_nr> <generation_nr> obj
-        <serialized object>
-        endobj
-    """
+    """Write a referenced object in obj/endobj form."""
 
     #
     # CONSTRUCTOR
@@ -54,17 +24,9 @@ class ReferencedObjectVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> typing.Optional[typing.Any]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Write a referenced object in obj/endobj form.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         from borb.pdf.visitor.write_new.document_visitor import ReferencedObjectType
 

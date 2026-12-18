@@ -1,14 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a rubber stamp annotation, which displays text or graphics resembling a stamped image.
-
-A rubber stamp annotation (PDF 1.3) visually simulates the appearance of being stamped on the
-page with a rubber stamp. When opened, it displays a pop-up window containing the text of the
-associated note.
-
-Table 181 shows the annotation dictionary entries specific to this type of annotation.
-"""
+"""Rubber stamp annotation for a PDF page."""
 
 import enum
 import typing
@@ -20,19 +12,10 @@ from borb.pdf.primitives import name
 
 
 class RubberStampAnnotation(Annotation):
-    """
-    Represents a rubber stamp annotation, which displays text or graphics resembling a stamped image.
-
-    A rubber stamp annotation (PDF 1.3) visually simulates the appearance of being stamped on the
-    page with a rubber stamp. When opened, it displays a pop-up window containing the text of the
-    associated note.
-
-    Table 181 shows the annotation dictionary entries specific to this type of annotation.
-    """
+    """Rubber stamp annotation for a PDF page."""
 
     class RubberStampAnnotationType(enum.Enum):
-        """
-        Defines the names of icons used to display rubber stamp annotations.
+        """Define the names of icons used to display rubber stamp annotations.
 
         This enumeration specifies the predefined icon appearances for rubber stamp annotations.
         Conforming readers must provide support for at least the following standard names:
@@ -101,30 +84,29 @@ class RubberStampAnnotation(Annotation):
         size: typing.Tuple[int, int] = (100, 100),
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a new `RubberStampAnnotation` object for rendering a stamp annotation in a PDF.
+        """Initialize a new `RubberStampAnnotation` object for rendering a stamp annotation in a PDF.
 
         This constructor allows customization of various layout and style properties for
         the stamp annotation, such as background color, borders, size, contents, and alignment.
         These properties define the appearance and positioning of the annotation within the PDF page.
 
-        :param background_color:           Optional background color for the stamp annotation.
-        :param border_color:               Optional border color for the annotation container.
-        :param border_dash_pattern:        Dash pattern used for the annotation border lines.
-        :param border_dash_phase:          Phase offset for the dash pattern in the annotation borders.
-        :param border_width_bottom:        Width of the bottom border of the annotation container.
-        :param border_width_left:          Width of the left border of the annotation container.
-        :param border_width_right:         Width of the right border of the annotation container.
-        :param border_width_top:           Width of the top border of the annotation container.
-        :param contents:                   Optional text content of the stamp annotation.
-        :param horizontal_alignment:       Horizontal alignment of the annotation (default is LEFT).
-        :param padding_bottom:             Padding inside the annotation container at the bottom.
-        :param padding_left:               Padding inside the annotation container on the left side.
-        :param padding_right:              Padding inside the annotation container on the right side.
-        :param padding_top:                Padding inside the annotation container at the top.
+        :param background_color: Optional background color for the stamp annotation.
+        :param border_color: Optional border color for the annotation container.
+        :param border_dash_pattern: Dash pattern used for the annotation border lines.
+        :param border_dash_phase: Phase offset for the dash pattern in the annotation borders.
+        :param border_width_bottom: Width of the bottom border of the annotation container.
+        :param border_width_left: Width of the left border of the annotation container.
+        :param border_width_right: Width of the right border of the annotation container.
+        :param border_width_top: Width of the top border of the annotation container.
+        :param contents: Optional text content of the stamp annotation.
+        :param horizontal_alignment: Horizontal alignment of the annotation (default is LEFT).
+        :param padding_bottom: Padding inside the annotation container at the bottom.
+        :param padding_left: Padding inside the annotation container on the left side.
+        :param padding_right: Padding inside the annotation container on the right side.
+        :param padding_top: Padding inside the annotation container at the top.
         :param rubber_stamp_annotation_type: Type of rubber stamp annotation (default is DRAFT).
-        :param size:                       Tuple representing the width and height of the annotation.
-        :param vertical_alignment:         Vertical alignment of the annotation (default is TOP).
+        :param size: Tuple representing the width and height of the annotation.
+        :param vertical_alignment: Vertical alignment of the annotation (default is TOP).
         """
         super().__init__(
             background_color=background_color,

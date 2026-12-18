@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A filter class for processing PDF page content streams, specifically targeting content  associated with a specified font type.
-
-This filter identifies and processes text elements rendered using a particular font,
-allowing selective extraction, manipulation, or analysis based on font style, family,
-or name. `ByFont` is especially useful in cases where different fonts in a document
-denote different types of information, such as headings, footnotes, or emphasized text.
-"""
+"""Filter text events by font name."""
 
 import typing
 
@@ -17,25 +10,17 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class ByFont(Pipe):
-    """
-    A filter class for processing PDF page content streams, specifically targeting content  associated with a specified font type.
-
-    This filter identifies and processes text elements rendered using a particular font,
-    allowing selective extraction, manipulation, or analysis based on font style, family,
-    or name. `ByFont` is especially useful in cases where different fonts in a document
-    denote different types of information, such as headings, footnotes, or emphasized text.
-    """
+    """Filter text events by font name."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, font_name: str):
-        """
-        Initialize a new instance of the `ByFont` filter.
+        """Set the required font name.
 
-        :param font_name: The name of the font to filter for. Text elements rendered using
-                          this font will be processed by this filter.
+        :param font_name: The name of the font to filter for. Text elements rendered
+            using this font will be processed by this filter.
         """
         super().__init__()
         self.__font_name: str = font_name
@@ -48,14 +33,7 @@ class ByFont(Pipe):
     # PUBLIC
     #
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
-
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
-        """
+        """Forward text events whose font dictionary has the requested Name entry."""
         if not isinstance(event, TextEvent):
             return
 

@@ -1,27 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The 'sc' operator: Set the non-stroking color using the current color space.
-
-The 'sc' operator is used in a PDF content stream to set the non-stroking color for subsequent
-painting operations. The color is specified using the current color space, which may be
-either a device-dependent color space (e.g., DeviceRGB or DeviceCMYK) or a device-independent
-color space (e.g., CIE-based color spaces).
-
-The 'sc' operator applies to non-stroking operations, meaning it affects how areas are
-filled (for example, with the 'f', 'F', or 'B' operators), but not how paths are stroked.
-
-The color values provided must match the currently selected non-stroking color space,
-and the operator requires the appropriate number of operands for that space (e.g., 1 for
-grayscale, 3 for RGB, or 4 for CMYK).
-
-Note:
-    The 'sc' operator only affects the non-stroking color and does not impact stroking
-    operations. The color set by this operator is stored in the graphics state and remains
-    in effect until changed by another non-stroking color operator (e.g., 'scn' for
-    non-stroking color with a specified color space). For more information on the
-    graphics state and color management in PDF, refer to section 4.5 of the PDF specification.
-"""
+"""Handle the 'sc' PDF operator."""
 
 import typing
 
@@ -34,27 +13,10 @@ from borb.pdf.toolkit.source.operator.source import (
 
 
 class Operatorsc(Operator):
-    """
-    The 'sc' operator: Set the non-stroking color using the current color space.
+    """Handler for the 'sc' PDF operator.
 
-    The 'sc' operator is used in a PDF content stream to set the non-stroking color for subsequent
-    painting operations. The color is specified using the current color space, which may be
-    either a device-dependent color space (e.g., DeviceRGB or DeviceCMYK) or a device-independent
-    color space (e.g., CIE-based color spaces).
-
-    The 'sc' operator applies to non-stroking operations, meaning it affects how areas are
-    filled (for example, with the 'f', 'F', or 'B' operators), but not how paths are stroked.
-
-    The color values provided must match the currently selected non-stroking color space,
-    and the operator requires the appropriate number of operands for that space (e.g., 1 for
-    grayscale, 3 for RGB, or 4 for CMYK).
-
-    Note:
-        The 'sc' operator only affects the non-stroking color and does not impact stroking
-        operations. The color set by this operator is stored in the graphics state and remains
-        in effect until changed by another non-stroking color operator (e.g., 'scn' for
-        non-stroking color with a specified color space). For more information on the
-        graphics state and color management in PDF, refer to section 4.5 of the PDF specification.
+    In PDF, this operator is used to set the nonstroking color in the current
+    color space.
     """
 
     #
@@ -101,17 +63,7 @@ class Operatorsc(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """
-        Apply the operator's logic to the given `Page`.
-
-        This method executes the operator using the provided operands, applying its
-        effects to the specified `Page` via the `Source` processor. Subclasses should
-        override this method to implement specific operator behavior.
-
-        :param page: The `Page` object to which the operator is applied.
-        :param source: The `Source` object managing the content stream.
-        :param operands: A list of `PDFType` objects representing the operator's operands.
-        """
+        """Set the nonstroking color for the supported gray, RGB, or CMYK color spaces."""
         from borb.pdf.color.grayscale_color import GrayscaleColor
         from borb.pdf.color.rgb_color import RGBColor
         from borb.pdf.color.cmyk_color import CMYKColor
@@ -155,25 +107,11 @@ class Operatorsc(Operator):
         pass
 
     def get_name(self) -> str:
-        """
-        Retrieve the name of the operator.
-
-        The name is a string identifier that corresponds to the operator
-        in a PDF content stream (e.g., "BT" for Begin Text or "q" for Save Graphics State).
-
-        :return: The name of the operator as a string.
-        """
+        """Return the operator token 'sc'."""
         return "sc"
 
     def get_number_of_operands(self) -> int:
-        """
-        Retrieve the expected number of operands for this operator.
-
-        The number of operands varies depending on the operator's purpose. For example,
-        some operators might require no operands, while others may require multiple.
-
-        :return: The number of operands expected by this operator as an integer.
-        """
+        """Return the operand count for the current nonstroking color space."""
         if self.__source.non_stroke_color_space == "CalGray":
             return 1
         if self.__source.non_stroke_color_space == "CalRGB":

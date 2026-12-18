@@ -1,24 +1,10 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents the characteristic of visual perception described through color categories like red, green, and blue.
-
-Color perception is derived from the stimulation of photoreceptor cells, particularly cone cells in the human eye,
-by electromagnetic radiation in the visible spectrum. The color associated with an object is influenced by the
-wavelengths of light reflected from the object and its intensity, determined by the object's physical properties
-such as absorption and emission spectra.
-"""
+"""Define the common color type and RGB mixing helpers."""
 
 
 class Color(dict):
-    """
-    Represents the characteristic of visual perception described through color categories like red, green, and blue.
-
-    Color perception is derived from the stimulation of photoreceptor cells, particularly cone cells in the human eye,
-    by electromagnetic radiation in the visible spectrum. The color associated with an object is influenced by the
-    wavelengths of light reflected from the object and its intensity, determined by the object's physical properties
-    such as absorption and emission spectra.
-    """
+    """Represent a color that can be converted to RGB by a subclass."""
 
     #
     # CONSTRUCTOR
@@ -33,15 +19,7 @@ class Color(dict):
     #
 
     def darker(self) -> "Color":
-        """
-        Create a darker version of the current color.
-
-        This method reduces the brightness of the current color by a specified factor,
-        resulting in a new color object that is a darker shade. The original color remains
-        unchanged.
-
-        :return:    a new Color object that is a darker shade of the current color.
-        """
+        """Return a new RGB color by mixing this color with 5% black."""
         from borb.pdf.color.rgb_color import RGBColor
 
         c1: RGBColor = self.to_rgb_color()
@@ -53,15 +31,7 @@ class Color(dict):
         return RGBColor(r, g, b)
 
     def lighter(self) -> "Color":
-        """
-        Create a lighter version of the current color.
-
-        This method enhances the brightness of the current color by a specified factor,
-        resulting in a new color object that is a lighter shade. The original color remains
-        unchanged.
-
-        :return:    a new Color object that is a lighter shade of the current color.
-        """
+        """Return a new RGB color by mixing this color with 5% white."""
         from borb.pdf.color.rgb_color import RGBColor
 
         c1: RGBColor = self.to_rgb_color()
@@ -73,13 +43,5 @@ class Color(dict):
         return RGBColor(r, g, b)
 
     def to_rgb_color(self) -> "RGBColor":  # type: ignore[name-defined]
-        """
-        Convert the current color representation to RGB format.
-
-        This method transforms the current color into an equivalent RGB (Red, Green, Blue)
-        representation. It returns a new RGBColor object containing the RGB components of
-        the current color.
-
-        :return: A new RGBColor object representing the current color in RGB format.
-        """
+        """Return None in the base class; subclasses provide RGB conversion."""
         return None

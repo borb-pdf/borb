@@ -1,15 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents an inverted pyramid layout that organizes items hierarchically, with each level displayed as a centered row.
-
-This class is designed to create a structured inverted pyramid presentation where
-items are displayed in rows that progressively narrow toward the base, forming an
-upside-down pyramid shape. The layout allows customization of colors, font size,
-and alignment to enhance the visual appeal and readability. The inverted pyramid format
-is ideal for illustrating concepts such as diminishing priorities, funnel processes,
-or narrowing stages in workflows or data presentations.
-"""
+"""Diagram that displays centered levels of an inverted pyramid."""
 
 import typing
 
@@ -25,16 +16,7 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 
 
 class InvertedPyramid:
-    """
-    Represents an inverted pyramid layout that organizes items hierarchically, with each level displayed as a centered row.
-
-    This class is designed to create a structured inverted pyramid presentation where
-    items are displayed in rows that progressively narrow toward the base, forming an
-    upside-down pyramid shape. The layout allows customization of colors, font size,
-    and alignment to enhance the visual appeal and readability. The inverted pyramid format
-    is ideal for illustrating concepts such as diminishing priorities, funnel processes,
-    or narrowing stages in workflows or data presentations.
-    """
+    """Diagram that displays centered levels of an inverted pyramid."""
 
     #
     # CONSTRUCTOR

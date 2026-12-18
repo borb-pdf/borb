@@ -1,17 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a color defined by X11 color names.
-
-In computing, the X Window System (X11) uses a simple text file to map
-specific color names to their corresponding RGB values. This file, commonly
-located in `<X11root>/lib/X11/rgb.txt`, has traditionally been included
-with every X11 installation.
-
-The list of web colors is derived from the X11 color names but may differ
-in certain entries, reflecting variations in naming conventions across
-different platforms.
-"""
+"""Define named colors in the X11Color palette."""
 
 import typing
 
@@ -20,18 +9,7 @@ from borb.pdf.color.hex_color import HexColor
 
 
 class X11Color:
-    """
-    Represents a color defined by X11 color names.
-
-    In computing, the X Window System (X11) uses a simple text file to map
-    specific color names to their corresponding RGB values. This file, commonly
-    located in `<X11root>/lib/X11/rgb.txt`, has traditionally been included
-    with every X11 installation.
-
-    The list of web colors is derived from the X11 color names but may differ
-    in certain entries, reflecting variations in naming conventions across
-    different platforms.
-    """
+    """Store named palette colors as class attributes."""
 
     #
     # CONSTRUCTOR
@@ -210,17 +188,11 @@ class X11Color:
 
     @staticmethod
     def get_matching_color(color: Color) -> typing.Tuple[str, Color]:
-        """
-        Find the closest X11 color that visually matches the given color.
+        """Return the name and color of the nearest palette entry.
 
-        This method accepts a `Color` object and determines the closest
-        `X11Color` based on visual similarity. It returns a tuple
-        containing the name of the closest matching X11 color and
-        the corresponding `X11Color` object.
+        Distance is the sum of squared differences between RGB channels.
 
-        :param color: The `Color` object to match.
-        :return: A tuple consisting of the name of the closest
-                 X11 color and the corresponding `X11Color` object.
+        :param color: The color to match.
         """
         from borb.pdf.color.rgb_color import RGBColor
 

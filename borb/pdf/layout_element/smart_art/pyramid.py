@@ -1,15 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a pyramid layout that visually organizes a series of items in a hierarchical structure, with each level displayed as a centered row.
-
-This class is designed to create a structured pyramid presentation where
-items are displayed in rows that progressively grow wider toward the base.
-The layout allows customization of colors, font size, and alignment to
-enhance the visual appeal and readability. The pyramid format is ideal
-for illustrating concepts such as hierarchy, priorities, or layered
-structures in workflows, processes, or data presentations.
-"""
+"""Diagram that displays centered levels of a pyramid."""
 
 import typing
 
@@ -25,16 +16,7 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 
 
 class Pyramid:
-    """
-    Represents a pyramid layout that visually organizes a series of items in a hierarchical structure, with each level displayed as a centered row.
-
-    This class is designed to create a structured pyramid presentation where
-    items are displayed in rows that progressively grow wider toward the base.
-    The layout allows customization of colors, font size, and alignment to
-    enhance the visual appeal and readability. The pyramid format is ideal
-    for illustrating concepts such as hierarchy, priorities, or layered
-    structures in workflows, processes, or data presentations.
-    """
+    """Diagram that displays centered levels of a pyramid."""
 
     #
     # CONSTRUCTOR

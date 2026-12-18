@@ -1,20 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Implements a pipeline design pattern for processing PDF content.
-
-The `Pipeline` class orchestrates a sequence of `Pipe` objects to extract, filter, or
-process content from a PDF. Each `Pipe` in the pipeline can perform a specific task,
-and the `Pipeline` ensures that content flows through the sequence of `Pipe` objects
-in the defined order.
-
-This class supports processing both individual `Page` objects and entire `Document`
-objects, making it flexible for a variety of PDF manipulation tasks.
-
-The first `Pipe` in the pipeline may be a `Source` object, which acts as the entry
-point for processing content streams. Subsequent pipes can perform filtering,
-transformation, or extraction tasks.
-"""
+"""Run PDF pages through a sequence of event-processing components."""
 
 import typing
 
@@ -24,36 +10,14 @@ from borb.pdf.toolkit.pipe import Pipe
 
 
 class Pipeline:
-    """
-    Implements a pipeline design pattern for processing PDF content.
-
-    The `Pipeline` class orchestrates a sequence of `Pipe` objects to extract, filter, or
-    process content from a PDF. Each `Pipe` in the pipeline can perform a specific task,
-    and the `Pipeline` ensures that content flows through the sequence of `Pipe` objects
-    in the defined order.
-
-    This class supports processing both individual `Page` objects and entire `Document`
-    objects, making it flexible for a variety of PDF manipulation tasks.
-
-    The first `Pipe` in the pipeline may be a `Source` object, which acts as the entry
-    point for processing content streams. Subsequent pipes can perform filtering,
-    transformation, or extraction tasks.
-    """
+    """Sequence of pipes that process PDF page content and collect results."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, pipes: typing.List[Pipe]):
-        """
-        Initialize the `Pipeline` with a list of `Pipe` objects.
-
-        This constructor sets up the pipeline by connecting each `Pipe` to the next one
-        in the sequence. The final `Pipe` in the list has no next pipe.
-
-        :param pipes: A list of `Pipe` objects representing the sequence of operations
-                      in the pipeline.
-        """
+        """Link adjacent pipes in the order supplied."""
         super().__init__()
         self.__pipes: typing.List[Pipe] = pipes
         for i in range(0, len(self.__pipes) - 1):
@@ -68,14 +32,12 @@ class Pipeline:
     #
 
     def process(self, document_or_page: typing.Union[Document, Page]):
-        """
-        Process a PDF `Document` or `Page` through the pipeline.
+        """Process a PDF document or page through the configured source.
 
-        This method determines whether the input is a `Document` or a `Page` and processes
-        the content accordingly. If the first `Pipe` in the pipeline is a `Source`, it is
-        responsible for initiating the processing of content streams.
+        Send an end-page event after each page. Return the final sink output,
+        or None if there is no initial Source or final Sink.
 
-        :param document_or_page: A `Document` or `Page` object to be processed by the pipeline.
+        :param document_or_page: Document or individual page to process.
         """
         if len(self.__pipes) == 0:
             return None

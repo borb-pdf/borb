@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a paragraph composed of heterogeneous pieces of text.
-
-The `HeterogeneousParagraph` class is used to create a paragraph that
-contains various chunks of text with different styles, such as different
-fonts, sizes, colors, etc. The user can pass `Chunk` objects to form the
-paragraph, where each `Chunk` can have its own styling properties.
-"""
+"""Paragraph composed of chunks that can have different styles."""
 
 import functools
 import math
@@ -20,14 +13,7 @@ from borb.pdf.page import Page
 
 
 class HeterogeneousParagraph(LayoutElement):
-    """
-    Represents a paragraph composed of heterogeneous pieces of text.
-
-    The `HeterogeneousParagraph` class is used to create a paragraph that
-    contains various chunks of text with different styles, such as different
-    fonts, sizes, colors, etc. The user can pass `Chunk` objects to form the
-    paragraph, where each `Chunk` can have its own styling properties.
-    """
+    """Paragraph composed of chunks that can have different styles."""
 
     #
     # CONSTRUCTOR
@@ -63,41 +49,40 @@ class HeterogeneousParagraph(LayoutElement):
         text_alignment: LayoutElement.TextAlignment = LayoutElement.TextAlignment.LEFT,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a HeterogeneousParagraph object composed of multiple Chunk objects.
+        """Initialize a HeterogeneousParagraph object composed of multiple Chunk objects.
 
         The `HeterogeneousParagraph` class allows the creation of a paragraph
         that consists of various `Chunk` objects, each potentially having different
         properties such as color, font, and background color. This facilitates the
         inclusion of richly formatted text within a single paragraph element.
 
-        :param chunks:                  A list of `Chunk` objects representing individual pieces of text
+        :param chunks: A list of `Chunk` objects representing individual pieces of text
                                         that may have varying styles and attributes.
-        :param background_color:        Optional background color for the paragraph. Defaults to None.
-        :param fixed_leading:           Optional fixed leading (line spacing) for the paragraph. If provided, it will override multiplied leading.
-        :param multiplied_leading:      The factor by which to multiply the font size to calculate line spacing. Default is 1.2.
-        :param text_alignment:          The alignment of the text within the paragraph. Defaults to left alignment.
-        :param border_color:            Optional color for the border of the paragraph. Defaults to None.
-        :param border_dash_pattern:     List defining the dash pattern for the border. Defaults to an empty list.
-        :param border_dash_phase:       Phase offset for the dash pattern. Defaults to 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     Width of the bottom border. Defaults to 0.
-        :param border_width_left:       Width of the left border. Defaults to 0.
-        :param border_width_right:      Width of the right border. Defaults to 0.
-        :param border_width_top:        Width of the top border. Defaults to 0.
-        :param horizontal_alignment:    Alignment of the paragraph within its containing element. Defaults to left alignment.
-        :param margin_bottom:           Bottom margin around the paragraph. Defaults to 0.
-        :param margin_left:             Left margin around the paragraph. Defaults to 0.
-        :param margin_right:            Right margin around the paragraph. Defaults to 0.
-        :param margin_top:              Top margin around the paragraph. Defaults to 0.
-        :param padding_bottom:          Padding inside the bottom of the paragraph. Defaults to 0.
-        :param padding_left:            Padding inside the left of the paragraph. Defaults to 0.
-        :param padding_right:           Padding inside the right of the paragraph. Defaults to 0.
-        :param padding_top:             Padding inside the top of the paragraph. Defaults to 0.
-        :param vertical_alignment:      Alignment of the paragraph within its containing element vertically. Defaults to top alignment.
+        :param background_color: Optional background color for the paragraph. Defaults to None.
+        :param fixed_leading: Optional fixed leading (line spacing) for the paragraph. If provided, it will override multiplied leading.
+        :param multiplied_leading: The factor by which to multiply the font size to calculate line spacing. Default is 1.2.
+        :param text_alignment: The alignment of the text within the paragraph. Defaults to left alignment.
+        :param border_color: Optional color for the border of the paragraph. Defaults to None.
+        :param border_dash_pattern: List defining the dash pattern for the border. Defaults to an empty list.
+        :param border_dash_phase: Phase offset for the dash pattern. Defaults to 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the bottom border. Defaults to 0.
+        :param border_width_left: Width of the left border. Defaults to 0.
+        :param border_width_right: Width of the right border. Defaults to 0.
+        :param border_width_top: Width of the top border. Defaults to 0.
+        :param horizontal_alignment: Alignment of the paragraph within its containing element. Defaults to left alignment.
+        :param margin_bottom: Bottom margin around the paragraph. Defaults to 0.
+        :param margin_left: Left margin around the paragraph. Defaults to 0.
+        :param margin_right: Right margin around the paragraph. Defaults to 0.
+        :param margin_top: Top margin around the paragraph. Defaults to 0.
+        :param padding_bottom: Padding inside the bottom of the paragraph. Defaults to 0.
+        :param padding_left: Padding inside the left of the paragraph. Defaults to 0.
+        :param padding_right: Padding inside the right of the paragraph. Defaults to 0.
+        :param padding_top: Padding inside the top of the paragraph. Defaults to 0.
+        :param vertical_alignment: Alignment of the paragraph within its containing element vertically. Defaults to top alignment.
         """
         super().__init__(
             border_color=border_color,
@@ -266,14 +251,10 @@ class HeterogeneousParagraph(LayoutElement):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Measure the wrapped lines, including leading and padding.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         # figure out how to lay out the Chunk(s)
         lines: typing.List[typing.List[Chunk]] = self.__get_lines(
@@ -318,14 +299,10 @@ class HeterogeneousParagraph(LayoutElement):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the wrapped lines and record the original chunks’ bounds.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         w, h = self.get_size(available_space=(available_space[2], available_space[3]))
 

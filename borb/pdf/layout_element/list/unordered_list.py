@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The `UnorderedList` class organizes items as a bulleted list.
-
-Each item in the list is preceded by a bullet point (e.g., •, *, or a custom symbol),
-providing a simple way to present non-sequential information clearly. This class is
-particularly useful for managing structured content where the order does not matter,
-making it ideal for creating bulleted lists in documents.
-"""
+"""Bulleted list of layout elements."""
 
 import functools
 import typing
@@ -24,14 +17,7 @@ from borb.pdf.page import Page
 
 
 class UnorderedList(List):
-    """
-    The `UnorderedList` class organizes items as a bulleted list.
-
-    Each item in the list is preceded by a bullet point (e.g., •, *, or a custom symbol),
-    providing a simple way to present non-sequential information clearly. This class is
-    particularly useful for managing structured content where the order does not matter,
-    making it ideal for creating bulleted lists in documents.
-    """
+    """Bulleted list of layout elements."""
 
     #
     # CONSTRUCTOR
@@ -62,35 +48,34 @@ class UnorderedList(List):
         padding_top: int = 0,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a new `UnorderedList` object for rendering list elements in a PDF.
+        """Initialize a new `UnorderedList` object for rendering list elements in a PDF.
 
         This constructor allows customization of various layout and style properties
         for the list, such as margins, padding, borders, and alignment. These properties
         define the appearance and positioning of the list within the PDF page.
 
-        :param background_color:        Optional background color for the list container.
-        :param border_color:            Optional border color for the list container.
-        :param border_dash_pattern:     Dash pattern used for the list borderlines.
-        :param border_dash_phase:       Phase offset for the dash pattern in the list borders.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     Width of the bottom border of the list.
-        :param border_width_left:       Width of the left border of the list.
-        :param border_width_right:      Width of the right border of the list.
-        :param border_width_top:        Width of the top border of the list.
-        :param horizontal_alignment:    Horizontal alignment of the list (default is LEFT).
-        :param margin_bottom:           Space between the list and the element below it.
-        :param margin_left:             Space between the list and the left page margin.
-        :param margin_right:            Space between the list and the right page margin.
-        :param margin_top:              Space between the list and the element above it.
-        :param padding_bottom:          Padding inside the list container at the bottom.
-        :param padding_left:            Padding inside the list container on the left side.
-        :param padding_right:           Padding inside the list container on the right side.
-        :param padding_top:             Padding inside the list container at the top.
-        :param vertical_alignment:      Vertical alignment of the list (default is TOP).
+        :param background_color: Optional background color for the list container.
+        :param border_color: Optional border color for the list container.
+        :param border_dash_pattern: Dash pattern used for the list borderlines.
+        :param border_dash_phase: Phase offset for the dash pattern in the list borders.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the bottom border of the list.
+        :param border_width_left: Width of the left border of the list.
+        :param border_width_right: Width of the right border of the list.
+        :param border_width_top: Width of the top border of the list.
+        :param horizontal_alignment: Horizontal alignment of the list (default is LEFT).
+        :param margin_bottom: Space between the list and the element below it.
+        :param margin_left: Space between the list and the left page margin.
+        :param margin_right: Space between the list and the right page margin.
+        :param margin_top: Space between the list and the element above it.
+        :param padding_bottom: Padding inside the list container at the bottom.
+        :param padding_left: Padding inside the list container on the left side.
+        :param padding_right: Padding inside the list container on the right side.
+        :param padding_top: Padding inside the list container at the top.
+        :param vertical_alignment: Vertical alignment of the list (default is TOP).
         """
         super().__init__(
             background_color=background_color,
@@ -159,16 +144,10 @@ class UnorderedList(List):
     #
 
     def append_layout_element(self, layout_element: LayoutElement) -> "List":
-        """
-        Add a layout element to the list and update the index.
+        """Append an item with a bullet and update nested list markers if needed.
 
-        This method adds a layout element (such as a text block, image, or another element)
-        to the ordered list and updates the list's index by appending a new index item
-        (e.g., a numbered label). The index for the newly added item is automatically
-        incremented and formatted as a numbered chunk.
-
-        :param layout_element:  The LayoutElement to be added.
-        :return:                Self, to allow for method chaining.
+        :param layout_element: Element to append.
+        :return: This list, for chaining.
         """
         super().append_layout_element(layout_element)
 
@@ -207,14 +186,10 @@ class UnorderedList(List):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Measure the bullets, the items, and the spacing between them.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         # fmt: off
         avail_w: int = available_space[0] - self.get_padding_right() - self.get_padding_left()
@@ -255,14 +230,10 @@ class UnorderedList(List):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the unordered list with a bullet beside each item.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # figure out the size
         w, h = self.get_size(available_space=(available_space[2], available_space[3]))

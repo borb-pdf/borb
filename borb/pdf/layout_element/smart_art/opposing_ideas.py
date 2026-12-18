@@ -1,15 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a layout for visually contrasting two opposing ideas or concepts, with directional arrows emphasizing the contrast.
-
-This class arranges items in two levels, where each level represents one side
-of the opposing ideas. The layout consists of an "arrow down" symbol pointing
-to the first level of items, and an "arrow up" symbol pointing to the second
-level. This structure highlights differences or opposing perspectives between
-the two levels, making it ideal for comparing concepts, options, pros and cons,
-or other dual aspects.
-"""
+"""Diagram that contrasts two ideas with opposing arrows."""
 
 import typing
 
@@ -27,16 +18,7 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 
 
 class OpposingIdeas:
-    """
-    Represents a layout for visually contrasting two opposing ideas or concepts, with directional arrows emphasizing the contrast.
-
-    This class arranges items in two levels, where each level represents one side
-    of the opposing ideas. The layout consists of an "arrow down" symbol pointing
-    to the first level of items, and an "arrow up" symbol pointing to the second
-    level. This structure highlights differences or opposing perspectives between
-    the two levels, making it ideal for comparing concepts, options, pros and cons,
-    or other dual aspects.
-    """
+    """Diagram that contrasts two ideas with opposing arrows."""
 
     #
     # CONSTRUCTOR

@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A filter class for processing PDF page content streams, specifically targeting text content rendered in a specified font color.
-
-This filter identifies and processes text elements based on their color, allowing selective
-extraction or manipulation of text segments that match a particular color code (e.g., RGB values).
-`ByFontColor` is useful for distinguishing different types of information or emphasis in documents
-where color is used to signify importance, categorization, or grouping of text.
-"""
+"""Filter text events by approximate font color."""
 
 import typing
 
@@ -20,25 +13,17 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class ByFontColor(Pipe):
-    """
-    A filter class for processing PDF page content streams, specifically targeting text content rendered in a specified font color.
-
-    This filter identifies and processes text elements based on their color, allowing selective
-    extraction or manipulation of text segments that match a particular color code (e.g., RGB values).
-    `ByFontColor` is useful for distinguishing different types of information or emphasis in documents
-    where color is used to signify importance, categorization, or grouping of text.
-    """
+    """Filter text events by approximate font color."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, font_color: Color):
-        """
-        Initialize a new instance of the `ByFontColor` filter.
+        """Set the target font color.
 
-        :param font_color: The font color to filter for. Text elements rendered using
-                          this font color will be processed by this filter.
+        :param font_color: The font color to filter for. Text elements rendered
+            using this font color will be processed by this filter.
         """
         super().__init__()
         self.__font_color: Color = font_color
@@ -61,13 +46,9 @@ class ByFontColor(Pipe):
     # PUBLIC
     #
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
+        """Forward text events whose effective font color is close to the target.
 
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
+        Accept an RGB distance up to 5% of the distance from black to white.
         """
         if not isinstance(event, TextEvent):
             return

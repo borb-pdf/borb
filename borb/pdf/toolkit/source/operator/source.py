@@ -1,17 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A generic class for processing and altering PDF page content streams.
-
-The `Source` serves as a base class for various operations
-that modify or process the content of a PDF page's content stream. It is a more
-general-purpose class than filters, and is designed to support a wide range of use
-cases, such as Optical Character Recognition (OCR), rendering PDF pages to images,
-extracting images or text, and other content manipulations.
-
-The class can be extended to implement specific processing behaviors, enabling the
-ability to perform complex transformations on the page's content.
-"""
+"""Interpret PDF page content streams and emit processing events."""
 
 import typing
 
@@ -35,38 +24,14 @@ GlyphType: typing.TypeAlias = typing.Tuple[bytes, str, float]  # bytes, text, wi
 
 
 class Source(Pipe):
-    """
-    A generic class for processing and altering PDF page content streams.
-
-    The `Source` serves as a base class for various operations
-    that modify or process the content of a PDF page's content stream. It is a more
-    general-purpose class than filters, and is designed to support a wide range of use
-    cases, such as Optical Character Recognition (OCR), rendering PDF pages to images,
-    extracting images or text, and other content manipulations.
-
-    The class can be extended to implement specific processing behaviors, enabling the
-    ability to perform complex transformations on the page's content.
-    """
+    """Content-stream interpreter and event source for the PDF pipeline."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize a `Source` instance.
-
-        The constructor takes a `Page` object that represents the PDF page whose content
-        stream will be processed. This forms the basis for any content manipulation or
-        transformation operations that will be applied to the page.
-
-        :param p:  The `Page` object that represents the PDF page to be processed.
-                   It contains the page content that will be the target of the processing.
-
-        The `Source` class can be extended to implement specific
-        processing behaviors, and the page passed to the constructor will be the subject
-        of those transformations or manipulations.
-        """
+        """Register the supported operators and initialize the source state."""
         super().__init__()
         from borb.pdf.toolkit.source.operator.operator import Operator
         from borb.pdf.toolkit.source.operator.operator_BDC import OperatorBDC
@@ -274,19 +239,11 @@ class Source(Pipe):
         shape: ShapeType,
         use_even_odd_rule: bool,
     ):
-        """
-        Initiate the process of pushing a filling event down the pipe.
+        """Send a shape-fill event for the current page if a downstream pipe is set.
 
-        This method starts the flow of a filling-related event down the pipeline by creating
-        and passing a filling event. The event is triggered by the invocation of this method,
-        which processes the given parameters to define the characteristics of the fill operation
-        to be applied to the current path or shape.
-
-        :param fill_color:       The color to be used for filling the shape or path. This determines the interior color of the defined region.
-        :param shape:            The shape type of the fill operation. This defines the structure or outline of the area to be filled.
-        :param use_even_odd_rule: A boolean value indicating whether to use the even-odd rule for determining the fill region.
-                                  If True, the even-odd rule is used; otherwise, the nonzero winding number rule is applied.
-        :return: None
+        :param fill_color: Color used to fill the shape.
+        :param shape: Path to fill.
+        :param use_even_odd_rule: Whether to use even-odd rather than nonzero winding.
         """
         next: typing.Optional[Pipe] = self.get_next()
         if next is None:
@@ -312,21 +269,14 @@ class Source(Pipe):
         image: PDFType,
         xobject_resource: name,
     ) -> None:
-        """
-        Initiate the process of pushing an image event down the pipe.
+        """Send an image event for the current page if a downstream pipe is set.
 
-        This method starts the flow of an image-related event down the pipeline by creating
-        and passing an image event. The event is triggered by the invocation of this method,
-        which processes the given parameters to define the characteristics of the image to
-        be rendered on a page.
-
-        :param x:                   The x-coordinate in user space where the image will be placed. This specifies the horizontal starting point of the image.
-        :param y:                   The y-coordinate in user space where the image will be placed. This specifies the vertical starting point of the image.
-        :param width:               The width of the image to be rendered. This controls the scaling of the image along the horizontal axis.
-        :param height:              The height of the image to be rendered. This controls the scaling of the image along the vertical axis.
-        :param image:               The image data in the form of a `PDFType`. This contains the image content to be displayed on the page.
-        :param xobject_resource:    The name of the XObject resource associated with the image. This resource links the image content to the document.
-        :return: None
+        :param x: Horizontal position in user space.
+        :param y: Vertical position in user space.
+        :param width: Display width in user space.
+        :param height: Display height in user space.
+        :param image: Image payload from the content stream interpreter.
+        :param xobject_resource: Name of the image XObject resource.
         """
         next: typing.Optional[Pipe] = self.get_next()
         if next is None:
@@ -347,32 +297,18 @@ class Source(Pipe):
         )
 
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
-
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
-        """
+        """Forward the event to the next pipe if one is configured."""
         next: typing.Optional[Pipe] = self.get_next()
         if next is not None:
             next.process(event)
 
     def process_page(self, page: Page) -> None:
-        """
-        Process the content stream of a PDF page, executing operations based on the PDF operators encountered.
+        """Decode and interpret a page’s content streams.
 
-        This method serves as the main entry point for processing a PDF page's content stream.
-        It iterates over the stream's operators and operands, invoking corresponding methods for
-        each operator. Subclasses can override these operator-specific methods to implement custom
-        behavior for specific operations (e.g., rendering, text extraction, or modification).
+        Parse operands with the content-stream visitor, then dispatch recognized
+        operators with their operands. The caller sends the end-page event.
 
-        The `process_content_stream` method provides a flexible framework for handling content
-        streams, enabling extensions to define custom processing logic while leveraging this base
-        implementation.
-
-        :param page: The Page
+        :param page: Page whose Contents entry is interpreted.
         """
         # fmt: off
         from borb.pdf.toolkit.source.operator.operator import Operator
@@ -461,18 +397,11 @@ class Source(Pipe):
             i += 1
 
     def stroke(self, line_width: float, shape: ShapeType, stroke_color: Color):
-        """
-        Initiate the process of pushing a stroking event down the pipe.
+        """Send a shape-stroke event for the current page if a downstream pipe is set.
 
-        This method starts the flow of a stroking-related event down the pipeline by creating
-        and passing a stroking event. The event is triggered by the invocation of this method,
-        which processes the given parameters to define the characteristics of the stroke to be
-        applied to the current path.
-
-        :param line_width:   The width of the stroke line. This parameter controls the thickness of the stroke applied to the path.
-        :param shape:        The shape type of the stroke. This defines how the stroke's path corners and ends are rendered (e.g., round, square).
-        :param stroke_color: The color of the stroke. This parameter defines the stroke's color, which will be applied based on the current graphics state.
-        :return: None
+        :param line_width: Width of the stroke.
+        :param shape: Path to stroke.
+        :param stroke_color: Color used to stroke the shape.
         """
         next: typing.Optional[Pipe] = self.get_next()
         if next is None:
@@ -502,23 +431,18 @@ class Source(Pipe):
         x: float,
         y: float,
     ):
-        """
-        Initiate the process of pushing a text event down the pipeline.
+        """Send a text event for the current page if a downstream pipe is set.
 
-        This method creates and forwards a text event containing the information
-        required to render a text string at the specified position.
-
-        :param fill_color:          The fill color used to render the text.
-        :param font_size:           The size of the font.
-        :param font:                The font used to render the text.
-        :param height:              The height of the text string.
-        :param s:                   The text string to be rendered.
-        :param stroke_color:        The stroke color used to render the text.
-        :param text_rendering_mode: The text rendering mode.
-        :param width:               The width of the text string.
-        :param x:                   The horizontal position of the text in user space.
-        :param y:                   The vertical position of the text in user space.
-        :return: None
+        :param fill_color: Text fill color.
+        :param font_size: Effective font size.
+        :param font: Font used for the text.
+        :param height: Height of the text bounds in user space.
+        :param s: Decoded text.
+        :param stroke_color: Text stroke color.
+        :param text_rendering_mode: PDF text rendering mode.
+        :param width: Width of the text bounds in user space.
+        :param x: Horizontal position in user space.
+        :param y: Vertical position in user space.
         """
         next: typing.Optional[Pipe] = self.get_next()
         if next is None:

@@ -1,15 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A class representing a simple, structured list layout where each item is displayed as a block element.
-
-The `BasicBlockList` class is designed to arrange items in a sequential block format, providing a straightforward
-way to display a list of items where each entry is visually separated for clarity. This layout is ideal for
-creating organized lists of information, such as feature highlights, bullet points, or structured content sections.
-
-This layout can be customized with various styles to control text, background colors, and spacing between blocks,
-allowing it to adapt to diverse document layouts and visual themes.
-"""
+"""Diagram that displays list items as blocks."""
 
 import math
 import typing
@@ -26,16 +17,7 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 
 
 class BasicBlockList:
-    """
-    A class representing a simple, structured list layout where each item is displayed as a block element.
-
-    The `BasicBlockList` class is designed to arrange items in a sequential block format, providing a straightforward
-    way to display a list of items where each entry is visually separated for clarity. This layout is ideal for
-    creating organized lists of information, such as feature highlights, bullet points, or structured content sections.
-
-    This layout can be customized with various styles to control text, background colors, and spacing between blocks,
-    allowing it to adapt to diverse document layouts and visual themes.
-    """
+    """Diagram that displays list items as blocks."""
 
     #
     # CONSTRUCTOR
@@ -56,8 +38,7 @@ class BasicBlockList:
         level_1_font_color: Color = X11Color.WHITE,
         level_1_font_size=12,
     ) -> LayoutElement:
-        """
-        Construct a Basic Block List layout element with specified attributes.
+        """Construct a Basic Block List layout element with specified attributes.
 
         This static method creates a visually appealing block list structure
         suitable for use in smart art representations. It allows customization
@@ -68,7 +49,7 @@ class BasicBlockList:
         :params: level_1_font_color: The font color for the level 1 items. Defaults to X11Color.WHITE.
         :params: level_1_font_size: The font size for the level 1 items. Defaults to 12.
 
-        :returns:   An instance representing the constructed block list layout element,
+        :return: An instance representing the constructed block list layout element,
                     which can be used for further rendering or manipulation.
         """
         # set up table

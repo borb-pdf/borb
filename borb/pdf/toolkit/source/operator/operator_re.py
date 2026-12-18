@@ -1,26 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The 're' operator: Append a rectangle to the current path.
+"""Handle the 're' PDF operator.
 
-This operator appends a rectangle to the current path as a complete subpath.
-The rectangle is defined by its lower-left corner at coordinates (x, y),
-with the specified width and height, all in user space coordinates.
-
-The operation `x y width height re` is equivalent to the following sequence:
-    - Move to (x, y) with the 'm' operator.
-    - Draw a line to (x + width, y) with the 'l' operator.
-    - Draw a line to (x + width, y + height) with the 'l' operator.
-    - Draw a line to (x, y + height) with the 'l' operator.
-    - Close the subpath with the 'h' operator.
-
-This operator is commonly used to create rectangular shapes within a path for
-subsequent filling, stroking, or clipping operations.
-
-Note:
-    This operator creates a closed subpath representing a rectangle. If the rectangle
-    needs to be filled, stroked, or clipped, additional operators such as 'f', 'S', or 'n'
-    should follow.
+The operands specify the origin, width, and height.
 """
 
 import typing
@@ -34,27 +16,9 @@ from borb.pdf.toolkit.source.operator.source import (
 
 
 class Operatorre(Operator):
-    """
-    The 're' operator: Append a rectangle to the current path.
+    """Handler for the 're' PDF operator.
 
-    This operator appends a rectangle to the current path as a complete subpath.
-    The rectangle is defined by its lower-left corner at coordinates (x, y),
-    with the specified width and height, all in user space coordinates.
-
-    The operation `x y width height re` is equivalent to the following sequence:
-        - Move to (x, y) with the 'm' operator.
-        - Draw a line to (x + width, y) with the 'l' operator.
-        - Draw a line to (x + width, y + height) with the 'l' operator.
-        - Draw a line to (x, y + height) with the 'l' operator.
-        - Close the subpath with the 'h' operator.
-
-    This operator is commonly used to create rectangular shapes within a path for
-    subsequent filling, stroking, or clipping operations.
-
-    Note:
-        This operator creates a closed subpath representing a rectangle. If the rectangle
-        needs to be filled, stroked, or clipped, additional operators such as 'f', 'S', or 'n'
-        should follow.
+    Append a transformed rectangle to the path.
     """
 
     #
@@ -127,17 +91,7 @@ class Operatorre(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """
-        Apply the operator's logic to the given `Page`.
-
-        This method executes the operator using the provided operands, applying its
-        effects to the specified `Page` via the `Source` processor. Subclasses should
-        override this method to implement specific operator behavior.
-
-        :param page: The `Page` object to which the operator is applied.
-        :param source: The `Source` object managing the content stream.
-        :param operands: A list of `PDFType` objects representing the operator's operands.
-        """
+        """Append a transformed rectangle to the path."""
         assert isinstance(operands[0], float) or isinstance(operands[0], int)
         assert isinstance(operands[1], float) or isinstance(operands[1], int)
         assert isinstance(operands[2], float) or isinstance(operands[2], int)
@@ -174,23 +128,9 @@ class Operatorre(Operator):
         pass
 
     def get_name(self) -> str:
-        """
-        Retrieve the name of the operator.
-
-        The name is a string identifier that corresponds to the operator
-        in a PDF content stream (e.g., "BT" for Begin Text or "q" for Save Graphics State).
-
-        :return: The name of the operator as a string.
-        """
+        """Return the operator token 're'."""
         return "re"
 
     def get_number_of_operands(self) -> int:
-        """
-        Retrieve the expected number of operands for this operator.
-
-        The number of operands varies depending on the operator's purpose. For example,
-        some operators might require no operands, while others may require multiple.
-
-        :return: The number of operands expected by this operator as an integer.
-        """
+        """Return 4; this operator takes four operands."""
         return 4

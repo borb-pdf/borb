@@ -1,20 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Visitor class for converting specific string objects to name objects in a PDF document.
-
-`ReplaceStrByNameVisitor` is a preparatory step in the PDF serialization
-process, ensuring that dictionary keys or values that require name objects
-(as defined by the PDF specification) are properly set. Users interacting
-with the PDF structure may inadvertently assign regular strings to such
-fields, as they manipulate the PDF document similarly to a JSON-like
-structure.
-
-This visitor iterates through the document, identifying and replacing
-string objects with name objects wherever required. This automatic conversion
-helps maintain PDF format compliance without requiring users to manually
-distinguish between string and name object types.
-"""
+"""Convert selected string values in cross-referenced objects to PDF names."""
 
 import typing
 
@@ -25,21 +11,7 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class ReplaceStrByNameVisitor(WriteNewVisitor):
-    """
-    Visitor class for converting specific string objects to name objects in a PDF document.
-
-    `ReplaceStrByNameVisitor` is a preparatory step in the PDF serialization
-    process, ensuring that dictionary keys or values that require name objects
-    (as defined by the PDF specification) are properly set. Users interacting
-    with the PDF structure may inadvertently assign regular strings to such
-    fields, as they manipulate the PDF document similarly to a JSON-like
-    structure.
-
-    This visitor iterates through the document, identifying and replacing
-    string objects with name objects wherever required. This automatic conversion
-    helps maintain PDF format compliance without requiring users to manually
-    distinguish between string and name object types.
-    """
+    """Convert selected string values in cross-referenced objects to PDF names."""
 
     # fmt: off
     __KNOWN_NAMES: typing.List[str] = [
@@ -161,17 +133,9 @@ class ReplaceStrByNameVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> bool:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Convert selected string values in cross-referenced objects to PDF names.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         # check whether this is a document
         if not isinstance(node, Document):

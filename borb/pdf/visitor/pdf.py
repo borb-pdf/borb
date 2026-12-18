@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a PDF document, providing methods for reading and writing PDF files.
-
-The `PDF` class simplifies PDF handling by offering an interface for reading,
-writing, and managing content within PDF documents. It abstracts the complexities
-of PDF structure, allowing users to easily manipulate documents.
-"""
+"""Read and write PDF documents."""
 
 import io
 import pathlib
@@ -16,13 +10,7 @@ from borb.pdf.document import Document
 
 
 class PDF:
-    """
-    Represents a PDF document, providing methods for reading and writing PDF files.
-
-    The `PDF` class simplifies PDF handling by offering an interface for reading,
-    writing, and managing content within PDF documents. It abstracts the complexities
-    of PDF structure, allowing users to easily manipulate documents.
-    """
+    """Provide entry points for reading and writing PDF documents."""
 
     #
     # CONSTRUCTOR
@@ -38,17 +26,11 @@ class PDF:
 
     @staticmethod
     def read(where_from: typing.Union[str, pathlib.Path]) -> typing.Optional[Document]:
-        """
-        Read a PDF file from the specified location and convert it to a `Document` object.
+        """Read a PDF file into a Document.
 
-        This method opens and reads a PDF file from disk, parses its contents, and
-        converts the text and structure into a `Document` object. The input file
-        location can be provided as a string or `pathlib.Path` object. The resulting
-        `Document` object allows further manipulation and analysis of the PDF’s content
-        within the application.
-
-        :param where_from: The file path to the PDF, specified as a string or `pathlib.Path` object, indicating the location of the PDF file to read.
-        :return: A `Document` object containing the parsed contents of the PDF, structured for further processing or display.
+        :param where_from: Path to an existing PDF file.
+        :return: The parsed document, or None if the visitor produces no result.
+            File access and parsing errors can propagate.
         """
         if isinstance(where_from, str):
             where_from = pathlib.Path(where_from)
@@ -91,16 +73,13 @@ class PDF:
         what: Document,
         where_to: typing.Union[pathlib.Path, str, typing.BinaryIO],
     ) -> None:
-        """
-        Write the specified Document to a PDF file.
+        """Serialize a document and write the resulting PDF bytes.
 
-        This method saves the provided Document object into a PDF format at the
-        location specified by the file path. The file path can be a string or
-        a pathlib.Path object. If the file already exists, it will be overwritten.
+        A path destination is overwritten and missing parent directories are
+        created. An io.BytesIO destination is written at its current position.
 
-        :param where_to:    the path (or pathlib.Path) where the Document needs to be stored
-        :param what:        the document to be stored
-        :return:    None
+        :param what: Document to serialize.
+        :param where_to: File path or io.BytesIO buffer.
         """
         # instantiate DocumentLevelFacadeVisitor
         from borb.pdf.visitor.write_new.facade_visitor import FacadeVisitor

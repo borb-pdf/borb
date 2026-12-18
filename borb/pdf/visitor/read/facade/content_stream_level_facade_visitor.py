@@ -53,16 +53,7 @@ class ContentStreamLevelFacadeVisitor(FacadeVisitor):
     #
 
     def get_bytes(self) -> bytes:
-        """
-        Retrieve the raw PDF byte data being processed.
-
-        This method returns the PDF byte data that the root visitor (`DocumentLevelFacadeVisitor`)
-        is currently processing. The byte data is stored and managed by the root visitor
-        and can be accessed through this method. It allows subclasses of `ReadVisitor`
-        to access the PDF content for further processing or analysis.
-
-        :return: The raw PDF byte data as a `bytes` object.
-        """
+        """Return the decoded content bytes bound to this visitor."""
         return self.__source
 
     def visit(

@@ -1,29 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-GenericReferenceVisitor provides the base infrastructure for resolving PDF indirect references.
-
-This class provides shared logic for visitors that resolve indirect PDF references,
-either from their textual representation in the byte stream (e.g. "12 0 R") or from
-already-parsed `reference` objects. It does not perform resolution itself, but instead
-defines the common mechanics required by specialized reference visitors.
-
-Responsibilities of this class include:
-- Parsing indirect reference syntax directly from the PDF byte stream
-- Mapping parsed references to document-bound references using the cross-reference table
-- Tracking references currently being resolved to prevent infinite recursion
-- Providing hook methods (`_visit_from_bytes` and `_visit_from_object`) for subclasses
-  to implement concrete resolution strategies
-
-GenericReferenceVisitor serves as the foundation for multiple reference-resolution
-passes, such as byte-offset-based resolution, object-stream resolution, and deferred
-recursive resolution. Subclasses determine *when* and *how* a reference is resolved,
-while this class ensures consistent parsing, bookkeeping, and cycle-safety.
-
-This design enables a multi-pass reference resolution pipeline in which different
-visitors cooperate to resolve references safely, deterministically, and without
-introducing cyclic dependencies.
-"""
+"""Provide shared infrastructure for reading and resolving indirect references."""
 
 import typing
 
@@ -32,30 +9,7 @@ from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 
 class GenericReferenceVisitor(ReadVisitor):
-    """
-    GenericReferenceVisitor provides the base infrastructure for resolving PDF indirect references.
-
-    This class provides shared logic for visitors that resolve indirect PDF references,
-    either from their textual representation in the byte stream (e.g. "12 0 R") or from
-    already-parsed `reference` objects. It does not perform resolution itself, but instead
-    defines the common mechanics required by specialized reference visitors.
-
-    Responsibilities of this class include:
-    - Parsing indirect reference syntax directly from the PDF byte stream
-    - Mapping parsed references to document-bound references using the cross-reference table
-    - Tracking references currently being resolved to prevent infinite recursion
-    - Providing hook methods (`_visit_from_bytes` and `_visit_from_object`) for subclasses
-      to implement concrete resolution strategies
-
-    GenericReferenceVisitor serves as the foundation for multiple reference-resolution
-    passes, such as byte-offset-based resolution, object-stream resolution, and deferred
-    recursive resolution. Subclasses determine *when* and *how* a reference is resolved,
-    while this class ensures consistent parsing, bookkeeping, and cycle-safety.
-
-    This design enables a multi-pass reference resolution pipeline in which different
-    visitors cooperate to resolve references safely, deterministically, and without
-    introducing cyclic dependencies.
-    """
+    """Provide shared infrastructure for reading and resolving indirect references."""
 
     #
     # CONSTRUCTOR
@@ -153,17 +107,9 @@ class GenericReferenceVisitor(ReadVisitor):
     def visit(
         self, node: typing.Union[int, PDFType]
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Dispatch an indirect reference by byte offset or reference object.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return the handler's result, or None when the input is not handled.
         """
         if isinstance(node, int):
             return self._visit_from_bytes(node=node)

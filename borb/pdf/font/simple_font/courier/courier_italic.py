@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents the italic variant of the Courier typeface.
-
-The `CourierItalic` class encapsulates the metrics and characteristics of the Courier Italic typeface,
-a widely used monospaced font. This class is typically used for rendering italic text in PDF documents
-where the Courier Italic font is required. It provides access to font-specific properties, including
-width, height, and character mapping, ensuring accurate text layout and rendering.
-"""
+"""Provide the built-in metrics for the Courier-Oblique PDF font."""
 
 import typing
 
@@ -17,30 +10,14 @@ from borb.pdf.primitives import name
 
 
 class CourierItalic(StandardType1Font):
-    """
-    Represents the italic variant of the Courier typeface.
-
-    The `CourierItalic` class encapsulates the metrics and characteristics of the Courier Italic typeface,
-    a widely used monospaced font. This class is typically used for rendering italic text in PDF documents
-    where the Courier Italic font is required. It provides access to font-specific properties, including
-    width, height, and character mapping, ensuring accurate text layout and rendering.
-    """
+    """Represent the standard PDF font Courier-Oblique."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize the Courier-Oblique font object with its specific attributes.
-
-        The `CourierItalic` class represents the Courier-Oblique font,
-        a Type1 font that applies an italic (oblique) style.
-        This constructor sets the font's base attributes, including its encoding, font type,
-        and width for various Unicode characters.
-        The font maintains fixed-width spacing (600 units) for all characters,
-        ensuring consistent alignment while providing italic styling.
-        """
+        """Initialize the PDF font dictionary and width table for Courier-Oblique."""
         super().__init__()
         self["BaseFont"] = name("Courier-Oblique")
         self["Encoding"] = name("WinAnsiEncoding")
@@ -65,17 +42,12 @@ class CourierItalic(StandardType1Font):
         font_size: float = 12,
         word_spacing: float = 0,
     ) -> int:
-        """
-        Return the total width of a text string when rendered with the font at a specific size.
+        """Measure the text advance in points and round up.
 
-        This function calculates the width of the given text string when rendered with the font
-        at the specified font size.
-
-        :param font_size:           The font size to be used for rendering.
-        :param text:                The text string to calculate the width for.
-        :param word_spacing:        The word spacing to be used for rendering
-        :param character_spacing:   The character spacing to be used for rendering
-        :return:                    The width (in points) of the text in the specified font size.
+        :param text: Text to measure.
+        :param character_spacing: Additional spacing between characters before scaling.
+        :param font_size: Font size in points.
+        :param word_spacing: Additional spacing for spaces before scaling.
         """
         if self.get("FontDescriptor", {}).get("Widths", None) is not None:
             return super().get_width(

@@ -75,19 +75,18 @@ class SmartArt:
         level_1_font_color: Color = X11Color.WHITE,
         level_1_font_size=12,
     ) -> LayoutElement:
-        """
-        Construct a bending process layout with items displayed along a curved path.
+        """Construct a bending process layout with items displayed along a curved path.
 
         This static method creates a visual layout of a process, arranging each
         item (level 1) along a flowing, curved line to convey a sense of progression
         or continuity. Each item appears as a labeled point along the curve,
         and arrows or lines between items indicate the order of the steps.
 
-        :param level_1_items:       A list of strings representing the primary items or steps in the process.
-        :param background_color:    The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
-        :param level_1_font_color:  The font color for item labels. Defaults to X11Color.WHITE.
-        :param level_1_font_size:   The font size for item labels. Defaults to 12.
-        :returns: A LayoutElement representing the constructed bending process layout, ready for rendering in a graphical interface.
+        :param level_1_items: A list of strings representing the primary items or steps in the process.
+        :param background_color: The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
+        :param level_1_font_color: The font color for item labels. Defaults to X11Color.WHITE.
+        :param level_1_font_size: The font size for item labels. Defaults to 12.
+        :return: A LayoutElement representing the constructed bending process layout, ready for rendering in a graphical interface.
         """
         return BendingProcess.build(
             level_1_items=level_1_items,
@@ -103,8 +102,7 @@ class SmartArt:
         level_1_font_color: Color = X11Color.WHITE,
         level_1_font_size=12,
     ) -> LayoutElement:
-        """
-        Construct a Basic Block List layout element with specified attributes.
+        """Construct a Basic Block List layout element with specified attributes.
 
         This static method creates a visually appealing block list structure
         suitable for use in smart art representations. It allows customization
@@ -115,7 +113,7 @@ class SmartArt:
         :params: level_1_font_color: The font color for the level 1 items. Defaults to X11Color.WHITE.
         :params: level_1_font_size: The font size for the level 1 items. Defaults to 12.
 
-        :returns:   An instance representing the constructed block list layout element,
+        :return: An instance representing the constructed block list layout element,
                     which can be used for further rendering or manipulation.
         """
         return BasicBlockList.build(
@@ -132,19 +130,18 @@ class SmartArt:
         level_1_font_color: Color = X11Color.WHITE,
         level_1_font_size=12,
     ) -> LayoutElement:
-        """
-        Construct a circular process layout with items arranged radially around a center.
+        """Construct a circular process layout with items arranged radially around a center.
 
         This static method creates a visual layout of a process, placing each
         item (level 1) evenly spaced around a circle to represent cyclical flow
         or repeating sequences. Arrows connect items in a clockwise direction,
         emphasizing the ongoing, looped nature of the process.
 
-        :param level_1_items:       A list of strings representing the primary items or steps in the process.
-        :param background_color:    The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
-        :param level_1_font_color:  The font color for item labels. Defaults to X11Color.WHITE.
-        :param level_1_font_size:   The font size for item labels. Defaults to 12.
-        :returns: A LayoutElement representing the constructed circular process layout, ready for rendering in a graphical interface.
+        :param level_1_items: A list of strings representing the primary items or steps in the process.
+        :param background_color: The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
+        :param level_1_font_color: The font color for item labels. Defaults to X11Color.WHITE.
+        :param level_1_font_size: The font size for item labels. Defaults to 12.
+        :return: A LayoutElement representing the constructed circular process layout, ready for rendering in a graphical interface.
         """
         return CircularProcess.build(
             level_1_items=level_1_items,
@@ -193,8 +190,7 @@ class SmartArt:
         level_2_font_color: Color = X11Color.WHITE,
         level_2_font_size: int = 14,
     ) -> LayoutElement:
-        """
-        Construct a horizontal bullet list layout element with specified attributes for multiple levels of items.
+        """Construct a horizontal bullet list layout element with specified attributes for multiple levels of items.
 
         This static method creates a structured horizontal bullet list where
         the first level contains primary items and the second level contains
@@ -209,7 +205,7 @@ class SmartArt:
         :params: level_2_font_color: The font color for the sub-items. Defaults to X11Color.WHITE.
         :params: level_2_font_size: The font size for the sub-items. Defaults to 14.
 
-        :returns: A LayoutElement representing the constructed horizontal bullet list layout, suitable for rendering in a graphical interface.
+        :return: A LayoutElement representing the constructed horizontal bullet list layout, suitable for rendering in a graphical interface.
         """
         return HorizontalBulletList.build(
             level_1_items=level_1_items,
@@ -258,8 +254,7 @@ class SmartArt:
         level_1_font_color: Color = X11Color.WHITE,
         level_1_font_size=12,
     ) -> LayoutElement:
-        """
-        Construct a horizontal equation layout displaying a fixed format equation: "A + B + C ... = D".
+        """Construct a horizontal equation layout displaying a fixed format equation: "A + B + C ... = D".
 
         This method arranges items horizontally in a predetermined equation
         structure, where each item in `level_1_items` is displayed sequentially
@@ -269,11 +264,11 @@ class SmartArt:
         color, font color, and font size allow the equation's appearance to be
         tailored as needed.
 
-        :param level_1_items:       A list of strings representing the items to be  included in the equation, where each item will represent a term of the equation.
-        :param background_color:    The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
-        :param level_1_font_color:  The font color for the equation terms. Defaults to X11Color.WHITE.
-        :param level_1_font_size:   The font size for the equation terms. Defaults to 12.
-        :return:                    A LayoutElement representing the horizontal equation layout, ready for rendering with a fixed structure showing "A + B + C ... = D".
+        :param level_1_items: A list of strings representing the items to be  included in the equation, where each item will represent a term of the equation.
+        :param background_color: The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
+        :param level_1_font_color: The font color for the equation terms. Defaults to X11Color.WHITE.
+        :param level_1_font_size: The font size for the equation terms. Defaults to 12.
+        :return: A LayoutElement representing the horizontal equation layout, ready for rendering with a fixed structure showing "A + B + C ... = D".
         """
         return HorizontalEquation.build(
             level_1_items=level_1_items,
@@ -335,8 +330,7 @@ class SmartArt:
         level_2_font_color: Color = X11Color.WHITE,
         level_2_font_size: int = 14,
     ) -> LayoutElement:
-        """
-        Construct a horizontal process layout with steps, each accompanied by a pie chart indicating progress.
+        """Construct a horizontal process layout with steps, each accompanied by a pie chart indicating progress.
 
         This static method builds a visual representation of a multistep
         process. Each step (level 1 item) is displayed alongside a corresponding
@@ -352,7 +346,7 @@ class SmartArt:
         :params: level_1_font_size:     The font size for the main step items. Defaults to 16.
         :params: level_2_font_color:    The font color for the sub-step items. Defaults to X11Color.WHITE.
         :params: level_2_font_size:     The font size for the sub-step items. Defaults to 14.
-        :returns:                       A LayoutElement representing the constructed horizontal process layout, suitable for rendering in a graphical interface.
+        :return: A LayoutElement representing the constructed horizontal process layout, suitable for rendering in a graphical interface.
         """
         return HorizontalPieProcess.build(
             level_1_items=level_1_items,
@@ -371,8 +365,7 @@ class SmartArt:
         level_1_font_color: Color = X11Color.WHITE,
         level_1_font_size=12,
     ) -> LayoutElement:
-        """
-        Construct a horizontal process layout with items represented as blocks connected by arrows.
+        """Construct a horizontal process layout with items represented as blocks connected by arrows.
 
         This static method creates a visual representation of a series of items
         in a process, where each item (level 1) is displayed as a block.
@@ -384,7 +377,7 @@ class SmartArt:
         :params: background_color: The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
         :params: level_1_font_color: The font color for the block labels. Defaults to X11Color.WHITE.
         :params: level_1_font_size: The font size for the block labels. Defaults to 12.
-        :returns: A LayoutElement representing the constructed horizontal process layout, suitable for rendering.
+        :return: A LayoutElement representing the constructed horizontal process layout, suitable for rendering.
         """
         return HorizontalProcess.build(
             level_1_items=level_1_items,
@@ -525,8 +518,7 @@ class SmartArt:
         level_2_font_color: Color = X11Color.WHITE,
         level_2_font_size: int = 14,
     ) -> LayoutElement:
-        """
-        Construct a vertical bullet list layout element with specified attributes for multiple levels of items.
+        """Construct a vertical bullet list layout element with specified attributes for multiple levels of items.
 
         This static method creates a structured horizontal bullet list where
         the first level contains primary items and the second level contains
@@ -541,7 +533,7 @@ class SmartArt:
         :params: level_2_font_color: The font color for the sub-items. Defaults to X11Color.WHITE.
         :params: level_2_font_size: The font size for the sub-items. Defaults to 14.
 
-        :returns: A LayoutElement representing the constructed vertical bullet list layout, suitable for rendering in a graphical interface.
+        :return: A LayoutElement representing the constructed vertical bullet list layout, suitable for rendering in a graphical interface.
         """
         return VerticalBulletList.build(
             level_1_items=level_1_items,
@@ -560,8 +552,7 @@ class SmartArt:
         level_1_font_color: Color = X11Color.WHITE,
         level_1_font_size=12,
     ) -> LayoutElement:
-        """
-        Construct a vertical equation layout displaying a fixed format equation: "A + B + C ... = D".
+        """Construct a vertical equation layout displaying a fixed format equation: "A + B + C ... = D".
 
         This method arranges items horizontally in a predetermined equation
         structure, where each item in `level_1_items` is displayed sequentially
@@ -571,11 +562,11 @@ class SmartArt:
         color, font color, and font size allow the equation's appearance to be
         tailored as needed.
 
-        :param level_1_items:       A list of strings representing the items to be  included in the equation, where each item will represent a term of the equation.
-        :param background_color:    The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
-        :param level_1_font_color:  The font color for the equation terms. Defaults to X11Color.WHITE.
-        :param level_1_font_size:   The font size for the equation terms. Defaults to 12.
-        :return:                    A LayoutElement representing the horizontal equation layout, ready for rendering with a fixed structure showing "A + B + C ... = D".
+        :param level_1_items: A list of strings representing the items to be  included in the equation, where each item will represent a term of the equation.
+        :param background_color: The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
+        :param level_1_font_color: The font color for the equation terms. Defaults to X11Color.WHITE.
+        :param level_1_font_size: The font size for the equation terms. Defaults to 12.
+        :return: A LayoutElement representing the horizontal equation layout, ready for rendering with a fixed structure showing "A + B + C ... = D".
         """
         return VerticalEquation.build(
             level_1_items=level_1_items,
@@ -596,22 +587,21 @@ class SmartArt:
         level_2_font_size: int = 14,
         picture_size: typing.Tuple[int, int] = (128, 128),
     ) -> LayoutElement:
-        """
-        Construct a vertical list layout element containing paired items with hierarchical text levels and images.
+        """Construct a vertical list layout element containing paired items with hierarchical text levels and images.
 
         This method builds a visual element that organizes `level_1_items` in a primary list format, where each main item
         is accompanied by a list of sub-items (`level_2_items`) and an associated image. It supports customization of
         text and background colors, font sizes, and image sizing for tailored styling.
 
-        :param level_1_items:       Primary text items to be displayed at the top level in the vertical list.
-        :param level_2_items:       A list of lists, where each sublist contains secondary text items related to each corresponding `level_1_item`. Each sublist aligns with the hierarchy of the primary items.
-        :param pictures:            Paths to images that will accompany each primary item. The length should match `level_1_items` for consistent pairing.
-        :param background_color:    Background color of the layout. Defaults to `X11Color.PRUSSIAN_BLUE`.
-        :param level_1_font_color:  Font color for `level_1_items`. Defaults to `X11Color.WHITE`.
-        :param level_1_font_size:   Font size for `level_1_items`. Defaults to 16.
-        :param level_2_font_color:  Font color for `level_2_items`. Defaults to `X11Color.WHITE`.
-        :param level_2_font_size:   Font size for `level_2_items`. Defaults to 14.
-        :param picture_size:        Width and height for each picture in pixels. Defaults to (128, 128).
+        :param level_1_items: Primary text items to be displayed at the top level in the vertical list.
+        :param level_2_items: A list of lists, where each sublist contains secondary text items related to each corresponding `level_1_item`. Each sublist aligns with the hierarchy of the primary items.
+        :param pictures: Paths to images that will accompany each primary item. The length should match `level_1_items` for consistent pairing.
+        :param background_color: Background color of the layout. Defaults to `X11Color.PRUSSIAN_BLUE`.
+        :param level_1_font_color: Font color for `level_1_items`. Defaults to `X11Color.WHITE`.
+        :param level_1_font_size: Font size for `level_1_items`. Defaults to 16.
+        :param level_2_font_color: Font color for `level_2_items`. Defaults to `X11Color.WHITE`.
+        :param level_2_font_size: Font size for `level_2_items`. Defaults to 14.
+        :param picture_size: Width and height for each picture in pixels. Defaults to (128, 128).
 
         :return: A layout element object representing the vertically aligned list with hierarchical text and image elements.
         """
@@ -634,8 +624,7 @@ class SmartArt:
         level_1_font_color: Color = X11Color.WHITE,
         level_1_font_size=12,
     ) -> LayoutElement:
-        """
-        Construct a vertical process layout with items represented as blocks connected by arrows.
+        """Construct a vertical process layout with items represented as blocks connected by arrows.
 
         This static method creates a visual representation of a series of items
         in a process, where each item (level 1) is displayed as a block.
@@ -647,7 +636,7 @@ class SmartArt:
         :params: background_color: The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
         :params: level_1_font_color: The font color for the block labels. Defaults to X11Color.WHITE.
         :params: level_1_font_size: The font size for the block labels. Defaults to 12.
-        :returns: A LayoutElement representing the constructed vertical process layout, suitable for rendering.
+        :return: A LayoutElement representing the constructed vertical process layout, suitable for rendering.
         """
         return VerticalProcess.build(
             level_1_items=level_1_items,

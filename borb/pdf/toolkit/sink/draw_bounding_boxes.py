@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A debug utility that draws a bounding box around specific (text) events.
-
-This class processes text rendering events and overlays a red rectangle around
-selected instances of (text) event(s). The user can specify which (text) events to highlight
-by providing a list of indices.
-"""
+"""Draw bounding boxes around selected text events."""
 
 import typing
 
@@ -18,19 +12,13 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class DrawBoundingBoxes(Sink):
-    """
-    A debug utility that draws a bounding box around specific (text) events.
-
-    This class processes text rendering events and overlays a red rectangle around
-    selected instances of (text) event(s). The user can specify which (text) events to highlight
-    by providing a list of indices.
-    """
+    """Draw bounding boxes around selected text events."""
 
     #
     # CONSTRUCTOR
     #
     def __init__(self, text_event_indices_to_mark: typing.List[int] = []):
-        """Initialize the DrawBoundingBoxes instance."""
+        """Set the indices of nonblank text events to mark."""
         super().__init__()
         self.__count: int = -1
         self.__event_indices_to_mark: typing.List[int] = text_event_indices_to_mark
@@ -44,13 +32,9 @@ class DrawBoundingBoxes(Sink):
     #
 
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
+        """Draw a red box around selected nonblank text events on the event page.
 
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
+        Indices are zero-based and count only nonblank text events.
         """
         if not isinstance(event, TextEvent):
             return

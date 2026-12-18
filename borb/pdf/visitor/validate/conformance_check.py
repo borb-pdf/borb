@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a single conformance check against a specific clause in a PDF specification.
+"""Represent a single conformance check against a specific clause in a PDF specification.
 
 This class encapsulates all necessary metadata and logic required to verify whether
 a given object conforms to a specific requirement in the PDF standard.
@@ -13,8 +12,7 @@ from borb.pdf.conformance import Conformance
 
 
 class ConformanceCheck:
-    """
-    Represents a single conformance check against a specific clause in a PDF specification.
+    """Represent a single conformance check against a specific clause in a PDF specification.
 
     This class encapsulates all necessary metadata and logic required to verify whether
     a given object conforms to a specific requirement in the PDF standard.
@@ -70,40 +68,35 @@ class ConformanceCheck:
         return self.__lambda_function_to_check_object(obj)
 
     def get_clause(self) -> str:
-        """
-        Get the clause identifier from the specification.
+        """Return the clause identifier from the specification.
 
         :return: The clause identifier.
         """
         return self.__clause
 
     def get_conformance(self) -> typing.List[Conformance]:
-        """
-        Get the list of applicable conformance levels.
+        """Return the list of applicable conformance levels.
 
         :return: List of conformance levels.
         """
         return self.__conformance
 
     def get_description(self) -> str:
-        """
-        Get the human-readable description of the check.
+        """Return the human-readable description of the check.
 
         :return: Description of the validation logic.
         """
         return self.__description
 
     def get_specification(self) -> str:
-        """
-        Get the name or reference of the specification.
+        """Return the name or reference of the specification.
 
         :return: Specification name.
         """
         return self.__specification
 
     def get_test_number(self):
-        """
-        Get the numerical identifier for this test.
+        """Return the numerical identifier for this test.
 
         :return: Test number.
         """

@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A Pipe implementation that processes PDF events and outputs them in a structured JSON format.
-
-This class is designed to collect events from a PDF document, such as shape fill, shape stroke, and text events,
-and serialize these events into a JSON format. The events are organized by the page number of the PDF document
-and saved to a specified file location.
-"""
+"""Write page events to a JSON file."""
 
 import pathlib
 import typing
@@ -19,26 +13,13 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class GetEventsAsJSON(Pipe):
-    """
-    A Pipe implementation that processes PDF events and outputs them in a structured JSON format.
-
-    This class is designed to collect events from a PDF document, such as shape fill, shape stroke, and text events,
-    and serialize these events into a JSON format. The events are organized by the page number of the PDF document
-    and saved to a specified file location.
-    """
+    """Write page events to a JSON file."""
 
     #
     # CONSTRUCTOR
     #
     def __init__(self, where_to: typing.Union[str, pathlib.Path]):
-        """
-        Initialize the GetEventsAsJSON pipe.
-
-        This constructor sets up the necessary structures to collect and organize events
-        from a PDF document, such as shape fill, shape stroke, and text events, into
-        a dictionary, organized by page number. The collected events will later be serialized
-        into a JSON file at the specified location.
-        """
+        """Set the destination for JSON output."""
         super().__init__()
         self.__events_per_page: typing.Dict[int, typing.List[Event]] = {}
         self.__where_to: pathlib.Path = (
@@ -91,13 +72,9 @@ class GetEventsAsJSON(Pipe):
     #
 
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
+        """Record nonblank text and other events, then rewrite the JSON file.
 
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
+        Blank text events are ignored.
         """
         # IF the event is an empty TextEvent
         # THEN return

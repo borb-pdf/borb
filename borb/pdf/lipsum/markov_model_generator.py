@@ -1,26 +1,12 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A class to generate a Markov model used for text generation.
-
-This class constructs a Markov model from a given input corpus, which can
-then be used by another class to generate text. The Markov model is built
-by analyzing the sequence of words or characters in the input, allowing
-for the prediction of the next item in the sequence based on prior data.
-"""
+"""Build Markov models for generating placeholder text."""
 
 import typing
 
 
 class MarkovModelGenerator:
-    """
-    A class to generate a Markov model used for text generation.
-
-    This class constructs a Markov model from a given input corpus, which can
-    then be used by another class to generate text. The Markov model is built
-    by analyzing the sequence of words or characters in the input, allowing
-    for the prediction of the next item in the sequence based on prior data.
-    """
+    """Count transitions between tokens in downloaded text."""
 
     #
     # CONSTRUCTOR
@@ -86,17 +72,9 @@ class MarkovModelGenerator:
     def build_compressed_markov_model(
         project_gutenberg_urls: typing.List[str],
     ) -> bytes:
-        """
-        Build and compress a Markov model from a list of Project Gutenberg URLs.
+        """Build a Markov model and return its zlib-compressed JSON representation.
 
-        This method constructs a Markov model from the text of the provided
-        Project Gutenberg URLs and compresses the resulting model using zlib
-        compression at the highest compression level (9). The compressed model
-        is returned as a byte string, which is useful for efficient storage or
-        transmission.
-
-        :param project_gutenberg_urls:  A list of URLs pointing to Project Gutenberg texts.
-        :return:                        A byte string containing the compressed Markov model.
+        :param project_gutenberg_urls: URLs of plain-text source documents.
         """
         import json
         import zlib
@@ -112,18 +90,11 @@ class MarkovModelGenerator:
     def build_markov_model(
         project_gutenberg_urls: typing.List[str],
     ) -> typing.Dict[str, typing.Dict[str, int]]:
-        """
-        Build a Markov model from a list of Project Gutenberg URLs.
+        """Build a token-transition model from downloaded text.
 
-        This method downloads text from the provided Project Gutenberg URLs and
-        constructs a Markov model based on the word transitions in the text. The
-        model is represented as a dictionary where each key is a word, and the
-        value is another dictionary that maps subsequent words to their frequency.
-
-        :param project_gutenberg_urls:  A list of URLs pointing to Project Gutenberg texts.
-        :return:                        Dict[str, Dict[str, int]]: A nested dictionary representing the
-                                        Markov model. The outer dictionary maps a word to another dictionary,
-                                        which maps subsequent words to their occurrence counts.
+        :param project_gutenberg_urls: URLs of plain-text source documents.
+        :return: A mapping from each token to counts of its successor tokens.
+        :raises ImportError: If requests is not installed.
         """
         # WGET all text
         try:

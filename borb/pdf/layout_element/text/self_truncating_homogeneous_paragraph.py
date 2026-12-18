@@ -1,22 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A paragraph composed of a single, stylistically uniform text chunk that truncates automatically.
-
-This class behaves like :class:`SelfTruncatingHeterogeneousParagraph` but is optimized
-for text with a single consistent style — font, size, color, and spacing. It wraps the
-text into one :class:`Chunk` internally, applying the same font and rendering parameters
-across the entire paragraph.
-
-The paragraph automatically truncates its content to fit within specified layout
-constraints, appending a truncation marker (defaulting to an ellipsis, i.e., ``"..."``)
-when necessary. It preserves all layout behavior from its heterogeneous counterpart,
-including margins, padding, alignment, and line spacing, while simplifying text setup
-for common use cases where mixed styling is not required.
-
-This makes the component ideal for static text fields, UI labels, or table cells
-where space is limited but text should remain stylistically consistent.
-"""
+"""Uniformly styled paragraph that can truncate its content."""
 
 import typing
 
@@ -31,23 +15,7 @@ from borb.pdf.layout_element.text.self_truncating_heterogeneous_paragraph import
 
 
 class SelfTruncatingHomogeneousParagraph(SelfTruncatingHeterogeneousParagraph):
-    """
-    A paragraph composed of a single, stylistically uniform text chunk that truncates automatically.
-
-    This class behaves like :class:`SelfTruncatingHeterogeneousParagraph` but is optimized
-    for text with a single consistent style — font, size, color, and spacing. It wraps the
-    text into one :class:`Chunk` internally, applying the same font and rendering parameters
-    across the entire paragraph.
-
-    The paragraph automatically truncates its content to fit within specified layout
-    constraints, appending a truncation marker (defaulting to an ellipsis, i.e., ``"..."``)
-    when necessary. It preserves all layout behavior from its heterogeneous counterpart,
-    including margins, padding, alignment, and line spacing, while simplifying text setup
-    for common use cases where mixed styling is not required.
-
-    This makes the component ideal for static text fields, UI labels, or table cells
-    where space is limited but text should remain stylistically consistent.
-    """
+    """Uniformly styled paragraph that can truncate its content."""
 
     #
     # CONSTRUCTOR
@@ -89,8 +57,7 @@ class SelfTruncatingHomogeneousParagraph(SelfTruncatingHeterogeneousParagraph):
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
         word_spacing: float = 0,
     ):
-        """
-        Initialize a self-truncating homogeneous paragraph.
+        """Initialize a self-truncating homogeneous paragraph.
 
         This constructor creates a paragraph consisting of a single :class:`Chunk`
         with uniform text styling. The paragraph automatically truncates its content
@@ -103,10 +70,10 @@ class SelfTruncatingHomogeneousParagraph(SelfTruncatingHeterogeneousParagraph):
         :param border_color: The color of the paragraph border.
         :param border_dash_pattern: The dash pattern for the border, if any.
         :param border_dash_phase: The phase offset for the border dash pattern.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
         :param border_width_bottom: The width of the bottom border.
         :param border_width_left: The width of the left border.
         :param border_width_right: The width of the right border.

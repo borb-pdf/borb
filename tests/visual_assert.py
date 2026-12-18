@@ -1,28 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Utility class for visual regression testing of PDFs and images.
-
-This class provides static methods to compare rendered PDF files
-and image files by converting them into PNGs (if necessary) and
-computing pixel-wise differences. The comparison is parallelized
-across multiple threads for efficiency.
-
-Typical responsibilities include:
-
-* Converting PDF files to PNG images using Ghostscript.
-* Loading and resizing images to a fixed resolution for consistent
-  comparisons.
-* Splitting the pixel grid into column ranges and comparing them
-  across threads to compute average differences.
-* Providing an assertion-like ``assert_equals`` method that returns
-  a floating-point similarity score between two inputs.
-
-The ``VisualAssert`` class is primarily intended for automated
-testing, ensuring that generated PDFs visually match expected
-output (ground truth). It supports both direct image-to-image and
-PDF-to-PDF comparisons.
-"""
+"""Compare PDF and image fixtures for visual regressions."""
 
 import datetime
 import os
@@ -36,28 +14,7 @@ from PIL import Image  # type: ignore[import-not-found]
 
 
 class VisualAssert:
-    """Utility class for visual regression testing of PDFs and images.
-
-    This class provides static methods to compare rendered PDF files
-    and image files by converting them into PNGs (if necessary) and
-    computing pixel-wise differences. The comparison is parallelized
-    across multiple threads for efficiency.
-
-    Typical responsibilities include:
-
-    * Converting PDF files to PNG images using Ghostscript.
-    * Loading and resizing images to a fixed resolution for consistent
-      comparisons.
-    * Splitting the pixel grid into column ranges and comparing them
-      across threads to compute average differences.
-    * Providing an assertion-like ``assert_equals`` method that returns
-      a floating-point similarity score between two inputs.
-
-    The ``VisualAssert`` class is primarily intended for automated
-    testing, ensuring that generated PDFs visually match expected
-    output (ground truth). It supports both direct image-to-image and
-    PDF-to-PDF comparisons.
-    """
+    """Render and compare visual test fixtures."""
 
     #
     # CONSTRUCTOR
@@ -123,26 +80,15 @@ class VisualAssert:
         pdf_or_image_1: typing.Union[str, pathlib.Path],
         create_ground_truth_if_missing: bool = True,
     ) -> float:
-        """
-        Compare two PDFs or images and return their visual difference.
+        """Assert visual similarity and return the mean of the per-thread scores.
 
-        This method performs a pixel-wise comparison between two inputs,
-        which may be either PDF files or image files. If a PDF is
-        provided, it is converted to a PNG image of the first page using
-        Ghostscript before comparison. Both images are resized to a
-        consistent resolution to ensure fair comparison.
+        PDF inputs are rasterized on their first page. Both images are resized to
+        248 by 351 pixels before comparison.
 
-        The comparison is computed in parallel across multiple threads,
-        each handling a slice of the image columns. The result is a
-        floating-point score representing the average normalized difference
-        between corresponding pixels in the two images.
-
-        A score of ``0.0`` indicates perfect equality, while higher scores
-        indicate greater visual differences.
-
-        :param pdf_or_image_0: The first PDF or image to compare, given as a path or string.
-        :param pdf_or_image_1: The second PDF or image to compare, given as a path or string.
-        :returns: The average normalized pixel difference as a float.
+        :param pdf_or_image_0: The reference PDF or image.
+        :param pdf_or_image_1: The PDF or image to compare.
+        :param create_ground_truth_if_missing: Whether to try creating a missing reference.
+        :raises AssertionError: If an input is missing or the total difference exceeds tolerance.
         """
         # IF pdf_or_image_0 is a str
         # THEN convert to a pathlib.Path

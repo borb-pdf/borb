@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A class that uses matplotlib and LaTeX to render mathematical equations as images.
-
-The `Equation` class extends the `Image` class and provides functionality to
-generate a high-quality image of a mathematical equation. It utilizes LaTeX for
-typesetting the equation and matplotlib for rendering the LaTeX code as an image.
-"""
+"""Image of a mathematical expression rendered with Matplotlib."""
 
 import typing
 
@@ -18,13 +12,7 @@ from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class Equation(Image):
-    """
-    A class that uses matplotlib and LaTeX to render mathematical equations as images.
-
-    The `Equation` class extends the `Image` class and provides functionality to
-    generate a high-quality image of a mathematical equation. It utilizes LaTeX for
-    typesetting the equation and matplotlib for rendering the LaTeX code as an image.
-    """
+    """Image of a mathematical expression rendered with Matplotlib."""
 
     #
     # CONSTRUCTOR
@@ -59,38 +47,37 @@ class Equation(Image):
         size: typing.Optional[typing.Tuple[int, int]] = None,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize an Equation object to render a LaTeX mathematical equation as an image.
+        """Initialize an Equation object to render a LaTeX mathematical equation as an image.
 
         The `Equation` class uses LaTeX syntax to render mathematical equations into an image.
         The image can be customized with various layout properties such as background color, borders, padding, margins, font styles, and alignment.
 
-        :param latex_syntax:            A LaTeX string representing the mathematical equation to render.
-        :param background_color:        Optional color for the background of the image. Default is None.
-        :param border_color:            Optional color for the border surrounding the image. Default is None.
-        :param border_dash_pattern:     A list defining the dash pattern for the border. Default is an empty list (solid border).
-        :param border_dash_phase:       The phase offset for the dash pattern. Default is 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     Width of the border at the bottom of the image. Default is 0 (no border).
-        :param border_width_left:       Width of the border on the left side of the image. Default is 0 (no border).
-        :param border_width_right:      Width of the border on the right side of the image. Default is 0 (no border).
-        :param border_width_top:        Width of the border at the top of the image. Default is 0 (no border).
-        :param font_color:              Color of the text (equation). Default is black (X11Color.BLACK).
-        :param font_size:               Size of the font used to render the equation. Default is 12.
-        :param horizontal_alignment:    Horizontal alignment of the equation within the image. Default is `LEFT`.
-        :param margin_bottom:           Bottom margin for spacing around the image. Default is 0.
-        :param margin_left:             Left margin for spacing around the image. Default is 0.
-        :param margin_right:            Right margin for spacing around the image. Default is 0.
-        :param margin_top:              Top margin for spacing around the image. Default is 0.
-        :param padding_bottom:          Padding at the bottom of the image. Default is 0.
-        :param padding_left:            Padding on the left side of the image. Default is 0.
-        :param padding_right:           Padding on the right side of the image. Default is 0.
-        :param padding_top:             Padding at the top of the image. Default is 0.
-        :param size:                    Optional tuple specifying the dimensions of the image as (width, height). Default is None, which automatically adjusts the size based on content.
-        :param vertical_alignment:      Vertical alignment of the equation within the image. Default is `TOP`.
+        :param latex_syntax: A LaTeX string representing the mathematical equation to render.
+        :param background_color: Optional color for the background of the image. Default is None.
+        :param border_color: Optional color for the border surrounding the image. Default is None.
+        :param border_dash_pattern: A list defining the dash pattern for the border. Default is an empty list (solid border).
+        :param border_dash_phase: The phase offset for the dash pattern. Default is 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the border at the bottom of the image. Default is 0 (no border).
+        :param border_width_left: Width of the border on the left side of the image. Default is 0 (no border).
+        :param border_width_right: Width of the border on the right side of the image. Default is 0 (no border).
+        :param border_width_top: Width of the border at the top of the image. Default is 0 (no border).
+        :param font_color: Color of the text (equation). Default is black (X11Color.BLACK).
+        :param font_size: Size of the font used to render the equation. Default is 12.
+        :param horizontal_alignment: Horizontal alignment of the equation within the image. Default is `LEFT`.
+        :param margin_bottom: Bottom margin for spacing around the image. Default is 0.
+        :param margin_left: Left margin for spacing around the image. Default is 0.
+        :param margin_right: Right margin for spacing around the image. Default is 0.
+        :param margin_top: Top margin for spacing around the image. Default is 0.
+        :param padding_bottom: Padding at the bottom of the image. Default is 0.
+        :param padding_left: Padding on the left side of the image. Default is 0.
+        :param padding_right: Padding on the right side of the image. Default is 0.
+        :param padding_top: Padding at the top of the image. Default is 0.
+        :param size: Optional tuple specifying the dimensions of the image as (width, height). Default is None, which automatically adjusts the size based on content.
+        :param vertical_alignment: Vertical alignment of the equation within the image. Default is `TOP`.
         """
         super().__init__(
             bytes_path_pil_image_or_url=Equation.__get_image(

@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a table with flexible column widths based on the content of its elements.
-
-The `FlexibleColumnWidthTable` class dynamically adjusts the width of each column
-according to the size and dimensions of the `LayoutElement` objects inside the table cells.
-This allows for flexible and adaptive layouts where the column widths expand or shrink
-depending on the content they contain, ensuring that the table remains visually balanced.
-"""
+"""Table with column widths determined from content and available space."""
 
 import functools
 import math
@@ -19,14 +12,7 @@ from borb.pdf.layout_element.table.fixed_column_width_table import FixedColumnWi
 
 
 class FlexibleColumnWidthTable(FixedColumnWidthTable):
-    """
-    Represents a table with flexible column widths based on the content of its elements.
-
-    The `FlexibleColumnWidthTable` class dynamically adjusts the width of each column
-    according to the size and dimensions of the `LayoutElement` objects inside the table cells.
-    This allows for flexible and adaptive layouts where the column widths expand or shrink
-    depending on the content they contain, ensuring that the table remains visually balanced.
-    """
+    """Table with column widths determined from content and available space."""
 
     #
     # CONSTRUCTOR
@@ -58,8 +44,7 @@ class FlexibleColumnWidthTable(FixedColumnWidthTable):
         padding_top: int = 0,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a fixed-width table that occupies the full width of the PDF page.
+        """Initialize a fixed-width table that occupies the full width of the PDF page.
 
         This constructor allows customization of the table's layout, including its
         number of rows and columns, styling properties like background and border colors,
@@ -67,30 +52,30 @@ class FlexibleColumnWidthTable(FixedColumnWidthTable):
         enabling precise control over the table's appearance while ensuring it fills
         the available horizontal space on the page.
 
-        :param number_of_rows:          The total number of rows in the table.
-        :param number_of_columns:       The total number of columns in the table.
-        :param background_color:        Optional background color for the table.
-        :param border_color:            Optional border color for the table.
-        :param border_dash_pattern:     Dash pattern used for the borderlines of the table.
-        :param border_dash_phase:       Phase offset for the dash pattern in the borders.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     Width of the bottom border of the table.
-        :param border_width_left:       Width of the left border of the table.
-        :param border_width_right:      Width of the right border of the table.
-        :param border_width_top:        Width of the top border of the table.
-        :param horizontal_alignment:     Horizontal alignment of the table (default is LEFT).
-        :param margin_bottom:           Space between the table and the element below it.
-        :param margin_left:             Space between the table and the left page margin.
-        :param margin_right:            Space between the table and the right page margin.
-        :param margin_top:              Space between the table and the element above it.
-        :param padding_bottom:          Padding inside the table at the bottom.
-        :param padding_left:            Padding inside the table on the left side.
-        :param padding_right:           Padding inside the table on the right side.
-        :param padding_top:             Padding inside the table at the top.
-        :param vertical_alignment:       Vertical alignment of the table (default is TOP).
+        :param number_of_rows: The total number of rows in the table.
+        :param number_of_columns: The total number of columns in the table.
+        :param background_color: Optional background color for the table.
+        :param border_color: Optional border color for the table.
+        :param border_dash_pattern: Dash pattern used for the borderlines of the table.
+        :param border_dash_phase: Phase offset for the dash pattern in the borders.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the bottom border of the table.
+        :param border_width_left: Width of the left border of the table.
+        :param border_width_right: Width of the right border of the table.
+        :param border_width_top: Width of the top border of the table.
+        :param horizontal_alignment: Horizontal alignment of the table (default is LEFT).
+        :param margin_bottom: Space between the table and the element below it.
+        :param margin_left: Space between the table and the left page margin.
+        :param margin_right: Space between the table and the right page margin.
+        :param margin_top: Space between the table and the element above it.
+        :param padding_bottom: Padding inside the table at the bottom.
+        :param padding_left: Padding inside the table on the left side.
+        :param padding_right: Padding inside the table on the right side.
+        :param padding_top: Padding inside the table at the top.
+        :param vertical_alignment: Vertical alignment of the table (default is TOP).
         """
         super().__init__(
             number_of_rows=number_of_rows,
@@ -179,14 +164,10 @@ class FlexibleColumnWidthTable(FixedColumnWidthTable):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Set the column widths from the available space and then measure the table.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         self.__calculate_and_set_column_width(available_space=available_space)
         return super().get_size(available_space=available_space)

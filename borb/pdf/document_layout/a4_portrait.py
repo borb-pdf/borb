@@ -1,17 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents an A4 portrait page layout for PDF documents.
-
-The `A4Portrait` class allows users to easily add content to a PDF document
-without worrying about formatting or layout details.
-It automatically manages the styling, positioning, and arrangement of various content types,
-enabling users to focus solely on the information they want to present.
-
-With methods for adding tables, text, images, and other elements,
-the class ensures that all content is seamlessly integrated into the A4 portrait format,
-making it ideal for users who prioritize content over design complexities.
-"""
+"""Build an A4 portrait PDF with styled content blocks."""
 
 import pathlib
 import typing
@@ -51,18 +40,7 @@ from borb.pdf.visitor.pdf import PDF
 
 
 class A4Portrait(DocumentLayout):
-    """
-    Represents an A4 portrait page layout for PDF documents.
-
-    The `A4Portrait` class allows users to easily add content to a PDF document
-    without worrying about formatting or layout details.
-    It automatically manages the styling, positioning, and arrangement of various content types,
-    enabling users to focus solely on the information they want to present.
-
-    With methods for adding tables, text, images, and other elements,
-    the class ensures that all content is seamlessly integrated into the A4 portrait format,
-    making it ideal for users who prioritize content over design complexities.
-    """
+    """Build an A4 portrait PDF with styled content blocks."""
 
     #
     # CONSTRUCTOR
@@ -342,19 +320,18 @@ class A4Portrait(DocumentLayout):
         ys: typing.List[str],
         y_label: typing.Optional[str] = None,
     ) -> "A4Portrait":
-        """
-        Add a bar chart along with descriptive text to the A4 portrait document.
+        """Add a bar chart along with descriptive text to the A4 portrait document.
 
         This method inserts a bar chart into the document, using the provided data for the x and y axes.
         After the chart, it adds a caption containing the chart's title and the accompanying descriptive text.
         Optionally, a label can be added for the y-axis.
 
-        :param text:    The descriptive text to display beneath the chart.
-        :param title:   The title of the chart, displayed in the caption and chart label.
-        :param xs:      A list of numerical values for the x-axis of the bar chart.
-        :param ys:      A list of corresponding labels for the y-axis (categories).
+        :param text: The descriptive text to display beneath the chart.
+        :param title: The title of the chart, displayed in the caption and chart label.
+        :param xs: A list of numerical values for the x-axis of the bar chart.
+        :param ys: A list of corresponding labels for the y-axis (categories).
         :param y_label: An optional label for the y-axis. Defaults to None if not provided.
-        :return:        Returns the modified A4Portrait document, allowing for method chaining.
+        :return: Returns the modified A4Portrait document, allowing for method chaining.
         """
         # fmt: off
         assert len(xs) == len(ys), "The number of bars (xs) must match the number of labels (ys)."
@@ -722,16 +699,10 @@ class A4Portrait(DocumentLayout):
     def append_map_of_europe(
         self, marked_countries: typing.List[str] = []
     ) -> "A4Portrait":
-        """
-        Add a slide with a map of Europe to the PDF document, with optional highlighted countries.
+        """Add a map of Europe.
 
-        The `add_map_of_europe` method creates a slide featuring a map of Europe.
-        Optionally, specific countries can be highlighted to emphasize geographic data or focus on certain regions.
-        This slide does not include additional text or titles.
-
-        :param marked_countries:    A list of country names (strings) to be highlighted on the map.
-                                    Default is an empty list (no countries highlighted).
-        :return:                    Self, allowing for method chaining.
+        :param marked_countries: Names of countries to highlight.
+        :return: This layout, for chaining.
         """
         W, H = self.__column_width, self.__column_height
         map: Map = MapOfEurope(
@@ -754,19 +725,12 @@ class A4Portrait(DocumentLayout):
     def append_map_of_europe_and_text(
         self, text: str, title: str, marked_countries: typing.List[str] = []
     ) -> "A4Portrait":
-        """
-        Add a slide with a map of Europe, accompanying text, and a title to the PDF document.
+        """Add a map of Europe, a title, and accompanying text.
 
-        The `add_map_of_europe_and_text` method creates a slide that features a map of Europe,
-        with the option to highlight specific countries.
-        The slide also includes descriptive text and a title,
-        making it useful for presenting geographic data or emphasizing particular countries in Europe.
-
-        :param text:                The descriptive text to be displayed alongside or below the map.
-        :param title:               The title text to be prominently displayed at the top of the slide.
-        :param marked_countries:    A list of country names (strings) to be highlighted on the map.
-                                    Default is an empty list (no countries highlighted).
-        :return:                    Self, allowing for method chaining.
+        :param marked_countries: Names of countries to highlight.
+        :param text: Text accompanying the map.
+        :param title: Title accompanying the map.
+        :return: This layout, for chaining.
         """
         W, H = self.__column_width, self.__column_height
         W2: int = int(W * 1.2 * 0.62)
@@ -792,17 +756,10 @@ class A4Portrait(DocumentLayout):
     def append_map_of_the_contiguous_united_states(
         self, marked_states: typing.List[str] = []
     ) -> "A4Portrait":
-        """
-        Add a slide with a map of the contiguous United States to the PDF document, with optional highlighted states.
+        """Add a map of the contiguous United States.
 
-        The `add_map_of_the_contiguous_united_states` method creates a slide
-        featuring a map of the contiguous United States (excluding Alaska and Hawaii).
-        Optionally, specific states can be highlighted to emphasize geographic data or focus on certain regions.
-        This slide does not include additional text or titles.
-
-        :param marked_states:   A list of state names (strings) to be highlighted on the map.
-                                Default is an empty list (no states highlighted).
-        :return:                Self, allowing for method chaining.
+        :param marked_states: Names of states to highlight.
+        :return: This layout, for chaining.
         """
         W, H = self.__column_width, self.__column_height
         map: Map = MapOfTheContiguousUnitedStatesOfAmerica(
@@ -825,20 +782,12 @@ class A4Portrait(DocumentLayout):
     def append_map_of_the_contiguous_united_states_and_text(
         self, text: str, title: str, marked_states: typing.List[str] = []
     ) -> "A4Portrait":
-        """
-        Add a slide with a map of the contiguous United States, accompanying text, and a title to the PDF document.
+        """Add a map of the contiguous United States, a title, and accompanying text.
 
-        The `add_map_of_the_contiguous_united_states_and_text` method creates a slide
-        that features a map of the contiguous United States (excluding Alaska and Hawaii),
-        with the option to highlight specific states.
-        The slide also includes descriptive text and a title,
-        making it useful for presenting geographic data or focusing on specific states.
-
-        :param text:            The descriptive text to be displayed alongside or below the map.
-        :param title:           The title text to be prominently displayed at the top of the slide.
-        :param marked_states:   A list of state names (strings) to be highlighted on the map.
-                                Default is an empty list (no states highlighted).
-        :return:                Self, allowing for method chaining.
+        :param marked_states: Names of states to highlight.
+        :param text: Text accompanying the map.
+        :param title: Title accompanying the map.
+        :return: This layout, for chaining.
         """
         W, H = self.__column_width, self.__column_height
         W2: int = int(W * 1.2 * 0.62)
@@ -864,16 +813,10 @@ class A4Portrait(DocumentLayout):
     def append_map_of_the_united_states(
         self, marked_states: typing.List[str] = []
     ) -> "A4Portrait":
-        """
-        Add a slide with a map of the United States to the PDF document, with optional highlighted states.
+        """Add a map of the United States.
 
-        The `add_map_of_the_united_states` method creates a slide featuring a map of the United States.
-        Optionally, specific states can be highlighted to emphasize geographic data or focus on certain regions.
-        This slide does not include additional text or titles.
-
-        :param marked_states:   A list of state names (strings) to be highlighted on the map.
-                                Default is an empty list (no states highlighted).
-        :return:                Self, allowing for method chaining.
+        :param marked_states: Names of states to highlight.
+        :return: This layout, for chaining.
         """
         W, H = self.__column_width, self.__column_height
         map: Map = MapOfTheUnitedStatesOfAmerica(
@@ -896,19 +839,12 @@ class A4Portrait(DocumentLayout):
     def append_map_of_the_united_states_and_text(
         self, text: str, title: str, marked_states: typing.List[str] = []
     ) -> "A4Portrait":
-        """
-        Add a slide with a map of the United States, accompanying text, and a title to the PDF document.
+        """Add a map of the United States, a title, and accompanying text.
 
-        The `add_map_of_the_united_states_and_text` method creates a slide that features a map of the United States,
-        with the option to highlight specific states.
-        Descriptive text and a title are also included on the slide.
-        This is useful for presenting geographic data or visualizing information by state.
-
-        :param text:            The descriptive text to be displayed alongside or below the map.
-        :param title:           The title text to be prominently displayed at the top of the slide.
-        :param marked_states:   A list of state names (strings) to be highlighted on the map.
-                                Default is an empty list (no states highlighted).
-        :return:                Self, allowing for method chaining.
+        :param marked_states: Names of states to highlight.
+        :param text: Text accompanying the map.
+        :param title: Title accompanying the map.
+        :return: This layout, for chaining.
         """
         W, H = self.__column_width, self.__column_height
         W2: int = int(W * 1.2 * 0.62)
@@ -934,16 +870,10 @@ class A4Portrait(DocumentLayout):
     def append_map_of_the_world(
         self, marked_countries: typing.List[str] = []
     ) -> "A4Portrait":
-        """
-        Add a slide with a world map to the PDF document, with optional highlighted countries.
+        """Add a map of the world.
 
-        The `add_map_of_the_world` method creates a slide featuring a world map.
-        Optionally, specific countries can be highlighted to emphasize geographic data or focus on certain regions.
-        This slide does not include additional text or titles.
-
-        :param marked_countries:    A list of country names (strings) to be highlighted on the world map.
-                                    Default is an empty list (no countries highlighted).
-        :return:                    Self, allowing for method chaining.
+        :param marked_countries: Names of countries to highlight.
+        :return: This layout, for chaining.
         """
         W, H = self.__column_width, self.__column_height
         map: Map = MapOfTheWorld(
@@ -966,20 +896,12 @@ class A4Portrait(DocumentLayout):
     def append_map_of_the_world_and_text(
         self, text: str, title: str, marked_countries: typing.List[str] = []
     ) -> "A4Portrait":
-        """
-        Add a slide with a world map, accompanying text, and a title to the PDF document.
+        """Add a map of the world, a title, and accompanying text.
 
-        The `add_map_of_the_world_and_text` method creates a slide that features a world map,
-        with optional highlighted countries.
-        Descriptive text and a title are also included on the slide.
-        This method is useful for visually presenting geographic data, highlighting specific countries,
-        or adding context with textual explanation.
-
-        :param text:                The descriptive text to be displayed alongside or below the world map.
-        :param title:               The title text to be prominently displayed at the top of the slide.
-        :param marked_countries:    A list of country names (strings) to be highlighted on the world map.
-                                    Default is an empty list (no countries highlighted).
-        :return:                    Self, allowing for method chaining.
+        :param marked_countries: Names of countries to highlight.
+        :param text: Text accompanying the map.
+        :param title: Title accompanying the map.
+        :return: This layout, for chaining.
         """
         W, H = self.__column_width, self.__column_height
         W2: int = int(W * 1.2 * 0.62)
@@ -1497,15 +1419,14 @@ class A4Portrait(DocumentLayout):
         return self
 
     def save(self, path: str) -> "A4Portrait":
-        """
-        Save the A4Portrait to a specified file path.
+        """Save the A4Portrait to a specified file path.
 
         This method writes the current A4Portrait document to the given file path.
         The document will be saved in the PDF format. If the file already exists,
         it may be overwritten.
 
-        :param path:    The file path where the A4Portrait will be saved.
-        :return:        Self, allowing for method chaining.
+        :param path: The file path where the A4Portrait will be saved.
+        :return: Self, allowing for method chaining.
         """
         PDF.write(what=self.__document, where_to=path)
         return self

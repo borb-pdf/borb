@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A visitor class for handling the writing or persistence of stream objects within the PDF structure.
-
-Stream objects in PDF documents typically represent binary data, such as images, fonts,
-or embedded files. This class is responsible for traversing nodes that contain stream
-data and writing them in the appropriate binary format. It ensures that the data is
-correctly encoded, compressed (if necessary), and stored in compliance with PDF standards.
-"""
+"""Write a PDF stream dictionary and its bytes to the output buffer."""
 
 import typing
 
@@ -16,14 +9,7 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class StreamVisitor(WriteNewVisitor):
-    """
-    A visitor class for handling the writing or persistence of stream objects within the PDF structure.
-
-    Stream objects in PDF documents typically represent binary data, such as images, fonts,
-    or embedded files. This class is responsible for traversing nodes that contain stream
-    data and writing them in the appropriate binary format. It ensures that the data is
-    correctly encoded, compressed (if necessary), and stored in compliance with PDF standards.
-    """
+    """Write a PDF stream dictionary and its bytes to the output buffer."""
 
     __FORCE_COMPRESSION_WHEN_FILTER_IS_NOT_SET: bool = True
 
@@ -40,17 +26,9 @@ class StreamVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> bool:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Write a PDF stream dictionary and its bytes to the output buffer.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         if not isinstance(node, stream):
             return False

@@ -1,23 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The 'Tm' operator: Set the text matrix and text line matrix.
-
-This operator sets the text matrix (Tm) and the text line matrix (Tlm) to the specified
-values. These matrices control the positioning and orientation of text. The operands
-represent a matrix in the form:
-    [ a b 0 ]
-    [ c d 0 ]
-    [ e f 1 ]
-The operands are passed as six separate numbers (a, b, c, d, e, f), and the matrix
-specified replaces the current text matrix and text line matrix rather than being
-concatenated.
-
-Note:
-    - The initial value for Tm and Tlm is the identity matrix: [ 1 0 0 1 0 0 ].
-    - This operator directly defines the transformation applied to text, influencing
-      both position and scale.
-"""
+"""Handle the 'Tm' PDF operator."""
 
 import typing
 
@@ -30,23 +13,9 @@ from borb.pdf.toolkit.source.operator.source import (
 
 
 class OperatorTm(Operator):
-    """
-    The 'Tm' operator: Set the text matrix and text line matrix.
+    """Handler for the 'Tm' PDF operator.
 
-    This operator sets the text matrix (Tm) and the text line matrix (Tlm) to the specified
-    values. These matrices control the positioning and orientation of text. The operands
-    represent a matrix in the form:
-        [ a b 0 ]
-        [ c d 0 ]
-        [ e f 1 ]
-    The operands are passed as six separate numbers (a, b, c, d, e, f), and the matrix
-    specified replaces the current text matrix and text line matrix rather than being
-    concatenated.
-
-    Note:
-        - The initial value for Tm and Tlm is the identity matrix: [ 1 0 0 1 0 0 ].
-        - This operator directly defines the transformation applied to text, influencing
-          both position and scale.
+    Set the text and text-line matrices.
     """
 
     #
@@ -67,17 +36,7 @@ class OperatorTm(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """
-        Apply the operator's logic to the given `Page`.
-
-        This method executes the operator using the provided operands, applying its
-        effects to the specified `Page` via the `Source` processor. Subclasses should
-        override this method to implement specific operator behavior.
-
-        :param page: The `Page` object to which the operator is applied.
-        :param source: The `Source` object managing the content stream.
-        :param operands: A list of `PDFType` objects representing the operator's operands.
-        """
+        """Set the text and text-line matrices."""
         assert isinstance(operands[0], float) or isinstance(operands[0], int)
         assert isinstance(operands[1], float) or isinstance(operands[1], int)
         assert isinstance(operands[2], float) or isinstance(operands[2], int)
@@ -103,23 +62,9 @@ class OperatorTm(Operator):
         pass
 
     def get_name(self) -> str:
-        """
-        Retrieve the name of the operator.
-
-        The name is a string identifier that corresponds to the operator
-        in a PDF content stream (e.g., "BT" for Begin Text or "q" for Save Graphics State).
-
-        :return: The name of the operator as a string.
-        """
+        """Return the operator token 'Tm'."""
         return "Tm"
 
     def get_number_of_operands(self) -> int:
-        """
-        Retrieve the expected number of operands for this operator.
-
-        The number of operands varies depending on the operator's purpose. For example,
-        some operators might require no operands, while others may require multiple.
-
-        :return: The number of operands expected by this operator as an integer.
-        """
+        """Return 6; this operator takes six operands."""
         return 6

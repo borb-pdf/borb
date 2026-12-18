@@ -1,11 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A tagging class representing a form field in a PDF.
-
-This class serves as a base for different types of form fields, such as text fields, checkboxes, and dropdowns.
-It inherits from LayoutElement but does not add any additional functionality on its own.
-"""
+"""Base type for PDF form fields."""
 
 import typing
 
@@ -16,12 +11,7 @@ from borb.pdf.primitives import name, PDFType
 
 
 class FormField(LayoutElement):
-    """
-    A tagging class representing a form field in a PDF.
-
-    This class serves as a base for different types of form fields, such as text fields, checkboxes, and dropdowns.
-    It inherits from LayoutElement but does not add any additional functionality on its own.
-    """
+    """Base type for PDF form fields."""
 
     #
     # CONSTRUCTOR

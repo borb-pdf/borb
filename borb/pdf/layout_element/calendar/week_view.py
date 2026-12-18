@@ -1,14 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A calendar view that represents a full week of scheduled events.
-
-This class renders a horizontal grid of days, each divided into
-30-minute intervals from a defined start to end hour. Events are placed
-into non-overlapping lanes within their respective time ranges, allowing
-clear visualization of concurrent activities throughout the week. The
-WeekView handles grid calculation, event placement, and layout rendering.
-"""
+"""Weekly calendar with seven day columns and half-hour slots."""
 
 import datetime
 import typing
@@ -29,15 +21,7 @@ from borb.pdf.page import Page
 
 
 class WeekView(CalendarView):
-    """
-    A calendar view that represents a full week of scheduled events.
-
-    This class renders a horizontal grid of days, each divided into
-    30-minute intervals from a defined start to end hour. Events are placed
-    into non-overlapping lanes within their respective time ranges, allowing
-    clear visualization of concurrent activities throughout the week. The
-    WeekView handles grid calculation, event placement, and layout rendering.
-    """
+    """Weekly calendar with seven day columns and half-hour slots."""
 
     #
     # CONSTRUCTOR
@@ -74,42 +58,36 @@ class WeekView(CalendarView):
         until_hour: typing.Optional[datetime.datetime] = None,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a DayView layout element representing a single day in a calendar.
+        """Configure the hours and appearance of a week calendar.
 
-        The DayView renders a vertical timeline from `from_hour` to `until_hour`,
-        divided into 30-minute slots, with optional styling such as background color,
-        borders, padding, and font size. This constructor also allows configuration
-        of the visual layout of event lanes and spacing.
-
-        :param background_color: Background color of the DayView.
-        :param border_color: Color of the borders around the DayView.
+        :param background_color: Background color of the WeekView.
+        :param border_color: Color of the borders around the WeekView.
         :param border_dash_pattern: Optional dash pattern for borders.
         :param border_dash_phase: Phase offset for dashed borders.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
         :param border_width_bottom: Width of the bottom border.
         :param border_width_left: Width of the left border.
         :param border_width_right: Width of the right border.
         :param border_width_top: Width of the top border.
-        :param font_size: Base font size for text in the DayView.
-        :param from_hour: The starting hour of the day view. Defaults to 9:00 AM today.
+        :param font_size: Base font size for text in the WeekView.
+        :param from_hour: The starting hour of the week view. Defaults to 9:00 AM today.
         :param gutter_width: Width of the gutter separating time and event columns.
-        :param horizontal_alignment: Horizontal alignment of the DayView in the layout.
+        :param horizontal_alignment: Horizontal alignment of the WeekView in the layout.
         :param item_height: Height of each time slot row.
         :param lane_width: Width of each event lane column.
-        :param margin_bottom: Bottom margin of the DayView.
-        :param margin_left: Left margin of the DayView.
-        :param margin_right: Right margin of the DayView.
-        :param margin_top: Top margin of the DayView.
-        :param padding_bottom: Bottom padding inside the DayView.
-        :param padding_left: Left padding inside the DayView.
-        :param padding_right: Right padding inside the DayView.
-        :param padding_top: Top padding inside the DayView.
-        :param until_hour: The ending hour of the day view. Defaults to 5:00 PM today.
-        :param vertical_alignment: Vertical alignment of the DayView in the layout.
+        :param margin_bottom: Bottom margin of the WeekView.
+        :param margin_left: Left margin of the WeekView.
+        :param margin_right: Right margin of the WeekView.
+        :param margin_top: Top margin of the WeekView.
+        :param padding_bottom: Bottom padding inside the WeekView.
+        :param padding_left: Left padding inside the WeekView.
+        :param padding_right: Right padding inside the WeekView.
+        :param padding_top: Top padding inside the WeekView.
+        :param until_hour: The ending hour of the week view. Defaults to 6:00 PM today.
+        :param vertical_alignment: Vertical alignment of the WeekView in the layout.
         """
         # calculate from_hour
         now: datetime.datetime = datetime.datetime.now()
@@ -186,14 +164,10 @@ class WeekView(CalendarView):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Return the size needed for the seven-day grid and its labels.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         # calculate number_of_lines
         number_of_lines: int = len(self.__grid)
@@ -240,14 +214,10 @@ class WeekView(CalendarView):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the weekly grid, time and weekday labels, and scheduled events.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # determine width/height
         w, h = self.get_size(available_space=(available_space[2], available_space[3]))
@@ -564,22 +534,18 @@ class WeekView(CalendarView):
         description: str = "",
         title: str = "",
     ) -> "WeekView":
-        """
-        Add an event to the current DayView.
+        """Add an event to the week calendar.
 
-        The event will be displayed between the specified start and end times.
-        Both from_hour and until_hour must fall within the DayView’s configured
-        range and align to 30-minute intervals. If an event overlaps an existing one,
-        a ValueError may be raised depending on implementation.
+        Events are assigned to half-hour slots. Use start and end times within
+        the visible hours. Overlapping events use separate lanes. The end
+        time determines the weekday column.
 
-        :param from_hour: The start time of the event.
-        :param until_hour: The end time of the event.
-        :param color: The background color used to display the event. Defaults to X11Color.SLATE_GRAY.
-        :param description: An optional longer description of the event. Defaults to an empty string.
-        :param title: A short title or label to display for the event. Defaults to an empty string.
-        :returns: The current DayView instance, allowing method chaining.
-        :raises ValueError: If the event times are invalid (e.g., outside the view range,
-                            not aligned to 30-minute slots, or overlapping another event).
+        :param from_hour: Event start.
+        :param until_hour: Event end.
+        :param color: Event background color.
+        :param description: Longer text displayed for the event.
+        :param title: Short label displayed for the event.
+        :return: This view, for chaining.
         """
         # append event
         self.__events += [

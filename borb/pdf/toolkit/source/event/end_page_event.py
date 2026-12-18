@@ -1,37 +1,20 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Event triggered when a page finishes rendering.
-
-This event encapsulates the details of a page being fully rendered in the PDF content stream.
-It marks the end of the rendering process for a specific page, providing information about the
-page that was rendered, such as the page number and any other relevant details. This event is
-triggered once all content for a page has been processed, allowing other components in the PDF
-generation pipeline to handle post-processing or cleanup tasks associated with the page.
-"""
+"""Define the event emitted after the pipeline processes a page."""
 
 from borb.pdf.page import Page
 from borb.pdf.toolkit.event import Event
 
 
 class EndPageEvent(Event):
-    """
-    Event triggered when a page finishes rendering.
-
-    This event encapsulates the details of a page being fully rendered in the PDF content stream.
-    It marks the end of the rendering process for a specific page, providing information about the
-    page that was rendered, such as the page number and any other relevant details. This event is
-    triggered once all content for a page has been processed, allowing other components in the PDF
-    generation pipeline to handle post-processing or cleanup tasks associated with the page.
-    """
+    """Event marking the end of page processing."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, page: Page):
-        """
-        Initialize an EndPageEvent instance.
+        """Store the page that finished processing.
 
         :param page: The page that has finished rendering.
         """
@@ -47,9 +30,5 @@ class EndPageEvent(Event):
     #
 
     def get_page(self) -> Page:
-        """
-        Return the page that has finished rendering.
-
-        :return: The page that was rendered.
-        """
+        """Return the page that finished processing."""
         return self.__page

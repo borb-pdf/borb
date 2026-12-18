@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A visitor that reconstructs the cross-reference (XREF) table.
-
-This class scans the PDF byte stream for object declarations (e.g., "12 0 obj")
-and builds `reference` entries with their byte offsets. It is useful for
-recovering XREF tables in corrupted or linearized PDFs.
-"""
+"""Recover cross-reference entries by scanning indirect-object headers."""
 
 import re
 import typing
@@ -16,13 +10,7 @@ from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 
 class RebuiltXREFVisitor(ReadVisitor):
-    """
-    A visitor that reconstructs the cross-reference (XREF) table.
-
-    This class scans the PDF byte stream for object declarations (e.g., "12 0 obj")
-    and builds `reference` entries with their byte offsets. It is useful for
-    recovering XREF tables in corrupted or linearized PDFs.
-    """
+    """Recover cross-reference entries by scanning indirect-object headers."""
 
     OBJ_PATTERN: re.Pattern = re.compile(
         "(?P<on>[0123456789]+) (?P<gn>[0123456789]+) obj"
@@ -41,17 +29,9 @@ class RebuiltXREFVisitor(ReadVisitor):
     #
 
     def visit(self, node: typing.Any) -> typing.Optional[typing.Any]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Scan the source bytes for indirect-object headers and register their offsets.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return the rebuilt entry list and -1; no input offset is consumed.
         """
         xref: typing.List[PDFType] = []
         i: int = 0

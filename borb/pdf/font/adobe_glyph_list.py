@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents the Adobe Glyph List (AGL) for mapping glyph names to Unicode values.
+"""Represent the Adobe Glyph List (AGL) for mapping glyph names to Unicode values.
 
 The `AdobeGlyphList` class provides functionality for interpreting and managing glyph
 names as specified by the Adobe Glyph List (AGL). The AGL is a widely used standard
@@ -19,8 +18,7 @@ special characters that require explicit mapping to Unicode.
 
 
 class AdobeGlyphList:
-    """
-    Represents the Adobe Glyph List (AGL) for mapping glyph names to Unicode values.
+    """Represent the Adobe Glyph List (AGL) for mapping glyph names to Unicode values.
 
     The `AdobeGlyphList` class provides functionality for interpreting and managing glyph
     names as specified by the Adobe Glyph List (AGL). The AGL is a widely used standard

@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents the standard 14 fonts used in PDF documents.
-
-This utility class handles the standard 14 fonts, which include commonly used fonts
-such as Helvetica, Times, and Courier. It provides methods to retrieve these fonts
-by their names.
-"""
+"""Look up the standard PDF font families and variants."""
 
 import typing
 
@@ -30,13 +24,7 @@ from borb.pdf.font.simple_font.zapfdingbats.zapfdingbats import ZapfDingbats
 
 
 class Standard14Fonts:
-    """
-    Represents the standard 14 fonts used in PDF documents.
-
-    This utility class handles the standard 14 fonts, which include commonly used fonts
-    such as Helvetica, Times, and Courier. It provides methods to retrieve these fonts
-    by their names.
-    """
+    """Provide factory lookup for the 14 standard PDF fonts."""
 
     #
     # CONSTRUCTOR
@@ -52,14 +40,10 @@ class Standard14Fonts:
 
     @staticmethod
     def get(name: str) -> typing.Optional[Font]:
-        """
-        Retrieve a font by its name from the standard 14 PDF fonts.
+        """Look up a standard PDF font using case-insensitive name matching.
 
-        This method searches for the specified font name among the standard 14 PDF fonts
-        and returns the corresponding Font object if found.
-
-        :param name:    The name of the font to retrieve.
-        :return:        The matching Font object if found; otherwise, None.
+        Recognize family and style fragments in the supplied name. Return a
+        new font instance, or None if no family matches.
         """
         s0: str = name.upper()
 

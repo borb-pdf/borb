@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Defines standard character code-to-name mappings for common font encodings.
+"""Define standard character code-to-name mappings for common font encodings.
 
 The `CommonFontEncodings` class provides predefined mappings used to interpret
 character codes in various standard font encodings. These mappings are essential
@@ -14,8 +13,7 @@ different PDF documents.
 
 
 class CommonFontEncodings:
-    """
-    Defines standard character code-to-name mappings for common font encodings.
+    """Define standard character code-to-name mappings for common font encodings.
 
     The `CommonFontEncodings` class provides predefined mappings used to interpret
     character codes in various standard font encodings. These mappings are essential

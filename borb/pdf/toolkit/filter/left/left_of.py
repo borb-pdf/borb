@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A filter class for processing PDF page content streams, specifically targeting content that appears to the left of a specified coordinate on the PDF page.
-
-The `LeftOf` filter identifies and processes elements that are located to the left of
-a defined x-coordinate threshold. This can be useful for extracting or manipulating content
-within a specific horizontal region of the page, such as filtering out text or objects that
-appear to the left of a particular point.
-"""
+"""Filter events by a maximum x-coordinate."""
 
 import typing
 
@@ -20,24 +13,16 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class LeftOf(Pipe):
-    """
-    A filter class for processing PDF page content streams, specifically targeting content that appears to the left of a specified coordinate on the PDF page.
-
-    The `LeftOf` filter identifies and processes elements that are located to the left of
-    a defined x-coordinate threshold. This can be useful for extracting or manipulating content
-    within a specific horizontal region of the page, such as filtering out text or objects that
-    appear to the left of a particular point.
-    """
+    """Filter events by a maximum x-coordinate."""
 
     #
     # CONSTRUCTOR
     #
     def __init__(self, x: int):
-        """
-        Initialize a new instance of the `LeftOf` filter.
+        """Set the maximum x-coordinate for positioned events.
 
-        :param x: The x-coordinate threshold for filtering. Only elements located left of
-                  this value will be processed.
+        :param x: The x-coordinate threshold for filtering. Only elements located
+            left of this value will be processed.
         """
         super().__init__()
         self.__x: int = x
@@ -54,14 +39,7 @@ class LeftOf(Pipe):
         self,
         event: Event,
     ):
-        """
-        Process the given event.
-
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
-        """
+        """Forward positioned events whose x-coordinate is at or left of the threshold."""
         # IF there is no next Pipe
         # THEN return
         next_pipe: typing.Optional[Pipe] = self.get_next()

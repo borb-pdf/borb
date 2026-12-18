@@ -1,11 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A class responsible for sending anonymous usage statistics back to borb HQ.
-
-This class gathers, formats, and transmits data about how borb is being used,
-ensuring the statistics remain anonymous.
-"""
+"""Collect usage events and issue unlicensed-use reminders."""
 
 import collections
 import typing
@@ -19,11 +14,9 @@ UsageStatisticType = collections.namedtuple(
 
 
 class UsageStatistics:
-    """
-    A class responsible for sending anonymous usage statistics back to borb HQ.
+    """Queue and send aggregate usage statistics while collection is enabled.
 
-    This class gathers, formats, and transmits data about how borb is being used,
-    ensuring the statistics remain anonymous.
+    Payloads can include the registered company name and license dates.
     """
 
     # fmt: off
@@ -144,17 +137,13 @@ class UsageStatistics:
         number_of_documents: typing.Optional[int] = None,
         number_of_pages: typing.Optional[int] = None,
     ) -> None:
-        """
-        Send an event to AWS to log a specific activity.
+        """Record an activity and queue it if usage collection is enabled.
 
-        This method records anonymous usage statistics by sending event data
-        to AWS. It can be used to log activities such as reading or writing
-        a PDF, with optional details about the number of pages and documents
-        involved.
+        Unlicensed-use reminders are independent of whether collection is enabled.
 
-        :param what: A description of the event being logged (e.g., 'read_pdf', 'write_pdf').
-        :param number_of_documents: The number of documents involved in the event. Defaults to None.
-        :param number_of_pages: The number of pages involved in the event. Defaults to None.
+        :param what: The event label.
+        :param number_of_documents: An optional document count.
+        :param number_of_pages: An optional page count.
         """
         # IF the user does not have a license
         # THEN update __UNLICENSED_DOCS_COUNT
@@ -204,20 +193,10 @@ class UsageStatistics:
 
     @staticmethod
     def opt_in() -> None:
-        """
-        Opt-in to usage statistics tracking.
-
-        Sets the internal flag indicating that the user has opted in to
-        usage statistics collection.
-        """
+        """Enable collection of subsequent usage events."""
         UsageStatistics.__HAS_OPTED_IN = True
 
     @staticmethod
     def opt_out() -> None:
-        """
-        Opt-out of usage statistics tracking.
-
-        Sets the internal flag indicating that the user has opted out of
-        usage statistics collection.
-        """
+        """Disable collection of subsequent usage events."""
         UsageStatistics.__HAS_OPTED_IN = False

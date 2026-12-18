@@ -1,16 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A visitor class for handling null objects in a PDF.
-
-The `NullVisitor` is responsible for reading and processing null objects (`null`)
-within a PDF. Null objects are a core data type in the PDF specification, representing
-the absence of a value.
-
-This class ensures that null objects are correctly identified and handled during
-the parsing of a PDF file, allowing for consistent treatment of these objects
-within the document's data structure.
-"""
+"""Read the PDF null keyword."""
 
 import typing
 
@@ -19,17 +9,7 @@ from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 
 class NullVisitor(ReadVisitor):
-    """
-    A visitor class for handling null objects in a PDF.
-
-    The `NullVisitor` is responsible for reading and processing null objects (`null`)
-    within a PDF. Null objects are a core data type in the PDF specification, representing
-    the absence of a value.
-
-    This class ensures that null objects are correctly identified and handled during
-    the parsing of a PDF file, allowing for consistent treatment of these objects
-    within the document's data structure.
-    """
+    """Read the PDF null keyword."""
 
     #
     # CONSTRUCTOR
@@ -45,17 +25,12 @@ class NullVisitor(ReadVisitor):
     def visit(
         self, node: typing.Union[int, PDFType]
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Read the PDF keyword null at a byte offset.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
+        A recognized null produces a tuple whose first element is None; an
+        unrecognized token produces None instead.
 
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return the parsed value and next byte offset, or None if not recognized.
         """
         if not isinstance(node, int):
             return None

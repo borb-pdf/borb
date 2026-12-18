@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a vertical bullet list layout element for displaying items in a visually appealing, bullet-point format.
-
-This class is designed to create and manage a vertical list of items,
-each preceded by a bullet symbol. It allows customization of bullet styles,
-spacing, and colors to enhance the visual presentation of the list.
-"""
+"""Diagram that displays bullet items in a column."""
 
 import typing
 
@@ -24,13 +18,7 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 
 
 class VerticalBulletList:
-    """
-    Represents a vertical bullet list layout element for displaying items in a visually appealing, bullet-point format.
-
-    This class is designed to create and manage a vertical list of items,
-    each preceded by a bullet symbol. It allows customization of bullet styles,
-    spacing, and colors to enhance the visual presentation of the list.
-    """
+    """Diagram that displays bullet items in a column."""
 
     #
     # CONSTRUCTOR
@@ -54,8 +42,7 @@ class VerticalBulletList:
         level_2_font_color: Color = X11Color.WHITE,
         level_2_font_size: int = 14,
     ) -> LayoutElement:
-        """
-        Construct a vertical bullet list layout element with specified attributes for multiple levels of items.
+        """Construct a vertical bullet list layout element with specified attributes for multiple levels of items.
 
         This static method creates a structured horizontal bullet list where
         the first level contains primary items and the second level contains
@@ -70,7 +57,7 @@ class VerticalBulletList:
         :params: level_2_font_color: The font color for the sub-items. Defaults to X11Color.WHITE.
         :params: level_2_font_size: The font size for the sub-items. Defaults to 14.
 
-        :returns: A LayoutElement representing the constructed vertical bullet list layout, suitable for rendering in a graphical interface.
+        :return: A LayoutElement representing the constructed vertical bullet list layout, suitable for rendering in a graphical interface.
         """
         # create a (much) lighter background color
         lighter_background_color = background_color

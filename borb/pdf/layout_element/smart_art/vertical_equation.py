@@ -1,20 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a vertical equation layout that displays a preset equation format: "A + B + C ... = D".
-
-This class provides a visual layout specifically designed to represent
-an equation in which the components "A", "B", "C", etc., are user-defined
-inputs, while the operators "+" and "=" remain fixed. Users can configure
-the items on either side of the equation, but cannot change the equation
-structure or operators.
-
-The layout is ideal for scenarios where specific inputs need to be summed
-or combined to produce a result, and is commonly used in educational,
-financial, or analytical presentations. Customization options are available
-for background color, font colors, and font sizes for each component,
-allowing for visual adaptation to fit specific themes or presentation needs.
-"""
+"""Diagram that stacks terms and places the result beside them."""
 
 import typing
 
@@ -30,21 +16,7 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 
 
 class VerticalEquation:
-    """
-    Represents a vertical equation layout that displays a preset equation format: "A + B + C ... = D".
-
-    This class provides a visual layout specifically designed to represent
-    an equation in which the components "A", "B", "C", etc., are user-defined
-    inputs, while the operators "+" and "=" remain fixed. Users can configure
-    the items on either side of the equation, but cannot change the equation
-    structure or operators.
-
-    The layout is ideal for scenarios where specific inputs need to be summed
-    or combined to produce a result, and is commonly used in educational,
-    financial, or analytical presentations. Customization options are available
-    for background color, font colors, and font sizes for each component,
-    allowing for visual adaptation to fit specific themes or presentation needs.
-    """
+    """Diagram that stacks terms and places the result beside them."""
 
     #
     # CONSTRUCTOR
@@ -146,22 +118,15 @@ class VerticalEquation:
         level_1_font_color: Color = X11Color.WHITE,
         level_1_font_size=12,
     ) -> LayoutElement:
-        """
-        Construct a vertical equation layout displaying a fixed format equation: "A + B + C ... = D".
+        """Build a table with stacked terms and a result beside them.
 
-        This method arranges items horizontally in a predetermined equation
-        structure, where each item in `level_1_items` is displayed sequentially
-        as terms (A, B, C, etc.) on the left side of a "+" operation, culminating
-        in an "=" operation leading to the final result. The "+" and "=" operators
-        are fixed and cannot be modified. Customization options for background
-        color, font color, and font size allow the equation's appearance to be
-        tailored as needed.
+        Crosses separate successive terms. An arrow points to the result.
 
-        :param level_1_items:       A list of strings representing the items to be  included in the equation, where each item will represent a term of the equation.
-        :param background_color:    The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
-        :param level_1_font_color:  The font color for the equation terms. Defaults to X11Color.WHITE.
-        :param level_1_font_size:   The font size for the equation terms. Defaults to 12.
-        :return:                    A LayoutElement representing the horizontal equation layout, ready for rendering with a fixed structure showing "A + B + C ... = D".
+        :param level_1_items: Terms followed by the result.
+        :param background_color: Background color of the text blocks.
+        :param level_1_font_color: Color of the terms and result.
+        :param level_1_font_size: Font size of the terms and result.
+        :return: Borderless table containing the diagram.
         """
         # create a (much) lighter background color
         lighter_background_color = background_color

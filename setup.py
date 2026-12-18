@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
-"""This module contains the build information for this project."""
+"""Configure the borb package build."""
 
 import setuptools  # type: ignore[import-untyped]
 

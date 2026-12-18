@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a visual separation in a document, typically as a straight horizontal line.
-
-The `HorizontalBreak` class is used to improve the structure and readability of a document
-by clearly demarcating different sections of content. It can be inserted at any point in
-the layout to serve as a divider, enhancing the visual organization of the content.
-"""
+"""Horizontal rule for separating page content."""
 
 import typing
 
@@ -18,13 +12,7 @@ from borb.pdf.page import Page
 
 
 class HorizontalBreak(LayoutElement):
-    """
-    Represents a visual separation in a document, typically as a straight horizontal line.
-
-    The `HorizontalBreak` class is used to improve the structure and readability of a document
-    by clearly demarcating different sections of content. It can be inserted at any point in
-    the layout to serve as a divider, enhancing the visual organization of the content.
-    """
+    """Horizontal rule for separating page content."""
 
     #
     # CONSTRUCTOR
@@ -59,39 +47,38 @@ class HorizontalBreak(LayoutElement):
         padding_top: int = 0,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a new `HorizontalBreak` object for rendering a horizontal line break in a PDF.
+        """Initialize a new `HorizontalBreak` object for rendering a horizontal line break in a PDF.
 
         This constructor allows customization of various layout and style properties for
         the horizontal break, such as margins, padding, borders, dash patterns, and alignment.
         These properties define the appearance and positioning of the line within the PDF page.
 
-        :param background_color:        Optional background color for the horizontal break container.
-        :param border_color:            Optional border color for the horizontal break container.
-        :param border_dash_pattern:     Dash pattern used for the container borderlines.
-        :param border_dash_phase:       Phase offset for the dash pattern in the container borders.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     Width of the bottom border of the container.
-        :param border_width_left:       Width of the left border of the container.
-        :param border_width_right:      Width of the right border of the container.
-        :param border_width_top:        Width of the top border of the container.
-        :param dash_pattern:            Dash pattern used for the horizontal break line.
-        :param dash_phase:              Phase offset for the dash pattern in the line.
-        :param horizontal_alignment:    Horizontal alignment of the line (default is LEFT).
-        :param line_color:              Color of the horizontal line (default is BLACK).
-        :param line_width:              Width of the horizontal line.
-        :param margin_bottom:           Space between the horizontal break and the element below it.
-        :param margin_left:             Space between the horizontal break and the left page margin.
-        :param margin_right:            Space between the horizontal break and the right page margin.
-        :param margin_top:              Space between the horizontal break and the element above it.
-        :param padding_bottom:          Padding inside the container at the bottom.
-        :param padding_left:            Padding inside the container on the left side.
-        :param padding_right:           Padding inside the container on the right side.
-        :param padding_top:             Padding inside the container at the top.
-        :param vertical_alignment:      Vertical alignment of the horizontal break (default is TOP).
+        :param background_color: Optional background color for the horizontal break container.
+        :param border_color: Optional border color for the horizontal break container.
+        :param border_dash_pattern: Dash pattern used for the container borderlines.
+        :param border_dash_phase: Phase offset for the dash pattern in the container borders.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the bottom border of the container.
+        :param border_width_left: Width of the left border of the container.
+        :param border_width_right: Width of the right border of the container.
+        :param border_width_top: Width of the top border of the container.
+        :param dash_pattern: Dash pattern used for the horizontal break line.
+        :param dash_phase: Phase offset for the dash pattern in the line.
+        :param horizontal_alignment: Horizontal alignment of the line (default is LEFT).
+        :param line_color: Color of the horizontal line (default is BLACK).
+        :param line_width: Width of the horizontal line.
+        :param margin_bottom: Space between the horizontal break and the element below it.
+        :param margin_left: Space between the horizontal break and the left page margin.
+        :param margin_right: Space between the horizontal break and the right page margin.
+        :param margin_top: Space between the horizontal break and the element above it.
+        :param padding_bottom: Padding inside the container at the bottom.
+        :param padding_left: Padding inside the container on the left side.
+        :param padding_right: Padding inside the container on the right side.
+        :param padding_top: Padding inside the container at the top.
+        :param vertical_alignment: Vertical alignment of the horizontal break (default is TOP).
         """
         super().__init__(
             background_color=background_color,
@@ -131,34 +118,31 @@ class HorizontalBreak(LayoutElement):
     #
 
     def get_dash_pattern(self) -> typing.List[int]:
-        """
-        Retrieve the dash pattern used for stroking paths.
+        """Return the dash pattern used for stroking paths.
 
         The dash pattern controls the lengths of alternating dashes and gaps
         in a line. It is specified as a list of nonnegative integers, where
         each integer represents the length of a dash or a gap. The dash
         pattern must not consist solely of zeros.
 
-        :return:    the line dash pattern
+        :return: the line dash pattern
         """
         return [x for x in self.__dash_pattern]
 
     def get_dash_phase(self) -> int:
-        """
-        Get the dash phase for the line dash pattern.
+        """Return the dash phase for the line dash pattern.
 
         The dash phase specifies the distance into the dash pattern at which
         to start drawing. It is used in conjunction with a dash array to
         control the appearance of dashed lines. The dash phase is expressed
         in user space units.
 
-        :return:    the line dash phase
+        :return: the line dash phase
         """
         return self.__dash_phase
 
     def get_line_color(self) -> Color:
-        """
-        Get the line color of this HorizontalBreak element.
+        """Return the line color of this HorizontalBreak element.
 
         This method returns the color used for the line in a `HorizontalBreak`,
         which is typically a visual separator in the layout.
@@ -168,8 +152,7 @@ class HorizontalBreak(LayoutElement):
         return self.__line_color
 
     def get_line_width(self) -> int:
-        """
-        Retrieve the line width of this HorizontalBreak element.
+        """Return the line width of this HorizontalBreak element.
 
         This method returns the width (thickness) of the line used in a `HorizontalBreak`,
         which is typically used as a visual divider in the document's layout.
@@ -181,14 +164,10 @@ class HorizontalBreak(LayoutElement):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Return the available width and the line width plus vertical padding.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         return (
             available_space[0],
@@ -198,14 +177,10 @@ class HorizontalBreak(LayoutElement):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw a horizontal line across the available width.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # leading newline (if needed)
         HorizontalBreak._append_newline_to_content_stream(page)

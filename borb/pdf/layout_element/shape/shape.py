@@ -1,19 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a drawable element composed of one or more polygons  or lines that can be rendered within a PDF layout.
-
-This class supports a variety of geometric shapes, such as polygons, rectangles,
-and custom line-based designs. It allows for detailed control over styling
-attributes, including stroke color, fill color, line width, and positioning.
-
-The `Shape` class is also responsible for defining the shape's boundaries and
-supports transformations like scaling, rotating, and mirroring. Shapes are
-commonly used for vector-based graphics in PDF documents.
-
-It inherits from `LayoutElement`, allowing it to be integrated into a larger
-document structure.
-"""
+"""Drawable element defined by one or more paths."""
 
 import functools
 import math
@@ -29,20 +16,7 @@ PolygonType: typing.TypeAlias = typing.List[typing.Tuple[float, float]]
 
 
 class Shape(LayoutElement):
-    """
-    Represents a drawable element composed of one or more polygons  or lines that can be rendered within a PDF layout.
-
-    This class supports a variety of geometric shapes, such as polygons, rectangles,
-    and custom line-based designs. It allows for detailed control over styling
-    attributes, including stroke color, fill color, line width, and positioning.
-
-    The `Shape` class is also responsible for defining the shape's boundaries and
-    supports transformations like scaling, rotating, and mirroring. Shapes are
-    commonly used for vector-based graphics in PDF documents.
-
-    It inherits from `LayoutElement`, allowing it to be integrated into a larger
-    document structure.
-    """
+    """Drawable element defined by one or more paths."""
 
     #
     # CONSTRUCTOR
@@ -78,43 +52,42 @@ class Shape(LayoutElement):
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a new `Shape` object for rendering a line-art element in a PDF.
+        """Initialize a new `Shape` object for rendering a line-art element in a PDF.
 
         This constructor allows customization of various layout and style properties
         for the shape, such as coordinates, margins, padding, borders, dash patterns,
         and alignment. These properties define the appearance and positioning of the
         shape within the PDF page.
 
-        :param coordinates:            Coordinates defining the shape, as a single polygon
+        :param coordinates: Coordinates defining the shape, as a single polygon
                                        or a list of polygons.
-        :param background_color:       Optional background color for the shape's container.
-        :param border_color:           Optional border color for the shape's container.
-        :param border_dash_pattern:    Dash pattern used for the container's borderlines.
-        :param border_dash_phase:      Phase offset for the dash pattern in the container's borders.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:    Width of the bottom border of the container.
-        :param border_width_left:      Width of the left border of the container.
-        :param border_width_right:     Width of the right border of the container.
-        :param border_width_top:       Width of the top border of the container.
-        :param dash_pattern:           Dash pattern used for the shape's stroke.
-        :param dash_phase:             Phase offset for the dash pattern in the shape's stroke.
-        :param fill_color:             Optional fill color for the shape's interior.
-        :param horizontal_alignment:   Horizontal alignment of the shape (default is LEFT).
-        :param line_width:             Width of the shape's stroke.
-        :param margin_bottom:          Space between the shape and the element below it.
-        :param margin_left:            Space between the shape and the left page margin.
-        :param margin_right:           Space between the shape and the right page margin.
-        :param margin_top:             Space between the shape and the element above it.
-        :param padding_bottom:         Padding inside the container at the bottom.
-        :param padding_left:           Padding inside the container on the left side.
-        :param padding_right:          Padding inside the container on the right side.
-        :param padding_top:            Padding inside the container at the top.
-        :param stroke_color:           Color of the shape's stroke (default is BLACK).
-        :param vertical_alignment:     Vertical alignment of the shape (default is TOP).
+        :param background_color: Optional background color for the shape's container.
+        :param border_color: Optional border color for the shape's container.
+        :param border_dash_pattern: Dash pattern used for the container's borderlines.
+        :param border_dash_phase: Phase offset for the dash pattern in the container's borders.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the bottom border of the container.
+        :param border_width_left: Width of the left border of the container.
+        :param border_width_right: Width of the right border of the container.
+        :param border_width_top: Width of the top border of the container.
+        :param dash_pattern: Dash pattern used for the shape's stroke.
+        :param dash_phase: Phase offset for the dash pattern in the shape's stroke.
+        :param fill_color: Optional fill color for the shape's interior.
+        :param horizontal_alignment: Horizontal alignment of the shape (default is LEFT).
+        :param line_width: Width of the shape's stroke.
+        :param margin_bottom: Space between the shape and the element below it.
+        :param margin_left: Space between the shape and the left page margin.
+        :param margin_right: Space between the shape and the right page margin.
+        :param margin_top: Space between the shape and the element above it.
+        :param padding_bottom: Padding inside the container at the bottom.
+        :param padding_left: Padding inside the container on the left side.
+        :param padding_right: Padding inside the container on the right side.
+        :param padding_top: Padding inside the container at the top.
+        :param stroke_color: Color of the shape's stroke (default is BLACK).
+        :param vertical_alignment: Vertical alignment of the shape (default is TOP).
         """
         super().__init__(
             background_color=background_color,
@@ -217,8 +190,7 @@ class Shape(LayoutElement):
     #
 
     def get_polygons(self) -> typing.Union[PolygonType, typing.List[PolygonType]]:
-        """
-        Retrieve the polygons that define this Shape.
+        """Return the polygons that define this Shape.
 
         This method returns the polygon(s) that make up the Shape. The returned value
         may be a single polygon or a list of polygons, depending on the Shape's
@@ -233,14 +205,10 @@ class Shape(LayoutElement):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Return the padded bounding dimensions of the shape, or (0, 0) if empty.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         if len(self.__coordinates) == 0:
             return 0, 0
@@ -282,11 +250,7 @@ class Shape(LayoutElement):
             )
 
     def mirror_horizontally(self) -> "Shape":
-        """
-        Return a new Shape that represents a horizontal version of this Shape.
-
-        :return: A new Shape object, horizontally adjusted.
-        """
+        """Return a new shape reflected across the horizontal axis."""
         # fmt: off
         return Shape(
             coordinates=(
@@ -311,11 +275,7 @@ class Shape(LayoutElement):
         # fmt: on
 
     def mirror_vertically(self) -> "Shape":
-        """
-        Mirror the current Shape vertically.
-
-        :return: A new Shape object that is a vertical mirror image of this Shape.
-        """
+        """Return a new shape reflected across the vertical axis."""
         # fmt: off
         return Shape(
             coordinates=(
@@ -342,14 +302,10 @@ class Shape(LayoutElement):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the shape paths using the configured fill and stroke.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         if len(self.__coordinates) == 0:
             return

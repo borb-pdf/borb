@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A filter class for processing PDF page content streams, specifically targeting content that appears below a specified y-coordinate on the PDF page.
-
-This class is part of a filtering system designed to handle and manipulate portions
-of a PDF content stream based on their vertical position. Using `Below`, only
-content located beneath the given y-coordinate threshold is targeted, allowing for
-selective manipulation or extraction of content positioned lower on the page.
-"""
+"""Filter events by a maximum y-coordinate."""
 
 import typing
 
@@ -20,25 +13,17 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class Below(Pipe):
-    """
-    A filter class for processing PDF page content streams, specifically targeting content that appears below a specified y-coordinate on the PDF page.
-
-    This class is part of a filtering system designed to handle and manipulate portions
-    of a PDF content stream based on their vertical position. Using `Below`, only
-    content located beneath the given y-coordinate threshold is targeted, allowing for
-    selective manipulation or extraction of content positioned lower on the page.
-    """
+    """Filter events by a maximum y-coordinate."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, y: int):
-        """
-        Initialize a new instance of the `Below` filter.
+        """Set the maximum y-coordinate for positioned events.
 
-        :param y: The y-coordinate threshold for filtering. Only elements located below
-                  this value will be processed.
+        :param y: The y-coordinate threshold for filtering. Only elements located
+            below this value will be processed.
         """
         super().__init__()
         self.__y: int = y
@@ -55,14 +40,7 @@ class Below(Pipe):
         self,
         event: Event,
     ):
-        """
-        Process the given event.
-
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
-        """
+        """Forward positioned events whose y-coordinate is at or below the threshold."""
         # IF there is no next Pipe
         # THEN return
         next_pipe: typing.Optional[Pipe] = self.get_next()

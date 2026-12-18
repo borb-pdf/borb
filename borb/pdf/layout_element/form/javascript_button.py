@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a button form element that executes JavaScript code in a PDF document.
+"""Represent a button form element that executes JavaScript code in a PDF document.
 
 The `JavaScriptButton` class is used to create interactive buttons that trigger
 JavaScript actions when clicked. These buttons enhance the functionality of PDF
@@ -22,8 +21,7 @@ from borb.pdf.primitives import stream, name
 
 
 class JavascriptButton(Button):
-    """
-    Represents a button form element that executes JavaScript code in a PDF document.
+    """Represent a button form element that executes JavaScript code in a PDF document.
 
     The `JavaScriptButton` class is used to create interactive buttons that trigger
     JavaScript actions when clicked. These buttons enhance the functionality of PDF
@@ -67,38 +65,37 @@ class JavascriptButton(Button):
         value: str = "",
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a JavascriptButton component, representing a button form field that can be inserted into a PDF document.
+        """Initialize a JavascriptButton component, representing a button form field that can be inserted into a PDF document.
 
-        :param javascript:              The javascript code executed when clicking this Button
-        :param text:                    The text shown on the (javascript) Button
-        :param background_color:        Optional; The background color of the text box. If None, the background is transparent.
-        :param border_color:            Optional; The color of the border around the text box. If None, no border will be drawn.
-        :param border_dash_pattern:     A list of integers defining the dash pattern for the border. For example, [5, 3] creates a dashed border.
-        :param border_dash_phase:       The phase at which the dash pattern should start. Defaults to 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     The width of the bottom border in pixels. Defaults to 0 (no bottom border).
-        :param border_width_left:       The width of the left border in pixels. Defaults to 0 (no left border).
-        :param border_width_right:      The width of the right border in pixels. Defaults to 0 (no right border).
-        :param border_width_top:        The width of the top border in pixels. Defaults to 0 (no top border).
-        :param default_value:           The default text that appears in the text box when no user input is provided.
-        :param field_name:              Optional; The name of the text field. This can be used to identify the field within the PDF.
-        :param font_color:              The color of the text within the text box. Defaults to black.
-        :param font_size:               The size of the font used for the text within the text box. Defaults to 12.
-        :param horizontal_alignment:    Defines the horizontal alignment of the text. Can be LEFT, CENTER, or RIGHT. Defaults to LEFT.
-        :param margin_bottom:           The bottom margin of the text box in pixels. Defaults to 0.
-        :param margin_left:             The left margin of the text box in pixels. Defaults to 0.
-        :param margin_right:            The right margin of the text box in pixels. Defaults to 0.
-        :param margin_top:              The top margin of the text box in pixels. Defaults to 0.
-        :param padding_bottom:          The bottom padding inside the text box in pixels. Defaults to 0.
-        :param padding_left:            The left padding inside the text box in pixels. Defaults to 0.
-        :param padding_right:           The right padding inside the text box in pixels. Defaults to 0.
-        :param padding_top:             The top padding inside the text box in pixels. Defaults to 0.
-        :param value:                   The current value (text content) of the text box. Defaults to an empty string.
-        :param vertical_alignment:      Defines the vertical alignment of the text. Can be TOP, MIDDLE, or BOTTOM. Defaults to TOP.
+        :param javascript: The javascript code executed when clicking this Button
+        :param text: The text shown on the (javascript) Button
+        :param background_color: Optional; The background color of the text box. If None, the background is transparent.
+        :param border_color: Optional; The color of the border around the text box. If None, no border will be drawn.
+        :param border_dash_pattern: A list of integers defining the dash pattern for the border. For example, [5, 3] creates a dashed border.
+        :param border_dash_phase: The phase at which the dash pattern should start. Defaults to 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Bottom border width in points. Defaults to 1.
+        :param border_width_left: Left border width in points. Defaults to 1.
+        :param border_width_right: Right border width in points. Defaults to 1.
+        :param border_width_top: Top border width in points. Defaults to 1.
+        :param default_value: The default text that appears in the text box when no user input is provided.
+        :param field_name: Optional; The name of the text field. This can be used to identify the field within the PDF.
+        :param font_color: The color of the text within the text box. Defaults to black.
+        :param font_size: The size of the font used for the text within the text box. Defaults to 12.
+        :param horizontal_alignment: Defines the horizontal alignment of the text. Can be LEFT, CENTER, or RIGHT. Defaults to LEFT.
+        :param margin_bottom: The bottom margin of the text box in points. Defaults to 0.
+        :param margin_left: The left margin of the text box in points. Defaults to 0.
+        :param margin_right: The right margin of the text box in points. Defaults to 0.
+        :param margin_top: The top margin of the text box in points. Defaults to 0.
+        :param padding_bottom: The bottom padding inside the text box in points. Defaults to 0.
+        :param padding_left: The left padding inside the text box in points. Defaults to 0.
+        :param padding_right: The right padding inside the text box in points. Defaults to 0.
+        :param padding_top: The top padding inside the text box in points. Defaults to 0.
+        :param value: The current value (text content) of the text box. Defaults to an empty string.
+        :param vertical_alignment: Defines the vertical alignment of the text. Can be TOP, MIDDLE, or BOTTOM. Defaults to TOP.
         """
         super().__init__(
             text=text,

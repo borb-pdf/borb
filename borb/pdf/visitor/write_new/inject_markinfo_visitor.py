@@ -1,17 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A visitor that injects a MarkInfo dictionary into a PDF to improve accessibility and ensure tagged PDF compliance.
-
-This visitor modifies the document's catalog by adding or updating the /MarkInfo
-entry, which indicates the presence of tagged content. The /MarkInfo dictionary
-is essential for PDF/UA (Universal Accessibility) compliance and helps assistive
-technologies interpret the document structure correctly.
-
-The visitor follows the visitor pattern to traverse and modify the document,
-ensuring that the /MarkInfo dictionary is injected if it is missing. If an entry
-already exists, it is left unchanged unless an update is required.
-"""
+"""Add MarkInfo when the requested conformance requires tagged PDF."""
 
 import typing
 
@@ -21,18 +10,7 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class InjectMarkInfoVisitor(WriteNewVisitor):
-    """
-    A visitor that injects a MarkInfo dictionary into a PDF to improve accessibility and ensure tagged PDF compliance.
-
-    This visitor modifies the document's catalog by adding or updating the /MarkInfo
-    entry, which indicates the presence of tagged content. The /MarkInfo dictionary
-    is essential for PDF/UA (Universal Accessibility) compliance and helps assistive
-    technologies interpret the document structure correctly.
-
-    The visitor follows the visitor pattern to traverse and modify the document,
-    ensuring that the /MarkInfo dictionary is injected if it is missing. If an entry
-    already exists, it is left unchanged unless an update is required.
-    """
+    """Add MarkInfo when the requested conformance requires tagged PDF."""
 
     #
     # CONSTRUCTOR
@@ -47,17 +25,9 @@ class InjectMarkInfoVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> typing.Optional[typing.Any]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Add MarkInfo when the requested conformance requires tagged PDF.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         # check whether this is a document
         from borb.pdf.document import Document

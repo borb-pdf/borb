@@ -1,19 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The `MarkdownParagraph` class: A paragraph layout element with Markdown-like formatting.
-
-This class extends the functionality of `HeterogeneousParagraph` to allow users to create
-richly formatted paragraphs using a simple Markdown-inspired syntax. It interprets
-special characters to apply styles such as bold, italic, colored text, and highlighted
-backgrounds to different parts of the text. Each segment of text, represented by a `Chunk`,
-can have its own unique style properties.
-
-Markdown-like formatting rules:
-- `*italic*`: Italicized text.
-- `**bold**`: Bold text.
-- `~highlight~`: Highlighted text with a yellow background.
-"""
+"""Paragraph constructed from Markdown-like inline formatting."""
 
 import collections
 import typing
@@ -30,20 +17,7 @@ MarkdownChunkType = collections.namedtuple(
 
 
 class MarkdownParagraph(HeterogeneousParagraph):
-    """
-    The `MarkdownParagraph` class: A paragraph layout element with Markdown-like formatting.
-
-    This class extends the functionality of `HeterogeneousParagraph` to allow users to create
-    richly formatted paragraphs using a simple Markdown-inspired syntax. It interprets
-    special characters to apply styles such as bold, italic, colored text, and highlighted
-    backgrounds to different parts of the text. Each segment of text, represented by a `Chunk`,
-    can have its own unique style properties.
-
-    Markdown-like formatting rules:
-    - `*italic*`: Italicized text.
-    - `**bold**`: Bold text.
-    - `~highlight~`: Highlighted text with a yellow background.
-    """
+    """Paragraph constructed from Markdown-like inline formatting."""
 
     #
     # CONSTRUCTOR
@@ -78,8 +52,7 @@ class MarkdownParagraph(HeterogeneousParagraph):
         text_alignment: LayoutElement.TextAlignment = LayoutElement.TextAlignment.LEFT,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a `MarkdownParagraph` with markdown-like formatting and optional layout properties.
+        """Initialize a `MarkdownParagraph` with markdown-like formatting and optional layout properties.
 
         This constructor creates a `MarkdownParagraph`, a subclass of `HeterogeneousParagraph`, designed
         to simplify the creation of richly formatted text blocks using markdown-like syntax.
@@ -90,10 +63,10 @@ class MarkdownParagraph(HeterogeneousParagraph):
         :param border_color: (Optional[Color]) Border color of the paragraph. Defaults to None.
         :param border_dash_pattern: (List[int]) Dash pattern for the border. Defaults to [].
         :param border_dash_phase: (int) Starting phase for the border dash pattern. Defaults to 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
         :param border_width_bottom: (int) Width of the bottom border. Defaults to 0.
         :param border_width_left: (int) Width of the left border. Defaults to 0.
         :param border_width_right: (int) Width of the right border. Defaults to 0.

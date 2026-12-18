@@ -1,17 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A sink class that captures text matching a regular expression from the PDF content pipeline.
-
-The Regex class sits at the end of the PDF processing pipeline, serving as a sink to
-detect and collect text fragments whose content matches a given regular expression.
-As the page content is processed, it evaluates text rendering events against the
-configured pattern and records the bounding boxes of all matching occurrences.
-
-This class does not alter the content stream but rather listens for text-related events,
-aggregates matches across the page, and exposes their positional information for
-downstream processing, analysis, or extraction workflows.
-"""
+"""Find regular-expression matches and their page rectangles."""
 
 import re
 import typing
@@ -26,19 +15,14 @@ RectangleType = typing.Tuple[float, float, float, float]
 
 
 class Match:
-    """
-    Wrapper around ``re.Match`` with attached rectangle metadata.
-
-    This class mirrors the public interface of :class:`re.Match` while
-    carrying additional rectangle information associated with the match.
-    """
+    """Regular-expression match with page rectangle metadata."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, inner_match: re.Match, rectangles: typing.List[RectangleType]):
-        """Initialize a Match from an existing ``re.Match`` and rectangles."""
+        """Store a regular-expression match and its page rectangles."""
         self.__inner_match: re.Match = inner_match
         self.__rectangles: typing.List[RectangleType] = rectangles
 
@@ -66,14 +50,7 @@ class Match:
         return self.__inner_match.endpos
 
     def expand(self, template: str) -> str:
-        r"""
-        Return the string obtained by doing backslash substitution on `template`, as done by `re.Match.expand`.
-
-        Escapes such as ``\\n`` are converted to the appropriate characters.
-        Numeric (``\\1``) and named (``\\g<name>``) backreferences are replaced
-        by the contents of the corresponding group. ``\\g<0>`` refers to the
-        entire match.
-        """
+        """Expand a replacement template using the match groups."""
         return self.__inner_match.expand(template)
 
     def group(self, *groups: typing.Union[int, str]) -> typing.AnyStr:  # type: ignore[type-var]
@@ -137,32 +114,14 @@ class Match:
 
 
 class Regex(Sink):
-    """
-    A sink class that captures text matching a regular expression from the PDF content pipeline.
-
-    The Regex class sits at the end of the PDF processing pipeline, serving as a sink to
-    detect and collect text fragments whose content matches a given regular expression.
-    As the page content is processed, it evaluates text rendering events against the
-    configured pattern and records the bounding boxes of all matching occurrences.
-
-    This class does not alter the content stream but rather listens for text-related events,
-    aggregates matches across the page, and exposes their positional information for
-    downstream processing, analysis, or extraction workflows.
-    """
+    """Find regular-expression matches and their page rectangles."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, pattern: typing.Union[str, re.Pattern]):
-        """
-        Initialize the Regex filter.
-
-        This constructor sets up the necessary structures for extracting and storing
-        text content from each page of a PDF. It prepares the filter to capture
-        text-related events during the PDF processing pipeline, allowing for text
-        extraction based on the processed content streams.
-        """
+        """Compile the pattern used to find matches."""
         super().__init__()
         self.__events_per_page: typing.Dict[int, typing.List[TextEvent]] = {}  # type: ignore[annotation-unchecked]
         self.__pattern = re.compile(pattern) if isinstance(pattern, str) else pattern
@@ -199,26 +158,11 @@ class Regex(Sink):
     #
 
     def get_output(self) -> typing.Any:
-        """
-        Retrieve the aggregated results from the pipeline.
-
-        This method should be overridden by subclasses to provide the specific output
-        collected by the `Sink`. By default, it returns `None`, indicating that no
-        aggregation or processing has been implemented.
-
-        :return: The aggregated output from the pipeline, or `None` if not implemented.
-        """
+        """Return matches with rectangle metadata keyed by zero-based page index."""
         return self.__rectangles_per_page
 
     def process(self, event: Event):
-        """
-        Process the given event.
-
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
-        """
+        """Accumulate nonblank text and recompute matches and their rectangles."""
         if not isinstance(event, TextEvent):
             return
 

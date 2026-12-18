@@ -1,26 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-ObjStmReferenceVisitor resolves references to objects stored inside PDF object streams.
-
-This visitor performs a first-pass resolution for indirect references that point to
-objects embedded within object streams. PDF object streams allow multiple objects
-to be compressed together, which means that references to these objects cannot be
-resolved simply by byte offset alone.
-
-The responsibilities of ObjStmReferenceVisitor include:
-- Locating objects inside object streams based on the object number and generation
-  number
-- Safely returning references to the actual objects without triggering cycles
-- Deferring any recursive resolution of contained references to later passes, such
-  as SecondPassReferenceVisitor
-- Integrating with the multi-pass reference resolution framework to ensure that
-  all object-stream references are correctly mapped before the second pass
-
-By handling object-stream references explicitly, this visitor allows the PDF parsing
-pipeline to resolve all objects efficiently while maintaining cycle-safety and
-supporting deferred resolution strategies.
-"""
+"""Resolve indirect references to objects stored in object streams."""
 
 import typing
 
@@ -34,44 +14,16 @@ from borb.pdf.visitor.read.reference_visitor.generic_reference_visitor import (
 
 
 class ObjStmReferenceVisitor(GenericReferenceVisitor):
-    """
-    ObjStmReferenceVisitor resolves references to objects stored inside PDF object streams.
-
-    This visitor performs a first-pass resolution for indirect references that point to
-    objects embedded within object streams. PDF object streams allow multiple objects
-    to be compressed together, which means that references to these objects cannot be
-    resolved simply by byte offset alone.
-
-    The responsibilities of ObjStmReferenceVisitor include:
-    - Locating objects inside object streams based on the object number and generation
-      number
-    - Safely returning references to the actual objects without triggering cycles
-    - Deferring any recursive resolution of contained references to later passes, such
-      as SecondPassReferenceVisitor
-    - Integrating with the multi-pass reference resolution framework to ensure that
-      all object-stream references are correctly mapped before the second pass
-
-    By handling object-stream references explicitly, this visitor allows the PDF parsing
-    pipeline to resolve all objects efficiently while maintaining cycle-safety and
-    supporting deferred resolution strategies.
-    """
+    """Resolve indirect references to objects stored in object streams."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, root: typing.Optional[ReadVisitor] = None) -> None:
-        """
-        Initialize a ReadVisitor instance.
+        """Initialize the reference visitor with an optional parent.
 
-        This constructor initializes the `ReadVisitor` class, which is a visitor
-        for processing PDF nodes. The visitor may optionally be given a reference
-        to a root visitor (`FacadeVisitor`) to delegate the processing of PDF nodes.
-        The root visitor serves as the main controller for node traversal, and this
-        class allows for interaction with that root instance.
-
-        :param root: An optional reference to the root visitor (`FacadeVisitor`)
-                     which will be used to delegate the visiting of PDF nodes.
+        :param root: The immediate parent visitor, if any.
         """
         super().__init__(root=root)
 

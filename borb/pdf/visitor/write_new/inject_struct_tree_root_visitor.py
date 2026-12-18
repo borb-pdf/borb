@@ -1,17 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A visitor to construct and inject a StructTreeRoot into a PDF document, ensuring proper tagging for accessibility.
-
-This visitor scans the document's content streams, identifying nested MCIDs
-(Marked Content Identifiers) to reconstruct the document's structure tree.
-The StructTreeRoot is a critical component for tagged PDFs, enabling proper
-navigation and accessibility for assistive technologies (e.g., screen readers).
-
-The class follows the visitor pattern to traverse the document, creating a
-logical structure hierarchy based on the marked content. If a StructTreeRoot
-is missing, it is injected into the document's catalog.
-"""
+"""Add a structure tree root when the conformance requires tagged PDF."""
 
 import re
 import typing
@@ -24,18 +13,7 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class InjectStructTreeRootVisitor(WriteNewVisitor):
-    """
-    A visitor to construct and inject a StructTreeRoot into a PDF document, ensuring proper tagging for accessibility.
-
-    This visitor scans the document's content streams, identifying nested MCIDs
-    (Marked Content Identifiers) to reconstruct the document's structure tree.
-    The StructTreeRoot is a critical component for tagged PDFs, enabling proper
-    navigation and accessibility for assistive technologies (e.g., screen readers).
-
-    The class follows the visitor pattern to traverse the document, creating a
-    logical structure hierarchy based on the marked content. If a StructTreeRoot
-    is missing, it is injected into the document's catalog.
-    """
+    """Add a structure tree root when the conformance requires tagged PDF."""
 
     # fmt: off
     BMD_PATTERN: re.Pattern = re.compile(r"/([A-Za-z0-9]+)\s*<<[^>]*?/MCID\s+(\d+)[^>]*?>>\s*BDC")
@@ -55,17 +33,9 @@ class InjectStructTreeRootVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> typing.Optional[typing.Any]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Add a structure tree root when the conformance requires tagged PDF.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         # check whether this is a document
         from borb.pdf.document import Document

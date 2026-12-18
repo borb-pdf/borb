@@ -1,20 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A specialized PDF visitor that injects versioning and licensing metadata as comments  into a PDF document.
-
-This visitor operates within the `borb` PDF generation and manipulation framework and
-extends the `WriteNewVisitor` to insert a version comment block at the beginning of
-the PDF serialization. The injected block includes the current `borb` version and
-license information (either AGPL or the licensed company name), prefixed with `#`
-to conform to comment syntax where applicable.
-
-The visitor is designed to run only once per session to prevent redundant metadata
-injection. It uses an internal state flag to enforce single-use behavior. Typically
-employed at the root level of a visitor hierarchy, this visitor ensures version
-tracking and attribution in generated PDF files, which is useful for diagnostics,
-auditing, and support.
-"""
+"""Insert borb version and licensing comments once, after the first KiB."""
 
 import typing
 
@@ -24,21 +10,7 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class InjectVersionAsCommentVisitor(WriteNewVisitor):
-    """
-    A specialized PDF visitor that injects versioning and licensing metadata as comments  into a PDF document.
-
-    This visitor operates within the `borb` PDF generation and manipulation framework and
-    extends the `WriteNewVisitor` to insert a version comment block at the beginning of
-    the PDF serialization. The injected block includes the current `borb` version and
-    license information (either AGPL or the licensed company name), prefixed with `#`
-    to conform to comment syntax where applicable.
-
-    The visitor is designed to run only once per session to prevent redundant metadata
-    injection. It uses an internal state flag to enforce single-use behavior. Typically
-    employed at the root level of a visitor hierarchy, this visitor ensures version
-    tracking and attribution in generated PDF files, which is useful for diagnostics,
-    auditing, and support.
-    """
+    """Insert borb version and licensing comments once, after the first KiB."""
 
     #
     # CONSTRUCTOR
@@ -72,17 +44,9 @@ class InjectVersionAsCommentVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> typing.Optional[typing.Any]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Insert borb version and licensing comments once, after the first KiB.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         # IF we are not processing a ReferencedObject type
         # THEN return

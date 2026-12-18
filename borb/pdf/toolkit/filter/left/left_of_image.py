@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A filter class for processing PDF page content streams, specifically targeting content that appears to the left of a specified image within the PDF page.
-
-The `LeftOfImage` filter identifies and processes content located to the left of a given image
-on the PDF page. This can be particularly useful when you want to extract or manipulate text or
-objects that are positioned to the left of a particular image, enabling precise content targeting.
-"""
+"""Buffer events for a left-of-image filter."""
 
 import typing
 
@@ -20,27 +14,14 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class LeftOfImage(Pipe):
-    """
-    A filter class for processing PDF page content streams, specifically targeting content that appears to the left of a specified image within the PDF page.
-
-    The `LeftOfImage` filter identifies and processes content located to the left of a given image
-    on the PDF page. This can be particularly useful when you want to extract or manipulate text or
-    objects that are positioned to the left of a particular image, enabling precise content targeting.
-    """
+    """Buffer events for a left-of-image filter."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize the LeftOfImage filter.
-
-        This constructor sets up the necessary structures for processing events related
-        to content located left of images. It prepares the filter to capture events as the
-        PDF content streams are processed, allowing for filtering based on the position
-        of content relative to images.
-        """
+        """Initialize the per-page event buffer."""
         super().__init__()
         self.__events_per_page: typing.Dict[int, typing.List[Event]] = {}  # type: ignore[annotation-unchecked]
 
@@ -53,13 +34,9 @@ class LeftOfImage(Pipe):
     #
 
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
+        """Buffer events and forward only unpositioned events when a page with images ends.
 
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
+        Filtering positioned events against the image bounds is not implemented.
         """
         self.__events_per_page[event.get_page_nr()] = self.__events_per_page.get(
             event.get_page_nr(), []

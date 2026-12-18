@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a dropdown list form element in a PDF document.
-
-The `DropDownList` class is used to create and manage a dropdown list that allows
-users to select a single option from a predefined set of choices. This element
-is ideal for scenarios where space is limited or where a list of options is
-extensive, providing a cleaner interface for user selection.
-"""
+"""Dropdown field for a PDF form."""
 
 import typing
 
@@ -23,14 +16,7 @@ from borb.pdf.primitives import PDFType, name, stream
 
 
 class DropDownList(FormField):
-    """
-    Represents a dropdown list form element in a PDF document.
-
-    The `DropDownList` class is used to create and manage a dropdown list that allows
-    users to select a single option from a predefined set of choices. This element
-    is ideal for scenarios where space is limited or where a list of options is
-    extensive, providing a cleaner interface for user selection.
-    """
+    """Dropdown field for a PDF form."""
 
     #
     # CONSTRUCTOR
@@ -66,37 +52,36 @@ class DropDownList(FormField):
         value: str = "",
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a DropDownList object, representing a dropdown list form element in a PDF.
+        """Initialize a DropDownList object, representing a dropdown list form element in a PDF.
 
-        :param options:                 A list of string options for the dropdown.
-        :param background_color:        The background color of the dropdown. Defaults to None.
-        :param border_color:            The color of the dropdown's border. Defaults to None.
-        :param border_dash_pattern:     A list specifying the dash pattern for the border. Defaults to an empty list (solid border).
-        :param border_dash_phase:       The phase offset for the border dash pattern. Defaults to 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     The width of the bottom border of the dropdown. Defaults to 0.
-        :param border_width_left:       The width of the left border of the dropdown. Defaults to 0.
-        :param border_width_right:      The width of the right border of the dropdown. Defaults to 0.
-        :param border_width_top:        The width of the top border of the dropdown. Defaults to 0.
-        :param default_value:           The default selected value for the dropdown. Defaults to an empty string.
-        :param field_name:              The optional name of the dropdown form field. Defaults to None.
-        :param font_color:              The color of the text in the dropdown. Defaults to X11Color.BLACK.
-        :param font_size:               The font size of the text in the dropdown. Defaults to 12.
-        :param horizontal_alignment:    The horizontal alignment of the dropdown (e.g., left, center, right). Defaults to LEFT.
-        :param margin_bottom:           The bottom margin of the dropdown. Defaults to 0.
-        :param margin_left:             The left margin of the dropdown. Defaults to 0.
-        :param margin_right:            The right margin of the dropdown. Defaults to 0.
-        :param margin_top:              The top margin of the dropdown. Defaults to 0.
-        :param padding_bottom:          The bottom padding inside the dropdown. Defaults to 0.
-        :param padding_left:            The left padding inside the dropdown. Defaults to 0.
-        :param padding_right:           The right padding inside the dropdown. Defaults to 0.
-        :param padding_top:             The top padding inside the dropdown. Defaults to 0.
-        :param value:                   The current value of the dropdown. Defaults to an empty string.
-        :param vertical_alignment:      The vertical alignment of the dropdown (e.g., top, middle, bottom). Defaults to TOP.
+        :param options: A list of string options for the dropdown.
+        :param background_color: The background color of the dropdown. Defaults to None.
+        :param border_color: Field border color. Defaults to light gray.
+        :param border_dash_pattern: A list specifying the dash pattern for the border. Defaults to an empty list (solid border).
+        :param border_dash_phase: The phase offset for the border dash pattern. Defaults to 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Bottom border width in points. Defaults to 1.
+        :param border_width_left: Left border width in points. Defaults to 1.
+        :param border_width_right: Right border width in points. Defaults to 1.
+        :param border_width_top: Top border width in points. Defaults to 1.
+        :param default_value: The default selected value for the dropdown. Defaults to an empty string.
+        :param field_name: The optional name of the dropdown form field. Defaults to None.
+        :param font_color: The color of the text in the dropdown. Defaults to X11Color.BLACK.
+        :param font_size: The font size of the text in the dropdown. Defaults to 12.
+        :param horizontal_alignment: The horizontal alignment of the dropdown (e.g., left, center, right). Defaults to LEFT.
+        :param margin_bottom: The bottom margin of the dropdown. Defaults to 0.
+        :param margin_left: The left margin of the dropdown. Defaults to 0.
+        :param margin_right: The right margin of the dropdown. Defaults to 0.
+        :param margin_top: The top margin of the dropdown. Defaults to 0.
+        :param padding_bottom: The bottom padding inside the dropdown. Defaults to 0.
+        :param padding_left: The left padding inside the dropdown. Defaults to 0.
+        :param padding_right: The right padding inside the dropdown. Defaults to 0.
+        :param padding_top: The top padding inside the dropdown. Defaults to 0.
+        :param value: The current value of the dropdown. Defaults to an empty string.
+        :param vertical_alignment: The vertical alignment of the dropdown (e.g., top, middle, bottom). Defaults to TOP.
         """
         assert (
             field_name is None or len(field_name) > 0
@@ -211,14 +196,13 @@ class DropDownList(FormField):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Return the available width or 64 points, whichever is greater.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
+        The height is the font size scaled by 1.2 and truncated to an integer,
+        plus vertical padding.
 
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         longest_word_len: int = max([len(x) for x in self.__options])
         return (
@@ -231,14 +215,10 @@ class DropDownList(FormField):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the field and position its dropdown widget when one exists.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # init self._widget_dictionary
         # fmt: off

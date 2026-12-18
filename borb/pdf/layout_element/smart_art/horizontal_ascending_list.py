@@ -1,15 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a horizontal layout for displaying a list of items in an ascending order.
-
-This class organizes items horizontally across the display, with each item
-progressively ascending to illustrate growth, progression, or increasing
-importance. The layout provides a visually intuitive way to show sequences
-where each item builds on or improves upon the previous one. It is ideal
-for representing steps, rankings, achievements, or any process that benefits
-from a sense of upward progression.
-"""
+"""Diagram that arranges list items in an ascending row."""
 
 import typing
 
@@ -24,16 +15,7 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 
 
 class HorizontalAscendingList:
-    """
-    Represents a horizontal layout for displaying a list of items in ascending order.
-
-    This class organizes items horizontally across the display, with each item
-    progressively ascending to illustrate growth, progression, or increasing
-    importance. The layout provides a visually intuitive way to show sequences
-    where each item builds on or improves upon the previous one. It is ideal
-    for representing steps, rankings, achievements, or any process that benefits
-    from a sense of upward progression.
-    """
+    """Diagram that arranges list items in an ascending row."""
 
     #
     # CONSTRUCTOR

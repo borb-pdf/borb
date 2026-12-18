@@ -1,15 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The 'F' operator: Equivalent to 'f' (fill the path).
+"""Handle the 'F' PDF operator.
 
-The 'F' operator is functionally identical to the 'f' operator, which fills the current path
-using the nonzero winding number rule. This operator is included solely for compatibility
-with older implementations.
-
-Note:
-    While PDF reader applications must support this operator, PDF writer applications
-    are encouraged to use 'f' instead.
+This is an alias for f.
 """
 
 import typing
@@ -23,16 +16,9 @@ from borb.pdf.toolkit.source.operator.source import (
 
 
 class OperatorF(Operator):
-    """
-    The 'F' operator: Equivalent to 'f' (fill the path).
+    """Handler for the 'F' PDF operator.
 
-    The 'F' operator is functionally identical to the 'f' operator, which fills the current path
-    using the nonzero winding number rule. This operator is included solely for compatibility
-    with older implementations.
-
-    Note:
-        While PDF reader applications must support this operator, PDF writer applications
-        are encouraged to use 'f' instead.
+    Fill the path using the nonzero winding rule.
     """
 
     #
@@ -66,38 +52,14 @@ class OperatorF(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """
-        Apply the operator's logic to the given `Page`.
-
-        This method executes the operator using the provided operands, applying its
-        effects to the specified `Page` via the `Source` processor. Subclasses should
-        override this method to implement specific operator behavior.
-
-        :param page: The `Page` object to which the operator is applied.
-        :param source: The `Source` object managing the content stream.
-        :param operands: A list of `PDFType` objects representing the operator's operands.
-        """
+        """Fill the path using the nonzero winding rule."""
         OperatorF.__apply_f(page=page, source=source)
         pass
 
     def get_name(self) -> str:
-        """
-        Retrieve the name of the operator.
-
-        The name is a string identifier that corresponds to the operator
-        in a PDF content stream (e.g., "BT" for Begin Text or "q" for Save Graphics State).
-
-        :return: The name of the operator as a string.
-        """
+        """Return the operator token 'F'."""
         return "F"
 
     def get_number_of_operands(self) -> int:
-        """
-        Retrieve the expected number of operands for this operator.
-
-        The number of operands varies depending on the operator's purpose. For example,
-        some operators might require no operands, while others may require multiple.
-
-        :return: The number of operands expected by this operator as an integer.
-        """
+        """Return 0; this operator takes zero operands."""
         return 0

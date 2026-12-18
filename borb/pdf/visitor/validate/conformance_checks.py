@@ -414,8 +414,7 @@ class ConformanceChecks:
 
     @staticmethod
     def get() -> typing.List[ConformanceCheck]:
-        """
-        Retrieve all predefined conformance checks.
+        """Return all predefined conformance checks.
 
         This method returns a list of `ConformanceCheck` instances that represent
         validation rules for various PDF conformance levels (e.g., PDF/A, PDF/UA, PDF/X).

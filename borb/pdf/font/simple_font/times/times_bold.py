@@ -1,15 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents the Times Bold typeface and its properties.
-
-The Times Bold typeface is a widely used serif font known for its readability
-and emphasis. This class is typically used to render bold text in PDF documents
-where the Times font is required.
-
-It provides access to font-specific properties such as width, height, and character
-mapping.
-"""
+"""Provide the built-in metrics for the Times-Bold PDF font."""
 
 import typing
 
@@ -19,30 +10,14 @@ from borb.pdf.primitives import name
 
 
 class TimesBold(StandardType1Font):
-    """
-    Represents the Times Bold typeface and its properties.
-
-    The Times Bold typeface is a widely used serif font known for its readability
-    and emphasis. This class is typically used to render bold text in PDF documents
-    where the Times font is required.
-
-    It provides access to font-specific properties such as width, height, and character
-    mapping.
-    """
+    """Represent the standard PDF font Times-Bold."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize the Times Bold font object with its specific attributes.
-
-        The `TimesBold` class represents the Times Bold font, a Type1 font that applies bold styling to the Times font.
-        This constructor sets the font's base attributes, including its encoding, font type,
-        and width for various Unicode characters.
-        The bold emphasis enhances visibility, making it ideal for headings and important sections in printed material.
-        """
+        """Initialize the PDF font dictionary and width table for Times-Bold."""
         super().__init__()
         self["BaseFont"] = name("Times-Bold")
         self["Encoding"] = name("WinAnsiEncoding")
@@ -67,17 +42,12 @@ class TimesBold(StandardType1Font):
         font_size: float = 12,
         word_spacing: float = 0,
     ) -> int:
-        """
-        Return the total width of a text string when rendered with the font at a specific size.
+        """Measure the text advance in points and round up.
 
-        This function calculates the width of the given text string when rendered with the font
-        at the specified font size.
-
-        :param font_size:           The font size to be used for rendering.
-        :param text:                The text string to calculate the width for.
-        :param word_spacing:        The word spacing to be used for rendering
-        :param character_spacing:   The character spacing to be used for rendering
-        :return:                    The width (in points) of the text in the specified font size.
+        :param text: Text to measure.
+        :param character_spacing: Additional spacing between characters before scaling.
+        :param font_size: Font size in points.
+        :param word_spacing: Additional spacing for spaces before scaling.
         """
         if self.get("FontDescriptor", {}).get("Widths", None) is not None:
             return super().get_width(

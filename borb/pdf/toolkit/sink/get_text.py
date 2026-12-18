@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A filter class for extracting text content from PDF pages.
-
-The `GetText` class processes PDF page content streams and collects the text content
-rendered on each page. It stores the text events, grouped by page number, and allows
-for easy retrieval of the extracted text content on a per-page basis. This class is
-useful for applications that need to analyze or extract text from specific pages of a PDF.
-"""
+"""Reconstruct each page’s text from positioned events."""
 
 import typing
 
@@ -18,28 +11,14 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class GetText(Sink):
-    """
-    A filter class for extracting text content from PDF pages.
-
-    The `GetText` class processes PDF page content streams and collects the text content
-    rendered on each page. It stores the text events, grouped by page number, and allows
-    for easy retrieval of the extracted text content on a per-page basis. This class is
-    useful for applications that need to analyze or extract text from specific pages of a PDF.
-    """
+    """Reconstruct each page’s text from positioned events."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize the GetText filter.
-
-        This constructor sets up the necessary structures for extracting and storing
-        text content from each page of a PDF. It prepares the filter to capture
-        text-related events during the PDF processing pipeline, allowing for text
-        extraction based on the processed content streams.
-        """
+        """Initialize the per-page text collection."""
         super().__init__()
         self.__events_per_page: typing.Dict[int, typing.List[TextEvent]] = {}  # type: ignore[annotation-unchecked]
         self.__text_per_page: typing.Dict[int, str] = {}  # type: ignore[annotation-unchecked]
@@ -53,26 +32,11 @@ class GetText(Sink):
     #
 
     def get_output(self) -> typing.Any:
-        """
-        Retrieve the aggregated results from the pipeline.
-
-        This method should be overridden by subclasses to provide the specific output
-        collected by the `Sink`. By default, it returns `None`, indicating that no
-        aggregation or processing has been implemented.
-
-        :return: The aggregated output from the pipeline, or `None` if not implemented.
-        """
+        """Return reconstructed text keyed by zero-based page index."""
         return self.__text_per_page
 
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
-
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
-        """
+        """Accumulate nonblank text and rebuild the page text in geometric reading order."""
         if not isinstance(event, TextEvent):
             return
 

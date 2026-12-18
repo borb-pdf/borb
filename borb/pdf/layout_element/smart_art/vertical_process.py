@@ -1,14 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a vertical process layout that visually organizes a series of items as blocks connected by arrows, illustrating the flow of a process.
-
-This class is designed to create a structured representation of a process,
-where each item in the process is displayed as a block. Arrows connect
-these blocks, indicating the sequence and direction of the process flow.
-This layout is particularly useful for visualizing workflows, project
-steps, or any sequential operations.
-"""
+"""Diagram that connects process steps vertically."""
 
 import typing
 
@@ -24,15 +16,7 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 
 
 class VerticalProcess:
-    """
-    Represents a vertical process layout that visually organizes a series of items as blocks connected by arrows, illustrating the flow of a process.
-
-    This class is designed to create a structured representation of a process,
-    where each item in the process is displayed as a block. Arrows connect
-    these blocks, indicating the sequence and direction of the process flow.
-    This layout is particularly useful for visualizing workflows, project
-    steps, or any sequential operations.
-    """
+    """Diagram that connects process steps vertically."""
 
     #
     # CONSTRUCTOR
@@ -53,8 +37,7 @@ class VerticalProcess:
         level_1_font_color: Color = X11Color.WHITE,
         level_1_font_size=12,
     ) -> LayoutElement:
-        """
-        Construct a vertical process layout with items represented as blocks connected by arrows.
+        """Construct a vertical process layout with items represented as blocks connected by arrows.
 
         This static method creates a visual representation of a series of items
         in a process, where each item (level 1) is displayed as a block.
@@ -66,7 +49,7 @@ class VerticalProcess:
         :params: background_color: The background color for the layout. Defaults to X11Color.PRUSSIAN_BLUE.
         :params: level_1_font_color: The font color for the block labels. Defaults to X11Color.WHITE.
         :params: level_1_font_size: The font size for the block labels. Defaults to 12.
-        :returns: A LayoutElement representing the constructed vertical process layout, suitable for rendering.
+        :return: A LayoutElement representing the constructed vertical process layout, suitable for rendering.
         """
         # create a (much) lighter background color
         lighter_background_color = background_color

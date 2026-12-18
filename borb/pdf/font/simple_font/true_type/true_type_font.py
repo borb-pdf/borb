@@ -1,16 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a TrueType font and its properties in a PDF document.
-
-The `TrueTypeFont` class encapsulates the characteristics of a TrueType font, a
-popular font format used in PDF documents. TrueType fonts are known for their
-scalability and precise control over font rendering, making them ideal for high-quality
-text display. This class provides access to font-specific properties, such as glyph
-mappings, font metrics, and rendering capabilities, allowing for accurate text layout
-and display in PDF documents. As a subclass of `Font`, it extends the basic functionality
-of a font while offering specialized handling for TrueType fonts.
-"""
+"""Load TrueType fonts for PDF embedding."""
 
 import pathlib
 import typing
@@ -24,17 +14,7 @@ from borb.pdf.primitives import name, stream, PDFType
 
 
 class TrueTypeFont(SimpleFont):
-    """
-    Represents a TrueType font and its properties in a PDF document.
-
-    The `TrueTypeFont` class encapsulates the characteristics of a TrueType font, a
-    popular font format used in PDF documents. TrueType fonts are known for their
-    scalability and precise control over font rendering, making them ideal for high-quality
-    text display. This class provides access to font-specific properties, such as glyph
-    mappings, font metrics, and rendering capabilities, allowing for accurate text layout
-    and display in PDF documents. As a subclass of `Font`, it extends the basic functionality
-    of a font while offering specialized handling for TrueType fonts.
-    """
+    """Build PDF fonts from TrueType files."""
 
     #
     # CONSTRUCTOR
@@ -387,11 +367,9 @@ class TrueTypeFont(SimpleFont):
 
     @staticmethod
     def from_file(where_from: typing.Union[str, pathlib.Path]) -> "Font":
-        """
-        Create a Font instance from a TrueType font file.
+        """Load an existing .ttf file and build the corresponding PDF font.
 
-        :param where_from:  The file path to the TrueType font file. Can be provided as a string or a `pathlib.Path` object.
-        :return:            An instance of the Font class representing the loaded TrueType font.
+        :param where_from: Local file path to the TrueType font.
         """
         # convert str to pathlib.Path
         if isinstance(where_from, str):

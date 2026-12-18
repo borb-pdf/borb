@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A visitor that compresses the streams within a PDF document using the 'FlateDecode' filter and zlib compression algorithm.
-
-This visitor is designed to compress streams that are decoded but have
-no existing compressed byte data. It only works on streams that contain
-the appropriate 'DecodedBytes' and 'Filter' attributes for the stream objects.
-"""
+"""Apply Flate compression to eligible streams."""
 
 import typing
 
@@ -17,13 +11,7 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class DefaultStreamCompressionVisitor(WriteNewVisitor):
-    """
-    A visitor that compresses the streams within a PDF document using the 'FlateDecode' filter and zlib compression algorithm.
-
-    This visitor is designed to compress streams that are decoded but have
-    no existing compressed byte data. It only works on streams that contain
-    the appropriate 'DecodedBytes' and 'Filter' attributes for the stream objects.
-    """
+    """Apply Flate compression to eligible streams."""
 
     #
     # CONSTRUCTOR
@@ -46,17 +34,9 @@ class DefaultStreamCompressionVisitor(WriteNewVisitor):
     # PUBLIC
     #
     def visit(self, node: typing.Any) -> typing.Optional[typing.Any]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Apply default Flate compression to eligible streams in a document.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         if not isinstance(node, Document):
             return False

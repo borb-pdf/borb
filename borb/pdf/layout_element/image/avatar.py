@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a customizable cartoon avatar for insertion into PDF documents.
-
-This class extends the functionality of the Image class, allowing users to create and customize
-a cartoon avatar by selecting various attributes such as skin color, hair color, facial features,
-clothing, and accessories. The avatar can be easily rendered as an image and inserted into PDF documents,
-providing a fun and personalized touch to reports, profiles, or any PDF content.
-"""
+"""Avatar image generated from configurable features."""
 
 import enum
 import typing
@@ -20,14 +13,7 @@ from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class Avatar(Image):
-    """
-    Represents a customizable cartoon avatar for insertion into PDF documents.
-
-    This class extends the functionality of the Image class, allowing users to create and customize
-    a cartoon avatar by selecting various attributes such as skin color, hair color, facial features,
-    clothing, and accessories. The avatar can be easily rendered as an image and inserted into PDF documents,
-    providing a fun and personalized touch to reports, profiles, or any PDF content.
-    """
+    """Avatar image generated from configurable features."""
 
     class BackgroundStyleType(enum.Enum):
         """An enumeration representing different styles for the avatar background."""
@@ -239,43 +225,42 @@ class Avatar(Image):
         top_of_head_type: TopOfHeadType = TopOfHeadType.SHORT_HAIR_SIDES,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize an Avatar instance with customizable attributes for appearance and layout.
+        """Initialize an Avatar instance with customizable attributes for appearance and layout.
 
-        :param background_color:        The color of the avatar's background. Defaults to None (transparent).
-        :param background_style_type:   The style of the background behind the avatar. Defaults to BackgroundStyleType.CIRCLE.
-        :param border_color:            The color of the avatar's border. Defaults to None (no border).
-        :param border_dash_pattern:     A list defining the dash pattern for the border. Defaults to an empty list (solid border).
-        :param border_dash_phase:       The phase for the dash pattern. Defaults to 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     The width of the bottom border in pixels. Defaults to 0 (no border).
-        :param border_width_left:       The width of the left border in pixels. Defaults to 0 (no border).
-        :param border_width_right:      The width of the right border in pixels. Defaults to 0 (no border).
-        :param border_width_top:        The width of the top border in pixels. Defaults to 0 (no border).
-        :param clothing_type:           The type of clothing the avatar wears. Defaults to ClothingType.HOODIE.
-        :param eyebrow_type:            The style of the avatar's eyebrows. Defaults to EyebrowType.DEFAULT.
-        :param eye_type:                The style of the avatar's eyes. Defaults to EyeType.DEFAULT.
-        :param facial_hair_type:        The type of facial hair on the avatar. Defaults to FacialHairType.BEARD_MEDIUM.
-        :param glasses_type:            The type of glasses the avatar wears. Defaults to GlassesType.PRESCRIPTION_BLACK.
-        :param hair_color_type:         The color of the avatar's hair. Defaults to HairColorType.BROWN.
-        :param horizontal_alignment:    The horizontal alignment of the avatar within its container. Defaults to LayoutElement.HorizontalAlignment.LEFT.
-        :param margin_bottom:           The bottom margin in pixels. Defaults to 0.
-        :param margin_left:             The left margin in pixels. Defaults to 0.
-        :param margin_right:            The right margin in pixels. Defaults to 0.
-        :param margin_top:              The top margin in pixels. Defaults to 0.
-        :param mouth_type:              The expression of the avatar's mouth. Defaults to MouthType.SMILE.
-        :param padding_bottom:          The bottom padding in pixels. Defaults to 0.
-        :param padding_left:            The left padding in pixels. Defaults to 0.
-        :param padding_right:           The right padding in pixels. Defaults to 0.
-        :param padding_top:             The top padding in pixels. Defaults to 0.
-        :param shirt_logo_type:         The logo displayed on the avatar's shirt. Defaults to ShirtLogoType.BEAR.
-        :param size:                    The size of the avatar as a tuple (width, height) in pixels. Defaults to (64, 64).
-        :param skin_color_type:         The skin color of the avatar. Defaults to SkinColorType.LIGHT.
-        :param top_of_head_type:        The style of hair or headwear on the avatar. Defaults to TopOfHeadType.SHORT_HAIR_SIDES.
-        :param vertical_alignment:      The vertical alignment of the avatar within its container. Defaults to LayoutElement.VerticalAlignment.TOP.
+        :param background_color: The color of the avatar's background. Defaults to None (transparent).
+        :param background_style_type: The style of the background behind the avatar. Defaults to BackgroundStyleType.CIRCLE.
+        :param border_color: The color of the avatar's border. Defaults to None (no border).
+        :param border_dash_pattern: A list defining the dash pattern for the border. Defaults to an empty list (solid border).
+        :param border_dash_phase: The phase for the dash pattern. Defaults to 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: The width of the bottom border in pixels. Defaults to 0 (no border).
+        :param border_width_left: The width of the left border in pixels. Defaults to 0 (no border).
+        :param border_width_right: The width of the right border in pixels. Defaults to 0 (no border).
+        :param border_width_top: The width of the top border in pixels. Defaults to 0 (no border).
+        :param clothing_type: The type of clothing the avatar wears. Defaults to ClothingType.HOODIE.
+        :param eyebrow_type: The style of the avatar's eyebrows. Defaults to EyebrowType.DEFAULT.
+        :param eye_type: The style of the avatar's eyes. Defaults to EyeType.DEFAULT.
+        :param facial_hair_type: The type of facial hair on the avatar. Defaults to FacialHairType.BEARD_MEDIUM.
+        :param glasses_type: The type of glasses the avatar wears. Defaults to GlassesType.PRESCRIPTION_BLACK.
+        :param hair_color_type: The color of the avatar's hair. Defaults to HairColorType.BROWN.
+        :param horizontal_alignment: The horizontal alignment of the avatar within its container. Defaults to LayoutElement.HorizontalAlignment.LEFT.
+        :param margin_bottom: The bottom margin in pixels. Defaults to 0.
+        :param margin_left: The left margin in pixels. Defaults to 0.
+        :param margin_right: The right margin in pixels. Defaults to 0.
+        :param margin_top: The top margin in pixels. Defaults to 0.
+        :param mouth_type: The expression of the avatar's mouth. Defaults to MouthType.SMILE.
+        :param padding_bottom: The bottom padding in pixels. Defaults to 0.
+        :param padding_left: The left padding in pixels. Defaults to 0.
+        :param padding_right: The right padding in pixels. Defaults to 0.
+        :param padding_top: The top padding in pixels. Defaults to 0.
+        :param shirt_logo_type: The logo displayed on the avatar's shirt. Defaults to ShirtLogoType.BEAR.
+        :param size: The size of the avatar as a tuple (width, height) in pixels. Defaults to (64, 64).
+        :param skin_color_type: The skin color of the avatar. Defaults to SkinColorType.LIGHT.
+        :param top_of_head_type: The style of hair or headwear on the avatar. Defaults to TopOfHeadType.SHORT_HAIR_SIDES.
+        :param vertical_alignment: The vertical alignment of the avatar within its container. Defaults to LayoutElement.VerticalAlignment.TOP.
         """
         self.__background_circle_color: typing.Optional[Color] = background_circle_color
         self.__background_style_type: Avatar.BackgroundStyleType = background_style_type

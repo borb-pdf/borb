@@ -1,17 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a table of contents within a PDF document.
-
-The `TableOfContents` class is responsible for generating and rendering
-a table of contents on a dedicated page. It collects and organizes
-headings defined throughout the document and presents them in a hierarchical
-list structure. Each entry is displayed according to its level, with
-configurable visual properties such as indentation, numbering, and alignment.
-
-This ensures that the table of contents provides a clear and structured
-overview of the document's content, improving readability and organization.
-"""
+"""Lay out a table of contents on a PDF page."""
 
 import typing
 
@@ -30,18 +19,7 @@ from borb.pdf.page_layout.single_column_layout import SingleColumnLayout
 
 
 class TableOfContents(Page):
-    """
-    Represents a table of contents within a PDF document.
-
-    The `TableOfContents` class is responsible for generating and rendering
-    a table of contents on a dedicated page. It collects and organizes
-    headings defined throughout the document and presents them in a hierarchical
-    list structure. Each entry is displayed according to its level, with
-    configurable visual properties such as indentation, numbering, and alignment.
-
-    This ensures that the table of contents provides a clear and structured
-    overview of the document's content, improving readability and organization.
-    """
+    """Render collected headings and page numbers on a dedicated page."""
 
     #
     # CONSTRUCTOR
@@ -55,17 +33,14 @@ class TableOfContents(Page):
         table_of_contents_title: str = "Contents",
         width_in_points: int = 595,
     ):
-        """
-        Initialize a new TableOfContents object with specified dimensions.
+        """Initialize a table-of-contents page and its text style.
 
-        The `TableOfContents` class represents a dedicated page in a PDF document
-        that lists the document's headings in a structured, hierarchical format.
-        This constructor allows the creation of the table of contents page with
-        customizable dimensions, typically matching standard page sizes such as
-        A4 or letter.
-
-        :param height_in_points:    The height of the page in points. Default is 842 points (A4 height).
-        :param width_in_points:     The width of the page in points. Default is 595 points (A4 width).
+        :param height_in_points: The page height in points.
+        :param table_of_contents_font_color: The text color, or None for the default.
+        :param table_of_contents_font: The font, or None for Helvetica.
+        :param table_of_contents_font_size: The font size in points.
+        :param table_of_contents_title: The title shown above the entries.
+        :param width_in_points: The page width in points.
         """
         # fmt: off
         super().__init__(height_in_points, width_in_points)

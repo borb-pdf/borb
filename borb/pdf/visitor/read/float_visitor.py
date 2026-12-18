@@ -1,18 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Visitor class for reading and parsing floating-point numbers in a PDF byte stream.
-
-The `FloatVisitor` class extends `ReadVisitor` and is specialized in identifying and
-processing floating-point numbers within a PDF. Floating-point numbers in PDF syntax
-represent values with decimal points, which are often used to define coordinates, dimensions,
-and other measurements.
-
-The class uses the visitor pattern to traverse the PDF document structure, locating
-byte sequences that represent floating-point values and converting them into native Python
-`float` objects for further processing. This allows for accurate interpretation of
-measurements and other numerical data in a PDF document.
-"""
+"""Read PDF real numbers."""
 
 import typing
 
@@ -21,19 +9,7 @@ from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 
 class FloatVisitor(ReadVisitor):
-    """
-    Visitor class for reading and parsing floating-point numbers in a PDF byte stream.
-
-    The `FloatVisitor` class extends `ReadVisitor` and is specialized in identifying and
-    processing floating-point numbers within a PDF. Floating-point numbers in PDF syntax
-    represent values with decimal points, which are often used to define coordinates, dimensions,
-    and other measurements.
-
-    The class uses the visitor pattern to traverse the PDF document structure, locating
-    byte sequences that represent floating-point values and converting them into native Python
-    `float` objects for further processing. This allows for accurate interpretation of
-    measurements and other numerical data in a PDF document.
-    """
+    """Read PDF real numbers."""
 
     #
     # CONSTRUCTOR
@@ -50,17 +26,9 @@ class FloatVisitor(ReadVisitor):
     def visit(
         self, node: typing.Union[int, PDFType]
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Read a PDF real number from a byte offset.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return the parsed value and next byte offset, or None if not recognized.
         """
         if not isinstance(node, int):
             return None

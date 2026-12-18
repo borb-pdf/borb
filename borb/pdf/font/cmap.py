@@ -1,19 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a CMap stream in a PDF document.
-
-The `CMap` class encapsulates the functionality of a CMap (Character Map) stream,
-which is used in PDF documents to map character codes to Unicode values or to
-glyph identifiers in composite fonts. CMaps are essential for rendering text in
-PDFs, particularly when dealing with non-standard character encodings or composite
-fonts like Type 0 fonts.
-
-This class extends the `stream` class, leveraging its capabilities for managing
-PDF stream data, while adding specific methods and attributes for interpreting
-CMap data. It supports parsing and interpreting character-to-glyph and
-character-to-Unicode mappings.
-"""
+"""Read character-to-Unicode mappings from PDF CMap streams."""
 
 import typing
 
@@ -21,36 +8,13 @@ from borb.pdf.primitives import stream, name
 
 
 class CMap(stream):
-    """
-    Represents a CMap stream in a PDF document.
-
-    The `CMap` class encapsulates the functionality of a CMap (Character Map) stream,
-    which is used in PDF documents to map character codes to Unicode values or to
-    glyph identifiers in composite fonts. CMaps are essential for rendering text in
-    PDFs, particularly when dealing with non-standard character encodings or composite
-    fonts like Type 0 fonts.
-
-    This class extends the `stream` class, leveraging its capabilities for managing
-    PDF stream data, while adding specific methods and attributes for interpreting
-    CMap data. It supports parsing and interpreting character-to-glyph and
-    character-to-Unicode mappings.
-    """
+    """Store Unicode mappings parsed from a PDF CMap stream."""
 
     #
     # CONSTRUCTOR
     #
     def __init__(self, d: typing.Optional[dict] = None):
-        """
-        Initialize a CMap instance by parsing the bytes of the provided stream dictionary.
-
-        The `CMap` class represents a character map (CMap) in a PDF, which defines mappings
-        between character codes and Unicode values or glyph names. This constructor processes
-        the stream data contained in the `Bytes` entry of the provided dictionary to interpret
-        these mappings.
-
-        :param d: A dictionary representing the stream, as defined in the PDF specification.
-                  This includes the `Bytes` entry, which contains the raw stream data to be parsed.
-        """
+        """Decode the CMap stream and load its supported character mappings."""
         super().__init__(d=d)
         self.__cmap_name: typing.Optional[name] = None
         self.__character_code_to_character: typing.Dict[int, str] = {}
@@ -179,42 +143,23 @@ class CMap(stream):
     #
 
     def first_character_code(self) -> int:
-        """
-        Retrieve the lowest character code defined in the CMap.
+        """Return the lowest mapped character code.
 
-        This method returns the smallest character code for which a mapping
-        exists in the CMap. It is useful when iterating over the range of
-        character codes defined in the mapping.
-
-        :return: The smallest character code as an integer.
+        :raises ValueError: If the CMap contains no mappings.
         """
         return min(self.__character_code_to_character.keys())
 
     def get_character(self, character_code: int) -> str:
-        """
-        Retrieve the character corresponding to a given character code.
+        """Map a PDF character code to Unicode text.
 
-        This method uses the CMap's character-to-Unicode mapping to translate a
-        character code into its corresponding Unicode character. It is useful for
-        decoding text streams in PDF documents that rely on custom encodings or
-        composite fonts.
-
-        :param character_code: The character code to translate (an integer value).
-        :return: The Unicode character corresponding to the given character code.
+        Return the Unicode replacement character if the code is unmapped.
         """
         return self.__character_code_to_character.get(character_code, "�")
 
     def get_character_code(self, character: str) -> int:
-        """
-        Retrieve the character code corresponding to a given Unicode character.
+        """Map Unicode text to a PDF character code.
 
-        This method uses the CMap's Unicode-to-character-code mapping to find the
-        character code associated with a specific Unicode character. It is useful for
-        encoding text streams in PDF documents that rely on custom encodings or
-        composite fonts.
-
-        :param character: The Unicode character to translate (a single-character string).
-        :return: The character code corresponding to the given Unicode character.
+        Return -1 if the text is unmapped.
         """
         if len(self.__character_to_character_code) == 0:
             self.__character_to_character_code = {
@@ -223,13 +168,8 @@ class CMap(stream):
         return self.__character_to_character_code.get(character, -1)
 
     def last_character_code(self) -> int:
-        """
-        Retrieve the highest character code defined in the CMap.
+        """Return the highest mapped character code.
 
-        This method returns the largest character code for which a mapping
-        exists in the CMap. It is useful when iterating over the range of
-        character codes defined in the mapping.
-
-        :return: The largest character code as an integer.
+        :raises ValueError: If the CMap contains no mappings.
         """
         return max(self.__character_code_to_character.keys())

@@ -1,11 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents an image retrieved from the Unsplash API, which can be inserted into a PDF document.
+"""Image selected from Unsplash search results.
 
-The `Unsplash` class allows users to provide search keywords to find a relevant image from the
-Unsplash image database. This class interacts with the Unsplash API, retrieves the image, and
-embeds it into a PDF document, inheriting functionality from the `Image` class.
+Set the UNSPLASH_API_KEY environment variable before constructing the image.
 """
 
 import typing
@@ -16,12 +13,9 @@ from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class Unsplash(Image):
-    """
-    Represents an Image retrieved from the Unsplash API, which can be inserted into a PDF document.
+    """Image selected from Unsplash search results.
 
-    The `Unsplash` class allows users to provide search keywords to find a relevant image from the
-    Unsplash image database. This class interacts with the Unsplash API, retrieves the image, and
-    embeds it into a PDF document, inheriting functionality from the `Image` class.
+    Set the UNSPLASH_API_KEY environment variable before constructing the image.
     """
 
     #
@@ -55,8 +49,7 @@ class Unsplash(Image):
         size: typing.Optional[typing.Tuple[int, int]] = None,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize the UnsplashAPI object to retrieve images based on specified keywords.
+        """Initialize the UnsplashAPI object to retrieve images based on specified keywords.
 
         The `UnsplashAPI` class interacts with the Unsplash API to fetch images that match the given keywords.
         This constructor sets up the necessary attributes for image retrieval and display, including the keywords,
@@ -64,30 +57,30 @@ class Unsplash(Image):
         These attributes determine how the images are displayed in the application
         and allow for customization of the visual presentation.
 
-        :param keywords:                A list of keywords used to search for relevant images from the Unsplash API.
-        :param background_color:        Optional color for the background of the image. Default is None.
-        :param border_color:            Optional color for the border surrounding the image. Default is None.
-        :param border_dash_pattern:     A list defining the dash pattern for the border. Default is an empty list.
-        :param border_dash_phase:       The phase offset for the dash pattern. Default is 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     Width of the border at the bottom of the image. Default is 0.
-        :param border_width_left:       Width of the border on the left side of the image. Default is 0.
-        :param border_width_right:      Width of the border on the right side of the image. Default is 0.
-        :param border_width_top:        Width of the border at the top of the image. Default is 0.
-        :param horizontal_alignment:    Alignment of the image horizontally within its layout. Default is LayoutElement.HorizontalAlignment.LEFT.
-        :param margin_bottom:           Bottom margin for spacing around the image. Default is 0.
-        :param margin_left:             Left margin for spacing around the image. Default is 0.
-        :param margin_right:            Right margin for spacing around the image. Default is 0.
-        :param margin_top:              Top margin for spacing around the image. Default is 0.
-        :param padding_bottom:          Padding at the bottom of the image. Default is 0.
-        :param padding_left:            Padding on the left side of the image. Default is 0.
-        :param padding_right:           Padding on the right side of the image. Default is 0.
-        :param padding_top:             Padding at the top of the image. Default is 0.
-        :param size:                    Optional tuple specifying the dimensions of the image as (width, height). Default is None.
-        :param vertical_alignment:      Alignment of the image vertically within its layout. Default is LayoutElement.VerticalAlignment.TOP.
+        :param keywords: A list of keywords used to search for relevant images from the Unsplash API.
+        :param background_color: Optional color for the background of the image. Default is None.
+        :param border_color: Optional color for the border surrounding the image. Default is None.
+        :param border_dash_pattern: A list defining the dash pattern for the border. Default is an empty list.
+        :param border_dash_phase: The phase offset for the dash pattern. Default is 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the border at the bottom of the image. Default is 0.
+        :param border_width_left: Width of the border on the left side of the image. Default is 0.
+        :param border_width_right: Width of the border on the right side of the image. Default is 0.
+        :param border_width_top: Width of the border at the top of the image. Default is 0.
+        :param horizontal_alignment: Alignment of the image horizontally within its layout. Default is LayoutElement.HorizontalAlignment.LEFT.
+        :param margin_bottom: Bottom margin for spacing around the image. Default is 0.
+        :param margin_left: Left margin for spacing around the image. Default is 0.
+        :param margin_right: Right margin for spacing around the image. Default is 0.
+        :param margin_top: Top margin for spacing around the image. Default is 0.
+        :param padding_bottom: Padding at the bottom of the image. Default is 0.
+        :param padding_left: Padding on the left side of the image. Default is 0.
+        :param padding_right: Padding on the right side of the image. Default is 0.
+        :param padding_top: Padding at the top of the image. Default is 0.
+        :param size: Optional tuple specifying the dimensions of the image as (width, height). Default is None.
+        :param vertical_alignment: Alignment of the image vertically within its layout. Default is LayoutElement.VerticalAlignment.TOP.
         """
         super().__init__(
             bytes_path_pil_image_or_url=Unsplash.__get_image(

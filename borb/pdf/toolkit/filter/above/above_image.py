@@ -1,17 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A filter class for processing PDF page content streams to selectively retain content that appears above image elements on the page.
-
-`AboveImage` extends `PageContentStreamFilter` to provide specialized filtering within a
-PDF page's content stream, isolating content that appears visually above image objects.
-This can be useful for various document processing tasks, such as extracting or modifying
-text or vector graphics that are positioned above images on the page.
-
-This class is typically used in contexts where content segregation based on image position
-is required, such as in PDF content analysis, layered content extraction, or visual structure
-modifications in a PDF.
-"""
+"""Filter each page using the lowest image top edge."""
 
 import typing
 
@@ -25,32 +14,14 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class AboveImage(Pipe):
-    """
-    A filter class for processing PDF page content streams to selectively retain content that appears above image elements on the page.
-
-    `AboveImage` extends `PageContentStreamFilter` to provide specialized filtering within a
-    PDF page's content stream, isolating content that appears visually above image objects.
-    This can be useful for various document processing tasks, such as extracting or modifying
-    text or vector graphics that are positioned above images on the page.
-
-    This class is typically used in contexts where content segregation based on image position
-    is required, such as in PDF content analysis, layered content extraction, or visual structure
-    modifications in a PDF.
-    """
+    """Filter each page using the lowest image top edge."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize the AboveImage filter.
-
-        This constructor sets up the necessary structures for processing events related
-        to content located above images. It prepares the filter to capture events as the
-        PDF content streams are processed, allowing for filtering based on the position
-        of content relative to images.
-        """
+        """Initialize the per-page event buffer."""
         super().__init__()
         self.__events_per_page: typing.Dict[int, typing.List[Event]] = {}  # type: ignore[annotation-unchecked]
 
@@ -63,13 +34,10 @@ class AboveImage(Pipe):
     #
 
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
+        """Buffer events until the page ends, then forward those above the image threshold.
 
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
+        Use the lowest image top edge, or the page height if there are no images.
+        Forward unpositioned events without applying the threshold.
         """
         self.__events_per_page[event.get_page_nr()] = self.__events_per_page.get(
             event.get_page_nr(), []

@@ -1,21 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The 'b*' operator: Close, fill, and then stroke the path using the even-odd rule.
+"""Handle the 'b*' PDF operator.
 
-The 'b*' operator is used in a PDF content stream to close the current path, fill it
-using the even-odd rule, and then stroke the path. The even-odd rule determines the
-region to fill by considering a point inside the path if it is crossed by an odd number
-of path segments.
-
-The 'b*' operator has the same effect as the sequence `h B*`, where `h` closes the
-current path and `B*` fills and strokes it using the even-odd rule.
-
-Note:
-    The filling and stroking portions of this operation consult different values of
-    several graphics state parameters, such as the current color. Refer to PDF
-    specification section 11.7.4.4, "Special Path-Painting Considerations," for
-    additional details on these interactions.
+This operation combines h and B*.
 """
 
 import typing
@@ -29,22 +16,9 @@ from borb.pdf.toolkit.source.operator.source import (
 
 
 class OperatorbStar(Operator):
-    """
-    The 'b*' operator: Close, fill, and then stroke the path using the even-odd rule.
+    """Handler for the 'b*' PDF operator.
 
-    The 'b*' operator is used in a PDF content stream to close the current path, fill it
-    using the even-odd rule, and then stroke the path. The even-odd rule determines the
-    region to fill by considering a point inside the path if it is crossed by an odd number
-    of path segments.
-
-    The 'b*' operator has the same effect as the sequence `h B*`, where `h` closes the
-    current path and `B*` fills and strokes it using the even-odd rule.
-
-    Note:
-        The filling and stroking portions of this operation consult different values of
-        several graphics state parameters, such as the current color. Refer to PDF
-        specification section 11.7.4.4, "Special Path-Painting Considerations," for
-        additional details on these interactions.
+    Close the current subpath, fill using the even-odd rule, and stroke.
     """
 
     #
@@ -91,39 +65,15 @@ class OperatorbStar(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """
-        Apply the operator's logic to the given `Page`.
-
-        This method executes the operator using the provided operands, applying its
-        effects to the specified `Page` via the `Source` processor. Subclasses should
-        override this method to implement specific operator behavior.
-
-        :param page: The `Page` object to which the operator is applied.
-        :param source: The `Source` object managing the content stream.
-        :param operands: A list of `PDFType` objects representing the operator's operands.
-        """
+        """Close the current subpath, fill using the even-odd rule, and stroke."""
         OperatorbStar.__apply_h(page=page, source=source)
         OperatorbStar.__apply_B_star(page=page, source=source)
         pass
 
     def get_name(self) -> str:
-        """
-        Retrieve the name of the operator.
-
-        The name is a string identifier that corresponds to the operator
-        in a PDF content stream (e.g., "BT" for Begin Text or "q" for Save Graphics State).
-
-        :return: The name of the operator as a string.
-        """
+        """Return the operator token 'b*'."""
         return "b*"
 
     def get_number_of_operands(self) -> int:
-        """
-        Retrieve the expected number of operands for this operator.
-
-        The number of operands varies depending on the operator's purpose. For example,
-        some operators might require no operands, while others may require multiple.
-
-        :return: The number of operands expected by this operator as an integer.
-        """
+        """Return 0; this operator takes zero operands."""
         return 0

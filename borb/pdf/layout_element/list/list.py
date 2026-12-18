@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a list of `LayoutElement` objects used in the creation of PDFs.
-
-The `List` class maintains an internal collection of `LayoutElement` instances,
-allowing for the addition and manipulation of layout elements such as text, images,
-and other content types. This class provides methods to append new elements and
-supports method chaining for convenience in building complex document structures.
-"""
+"""Base type for a list of layout elements."""
 
 import typing
 
@@ -16,14 +9,7 @@ from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class List(LayoutElement):
-    """
-    Represents a list of `LayoutElement` objects used in the creation of PDFs.
-
-    The `List` class maintains an internal collection of `LayoutElement` instances,
-    allowing for the addition and manipulation of layout elements such as text, images,
-    and other content types. This class provides methods to append new elements and
-    supports method chaining for convenience in building complex document structures.
-    """
+    """Base type for a list of layout elements."""
 
     #
     # CONSTRUCTOR
@@ -54,35 +40,34 @@ class List(LayoutElement):
         padding_top: int = 0,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a new List object for rendering list elements in a PDF.
+        """Initialize a new List object for rendering list elements in a PDF.
 
         This constructor allows customization of various layout and style properties
         for the list, such as margins, padding, borders, and alignment. These properties
         define the appearance and positioning of the list within the PDF page.
 
-        :param background_color:        Optional background color for the list container.
-        :param border_color:            Optional border color for the list container.
-        :param border_dash_pattern:     Dash pattern used for the list borderlines.
-        :param border_dash_phase:       Phase offset for the dash pattern in the list borders.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     Width of the bottom border of the list.
-        :param border_width_left:       Width of the left border of the list.
-        :param border_width_right:      Width of the right border of the list.
-        :param border_width_top:        Width of the top border of the list.
-        :param horizontal_alignment:    Horizontal alignment of the list (default is LEFT).
-        :param margin_bottom:           Space between the list and the element below it.
-        :param margin_left:             Space between the list and the left page margin.
-        :param margin_right:            Space between the list and the right page margin.
-        :param margin_top:              Space between the list and the element above it.
-        :param padding_bottom:          Padding inside the list container at the bottom.
-        :param padding_left:            Padding inside the list container on the left side.
-        :param padding_right:           Padding inside the list container on the right side.
-        :param padding_top:             Padding inside the list container at the top.
-        :param vertical_alignment:      Vertical alignment of the list (default is TOP).
+        :param background_color: Optional background color for the list container.
+        :param border_color: Optional border color for the list container.
+        :param border_dash_pattern: Dash pattern used for the list borderlines.
+        :param border_dash_phase: Phase offset for the dash pattern in the list borders.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the bottom border of the list.
+        :param border_width_left: Width of the left border of the list.
+        :param border_width_right: Width of the right border of the list.
+        :param border_width_top: Width of the top border of the list.
+        :param horizontal_alignment: Horizontal alignment of the list (default is LEFT).
+        :param margin_bottom: Space between the list and the element below it.
+        :param margin_left: Space between the list and the left page margin.
+        :param margin_right: Space between the list and the right page margin.
+        :param margin_top: Space between the list and the element above it.
+        :param padding_bottom: Padding inside the list container at the bottom.
+        :param padding_left: Padding inside the list container on the left side.
+        :param padding_right: Padding inside the list container on the right side.
+        :param padding_top: Padding inside the list container at the top.
+        :param vertical_alignment: Vertical alignment of the list (default is TOP).
         """
         super().__init__(
             background_color=background_color,
@@ -119,16 +104,10 @@ class List(LayoutElement):
     #
 
     def append_layout_element(self, layout_element: LayoutElement) -> "List":
-        """
-        Add a layout element to the list and update the index.
+        """Append an item to the list.
 
-        This method adds a layout element (such as a text block, image, or another element)
-        to the ordered list and updates the list's index by appending a new index item
-        (e.g., a numbered label). The index for the newly added item is automatically
-        incremented and formatted as a numbered chunk.
-
-        :param layout_element:   The LayoutElement to be added.
-        :return:    Self, to allow for method chaining.
+        :param layout_element: Element to append.
+        :return: This list, for chaining.
         """
         self.__list_items.append(layout_element)
         return self

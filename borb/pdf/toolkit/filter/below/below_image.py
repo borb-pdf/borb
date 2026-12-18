@@ -1,14 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A filter class for processing PDF page content streams, specifically targeting content that appears below a specified image on the PDF page.
-
-This filter is used to identify and process elements, typically text, that are positioned
-beneath a designated image within the content stream. By setting an image as a
-reference point, `BelowImage` enables selective extraction, manipulation, or analysis
-of content that appears below that image, making it useful for document processing tasks
-that depend on spatial relationships between images and surrounding text.
-"""
+"""Filter each page using the lowest image bottom edge."""
 
 import typing
 
@@ -22,29 +14,14 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 
 
 class BelowImage(Pipe):
-    """
-    A filter class for processing PDF page content streams, specifically targeting content that appears below a specified image on the PDF page.
-
-    This filter is used to identify and process elements, typically text, that are positioned
-    beneath a designated image within the content stream. By setting an image as a
-    reference point, `BelowImage` enables selective extraction, manipulation, or analysis
-    of content that appears below that image, making it useful for document processing tasks
-    that depend on spatial relationships between images and surrounding text.
-    """
+    """Filter each page using the lowest image bottom edge."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize the BelowImage filter.
-
-        This constructor sets up the necessary structures for processing events related
-        to content located below images. It prepares the filter to capture events as the
-        PDF content streams are processed, allowing for filtering based on the position
-        of content relative to images.
-        """
+        """Initialize the per-page event buffer."""
         super().__init__()
         self.__events_per_page: typing.Dict[int, typing.List[Event]] = {}  # type: ignore[annotation-unchecked]
 
@@ -57,13 +34,10 @@ class BelowImage(Pipe):
     #
 
     def process(self, event: Event) -> None:
-        """
-        Process the given event.
+        """Buffer events until the page ends, then forward those below the image threshold.
 
-        This base implementation is a no-op. Subclasses should override this method
-        to provide specific processing logic.
-
-        :param event: The event object to process.
+        Use the lowest image bottom edge, or the page height if there are no images.
+        Forward unpositioned events without applying the threshold.
         """
         self.__events_per_page[event.get_page_nr()] = self.__events_per_page.get(
             event.get_page_nr(), []

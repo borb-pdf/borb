@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A visitor class for handling the writing or persistence of document-level structures within the PDF.
-
-This class is responsible for traversing and processing the top-level components of a PDF
-document, such as metadata, pages, and overall structure. It ensures that all essential
-elements of the document are correctly written and formatted in accordance with PDF standards.
-"""
+"""Write the PDF header, indirect objects, cross-reference table, and trailer."""
 
 import collections
 import typing
@@ -21,13 +15,7 @@ ReferencedObjectType = collections.namedtuple(
 
 
 class DocumentVisitor(WriteNewVisitor):
-    """
-    A visitor class for handling the writing or persistence of document-level structures within the PDF.
-
-    This class is responsible for traversing and processing the top-level components of a PDF
-    document, such as metadata, pages, and overall structure. It ensures that all essential
-    elements of the document are correctly written and formatted in accordance with PDF standards.
-    """
+    """Write the PDF header, indirect objects, cross-reference table, and trailer."""
 
     #
     # CONSTRUCTOR
@@ -42,17 +30,9 @@ class DocumentVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> bool:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Write the PDF header, indirect objects, cross-reference table, and trailer.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         # check whether this is a document
         if not isinstance(node, Document):

@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a font object in a PDF document.
-
-The `Font` class serves as a superclass for various font-related classes,
-encapsulating properties and behaviors common to all fonts used in PDF documents.
-This class provides a foundation for defining font attributes such as name, size,
-style, and encoding, which are essential for rendering text correctly in a PDF.
-"""
+"""Represent fonts stored as PDF dictionaries."""
 
 import typing
 
@@ -15,35 +8,14 @@ from borb.pdf.primitives import name, PDFType
 
 
 class Font(dict):
-    """
-    Represents a font object in a PDF document.
-
-    The `Font` class serves as a superclass for various font-related classes,
-    encapsulating properties and behaviors common to all fonts used in PDF documents.
-    This class provides a foundation for defining font attributes such as name, size,
-    style, and encoding, which are essential for rendering text correctly in a PDF.
-    """
+    """Provide a PDF font dictionary with character-code lookup."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self):
-        """
-        Initialize a new `Font` object for representing a font in a PDF document.
-
-        This constructor initializes the font properties by creating an empty dictionary
-        that can hold various attributes related to the font. The `Font` class serves as a
-        base for defining more specific font types and settings, allowing for easy extension
-        and customization of font-related functionalities.
-
-        This class does not take any parameters and relies on the dictionary structure
-        to store font attributes such as name, size, style, and encoding, which are essential
-        for rendering text correctly in a PDF.
-
-        Usage of this constructor allows for the creation of font objects that can be
-        populated with specific font attributes later.
-        """
+        """Initialize the PDF font type and empty character-code caches."""
         super().__init__()
         self[name("Type")] = name("Font")
         self.__character_code_to_character: typing.Dict[int, str] = {}  # type: ignore[annotation-unchecked]
@@ -175,21 +147,7 @@ class Font(dict):
         # TODO
 
     def __get_encoding_or_base_encoding(self) -> name:
-        """
-        Retrieve the encoding or base encoding of the Simple Font.
-
-        This method determines the encoding used by the font, prioritizing the following cases:
-        1. If `/Encoding` is a dictionary and contains a `/BaseEncoding` key, the value of `/BaseEncoding`
-           (a `name` object) is returned.
-        2. If `/Encoding` is directly a `name` object, it is returned as the font's encoding.
-        3. If neither of the above is present, the method defaults to `StandardEncoding`, which is the
-           common default for simple fonts.
-
-        This logic ensures that the correct encoding is used, whether explicitly defined or falling back
-        to a standard default.
-
-        :return: The encoding or base encoding of the font as a `name` object.
-        """
+        """Return the named base or direct encoding, defaulting to StandardEncoding."""
         # /Encoding /BaseEncoding
         if (
             "Encoding" in self
@@ -211,42 +169,17 @@ class Font(dict):
     #
 
     def get_character(self, character_code: int) -> str:
-        """
-        Retrieve the character corresponding to a given character code in a Simple Font.
+        """Map a font character code to Unicode text.
 
-        This method resolves the character associated with a character code using the following
-        prioritized sources of encoding information:
-        1. `/ToUnicode` CMap: A mapping that explicitly defines the Unicode value for character codes.
-        2. `/Encoding` (with `/Differences`): The font's base encoding, modified by the `/Differences`
-           array, if specified. This step is used if no `/ToUnicode` mapping exists.
-
-        By following this prioritized order, the method ensures accurate decoding of character codes
-        based on the font's defined encoding mechanisms.
-
-        :param character_code: The character code to resolve (an integer value).
-        :return: The Unicode character corresponding to the given character code.
-        :raises KeyError: If the character code cannot be resolved using the available encoding information.
+        Return the Unicode replacement character if the code is unmapped.
         """
         self.__build_character_encoding_dictionaries()
         return self.__character_code_to_character.get(character_code, "�")
 
     def get_character_code(self, character: str) -> int:
-        """
-        Retrieve the character code corresponding to a given Unicode character in a Simple Font.
+        """Map Unicode text to the corresponding font character code.
 
-        This method resolves the character code associated with a Unicode character using the following
-        prioritized sources of encoding information:
-        1. `/ToUnicode` CMap: If a reverse mapping is defined in the `/ToUnicode` CMap, it is used to
-           identify the character code.
-        2. `/Encoding` (with `/Differences`): If no `/ToUnicode` mapping exists, the method checks the
-           base encoding and the `/Differences` array for the character code.
-
-        This method allows for encoding text into the font's character encoding scheme, ensuring compatibility
-        with the font's defined mappings.
-
-        :param character: The Unicode character to resolve (a single-character string).
-        :return: The character code corresponding to the given Unicode character.
-        :raises KeyError: If the Unicode character cannot be resolved using the available encoding information.
+        Return -1 if the text is unmapped.
         """
         self.__build_character_encoding_dictionaries()
         return self.__character_to_character_code.get(character, -1)
@@ -258,16 +191,8 @@ class Font(dict):
         font_size: float = 12,
         word_spacing: float = 0,
     ) -> int:
-        """
-        Return the total width of a text string when rendered with the font at a specific size.
+        """Return zero as the default text advance.
 
-        This function calculates the width of the given text string when rendered with the font
-        at the specified font size.
-
-        :param font_size:           The font size to be used for rendering.
-        :param text:                The text string to calculate the width for.
-        :param word_spacing:        The word spacing to be used for rendering
-        :param character_spacing:   The character spacing to be used for rendering
-        :return:                    The width (in points) of the text in the specified font size.
+        Subclasses implement measurement using their font metrics.
         """
         return 0

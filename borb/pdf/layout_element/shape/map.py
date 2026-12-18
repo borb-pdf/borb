@@ -1,15 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A generic class representing a map as a drawable shape in a PDF document.
-
-The Map class provides functionality to render geographic regions (such as countries or states) within a PDF.
-It retrieves geographic data from a compressed geo-JSON file and allows customization of regions by specifying
-fill and stroke colors for each one. The Map class can be specialized to represent different parts of the world,
-such as Europe or the entire globe.
-
-Use this class to generate maps, customize region appearances, and integrate geographic shapes into a PDF.
-"""
+"""Drawable map constructed from GeoJSON geometry."""
 
 import functools
 import math
@@ -27,16 +18,7 @@ PolygonsType: typing.TypeAlias = typing.List[PolygonType]
 
 
 class Map(Shape):
-    """
-    A generic class representing a map as a drawable shape in a PDF document.
-
-    The Map class provides functionality to render geographic regions (such as countries or states) within a PDF.
-    It retrieves geographic data from a compressed geo-JSON file and allows customization of regions by specifying
-    fill and stroke colors for each one. The Map class can be specialized to represent different parts of the world,
-    such as Europe or the entire globe.
-
-    Use this class to generate maps, customize region appearances, and integrate geographic shapes into a PDF.
-    """
+    """Drawable map constructed from GeoJSON geometry."""
 
     #
     # CONSTRUCTOR
@@ -73,8 +55,7 @@ class Map(Shape):
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a Map object that represents geographical shapes and lines.
+        """Initialize a Map object that represents geographical shapes and lines.
 
         This constructor takes in a GeoJSON dictionary to define the shapes and lines
         to be rendered in the map. It also allows for customization of various
@@ -85,10 +66,10 @@ class Map(Shape):
         :param border_color: The color of the border surrounding the map (default is None).
         :param border_dash_pattern: A list defining the dash pattern for the border (default is an empty list).
         :param border_dash_phase: The phase for the dashed border (default is 0).
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
         :param border_width_bottom: The width of the bottom border (default is 0).
         :param border_width_left: The width of the left border (default is 0).
         :param border_width_right: The width of the right border (default is 0).
@@ -97,7 +78,7 @@ class Map(Shape):
         :param dash_phase: The phase for dashed map features (default is 0).
         :param fill_color: The fill color for map regions (default is None).
         :param horizontal_alignment: The horizontal alignment of the map (default is left).
-        :param line_width: The line width for drawing map features (default is 0.1).
+        :param line_width: The line width for drawing map features (default is 1).
         :param margin_bottom: The bottom margin around the map (default is 0).
         :param margin_left: The left margin around the map (default is 0).
         :param margin_right: The right margin around the map (default is 0).
@@ -229,14 +210,10 @@ class Map(Shape):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Return the padded bounding dimensions of the map geometry.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         min_x: float = math.inf
         min_y: float = math.inf
@@ -261,14 +238,10 @@ class Map(Shape):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the map polygons using the configured fills and strokes.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # calculate width and height
         w, h = self.get_size(available_space=(2**64, 2**64))
@@ -474,16 +447,15 @@ class Map(Shape):
         return self.scale_by_factor(x_factor=ratio, y_factor=ratio)
 
     def set_fill_color(self, fill_color: Color, name: str) -> "Map":
-        """
-        Set the fill color for a specific region on the map.
+        """Set the fill color for a specific region on the map.
 
         This method allows you to specify a region by its name and assign a fill color to it.
         For example, you can color France in yellow while keeping the rest of the map in gray.
         This is useful for highlighting specific countries, states, or regions on the map.
 
-        :param fill_color:  The color to fill the specified region with.
-        :param name:        The name of the region (e.g., country, state, etc.) to be colored.
-        :return:            Returns the modified Map instance, allowing for method chaining.
+        :param fill_color: The color to fill the specified region with.
+        :param name: The name of the region (e.g., country, state, etc.) to be colored.
+        :return: Returns the modified Map instance, allowing for method chaining.
         """
         if name not in self.__name_to_shape:
             name = self.__synonyms.get(name, name)
@@ -491,16 +463,15 @@ class Map(Shape):
         return self
 
     def set_stroke_color(self, name: str, stroke_color: Color) -> "Map":
-        """
-        Set the stroke (border) color for a specific region on the map.
+        """Set the stroke (border) color for a specific region on the map.
 
         This method allows you to specify a region by its name and assign a stroke color to its border.
         For instance, you can set the border color of France to blue while keeping the rest of the map's
         borders in a different color or unchanged. This is useful for highlighting specific regions.
 
-        :param name:            The name of the region (e.g., country, state, etc.) whose border color will be set.
-        :param stroke_color:    The color to apply to the border of the specified region.
-        :return:                Returns the modified Map instance, allowing for method chaining.
+        :param name: The name of the region (e.g., country, state, etc.) whose border color will be set.
+        :param stroke_color: The color to apply to the border of the specified region.
+        :return: Returns the modified Map instance, allowing for method chaining.
         """
         if name not in self.__name_to_shape:
             name = self.__synonyms.get(name, name)

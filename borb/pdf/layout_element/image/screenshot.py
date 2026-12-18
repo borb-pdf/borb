@@ -1,12 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a screenshot that can be inserted into a PDF document.
+"""Image captured from the desktop with Pillow.
 
-The `Screenshot` class allows users to capture and insert a screenshot into a PDF. It inherits
-from the `Image` class, which provides core functionality for handling images in PDF layouts.
-The screenshot can be captured directly from the user's screen and then processed like any
-other image object.
+A failed desktop capture returns a blank image if Pillow is installed.
 """
 
 import logging
@@ -18,13 +14,9 @@ from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class Screenshot(Image):
-    """
-    Represents a screenshot that can be inserted into a PDF document.
+    """Image captured from the desktop with Pillow.
 
-    The `Screenshot` class allows users to capture and insert a screenshot into a PDF. It inherits
-    from the `Image` class, which provides core functionality for handling images in PDF layouts.
-    The screenshot can be captured directly from the user's screen and then processed like any
-    other image object.
+    A failed desktop capture returns a blank image if Pillow is installed.
     """
 
     #
@@ -61,40 +53,39 @@ class Screenshot(Image):
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
         xdisplay: typing.Optional[str] = None,
     ):
-        """
-        Initialize a Screenshot object.
+        """Initialize a Screenshot object.
 
         The `Screenshot` class is designed to capture screenshots with customizable options,
         including the ability to capture all screens, specify background and border colors,
         and define the size and alignment of the screenshot.
 
-        :param all_screens:             If True, capture screenshots from all connected screens. Defaults to False.
-        :param background_color:        The background color of the screenshot. Defaults to None.
-        :param border_color:            The color of the border around the screenshot. Defaults to None.
-        :param border_dash_pattern:     A list defining the dash pattern for the border. Defaults to an empty list.
-        :param border_dash_phase:       The phase of the dash pattern. Defaults to 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
-        :param border_width_bottom:     Width of the bottom border in pixels. Defaults to 0.
-        :param border_width_left:       Width of the left border in pixels. Defaults to 0.
-        :param border_width_right:      Width of the right border in pixels. Defaults to 0.
-        :param border_width_top:        Width of the top border in pixels. Defaults to 0.
-        :param bounding_box:            A tuple defining the bounding box of the screenshot in the form (x1, y1, x2, y2). Defaults to None.
-        :param horizontal_alignment:    Horizontal alignment of the screenshot. Defaults to LayoutElement.HorizontalAlignment.LEFT.
+        :param all_screens: If True, capture screenshots from all connected screens. Defaults to False.
+        :param background_color: The background color of the screenshot. Defaults to None.
+        :param border_color: The color of the border around the screenshot. Defaults to None.
+        :param border_dash_pattern: A list defining the dash pattern for the border. Defaults to an empty list.
+        :param border_dash_phase: The phase of the dash pattern. Defaults to 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
+        :param border_width_bottom: Width of the bottom border in pixels. Defaults to 0.
+        :param border_width_left: Width of the left border in pixels. Defaults to 0.
+        :param border_width_right: Width of the right border in pixels. Defaults to 0.
+        :param border_width_top: Width of the top border in pixels. Defaults to 0.
+        :param bounding_box: A tuple defining the bounding box of the screenshot in the form (x1, y1, x2, y2). Defaults to None.
+        :param horizontal_alignment: Horizontal alignment of the screenshot. Defaults to LayoutElement.HorizontalAlignment.LEFT.
         :param include_layered_windows: If True, include layered (translucent) windows in the screenshot. Defaults to False.
-        :param margin_bottom:           Bottom margin in pixels. Defaults to 0.
-        :param margin_left:             Left margin in pixels. Defaults to 0.
-        :param margin_right:            Right margin in pixels. Defaults to 0.
-        :param margin_top:              Top margin in pixels. Defaults to 0.
-        :param padding_bottom:          Bottom padding in pixels. Defaults to 0.
-        :param padding_left:            Left padding in pixels. Defaults to 0.
-        :param padding_right:           Right padding in pixels. Defaults to 0.
-        :param padding_top:             Top padding in pixels. Defaults to 0.
-        :param size:                    Desired size of the screenshot in points (width, height). Defaults to None.
-        :param vertical_alignment:      Vertical alignment of the screenshot. Defaults to LayoutElement.VerticalAlignment.TOP.
-        :param xdisplay:                The X display string to connect to. Defaults to None.
+        :param margin_bottom: Bottom margin in pixels. Defaults to 0.
+        :param margin_left: Left margin in pixels. Defaults to 0.
+        :param margin_right: Right margin in pixels. Defaults to 0.
+        :param margin_top: Top margin in pixels. Defaults to 0.
+        :param padding_bottom: Bottom padding in pixels. Defaults to 0.
+        :param padding_left: Left padding in pixels. Defaults to 0.
+        :param padding_right: Right padding in pixels. Defaults to 0.
+        :param padding_top: Top padding in pixels. Defaults to 0.
+        :param size: Desired size of the screenshot in points (width, height). Defaults to None.
+        :param vertical_alignment: Vertical alignment of the screenshot. Defaults to LayoutElement.VerticalAlignment.TOP.
+        :param xdisplay: The X display string to connect to. Defaults to None.
         """
         super().__init__(
             bytes_path_pil_image_or_url=Screenshot.__safe_grab(

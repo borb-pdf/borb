@@ -1,18 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A visitor that injects an sRGB OutputIntent into a PDF document to ensure PDF/A compliance.
-
-This visitor class modifies the PDF document by adding an OutputIntent dictionary
-to the document's catalog. The OutputIntent ensures that any DeviceRGB colors are
-properly defined with an embedded sRGB ICC profile, which is a requirement for PDF/A-1
-compliance. PDF/A-1 standards prohibit the use of DeviceRGB without an associated
-OutputIntent, and this visitor ensures that the document conforms to that specification.
-
-The class uses the visitor pattern to traverse and modify the PDF document, adding
-the required OutputIntent information if it's not already present. It performs the
-injection only once per session to avoid redundant operations.
-"""
+"""Add an sRGB output intent when the conformance requires an ICC profile."""
 
 import typing
 
@@ -22,19 +10,7 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class InjectsRGBOutputIntentVisitor(WriteNewVisitor):
-    """
-    A visitor that injects an sRGB OutputIntent into a PDF document to ensure PDF/A compliance.
-
-    This visitor class modifies the PDF document by adding an OutputIntent dictionary
-    to the document's catalog. The OutputIntent ensures that any DeviceRGB colors are
-    properly defined with an embedded sRGB ICC profile, which is a requirement for PDF/A-1
-    compliance. PDF/A-1 standards prohibit the use of DeviceRGB without an associated
-    OutputIntent, and this visitor ensures that the document conforms to that specification.
-
-    The class uses the visitor pattern to traverse and modify the PDF document, adding
-    the required OutputIntent information if it's not already present. It performs the
-    injection only once per session to avoid redundant operations.
-    """
+    """Add an sRGB output intent when the conformance requires an ICC profile."""
 
     #
     # CONSTRUCTOR
@@ -49,17 +25,9 @@ class InjectsRGBOutputIntentVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> typing.Optional[typing.Any]:
-        """
-        Traverse the PDF document tree using the visitor pattern.
+        """Add an sRGB output intent when the conformance requires an ICC profile.
 
-        This method is called when a node does not have a specialized handler.
-        Subclasses can override this method to provide default behavior or logging
-        for unsupported nodes. If any operation is performed on the node (e.g.,
-        writing or persisting), the method returns `True`. Otherwise, it returns
-        `False` to indicate that the visitor did not process the node.
-
-        :param node:    the node (PDFType) to be processed
-        :return:        True if the visitor processed the node False otherwise
+        Return True if the visitor handled the node; otherwise, return False.
         """
         # check whether this is a document
         from borb.pdf.document import Document

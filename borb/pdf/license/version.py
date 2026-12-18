@@ -1,28 +1,19 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A class to represent and compare software version numbers using semantic versioning.
-
-Version numbers are expected in the format `major.minor.patch` (e.g., "1.2.3").
-"""
+"""Parse and compare numeric borb version triples."""
 
 
 class Version:
-    """
-    A class to represent and compare software version numbers using semantic versioning.
-
-    Version numbers are expected in the format `major.minor.patch` (e.g., "1.2.3").
-    """
+    """Store and compare the major, minor, and patch components of a version."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, s: str):
-        """
-        Initialize a `Version` instance by parsing a version string.
+        """Parse the first three dot-separated integer components of a version string.
 
-        :param s: str - The version string in the format `major.minor.patch`.
+        :param s: A version string with numeric major, minor, and patch components.
         """
         self.__major: int = int(s.split(".")[0])
         self.__minor: int = int(s.split(".")[1])
@@ -33,12 +24,7 @@ class Version:
     #
 
     def __eq__(self, other):
-        """
-        Check if this version is equal to another version.
-
-        :param other: Version - The other `Version` object to compare against.
-        :return: bool - True if both versions are equal, False otherwise.
-        """
+        """Return whether both objects are versions with the same numeric components."""
         if not isinstance(other, Version):
             return False
         return (
@@ -48,22 +34,11 @@ class Version:
         )
 
     def __ge__(self, other):
-        """
-        Determine if this version is greater than or equal to another version.
-
-        :param other: Version - The other `Version` object to compare against.
-        :return: bool - True if this version is greater than or equal to the other, False otherwise.
-        """
+        """Return whether this version is greater than or equal to another version."""
         return self.__gt__(other) or self.__eq__(other)
 
     def __gt__(self, other):
-        """
-        Determine if this version is greater than another version.
-
-        :param other: Version - The other `Version` object to compare against.
-        :return: bool - True if this version is greater than the other, False otherwise.
-        :raises AssertionError: If the `other` is not a `Version` instance.
-        """
+        """Return whether this version is greater than another version."""
         assert isinstance(other, Version)
         return (
             (self.__major > other.__major)
@@ -76,22 +51,11 @@ class Version:
         )
 
     def __le__(self, other):
-        """
-        Determine if this version is less than or equal to another version.
-
-        :param other: Version - The other `Version` object to compare against.
-        :return: bool - True if this version is less than or equal to the other, False otherwise.
-        """
+        """Return whether this version is less than or equal to another version."""
         return self.__lt__(other) or self.__eq__(other)
 
     def __lt__(self, other):
-        """
-        Determine if this version is less than another version.
-
-        :param other: Version - The other `Version` object to compare against.
-        :return: bool - True if this version is less than the other, False otherwise.
-        :raises AssertionError: If the `other` is not a `Version` instance.
-        """
+        """Return whether this version is less than another version."""
         assert isinstance(other, Version)
         return (
             (self.__major < other.__major)
@@ -104,12 +68,7 @@ class Version:
         )
 
     def __ne__(self, other):
-        """
-        Check if this version is not equal to another version.
-
-        :param other: Version - The other `Version` object to compare against.
-        :return: bool - True if both versions are not equal, False otherwise.
-        """
+        """Return whether the other object is not an equal version."""
         if not isinstance(other, Version):
             return True
         return (
@@ -119,11 +78,7 @@ class Version:
         )
 
     def __repr__(self):
-        """
-        Return a string representation of the version.
-
-        :return: str - The version string in the format `major.minor.patch`.
-        """
+        """Return the version in major.minor.patch format."""
         return f"{self.__major}.{self.__minor}.{self.__patch}"
 
     #
@@ -132,11 +87,7 @@ class Version:
 
     @staticmethod
     def get_current_version() -> "Version":
-        """
-        Retrieve the current version of the application.
-
-        :return: Version - A `Version` object representing the current version.
-        """
+        """Return the installed borb version, or the built-in fallback."""
         # Python 3.8+
         try:
             from importlib.metadata import (

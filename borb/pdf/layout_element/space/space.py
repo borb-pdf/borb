@@ -1,10 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-A class representing an empty space in a PDF layout.
-
-This element does not render any content but occupies a defined space.
-"""
+"""Invisible spacer with a fixed size."""
 
 import typing
 
@@ -14,11 +10,7 @@ from borb.pdf.page import Page
 
 
 class Space(LayoutElement):
-    """
-    A class representing an empty space in a PDF layout.
-
-    This element does not render any content but occupies a defined space.
-    """
+    """Invisible spacer with a fixed size."""
 
     #
     # CONSTRUCTOR
@@ -99,28 +91,20 @@ class Space(LayoutElement):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Return the configured size. The available space is unused.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         return self.__size
 
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Record the space occupied by the spacer without drawing content.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         w: int = self.__size[0]
         h: int = self.__size[1]

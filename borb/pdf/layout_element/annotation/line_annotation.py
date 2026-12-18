@@ -1,13 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a line annotation in a PDF document.
-
-A line annotation (PDF 1.3) displays a single straight line on the page. When opened,
-it displays a pop-up window containing the text of the associated note.
-
-Table 175 shows the annotation dictionary entries specific to this type of annotation.
-"""
+"""Line annotation for a PDF page."""
 
 import typing
 
@@ -18,14 +11,7 @@ from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class LineAnnotation(Annotation):
-    """
-    Represents a line annotation in a PDF document.
-
-    A line annotation (PDF 1.3) displays a single straight line on the page. When opened,
-    it displays a pop-up window containing the text of the associated note.
-
-    Table 175 shows the annotation dictionary entries specific to this type of annotation.
-    """
+    """Line annotation for a PDF page."""
 
     #
     # CONSTRUCTOR

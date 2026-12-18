@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a progress bar element for visualizing task completion within a PDF document.
-
-This class is designed to display a horizontal progress bar that reflects the completion
-status of a task or process within a PDF layout. The progress bar can be customized for
-appearance, size, and percentage completion.
-"""
+"""Bar whose filled width represents progress toward a maximum."""
 
 import functools
 import typing
@@ -19,13 +13,7 @@ from borb.pdf.page import Page
 
 
 class ProgressBar(LayoutElement):
-    """
-    Represents a progress bar element for visualizing task completion within a PDF document.
-
-    This class is designed to display a horizontal progress bar that reflects the completion
-    status of a task or process within a PDF layout. The progress bar can be customized for
-    appearance, size, and percentage completion.
-    """
+    """Bar whose filled width represents progress toward a maximum."""
 
     #
     # CONSTRUCTOR
@@ -61,8 +49,7 @@ class ProgressBar(LayoutElement):
         padding_top: int = 0,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """
-        Initialize a ProgressBar object with customizable attributes.
+        """Initialize a ProgressBar object with customizable attributes.
 
         The `ProgressBar` class represents a visual progress bar, which can be customized in terms of value,
         size, color, alignment, and margins.
@@ -70,33 +57,33 @@ class ProgressBar(LayoutElement):
         appearance (such as fill color, stroke color, and border settings),
         and positioning (via padding, margin, and alignment).
 
-        :param value:               The current progress value (e.g., 40 out of 100).
-        :param max_value:           The maximum value of the progress bar, default is 100.
-        :param size:                A tuple representing the width and height of the progress bar, default is (121, 15).
-        :param stroke_color:        The color of the bar's stroke or outline, default is `X11Color.LIGHT_STEEL_BLUE`.
-        :param fill_color:          The color used to fill the progress bar, default is `X11Color.GAINSBORO`.
-        :param background_color:    Optional background color for the progress bar, defaults to None.
-        :param border_color:        Optional border color for the progress bar, defaults to None.
+        :param value: The current progress value (e.g., 40 out of 100).
+        :param max_value: The maximum value of the progress bar, default is 100.
+        :param size: A tuple representing the width and height of the progress bar, default is (121, 15).
+        :param stroke_color: The color of the bar's stroke or outline, default is `X11Color.LIGHT_STEEL_BLUE`.
+        :param fill_color: The color used to fill the progress bar, default is `X11Color.GAINSBORO`.
+        :param background_color: Optional background color for the progress bar, defaults to None.
+        :param border_color: Optional border color for the progress bar, defaults to None.
         :param border_dash_pattern: A list specifying dash patterns for the border, default is an empty list (no dashes).
-        :param border_dash_phase:   An integer representing the phase of the border dash pattern, default is 0.
-        :param border_radius_bottom_left:   Radius of the bottom left border of the element.
-        :param border_radius_bottom_right:  Radius of the bottom right border of the element.
-        :param border_radius_top_left:      Radius of the top left border of the element.
-        :param border_radius_top_right:     Radius of the top right border of the element.
+        :param border_dash_phase: An integer representing the phase of the border dash pattern, default is 0.
+        :param border_radius_bottom_left: Radius of the bottom left border of the element.
+        :param border_radius_bottom_right: Radius of the bottom right border of the element.
+        :param border_radius_top_left: Radius of the top left border of the element.
+        :param border_radius_top_right: Radius of the top right border of the element.
         :param border_width_bottom: The bottom border width, default is 0.
-        :param border_width_left:   The left border width, default is 0.
-        :param border_width_right:  The right border width, default is 0.
-        :param border_width_top:    The top border width, default is 0.
+        :param border_width_left: The left border width, default is 0.
+        :param border_width_right: The right border width, default is 0.
+        :param border_width_top: The top border width, default is 0.
         :param horizontal_alignment: Horizontal alignment of the progress bar, default is `LayoutElement.HorizontalAlignment.LEFT`.
-        :param margin_bottom:       The bottom margin in points, default is 0.
-        :param margin_left:         The left margin in points, default is 0.
-        :param margin_right:        The right margin in points, default is 0.
-        :param margin_top:          The top margin in points, default is 0.
-        :param padding_bottom:      The bottom padding in points, default is 0.
-        :param padding_left:        The left padding in points, default is 0.
-        :param padding_right:       The right padding in points, default is 0.
-        :param padding_top:         The top padding in points, default is 0.
-        :param vertical_alignment:  Vertical alignment of the progress bar, default is `LayoutElement.VerticalAlignment.TOP`.
+        :param margin_bottom: The bottom margin in points, default is 0.
+        :param margin_left: The left margin in points, default is 0.
+        :param margin_right: The right margin in points, default is 0.
+        :param margin_top: The top margin in points, default is 0.
+        :param padding_bottom: The bottom padding in points, default is 0.
+        :param padding_left: The left padding in points, default is 0.
+        :param padding_right: The right padding in points, default is 0.
+        :param padding_top: The top padding in points, default is 0.
+        :param vertical_alignment: Vertical alignment of the progress bar, default is `LayoutElement.VerticalAlignment.TOP`.
         """
         super().__init__(
             background_color=background_color,
@@ -145,14 +132,10 @@ class ProgressBar(LayoutElement):
     def get_size(
         self, available_space: typing.Tuple[int, int]
     ) -> typing.Tuple[int, int]:
-        """
-        Calculate and return the size of the layout element based on available space.
+        """Return the configured progress bar size plus padding.
 
-        This function uses the available space to compute the size (width, height)
-        of the layout element in points.
-
-        :param available_space: Tuple representing the available space (width, height).
-        :return:                Tuple containing the size (width, height) in points.
+        :param available_space: Available (width, height) in points.
+        :return: Element (width, height) in points.
         """
         return (
             self.__size[0] + self.get_padding_left() + self.get_padding_right(),
@@ -162,14 +145,10 @@ class ProgressBar(LayoutElement):
     def paint(
         self, available_space: typing.Tuple[int, int, int, int], page: Page
     ) -> None:
-        """
-        Render the layout element onto the provided page using the available space.
+        """Draw the progress bar and fill it to the configured value.
 
-        This function renders the layout element within the given available space on the specified page.
-
-        :param available_space: A tuple representing the available space (x, y, width, height).
-        :param page:            The Page object on which to render the LayoutElement.
-        :return:                None.
+        :param available_space: Placement box as (x, y, width, height), in points.
+        :param page: Page to update.
         """
         # calculate width and height
         w, h = self.get_size(available_space=(available_space[2], available_space[3]))

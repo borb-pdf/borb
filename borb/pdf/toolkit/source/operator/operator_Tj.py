@@ -1,22 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The 'Tj' operator: Show a text string.
+"""Handle the 'Tj' PDF operator.
 
-This operator displays a text string at the current position in the user space,
-using the font and size specified in the current text state. The string is shown
-in the current text rendering mode and color.
-
-The operand for this operator is a string, which represents the text to be displayed.
-The operator updates the current position after the string is shown based on the
-current text rendering mode and the text matrix.
-
-Note:
-    - The text is shown exactly as specified, including spaces and special characters.
-    - After the text is shown, the current position is updated according to the current
-      text matrix and text rendering mode.
-    - This operator does not automatically add any additional spacing between characters
-      beyond what is defined by the current text state.
+The string contains character codes interpreted through the active font.
+The event bounds assume horizontal, nonrotated text.
 """
 
 import typing
@@ -32,23 +19,9 @@ from borb.pdf.toolkit.source.operator.source import (
 
 
 class OperatorTj(Operator):
-    """
-    The 'Tj' operator: Show a text string.
+    """Handler for the 'Tj' PDF operator.
 
-    This operator displays a text string at the current position in the user space,
-    using the font and size specified in the current text state. The string is shown
-    in the current text rendering mode and color.
-
-    The operand for this operator is a string, which represents the text to be displayed.
-    The operator updates the current position after the string is shown based on the
-    current text rendering mode and the text matrix.
-
-    Note:
-        - The text is shown exactly as specified, including spaces and special characters.
-        - After the text is shown, the current position is updated according to the current
-          text matrix and text rendering mode.
-        - This operator does not automatically add any additional spacing between characters
-          beyond what is defined by the current text state.
+    Decode and show a text string, then advance the text position.
     """
 
     #
@@ -161,17 +134,7 @@ class OperatorTj(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """
-        Apply the operator's logic to the given `Page`.
-
-        This method executes the operator using the provided operands, applying its
-        effects to the specified `Page` via the `Source` processor. Subclasses should
-        override this method to implement specific operator behavior.
-
-        :param page: The `Page` object to which the operator is applied.
-        :param source: The `Source` object managing the content stream.
-        :param operands: A list of `PDFType` objects representing the operator's operands.
-        """
+        """Decode and show a text string, then advance the text position."""
         assert isinstance(operands[0], str)
 
         # Determine text being rendered
@@ -273,23 +236,9 @@ class OperatorTj(Operator):
         source.text_matrix[2][0] += user_space_width
 
     def get_name(self) -> str:
-        """
-        Retrieve the name of the operator.
-
-        The name is a string identifier that corresponds to the operator
-        in a PDF content stream (e.g., "BT" for Begin Text or "q" for Save Graphics State).
-
-        :return: The name of the operator as a string.
-        """
+        """Return the operator token 'Tj'."""
         return "Tj"
 
     def get_number_of_operands(self) -> int:
-        """
-        Retrieve the expected number of operands for this operator.
-
-        The number of operands varies depending on the operator's purpose. For example,
-        some operators might require no operands, while others may require multiple.
-
-        :return: The number of operands expected by this operator as an integer.
-        """
+        """Return 1; this operator takes one operand."""
         return 1

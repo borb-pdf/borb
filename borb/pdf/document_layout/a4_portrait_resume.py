@@ -1,12 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represent a resume in A4 portrait format.
-
-The `A4PortraitResume` class enables users to create and customize a professional resume in A4 portrait layout.
-It provides methods for adding personal information, work experience, education, skills, and other relevant sections
-to the resume.
-"""
+"""Build a résumé in A4 portrait format."""
 
 import typing
 
@@ -30,13 +24,7 @@ from borb.pdf.visitor.pdf import PDF
 
 
 class A4PortraitResume(DocumentLayout):
-    """
-    Represent a resume in A4 portrait format.
-
-    The `A4PortraitResume` class enables users to create and customize a professional resume in A4 portrait layout.
-    It provides methods for adding personal information, work experience, education, skills, and other relevant sections
-    to the resume.
-    """
+    """Build a résumé in A4 portrait format."""
 
     __DARK_GRAY: Color = X11Color.DARK_GRAY
     __WHITE: Color = X11Color.WHITE
@@ -47,10 +35,10 @@ class A4PortraitResume(DocumentLayout):
     #
     def __init__(self):
         """
-        Initialize an A4PortraitResume object, a specialized subclass of A4Portrait for creating resumes.
+        Initialize an A4PortraitResume object, a specialized subclass of A4Portrait for creating résumés.
 
         This constructor sets up a default A4 portrait-oriented document with pre-defined formatting
-        and layout styles suited for creating professional resumes. No parameters are required.
+        and layout styles suited for creating professional résumés. No parameters are required.
         """
         self.__about_me: typing.Optional[str] = None  # type: ignore[annotation-unchecked]
         self.__document: typing.Optional[Document] = None  # type: ignore[annotation-unchecked]
@@ -221,10 +209,10 @@ class A4PortraitResume(DocumentLayout):
 
     def append_honors_or_award(self, honor_or_award: str) -> "A4PortraitResume":
         """
-        Add an honor or award to the resume.
+        Add an honor or award to the résumé.
 
         This method appends a given honor or award to the honors and awards
-        section of the resume.
+        section of the résumé.
 
         :param honor_or_award: A string describing the honor or award to add.
         :return: The updated A4PortraitResume instance.
@@ -236,11 +224,11 @@ class A4PortraitResume(DocumentLayout):
         self, language: str, proficiency_on_a_scale_of_1_to_5: int
     ) -> "A4PortraitResume":
         """
-        Add a language and its proficiency level to the resume.
+        Add a language and its proficiency level to the résumé.
 
         This method appends a language and the user's proficiency level
         (on a scale of 1 to 5) to the languages and proficiency section
-        of the resume.
+        of the résumé.
 
         :param language: The language to add.
         :param proficiency_on_a_scale_of_1_to_5: The proficiency level of the language on a scale from 1 (basic) to 5 (fluent).
@@ -254,9 +242,9 @@ class A4PortraitResume(DocumentLayout):
 
     def append_skill(self, skill: str) -> "A4PortraitResume":
         """
-        Add a skill to the resume.
+        Add a skill to the résumé.
 
-        This method appends a skill to the skills section of the resume.
+        This method appends a skill to the skills section of the résumé.
 
         :param skill: A string describing the skill to add.
         :return: The updated A4PortraitResume instance.
@@ -273,10 +261,10 @@ class A4PortraitResume(DocumentLayout):
         to_date: str,
     ) -> "A4PortraitResume":
         """
-        Add a work experience entry to the resume.
+        Add a work experience entry to the résumé.
 
         This method appends a work experience entry to the work experience
-        section of the resume. Each entry includes the company name, duration,
+        section of the résumé. Each entry includes the company name, duration,
         description, and associated tags.
 
         :param company: The name of the company where the experience was gained.
@@ -290,15 +278,14 @@ class A4PortraitResume(DocumentLayout):
         return self
 
     def save(self, path: str) -> "A4PortraitResume":
-        """
-        Save the resume to a specified file path.
+        """Save the résumé to a specified file path.
 
-        This method writes the current resume document to the given file path.
+        This method writes the current résumé document to the given file path.
         The document will be saved in the PDF format. If the file already exists,
         it may be overwritten.
 
-        :param path:    The file path where the resume will be saved.
-        :return:        Self, allowing for method chaining.
+        :param path: The file path where the résumé will be saved.
+        :return: Self, allowing for method chaining.
         """
         self.__build()
         assert self.__document is not None
@@ -321,7 +308,7 @@ class A4PortraitResume(DocumentLayout):
         """
         Set the candidate's email address on the CV.
 
-        Adds the specified email address to the resume's contact details section.
+        Adds the specified email address to the résumé's contact details section.
 
         :param email: Email address of the candidate.
         :return: Returns the A4PortraitResume instance for method chaining.
@@ -333,7 +320,7 @@ class A4PortraitResume(DocumentLayout):
         """
         Set the candidate's LinkedIn profile URL on the CV.
 
-        Adds the specified LinkedIn URL to the resume, displaying it within the
+        Adds the specified LinkedIn URL to the résumé, displaying it within the
         candidate's contact details section for easy access.
 
         :param linkedin_url: URL to the candidate’s LinkedIn profile.
@@ -346,7 +333,7 @@ class A4PortraitResume(DocumentLayout):
         """
         Set the candidate's location on the CV.
 
-        Adds the specified location (e.g., city, state, or country) to the resume,
+        Adds the specified location (e.g., city, state, or country) to the résumé,
         displaying it as part of the candidate’s contact information.
 
         :param location: Candidate’s location information.
@@ -359,7 +346,7 @@ class A4PortraitResume(DocumentLayout):
         """
         Set the candidate's name on the CV.
 
-        Adds the specified name to the resume, displaying it prominently at the top
+        Adds the specified name to the résumé, displaying it prominently at the top
         as part of the candidate's main information.
 
         :param name: Full name of the candidate.
@@ -372,10 +359,10 @@ class A4PortraitResume(DocumentLayout):
         """
         Set the phone number on the CV.
 
-        Adds the specified phone number to the resume, displaying it as part of the contact
+        Adds the specified phone number to the résumé, displaying it as part of the contact
         information in the document.
 
-        :param phone_nr: Phone number to include in the resume.
+        :param phone_nr: Phone number to include in the résumé.
         :return: Returns the A4PortraitResume instance for method chaining.
         """
         self.__phone_nr = phone_nr
@@ -383,9 +370,9 @@ class A4PortraitResume(DocumentLayout):
 
     def set_picture(self, picture_url: str) -> "A4PortraitResume":
         """
-        Set the profile picture for the resume.
+        Set the profile picture for the résumé.
 
-        This method sets the URL of the profile picture to be included in the resume.
+        This method sets the URL of the profile picture to be included in the résumé.
 
         :param picture_url: The URL of the profile picture.
         :return: The updated A4PortraitResume instance.
@@ -397,10 +384,10 @@ class A4PortraitResume(DocumentLayout):
         """
         Set the Twitter handle on the CV.
 
-        Adds the provided Twitter handle to the resume, allowing it to display alongside other
+        Adds the provided Twitter handle to the résumé, allowing it to display alongside other
         contact information in the document. The Twitter handle is typically formatted as `@handle`.
 
-        :param twitter: Twitter handle to include in the resume.
+        :param twitter: Twitter handle to include in the résumé.
         :return: Returns the A4PortraitResume instance for method chaining.
         """
         self.__twitter = twitter

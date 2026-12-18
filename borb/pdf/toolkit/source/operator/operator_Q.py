@@ -1,20 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-The 'Q' operator: Restore the graphics state.
+"""Handle the 'Q' PDF operator.
 
-This operator is used to restore the graphics state by removing the most recently saved
-state from the graphics state stack and making it the current state. It effectively undoes
-any changes made to the graphics state since the last 'q' operator was executed.
-
-The graphics state includes various parameters such as the current transformation matrix,
-the current color, line width, line cap style, and other drawing parameters. By using 'Q',
-the system reverts to the state that was in effect at the time of the last 'q' operation,
-ensuring that any changes made since that point are undone.
-
-This operator is part of the graphics state stack mechanism, allowing for the temporary
-modification of the graphics state during drawing operations, with the ability to revert to
-a prior state when necessary.
+The saved graphics state is pushed by q.
 """
 
 import typing
@@ -28,21 +16,9 @@ from borb.pdf.toolkit.source.operator.source import (
 
 
 class OperatorQ(Operator):
-    """
-    The 'Q' operator: Restore the graphics state.
+    """Handler for the 'Q' PDF operator.
 
-    This operator is used to restore the graphics state by removing the most recently saved
-    state from the graphics state stack and making it the current state. It effectively undoes
-    any changes made to the graphics state since the last 'q' operator was executed.
-
-    The graphics state includes various parameters such as the current transformation matrix,
-    the current color, line width, line cap style, and other drawing parameters. By using 'Q',
-    the system reverts to the state that was in effect at the time of the last 'q' operation,
-    ensuring that any changes made since that point are undone.
-
-    This operator is part of the graphics state stack mechanism, allowing for the temporary
-    modification of the graphics state during drawing operations, with the ability to revert to
-    a prior state when necessary.
+    Restore the most recently saved graphics state.
     """
 
     #
@@ -63,17 +39,7 @@ class OperatorQ(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """
-        Apply the operator's logic to the given `Page`.
-
-        This method executes the operator using the provided operands, applying its
-        effects to the specified `Page` via the `Source` processor. Subclasses should
-        override this method to implement specific operator behavior.
-
-        :param page: The `Page` object to which the operator is applied.
-        :param source: The `Source` object managing the content stream.
-        :param operands: A list of `PDFType` objects representing the operator's operands.
-        """
+        """Restore the most recently saved graphics state."""
         # fmt: off
         graphics_state = source.graphics_state_stack[-1]
         source.graphics_state_stack.pop(-1)
@@ -92,23 +58,9 @@ class OperatorQ(Operator):
         # fmt: on
 
     def get_name(self) -> str:
-        """
-        Retrieve the name of the operator.
-
-        The name is a string identifier that corresponds to the operator
-        in a PDF content stream (e.g., "BT" for Begin Text or "q" for Save Graphics State).
-
-        :return: The name of the operator as a string.
-        """
+        """Return the operator token 'Q'."""
         return "Q"
 
     def get_number_of_operands(self) -> int:
-        """
-        Retrieve the expected number of operands for this operator.
-
-        The number of operands varies depending on the operator's purpose. For example,
-        some operators might require no operands, while others may require multiple.
-
-        :return: The number of operands expected by this operator as an integer.
-        """
+        """Return 0; this operator takes zero operands."""
         return 0

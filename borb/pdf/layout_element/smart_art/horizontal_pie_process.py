@@ -1,16 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""
-Represents a horizontal layout for visualizing a process with steps, each accompanied by a pie chart that indicates progress.
-
-This class allows the creation of a clear representation of a multistep
-process, where each step is visually marked and supplemented by a pie
-chart reflecting the percentage of completion. The first step begins with
-an empty pie chart, while subsequent steps can show varying levels of
-progress, such as 50% for the second step and 100% for the final step.
-This intuitive layout aids in understanding the flow and status of the
-overall process at a glance.
-"""
+"""Diagram that pairs process steps with pie charts in a row."""
 
 import typing
 
@@ -29,17 +19,7 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 
 
 class HorizontalPieProcess:
-    """
-    Represents a horizontal layout for visualizing a process with steps, each accompanied by a pie chart that indicates progress.
-
-    This class allows the creation of a clear representation of a multistep
-    process, where each step is visually marked and supplemented by a pie
-    chart reflecting the percentage of completion. The first step begins with
-    an empty pie chart, while subsequent steps can show varying levels of
-    progress, such as 50% for the second step and 100% for the final step.
-    This intuitive layout aids in understanding the flow and status of the
-    overall process at a glance.
-    """
+    """Diagram that pairs process steps with pie charts in a row."""
 
     #
     # CONSTRUCTOR
@@ -63,8 +43,7 @@ class HorizontalPieProcess:
         level_2_font_color: Color = X11Color.WHITE,
         level_2_font_size: int = 14,
     ) -> LayoutElement:
-        """
-        Construct a horizontal process layout with steps, each accompanied by a pie chart indicating progress.
+        """Construct a horizontal process layout with steps, each accompanied by a pie chart indicating progress.
 
         This static method builds a visual representation of a multistep
         process. Each step (level 1 item) is displayed alongside a corresponding
@@ -80,7 +59,7 @@ class HorizontalPieProcess:
         :params: level_1_font_size:     The font size for the main step items. Defaults to 16.
         :params: level_2_font_color:    The font color for the sub-step items. Defaults to X11Color.WHITE.
         :params: level_2_font_size:     The font size for the sub-step items. Defaults to 14.
-        :returns:                       A LayoutElement representing the constructed horizontal process layout, suitable for rendering in a graphical interface.
+        :return: A LayoutElement representing the constructed horizontal process layout, suitable for rendering in a graphical interface.
         """
         # create a (much) lighter background color
         lighter_background_color = background_color
