@@ -1,3 +1,5 @@
+#!/usr/bin/env python
+# -*- coding: utf-8 -*-
 from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
     DocumentLevelFacadeVisitor,
 )
