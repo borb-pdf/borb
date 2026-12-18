@@ -91,7 +91,9 @@ class ByteOffsetReferenceVisitor(GenericReferenceVisitor):
         self._mark_as_being_resolved(node)
 
         # visit the byte offset
-        referenced_object_and_blank = self.go_to_root_visitor_and_visit(node_byte_offset)
+        referenced_object_and_blank = self.go_to_root_visitor_and_visit(
+            node_byte_offset
+        )
         if referenced_object_and_blank is None:
             # fmt: off
             logger = logging.getLogger(__name__)

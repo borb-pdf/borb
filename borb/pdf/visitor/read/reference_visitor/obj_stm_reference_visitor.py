@@ -83,7 +83,9 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
     ) -> typing.List[reference]:
         return self.get_root().get_references_related_to_parent_object_stream(object_nr)
 
-    def __go_to_pseudo_root_visitor_and_visit(self, b: bytes) -> typing.Tuple[PDFType, int]:
+    def __go_to_pseudo_root_visitor_and_visit(
+        self, b: bytes
+    ) -> typing.Tuple[PDFType, int]:
 
         # build a copy of the DocumentLevelFacadeVisitor
         from borb.pdf.visitor.read.facade.obj_stream_level_facade_visitor import (

@@ -143,6 +143,7 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
     def append_to_xref(
         self, refs: typing.List[reference]
     ) -> "DocumentLevelFacadeVisitor":
+        """Append cross-reference entries in the order supplied and return this visitor."""
         self.__xref.extend(refs)
         return self
 
@@ -160,26 +161,38 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         return self.__source
 
     def get_child_by_class(self, cls: typing.Type) -> typing.Optional[ReadVisitor]:
+        """Return the first registered child that is an instance of `cls`, or None."""
         for c in self.__visitors:
             if isinstance(c, cls):
                 return c
         return None
 
-    def get_document_bound_reference(self, r: reference) -> typing.Optional[reference]:
+    def get_document_bound_reference(
+        self, ref: reference
+    ) -> typing.Optional[reference]:
+        """Return the last xref entry matching `r` by object and generation number.
+
+        Return None if no entry matches.
+        """
         for xref_table_entry in self.__xref[::-1]:
             if (
-                xref_table_entry.get_object_nr() == r.get_object_nr()
-                and xref_table_entry.get_generation_nr() == r.get_generation_nr()
+                xref_table_entry.get_object_nr() == ref.get_object_nr()
+                and xref_table_entry.get_generation_nr() == ref.get_generation_nr()
             ):
                 return xref_table_entry
         return None
 
-    def get_reference_is_being_resolved(self, r: reference) -> bool:
-        return id(r) in self.__references_being_resolved
+    def get_reference_is_being_resolved(self, ref: reference) -> bool:
+        """Return whether this exact reference instance is marked as being resolved."""
+        return id(ref) in self.__references_being_resolved
 
     def get_references_related_to_parent_object_stream(
         self, parent_object_stream_object_nr: int
     ) -> typing.List[reference]:
+        """Return xref entries for objects stored in the given object stream.
+
+        Return the entries in reverse registration order, or an empty list if none match.
+        """
         refs: typing.List[reference] = []
         for xref_table_entry in self.__xref[::-1]:  # type: ignore[attr-defined]
             if (
@@ -190,9 +203,10 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         return refs
 
     def mark_reference_as_being_resolved(
-        self, r: reference
+        self, ref: reference
     ) -> "DocumentLevelFacadeVisitor":
-        self.__references_being_resolved.add(id(r))
+        """Mark this exact reference instance as being resolved and return this visitor."""
+        self.__references_being_resolved.add(id(ref))
         return self
 
     def visit(

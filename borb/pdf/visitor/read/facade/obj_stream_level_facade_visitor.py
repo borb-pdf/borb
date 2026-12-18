@@ -1,16 +1,32 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+"""Parse PDF objects from decoded object streams.
+
+Indirect references are left unresolved so the enclosing document visitor
+can resolve them against the document's cross-reference table.
+"""
+
 from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
     DocumentLevelFacadeVisitor,
 )
 
 
 class ObjectStreamLevelFacadeVisitor(DocumentLevelFacadeVisitor):
+    """Parse PDF objects from decoded object streams.
+
+    Indirect references are left unresolved so the enclosing document visitor
+    can resolve them against the document's cross-reference table.
+    """
 
     #
     # CONSTRUCTOR
     #
     def __init__(self):
+        """Register the visitors needed to parse decoded object streams.
+
+        Use a no-op reference visitor so indirect references are parsed without
+        being resolved against the document's cross-reference table.
+        """
         super().__init__()
         from borb.pdf.visitor.read.dict_visitor import DictVisitor
         from borb.pdf.visitor.read.list_visitor import ListVisitor

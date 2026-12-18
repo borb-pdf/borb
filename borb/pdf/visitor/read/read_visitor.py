@@ -89,9 +89,14 @@ class ReadVisitor(NodeVisitor):
         return root_visitor.get_bytes()
 
     def get_parent(self) -> typing.Optional[NodeVisitor]:
+        """Return this visitor's immediate parent, or None if it has no parent."""
         return self.__parent
 
     def get_root(self) -> NodeVisitor:
+        """Return the topmost visitor in the parent chain.
+
+        Return this visitor itself if it has no parent.
+        """
         p: ReadVisitor = self
         while p.__parent is not None:
             p = p.__parent
