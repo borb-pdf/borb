@@ -177,6 +177,7 @@ if __name__ == "__main__":
             "slideshow.py",
             "sound_annotation.py",
             "true_type_font.py",
+            "true_type_font_subsetter.py",
             "unsplash.py",
             "usage_statistics.py",
             "validation_visitor.py",
