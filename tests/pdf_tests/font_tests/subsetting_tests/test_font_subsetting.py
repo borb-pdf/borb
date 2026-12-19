@@ -48,3 +48,41 @@ class TestFontSubsetting(TestCase):
             .stat()
             .st_size,
         )
+
+    def test_subset_standard_11_font(self):
+        # Document WITH subsetting
+        doc_01 = Document()
+        page = Page()
+        doc_01.append_page(page)
+        SingleColumnLayout(page=page).append_layout_element(
+            Paragraph(text="Hello World!")
+        )
+        self.write(
+            what=doc_01,
+            where_to="test_subset_standard_11_font_WITH_subsetting.pdf",
+            subset_fonts=True,
+        )
+
+        # Document WITHOUT subsetting
+        doc_02 = Document()
+        page = Page()
+        doc_02.append_page(page)
+        SingleColumnLayout(page=page).append_layout_element(
+            Paragraph(text="Hello World!")
+        )
+        self.write(
+            what=doc_02,
+            where_to="test_subset_standard_11_font_WITHOUT_subsetting.pdf",
+            subset_fonts=False,
+        )
+
+        # check size
+        assets = self.get_assets_dir()
+        self.assertEqual(
+            (assets / "test_subset_standard_11_font_WITH_subsetting.pdf")
+            .stat()
+            .st_size,
+            (assets / "test_subset_standard_11_font_WITHOUT_subsetting.pdf")
+            .stat()
+            .st_size,
+        )
