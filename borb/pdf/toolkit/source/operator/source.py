@@ -36,16 +36,16 @@ class Source(Pipe):
         from borb.pdf.toolkit.source.operator.operator import Operator
         from borb.pdf.toolkit.source.operator.operator_BDC import OperatorBDC
         from borb.pdf.toolkit.source.operator.operator_BI import OperatorBI
-        from borb.pdf.toolkit.source.operator.operator_B import OperatorB
+        from borb.pdf.toolkit.source.operator.operator_ucase_b import OperatorB
         from borb.pdf.toolkit.source.operator.operator_b import Operatorb
         from borb.pdf.toolkit.source.operator.operator_BMC import OperatorBMC
         from borb.pdf.toolkit.source.operator.operator_BT import OperatorBT
         from borb.pdf.toolkit.source.operator.operator_BX import OperatorBX
-        from borb.pdf.toolkit.source.operator.operator_B_star import OperatorBStar
+        from borb.pdf.toolkit.source.operator.operator_ucase_b_star import OperatorBStar
         from borb.pdf.toolkit.source.operator.operator_b_star import OperatorbStar
         from borb.pdf.toolkit.source.operator.operator_c import Operatorc
         from borb.pdf.toolkit.source.operator.operator_cm import Operatorcm
-        from borb.pdf.toolkit.source.operator.operator_CS import OperatorCS
+        from borb.pdf.toolkit.source.operator.operator_ucase_cs import OperatorCS
         from borb.pdf.toolkit.source.operator.operator_cs import Operatorcs
         from borb.pdf.toolkit.source.operator.operator_d0 import Operatord0
         from borb.pdf.toolkit.source.operator.operator_d1 import Operatord1
@@ -57,40 +57,40 @@ class Source(Pipe):
         from borb.pdf.toolkit.source.operator.operator_ET import OperatorET
         from borb.pdf.toolkit.source.operator.operator_EX import OperatorEX
         from borb.pdf.toolkit.source.operator.operator_f import Operatorf
-        from borb.pdf.toolkit.source.operator.operator_F import OperatorF
+        from borb.pdf.toolkit.source.operator.operator_ucase_f import OperatorF
         from borb.pdf.toolkit.source.operator.operator_f_star import OperatorfStar
-        from borb.pdf.toolkit.source.operator.operator_G import OperatorG
+        from borb.pdf.toolkit.source.operator.operator_ucase_g import OperatorG
         from borb.pdf.toolkit.source.operator.operator_g import Operatorg
         from borb.pdf.toolkit.source.operator.operator_gs import Operatorgs
         from borb.pdf.toolkit.source.operator.operator_h import Operatorh
         from borb.pdf.toolkit.source.operator.operator_ID import OperatorID
         from borb.pdf.toolkit.source.operator.operator_i import Operatori
-        from borb.pdf.toolkit.source.operator.operator_J import OperatorJ
+        from borb.pdf.toolkit.source.operator.operator_ucase_j import OperatorJ
         from borb.pdf.toolkit.source.operator.operator_j import Operatorj
-        from borb.pdf.toolkit.source.operator.operator_K import OperatorK
+        from borb.pdf.toolkit.source.operator.operator_ucase_k import OperatorK
         from borb.pdf.toolkit.source.operator.operator_k import Operatork
         from borb.pdf.toolkit.source.operator.operator_l import Operatorl
         from borb.pdf.toolkit.source.operator.operator_m import Operatorm
-        from borb.pdf.toolkit.source.operator.operator_M import OperatorM
+        from borb.pdf.toolkit.source.operator.operator_ucase_m import OperatorM
         from borb.pdf.toolkit.source.operator.operator_MP import OperatorMP
         from borb.pdf.toolkit.source.operator.operator_n import Operatorn
-        from borb.pdf.toolkit.source.operator.operator_Q import OperatorQ
+        from borb.pdf.toolkit.source.operator.operator_ucase_q import OperatorQ
         from borb.pdf.toolkit.source.operator.operator_q import Operatorq
         from borb.pdf.toolkit.source.operator.operator_re import Operatorre
         from borb.pdf.toolkit.source.operator.operator_rg import Operatorrg
-        from borb.pdf.toolkit.source.operator.operator_RG import OperatorRG
+        from borb.pdf.toolkit.source.operator.operator_ucase_rg import OperatorRG
         from borb.pdf.toolkit.source.operator.operator_ri import Operatorri
-        from borb.pdf.toolkit.source.operator.operator_SC import OperatorSC
+        from borb.pdf.toolkit.source.operator.operator_ucase_sc import OperatorSC
         from borb.pdf.toolkit.source.operator.operator_sc import Operatorsc
-        from borb.pdf.toolkit.source.operator.operator_SCN import OperatorSCN
+        from borb.pdf.toolkit.source.operator.operator_ucase_scn import OperatorSCN
         from borb.pdf.toolkit.source.operator.operator_scn import Operatorscn
         from borb.pdf.toolkit.source.operator.operator_sh import Operatorsh
-        from borb.pdf.toolkit.source.operator.operator_S import OperatorS
+        from borb.pdf.toolkit.source.operator.operator_ucase_s import OperatorS
         from borb.pdf.toolkit.source.operator.operator_Tc import OperatorTc
         from borb.pdf.toolkit.source.operator.operator_Td import OperatorTd
-        from borb.pdf.toolkit.source.operator.operator_TD import OperatorTD
+        from borb.pdf.toolkit.source.operator.operator_ucase_td import OperatorTD
         from borb.pdf.toolkit.source.operator.operator_Tf import OperatorTf
-        from borb.pdf.toolkit.source.operator.operator_TJ import OperatorTJ
+        from borb.pdf.toolkit.source.operator.operator_ucase_tj import OperatorTJ
         from borb.pdf.toolkit.source.operator.operator_Tj import OperatorTj
         from borb.pdf.toolkit.source.operator.operator_TL import OperatorTL
         from borb.pdf.toolkit.source.operator.operator_Tm import OperatorTm
@@ -101,7 +101,7 @@ class Source(Pipe):
         from borb.pdf.toolkit.source.operator.operator_T_star import OperatorTStar
         from borb.pdf.toolkit.source.operator.operator_v import Operatorv
         from borb.pdf.toolkit.source.operator.operator_w import Operatorw
-        from borb.pdf.toolkit.source.operator.operator_W import OperatorW
+        from borb.pdf.toolkit.source.operator.operator_ucase_w import OperatorW
         from borb.pdf.toolkit.source.operator.operator_W_star import OperatorWStar
         from borb.pdf.toolkit.source.operator.operator_y import Operatory
         from borb.pdf.toolkit.source.operator.operator_double_quote import (
