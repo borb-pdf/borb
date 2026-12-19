@@ -10,7 +10,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestHeterogeneousParagraph(TestCase):
+class TestHeterogeneousParagraphSpeed(TestCase):
 
     def build_temporary_document(self) -> float:
         d: Document = Document()

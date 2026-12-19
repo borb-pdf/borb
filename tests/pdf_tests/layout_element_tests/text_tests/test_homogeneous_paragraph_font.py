@@ -5,7 +5,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestHeterogeneousParagraphFont(TestCase):
+class TestHomogeneousParagraphFont(TestCase):
 
     def test_homogeneous_paragraph_font(self):
         d: Document = Document()

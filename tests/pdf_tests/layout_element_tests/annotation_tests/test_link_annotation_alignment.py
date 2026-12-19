@@ -11,7 +11,7 @@ from borb.pdf.page_layout.single_column_layout import SingleColumnLayout
 from tests.test_case import TestCase
 
 
-class TestLinkAnnotation(TestCase):
+class TestLinkAnnotationAlignment(TestCase):
 
     def test_link_annotation_left_top(self):
         d: Document = Document()

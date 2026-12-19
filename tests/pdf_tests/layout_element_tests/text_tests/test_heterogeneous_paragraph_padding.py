@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestHeterogeneousParagraphPadding(TestCase):
 
-    def test_heterogeneous_paragraph(self):
+    def test_heterogeneous_paragraph_padding(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -34,12 +34,14 @@ class TestHeterogeneousParagraphPadding(TestCase):
                     "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
                 ),
             ],
+            padding_bottom=12,
+            padding_left=24,
+            padding_right=24,
+            padding_top=12,
             text_alignment=LayoutElement.TextAlignment.JUSTIFIED,
         ).paint(
             available_space=(x, y, w, h),
             page=p,
         )
 
-        TestCase.write(what=d, where_to="test_heterogeneous_paragraph.pdf")
-
-        # TODO
+        TestCase.write(what=d, where_to="test_heterogeneous_paragraph_padding.pdf")

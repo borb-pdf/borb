@@ -5,9 +5,9 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestHeterogeneousParagraph(TestCase):
+class TestHomogeneousParagraphFontColor(TestCase):
 
-    def test_homogeneous_paragraph(self):
+    def test_homogeneous_paragraph_font_color(self):
         d: Document = Document()
 
         p: Page = Page()

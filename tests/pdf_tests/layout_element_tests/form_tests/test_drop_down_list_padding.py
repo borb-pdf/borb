@@ -5,7 +5,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestCountryDropDownListPadding(TestCase):
+class TestDropDownListPadding(TestCase):
 
     def test_drop_down_list_padding_left(self):
 

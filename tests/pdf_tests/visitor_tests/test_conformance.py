@@ -1,4 +1,6 @@
+import os
 import random
+import unittest
 
 from borb.pdf import (
     Document,
@@ -12,11 +14,14 @@ from borb.pdf import (
     Image,
 )
 from borb.pdf.conformance import Conformance
-from tests.secrets import populate_os_environ  # type: ignore[import-not-found]
 from tests.test_case import TestCase
 
 
 class TestConformance(TestCase):
+
+    #
+    # PRIVATE
+    #
 
     @staticmethod
     def __build_pdf_document(conformance: Conformance, output_path: str):
@@ -30,7 +35,7 @@ class TestConformance(TestCase):
         l: PageLayout = SingleColumnLayout(p)
 
         # google font api
-        populate_os_environ()
+        TestConformance.__require_google_fonts_api_key()
 
         # title
         random.seed(0)
@@ -62,6 +67,26 @@ class TestConformance(TestCase):
 
         # output
         TestCase.write(what=d, where_to=output_path)
+
+    @staticmethod
+    def __require_google_fonts_api_key() -> None:
+        """Use the environment or local test setup, skipping when no key is set."""
+        if os.environ.get("GOOGLE_FONTS_API_KEY"):
+            return
+        try:
+            from tests.secrets import populate_os_environ  # type: ignore[import-not-found]
+        except ModuleNotFoundError as error:
+            if error.name != "tests.secrets":
+                raise
+        else:
+            populate_os_environ()
+
+        if not os.environ.get("GOOGLE_FONTS_API_KEY"):
+            raise unittest.SkipTest("Set GOOGLE_FONTS_API_KEY to run this test.")
+
+    #
+    # PUBLIC
+    #
 
     def test_pdf_a_1_a(self):
         TestConformance.__build_pdf_document(

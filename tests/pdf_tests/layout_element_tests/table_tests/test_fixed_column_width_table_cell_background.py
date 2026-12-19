@@ -7,7 +7,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestFixedColumnWidthTableBackground(TestCase):
+class TestFixedColumnWidthTableCellBackground(TestCase):
 
     def test_fixed_column_width_table_cell_background(self):
         d: Document = Document()

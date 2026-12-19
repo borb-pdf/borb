@@ -1,10 +1,37 @@
+import os
+import unittest
+
 from borb.pdf import Font, Page, Document, Chunk
 from borb.pdf.font.simple_font.true_type.google_true_type_font import GoogleTrueTypeFont
-from tests.secrets import populate_os_environ  # type: ignore[import-not-found]
 from tests.test_case import TestCase
 
 
 class TestFontNameWithSpecialCharacters(TestCase):
+
+    #
+    # PRIVATE
+    #
+
+    @staticmethod
+    def __require_google_fonts_api_key() -> None:
+        """Use the environment or local test setup, skipping when no key is set."""
+        if os.environ.get("GOOGLE_FONTS_API_KEY"):
+            return
+        try:
+            from tests.secrets import populate_os_environ  # type: ignore[import-not-found]
+        except ModuleNotFoundError as error:
+            if error.name != "tests.secrets":
+                raise
+        else:
+            populate_os_environ()
+
+        if not os.environ.get("GOOGLE_FONTS_API_KEY"):
+            raise unittest.SkipTest("Set GOOGLE_FONTS_API_KEY to run this test.")
+
+
+    #
+    # PUBLIC
+    #
 
     def test_font_name_with_special_characters(self):
         d: Document = Document()
@@ -13,7 +40,7 @@ class TestFontNameWithSpecialCharacters(TestCase):
         d.append_page(p)
 
         # font
-        populate_os_environ()
+        TestFontNameWithSpecialCharacters.__require_google_fonts_api_key()
         font: Font = GoogleTrueTypeFont.from_google_font_api(name="AR One Sans")
 
         # useful constant(s)

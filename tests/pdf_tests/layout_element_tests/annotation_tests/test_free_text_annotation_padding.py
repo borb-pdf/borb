@@ -1,13 +1,13 @@
 from borb.pdf.document import Document
-from borb.pdf.layout_element.annotation.circle_annotation import CircleAnnotation
+from borb.pdf.layout_element.annotation.free_text_annotation import FreeTextAnnotation
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestCircleAnnotation(TestCase):
+class TestFreeTextAnnotationPadding(TestCase):
 
-    def test_circle_annotation_padding_left(self):
+    def test_free_text_annotation_padding_left(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -19,9 +19,10 @@ class TestCircleAnnotation(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        CircleAnnotation(
+        FreeTextAnnotation(
+            contents="Padding test",
             size=(100, 100),
-            padding_left=100,
+            padding_left=20,
             horizontal_alignment=LayoutElement.HorizontalAlignment.LEFT,
             vertical_alignment=LayoutElement.VerticalAlignment.TOP,
         ).paint(
@@ -29,9 +30,9 @@ class TestCircleAnnotation(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to="test_circle_annotation_padding_left.pdf")
+        TestCase.write(what=d, where_to="test_free_text_annotation_padding_left.pdf")
 
-    def test_circle_annotation_padding_top(self):
+    def test_free_text_annotation_padding_top(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -43,9 +44,10 @@ class TestCircleAnnotation(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        CircleAnnotation(
+        FreeTextAnnotation(
+            contents="Padding test",
             size=(100, 100),
-            padding_top=100,
+            padding_top=20,
             horizontal_alignment=LayoutElement.HorizontalAlignment.LEFT,
             vertical_alignment=LayoutElement.VerticalAlignment.TOP,
         ).paint(
@@ -53,9 +55,9 @@ class TestCircleAnnotation(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to="test_circle_annotation_padding_top.pdf")
+        TestCase.write(what=d, where_to="test_free_text_annotation_padding_top.pdf")
 
-    def test_circle_annotation_padding_right(self):
+    def test_free_text_annotation_padding_right(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -67,9 +69,10 @@ class TestCircleAnnotation(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        CircleAnnotation(
+        FreeTextAnnotation(
+            contents="Padding test",
             size=(100, 100),
-            padding_right=100,
+            padding_right=20,
             horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
             vertical_alignment=LayoutElement.VerticalAlignment.BOTTOM,
         ).paint(
@@ -77,9 +80,9 @@ class TestCircleAnnotation(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to="test_circle_annotation_padding_right.pdf")
+        TestCase.write(what=d, where_to="test_free_text_annotation_padding_right.pdf")
 
-    def test_circle_annotation_padding_bottom(self):
+    def test_free_text_annotation_padding_bottom(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -91,9 +94,10 @@ class TestCircleAnnotation(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        CircleAnnotation(
+        FreeTextAnnotation(
+            contents="Padding test",
             size=(100, 100),
-            padding_bottom=100,
+            padding_bottom=20,
             horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
             vertical_alignment=LayoutElement.VerticalAlignment.BOTTOM,
         ).paint(
@@ -101,4 +105,4 @@ class TestCircleAnnotation(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to="test_circle_annotation_padding_bottom.pdf")
+        TestCase.write(what=d, where_to="test_free_text_annotation_padding_bottom.pdf")

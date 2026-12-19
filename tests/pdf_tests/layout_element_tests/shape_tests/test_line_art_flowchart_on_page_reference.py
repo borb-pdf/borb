@@ -6,7 +6,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestLineArtFlowchartOffPageReference(unittest.TestCase):
+class TestLineArtFlowchartOnPageReference(unittest.TestCase):
 
     def test_line_art_flowchart_on_page_reference(self):
         d: Document = Document()

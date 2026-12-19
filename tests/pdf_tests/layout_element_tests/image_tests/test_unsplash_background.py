@@ -5,7 +5,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestUnsplash(TestCase):
+class TestUnsplashBackground(TestCase):
 
     def test_unsplash_background(self):
         d: Document = Document()

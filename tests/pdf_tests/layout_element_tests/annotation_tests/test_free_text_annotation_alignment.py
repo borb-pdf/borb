@@ -8,7 +8,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestFreeTextAnnotation(TestCase):
+class TestFreeTextAnnotationAlignment(TestCase):
 
     def test_free_text_annotation_left_top(self):
         d: Document = Document()

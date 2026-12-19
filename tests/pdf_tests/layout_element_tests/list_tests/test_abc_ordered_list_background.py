@@ -6,7 +6,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestABCOrderedOrderedListBackground(TestCase):
+class TestABCOrderedListBackground(TestCase):
 
     def test_abc_ordered_list_background(self):
         d: Document = Document()

@@ -1,36 +1,30 @@
-from borb.pdf.color.x11_color import X11Color
-from borb.pdf.document import Document
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from borb.pdf import PDF, Document, Page, X11Color
 from borb.pdf.layout_element.annotation.highlight_annotation import HighlightAnnotation
-from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
 class TestHighlightAnnotationStrokeColor(TestCase):
 
-    def test_highlight_annotation_stroke_color(self):
-        d: Document = Document()
-
-        p: Page = Page()
-        d.append_page(p)
-
-        # useful constant(s)
-        x: int = p.get_size()[0] // 10
-        y: int = p.get_size()[1] // 10
-        w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
-        h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
-
-        # add HighlightAnnotation
-        HighlightAnnotation(
-            stroke_color=X11Color.PRUSSIAN_BLUE,
-            size=(100, 100),
-        ).paint(
-            available_space=(
-                x,
-                y,
-                w,
-                h,
-            ),
-            page=p,
+    def test_highlight_annotation_stroke_color(self) -> None:
+        """Preserve the annotation's stroke color in the saved PDF."""
+        document = Document()
+        page = Page()
+        document.append_page(page)
+        HighlightAnnotation(size=(100, 100), stroke_color=X11Color.PRUSSIAN_BLUE).paint(
+            available_space=(60, 60, 400, 600), page=page
         )
 
-        TestCase.write(what=d, where_to="test_highlight_annotation.pdf")
+        with TemporaryDirectory() as directory:
+            output = Path(directory) / "highlight.pdf"
+            PDF.write(what=document, where_to=output)
+            reopened = PDF.read(where_from=output)
+
+        assert reopened is not None
+        (annotation,) = reopened.get_page(0)["Annots"]
+        self.assertEqual(annotation["Subtype"], "Highlight")
+        self.assertEqual(len(annotation["C"]), 3)
+        for actual, expected in zip(annotation["C"], (11, 57, 84)):
+            self.assertAlmostEqual(actual, expected / 255, places=4)

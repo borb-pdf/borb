@@ -5,7 +5,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestDropDownList(TestCase):
+class TestDropDownListAlignment(TestCase):
 
     def test_drop_down_list_left_top(self):
         d: Document = Document()

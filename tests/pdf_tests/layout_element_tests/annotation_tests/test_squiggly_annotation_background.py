@@ -1,12 +1,13 @@
+from borb.pdf.color.x11_color import X11Color
 from borb.pdf.document import Document
 from borb.pdf.layout_element.annotation.squiggly_annotation import SquigglyAnnotation
 from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestSquigglyAnnotation(TestCase):
+class TestSquigglyAnnotationBackground(TestCase):
 
-    def test_squiggly_annotation(self):
+    def test_squiggly_annotation_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -20,6 +21,7 @@ class TestSquigglyAnnotation(TestCase):
 
         # add SquigglyAnnotation
         SquigglyAnnotation(
+            background_color=X11Color.ALICE_BLUE,
             size=(100, 100),
         ).paint(
             available_space=(
@@ -31,4 +33,4 @@ class TestSquigglyAnnotation(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to="test_squiggly_annotation.pdf")
+        TestCase.write(what=d, where_to="test_squiggly_annotation_background.pdf")

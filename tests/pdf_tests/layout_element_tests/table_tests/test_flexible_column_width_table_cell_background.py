@@ -9,7 +9,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestFlexibleColumnWidthTableBackground(TestCase):
+class TestFlexibleColumnWidthTableCellBackground(TestCase):
 
     def test_flexible_column_width_table_cell_background(self):
         d: Document = Document()

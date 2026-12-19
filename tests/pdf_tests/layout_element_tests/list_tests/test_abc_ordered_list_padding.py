@@ -6,7 +6,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestABCOrderedOrderedListPadding(TestCase):
+class TestABCOrderedListPadding(TestCase):
 
     def test_abc_ordered_list_padding_left(self):
         d: Document = Document()

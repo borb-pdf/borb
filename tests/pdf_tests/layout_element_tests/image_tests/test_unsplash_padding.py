@@ -5,7 +5,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestUnsplash(TestCase):
+class TestUnsplashPadding(TestCase):
 
     def setUp(self):
         try:

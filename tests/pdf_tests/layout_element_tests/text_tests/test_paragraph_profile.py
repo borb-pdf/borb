@@ -5,9 +5,9 @@ from tests.test_case import TestCase
 import cProfile
 
 
-class TestProfile(TestCase):
+class TestParagraphProfile(TestCase):
 
-    def test_profile_paragraph(self):
+    def test_paragraph_profile(self):
 
         random.seed(0)
         txt: str = Lipsum.generate_lorem_ipsum(500)

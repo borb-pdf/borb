@@ -2,7 +2,7 @@ from borb.pdf import Document, Page, PageLayout, Chunk, X11Color, SingleColumnLa
 from tests.test_case import TestCase
 
 
-class TestChunkPaddingLeft(TestCase):
+class TestChunkPadding(TestCase):
 
     def test_chunk_padding_left_100(self):
         d: Document = Document()

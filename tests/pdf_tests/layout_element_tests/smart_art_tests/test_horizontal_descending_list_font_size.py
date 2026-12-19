@@ -6,7 +6,7 @@ from borb.pdf.page_layout.single_column_layout import SingleColumnLayout
 from tests.test_case import TestCase
 
 
-class TestHorizontalDescendingList(TestCase):
+class TestHorizontalDescendingListFontSize(TestCase):
 
     def test_horizontal_descending_list_font_size_small(self):
         d: Document = Document()

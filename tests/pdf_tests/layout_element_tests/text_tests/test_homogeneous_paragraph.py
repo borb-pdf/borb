@@ -4,7 +4,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestHeterogeneousParagraph(TestCase):
+class TestHomogeneousParagraph(TestCase):
 
     def test_homogeneous_paragraph(self):
         d: Document = Document()

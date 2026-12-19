@@ -11,7 +11,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestABCOrderedOrderedList(TestCase):
+class TestABCOrderedList(TestCase):
 
     def test_abc_ordered_list_of_annotations(self):
         pass

@@ -1,3 +1,5 @@
+"""Run and report benchmarks on first-page PDFs from the borb corpus."""
+
 import pathlib
 from time import perf_counter
 
@@ -5,6 +7,7 @@ from tests.test_case import TestCase
 
 
 class CorpusTestCase(TestCase):
+    """Provide shared corpus selection, timing, and outcome reporting."""
 
     # fmt: off
     __CORPUS_DIR: pathlib.Path = pathlib.Path("/home/joris-schellekens/Code/borb-pdf-corpus")
@@ -51,8 +54,8 @@ class CorpusTestCase(TestCase):
     # PUBLIC
     #
 
-    def test_against_corpus(self):
-        """Run the per-file test on every first-page PDF in filename order."""
+    def test_against_corpus(self) -> None:
+        """Report outcomes for the selected first-page corpus PDFs."""
         pdf_files = sorted(
             path
             for path in CorpusTestCase.__FIRST_PAGE_DIR.glob("*.pdf")
@@ -63,22 +66,24 @@ class CorpusTestCase(TestCase):
         ]
         pdf_files = pdf_files[:200]
 
-        self.assertTrue(
-            pdf_files, f"No PDFs found in {CorpusTestCase.__FIRST_PAGE_DIR}"
-        )
+        if not pdf_files:
+            self.skipTest(f"No PDFs found in {CorpusTestCase.__FIRST_PAGE_DIR}")
 
         # count and time each execution
         passed = 0
         failed = 0
         timings: list[float] = []
+        failures: list[str] = []
         for pdf_file in pdf_files:
             started = perf_counter()
             try:
                 if self._test_against_file(pdf_file):
                     passed += 1
                 else:
+                    failures.append(pdf_file.name)
                     failed += 1
-            except:
+            except Exception as error:
+                failures.append(f"{pdf_file.name} ({type(error).__name__})")
                 failed += 1
             finally:
                 timings.append(perf_counter() - started)
@@ -90,7 +95,9 @@ class CorpusTestCase(TestCase):
         attempted: int = passed + failed
         print(f"Passed: {passed}, {passed / attempted:.1%}")
         print(f"Failed: {failed}, {failed / attempted:.1%}")
-        print("Timing :")
+        if failures:
+            print("Failed files: " + ", ".join(failures))
+        print("Timing:")
         print(f"  -Min: {min(timings):.3f} seconds")
         print(f"  -Avg: {sum(timings) / len(timings):.3f} seconds")
         print(f"  -Max: {max(timings):.3f} seconds")

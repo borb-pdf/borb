@@ -1,4 +1,6 @@
+import os
 import typing
+import unittest
 
 from borb.pdf import (
     Document,
@@ -12,11 +14,14 @@ from borb.pdf import (
     Font,
     FixedColumnWidthTable,
 )
-from tests.secrets import populate_os_environ  # type: ignore[import-not-found]
 from tests.test_case import TestCase
 
 
 class TestGroceryList(TestCase):
+
+    #
+    # PRIVATE
+    #
 
     @staticmethod
     def __create_table_from_str_list(s: typing.List[str]) -> Table:
@@ -76,6 +81,26 @@ class TestGroceryList(TestCase):
         # return
         return t
 
+    @staticmethod
+    def __require_google_fonts_api_key() -> None:
+        """Use the environment or local test setup, skipping when no key is set."""
+        if os.environ.get("GOOGLE_FONTS_API_KEY"):
+            return
+        try:
+            from tests.secrets import populate_os_environ  # type: ignore[import-not-found]
+        except ModuleNotFoundError as error:
+            if error.name != "tests.secrets":
+                raise
+        else:
+            populate_os_environ()
+
+        if not os.environ.get("GOOGLE_FONTS_API_KEY"):
+            raise unittest.SkipTest("Set GOOGLE_FONTS_API_KEY to run this test.")
+
+    #
+    # PUBLIC
+    #
+
     def test_grocery_list(self):
 
         doc: Document = Document()
@@ -85,7 +110,7 @@ class TestGroceryList(TestCase):
 
         layout: MultiColumnLayout = MultiColumnLayout(page=page, number_of_columns=4)
 
-        populate_os_environ()
+        TestGroceryList.__require_google_fonts_api_key()
         sansation_font: Font = GoogleTrueTypeFont.from_google_font_api(name="Sansation")
 
         layout.append_layout_element(

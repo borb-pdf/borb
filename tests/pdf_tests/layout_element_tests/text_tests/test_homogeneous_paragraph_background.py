@@ -5,7 +5,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestHeterogeneousParagraphBackground(TestCase):
+class TestHomogeneousParagraphBackground(TestCase):
 
     def test_homogeneous_paragraph_background(self):
         d: Document = Document()

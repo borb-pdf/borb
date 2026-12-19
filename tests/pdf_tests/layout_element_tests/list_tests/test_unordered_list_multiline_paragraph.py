@@ -9,9 +9,9 @@ from borb.pdf import (
 from tests.test_case import TestCase
 
 
-class TestOrderedListMultilineParagraph(TestCase):
+class TestUnorderedListMultilineParagraph(TestCase):
 
-    def test_ordered_list_multiline_paragraph(self):
+    def test_unordered_list_multiline_paragraph(self):
 
         doc: Document = Document()
 
@@ -37,4 +37,4 @@ class TestOrderedListMultilineParagraph(TestCase):
             )
         )
 
-        TestCase.write(what=doc, where_to="test_ordered_list_multiline_paragraph.pdf")
+        TestCase.write(what=doc, where_to="test_unordered_list_multiline_paragraph.pdf")

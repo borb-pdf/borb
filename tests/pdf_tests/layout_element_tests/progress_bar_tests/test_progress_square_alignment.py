@@ -5,7 +5,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestProgressSquare(TestCase):
+class TestProgressSquareAlignment(TestCase):
 
     def test_progress_square_alignment_left_top(self):
         d: Document = Document()

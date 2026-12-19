@@ -8,7 +8,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestOrderedList(TestCase):
+class TestRomanNumeralOrderedListPadding(TestCase):
 
     def test_roman_numeral_ordered_list_padding_left(self):
         d: Document = Document()

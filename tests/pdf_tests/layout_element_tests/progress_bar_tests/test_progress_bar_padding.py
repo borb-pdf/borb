@@ -5,7 +5,7 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestProgressBar(TestCase):
+class TestProgressBarPadding(TestCase):
 
     def test_progress_bar_padding_left(self):
         d: Document = Document()
