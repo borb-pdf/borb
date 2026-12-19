@@ -102,12 +102,13 @@ class DocumentVisitor(WriteNewVisitor):
             # recurse
             self.go_to_root_and_visit(obj)  # type: ignore[arg-type]
 
-        # write_new xref
+        # The reader can include object 0 in XRef; write its free row only once.
+        xref_entries = [entry for entry in xref if entry.get_object_nr() != 0]
         xref_tell: int = self.tell()
         self._append_bytes_or_str(b"xref\n")
-        self._append_bytes_or_str(f"0 {len(xref)+1}\n")
+        self._append_bytes_or_str(f"0 {len(xref_entries) + 1}\n")
         self._append_bytes_or_str("0000000000 65535 f\r\n")
-        for xref_entry in xref:
+        for xref_entry in xref_entries:
             self._append_bytes_or_str(
                 f"{xref_entry.get_byte_offset():010d} 00000 n\r\n"
             )

@@ -3,11 +3,11 @@ import shutil
 import tempfile
 
 from borb.pdf import PDF
-from tests import corpus_test_case
+from tests.corpus_test_case import CorpusTestCase
 from tests.visual_assert import VisualAssert
 
 
-class TestCorpusRoundTrip(corpus_test_case.CorpusTestCase):
+class TestCorpusRoundTrip(CorpusTestCase):
     """Check that reading and rewriting corpus PDFs preserves their appearance."""
 
     def _test_against_file(self, pdf_file: pathlib.Path) -> bool:
@@ -32,6 +32,10 @@ class TestCorpusRoundTrip(corpus_test_case.CorpusTestCase):
             )
 
         return True
+
+    def test_against_0017(self):
+        pdf_file: pathlib.Path = CorpusTestCase._CorpusTestCase__FIRST_PAGE_DIR / '0017.pdf'
+        self._test_against_file(pdf_file=pdf_file)
 
     def test_against_corpus(self) -> None:
         """Run the visual round-trip check through the shared corpus runner."""
