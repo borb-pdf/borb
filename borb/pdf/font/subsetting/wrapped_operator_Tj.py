@@ -14,10 +14,22 @@ from borb.pdf.toolkit.source.operator.source import Source
 class WrappedOperatorTj(OperatorTj):
     """Report the active font and text operand, then render normally."""
 
+    #
+    # CONSTRUCTOR
+    #
+
     def __init__(self, on_text: typing.Callable[[Font, str], None]) -> None:
         """Register a callback that receives the font and parsed operand."""
         super().__init__()
         self.__on_text = on_text
+
+    #
+    # PRIVATE
+    #
+
+    #
+    # PUBLIC
+    #
 
     def apply(
         self,
