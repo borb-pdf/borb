@@ -53,11 +53,19 @@ class CorpusTestCase(TestCase):
 
     def test_against_corpus(self):
         """Run the per-file test on every first-page PDF in filename order."""
-        pdf_files = sorted(path for path in CorpusTestCase.__FIRST_PAGE_DIR.glob("*.pdf") if path.is_file())
-        pdf_files = [x for x in pdf_files if x.name not in CorpusTestCase.__KNOWN_EXCEPTIONS]
+        pdf_files = sorted(
+            path
+            for path in CorpusTestCase.__FIRST_PAGE_DIR.glob("*.pdf")
+            if path.is_file()
+        )
+        pdf_files = [
+            x for x in pdf_files if x.name not in CorpusTestCase.__KNOWN_EXCEPTIONS
+        ]
         pdf_files = pdf_files[:200]
 
-        self.assertTrue(pdf_files, f"No PDFs found in {CorpusTestCase.__FIRST_PAGE_DIR}")
+        self.assertTrue(
+            pdf_files, f"No PDFs found in {CorpusTestCase.__FIRST_PAGE_DIR}"
+        )
 
         # count and time each execution
         passed = 0
@@ -74,12 +82,12 @@ class CorpusTestCase(TestCase):
                 failed += 1
             finally:
                 timings.append(perf_counter() - started)
-                CorpusTestCase._display_progress(completed=passed+failed,
-                                       total=len(pdf_files)
-                                       )
+                CorpusTestCase._display_progress(
+                    completed=passed + failed, total=len(pdf_files)
+                )
 
         # output
-        attempted:int = passed + failed
+        attempted: int = passed + failed
         print(f"Passed: {passed}, {passed / attempted:.1%}")
         print(f"Failed: {failed}, {failed / attempted:.1%}")
         print("Timing :")
