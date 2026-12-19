@@ -38,7 +38,7 @@ class _CollectGlyphPositions(Sink):
             )
 
 
-class TestCompareTextEvents(corpus_test_case.CorpusTestCase):
+class TestCorpusTextEvents(corpus_test_case.CorpusTestCase):
     """Check extracted glyph positions against first-page corpus references."""
 
     _TOLERANCE = 10

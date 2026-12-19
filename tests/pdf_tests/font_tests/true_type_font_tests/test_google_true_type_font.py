@@ -28,7 +28,6 @@ class TestGoogleTrueTypeFont(TestCase):
         if not os.environ.get("GOOGLE_FONTS_API_KEY"):
             raise unittest.SkipTest("Set GOOGLE_FONTS_API_KEY to run this test.")
 
-
     #
     # PUBLIC
     #

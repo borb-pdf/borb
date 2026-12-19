@@ -4,7 +4,7 @@ from borb.pdf import PDF
 from tests import corpus_test_case
 
 
-class TestOpenCorpus(corpus_test_case.CorpusTestCase):
+class TestCorpusPDFRead(corpus_test_case.CorpusTestCase):
     """Check that borb can open the first-page PDFs in the corpus."""
 
     def _test_against_file(self, pdf_file: pathlib.Path) -> bool:

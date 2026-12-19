@@ -8,7 +8,7 @@ from borb.pdf.toolkit.source.operator.source import Source
 from tests import corpus_test_case
 
 
-class TestCorpusTextExtractionLength(corpus_test_case.CorpusTestCase):
+class TestCorpusGetText(corpus_test_case.CorpusTestCase):
 
     def _test_against_file(self, pdf_file: pathlib.Path) -> bool:
         """Compare extracted and reference text lengths after normalization."""

@@ -24,7 +24,7 @@ class _CountImageEvents(Sink):
             self.count += 1
 
 
-class TestReportImageCoverage(corpus_test_case.CorpusTestCase):
+class TestCorpusImageTypes(corpus_test_case.CorpusTestCase):
     """Check that the images on each corpus page can be decoded."""
 
     def _test_against_file(self, pdf_file: pathlib.Path) -> bool:

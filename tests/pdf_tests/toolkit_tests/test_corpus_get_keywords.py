@@ -4,7 +4,7 @@ from borb.pdf import GetKeywordsByPagewiseTFIDF, PDF, Pipeline, Source
 from tests import corpus_test_case
 
 
-class TestGetKeywordsByPagewiseTFIDFFromCorpus(corpus_test_case.CorpusTestCase):
+class TestCorpusGetKeywords(corpus_test_case.CorpusTestCase):
     """Check keyword extraction on first-page corpus PDFs."""
 
     _EXPECTED_KEYWORDS = {

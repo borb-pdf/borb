@@ -1,7 +1,9 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Image of a mathematical expression rendered with Matplotlib."""
+"""Render mathematical expressions as high-resolution images with Matplotlib."""
 
+import io
+import math
 import typing
 
 from borb.pdf.color.color import Color
@@ -12,7 +14,10 @@ from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class Equation(Image):
-    """Image of a mathematical expression rendered with Matplotlib."""
+    """Lay out a mathematical expression and embed it losslessly."""
+
+    __LAYOUT_DPI: typing.ClassVar[int] = 600
+    __OUTPUT_PPI: typing.ClassVar[int] = 300
 
     #
     # CONSTRUCTOR
@@ -47,10 +52,9 @@ class Equation(Image):
         size: typing.Optional[typing.Tuple[int, int]] = None,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """Initialize an Equation object to render a LaTeX mathematical equation as an image.
+        """Render a LaTeX-style expression as a high-resolution image.
 
-        The `Equation` class uses LaTeX syntax to render mathematical equations into an image.
-        The image can be customized with various layout properties such as background color, borders, padding, margins, font styles, and alignment.
+        Increase bitmap resolution without increasing its size on the PDF page.
 
         :param latex_syntax: A LaTeX string representing the mathematical equation to render.
         :param background_color: Optional color for the background of the image. Default is None.
@@ -76,16 +80,19 @@ class Equation(Image):
         :param padding_left: Padding on the left side of the image. Default is 0.
         :param padding_right: Padding on the right side of the image. Default is 0.
         :param padding_top: Padding at the top of the image. Default is 0.
-        :param size: Optional tuple specifying the dimensions of the image as (width, height). Default is None, which automatically adjusts the size based on content.
+        :param size: Image width and height in PDF points. If omitted, use the natural layout size of the expression.
         :param vertical_alignment: Vertical alignment of the equation within the image. Default is `TOP`.
         """
+        image_bytes, layout_size = self.__render_image(
+            background_color=background_color or X11Color.WHITE,
+            font_color=font_color,
+            font_size=int((font_size - 2.5) / 7.7),
+            latex_syntax=latex_syntax,
+            size=size,
+        )
         super().__init__(
-            bytes_path_pil_image_or_url=Equation.__get_image(
-                latex_syntax=latex_syntax,
-                font_size=int((font_size - 2.5) / 7.7),
-                font_color=font_color,
-                background_color=background_color or X11Color.WHITE,
-            ),
+            background_color=background_color,
+            bytes_path_pil_image_or_url=image_bytes,
             border_color=border_color,
             border_dash_pattern=border_dash_pattern,
             border_dash_phase=border_dash_phase,
@@ -93,11 +100,10 @@ class Equation(Image):
             border_radius_bottom_right=border_radius_bottom_right,
             border_radius_top_left=border_radius_top_left,
             border_radius_top_right=border_radius_top_right,
-            border_width_top=border_width_top,
             border_width_bottom=border_width_bottom,
             border_width_left=border_width_left,
             border_width_right=border_width_right,
-            background_color=background_color,
+            border_width_top=border_width_top,
             horizontal_alignment=horizontal_alignment,
             margin_bottom=margin_bottom,
             margin_left=margin_left,
@@ -107,7 +113,7 @@ class Equation(Image):
             padding_left=padding_left,
             padding_right=padding_right,
             padding_top=padding_top,
-            size=size,
+            size=layout_size,
             vertical_alignment=vertical_alignment,
         )
 
@@ -116,56 +122,73 @@ class Equation(Image):
     #
 
     @staticmethod
-    def __get_image(
+    def __render_image(
+        background_color: Color,
+        font_color: Color,
+        font_size: int,
         latex_syntax: str,
-        background_color: Color = X11Color.WHITE,
-        dpi: int = 600,
-        font_color: Color = X11Color.BLACK,
-        font_size: int = 12,
-        format: str = "JPEG",
-    ) -> bytes:
-        import io
-
+        size: typing.Optional[typing.Tuple[int, int]],
+    ) -> typing.Tuple[bytes, typing.Tuple[int, int]]:
+        """Return a lossless PNG and its independent layout size in PDF points."""
         try:
-            import matplotlib.pyplot  # type: ignore[import-not-found]
-        except ImportError:
-            raise ImportError(
-                "Please install the 'matplotlib' library to use the __get_image method in the Equation class. "
-                "You can install it with 'pip install matplotlib'."
+            from matplotlib.backends.backend_agg import (  # type: ignore[import-not-found,import-untyped]
+                FigureCanvasAgg,
             )
-        font_color_as_rgb: RGBColor = font_color.to_rgb_color()
-        r0, g0, b0 = (
-            font_color_as_rgb.get_red(),
-            font_color_as_rgb.get_green(),
-            font_color_as_rgb.get_blue(),
-        )
-        fig = matplotlib.pyplot.figure(figsize=(1, 1))
-        fig.text(
+            from matplotlib.figure import Figure  # type: ignore[import-not-found,import-untyped]
+        except ImportError as error:
+            raise ImportError(
+                "Please install matplotlib to render Equation."
+            ) from error
+
+        foreground: RGBColor = font_color.to_rgb_color()
+        background: RGBColor = background_color.to_rgb_color()
+        figure = Figure(dpi=Equation.__LAYOUT_DPI, figsize=(1, 1))
+        canvas = FigureCanvasAgg(figure)
+        figure.text(
+            color=(
+                foreground.get_red() / 255,
+                foreground.get_green() / 255,
+                foreground.get_blue() / 255,
+            ),
+            fontsize=font_size,
+            s=f"${latex_syntax}$",
             x=0,
             y=0,
-            s="${}$".format(latex_syntax),
-            fontsize=font_size,
-            color=(r0 / 255, g0 / 255, b0 / 255),
         )
 
-        # store
-        background_color_as_rgb: RGBColor = background_color.to_rgb_color()
-        r1, g1, b1 = (
-            background_color_as_rgb.get_red(),
-            background_color_as_rgb.get_green(),
-            background_color_as_rgb.get_blue(),
+        # Measure at the historical DPI to preserve the default PDF dimensions.
+        canvas.draw()
+        bounds = figure.get_tightbbox(canvas.get_renderer())
+        if size is None:
+            size = (
+                max(1, int(bounds.width * Equation.__LAYOUT_DPI)),
+                max(1, int(bounds.height * Equation.__LAYOUT_DPI)),
+            )
+
+        # Select the bitmap resolution from its final size on the PDF page.
+        dpi = max(
+            Equation.__LAYOUT_DPI,
+            math.ceil(
+                Equation.__OUTPUT_PPI
+                * max(size[0] / bounds.width, size[1] / bounds.height)
+                / 72
+            ),
         )
-        buffer_ = io.BytesIO()
-        fig.savefig(
-            buffer_,
-            dpi=dpi,
-            facecolor=(r1 / 255, g1 / 255, b1 / 255),
-            format=format,
-            bbox_inches="tight",
-            pad_inches=0.0,
-        )
-        matplotlib.pyplot.close(fig)
-        return buffer_.getvalue()
+        with io.BytesIO() as buffer:
+            # Agg outputs RGBA PNG, which Image embeds with FlateDecode.
+            figure.savefig(
+                buffer,
+                bbox_inches=bounds,
+                dpi=dpi,
+                facecolor=(
+                    background.get_red() / 255,
+                    background.get_green() / 255,
+                    background.get_blue() / 255,
+                ),
+                format="png",
+                transparent=False,
+            )
+            return buffer.getvalue(), size
 
     #
     # PUBLIC
