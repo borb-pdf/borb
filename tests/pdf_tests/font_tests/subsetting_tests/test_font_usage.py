@@ -51,7 +51,7 @@ class TestFontUsage(TestCase):
     def test_font_usage_with_embedded_true_type(self) -> None:
         """Collect unique characters from an embedded font's hex operands."""
         font_path = pathlib.Path(__file__).with_name("BitcountGridDouble-Regular.ttf")
-        font = TrueTypeFont._TrueTypeFont__type_0_font_from_file(font_path)
+        font = TrueTypeFont.from_file(where_from=font_path)
 
         document = Document()
         page = Page()

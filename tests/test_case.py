@@ -59,6 +59,7 @@ class TestCase(unittest.TestCase):
     def write(
         what: Document,
         where_to: typing.Union[pathlib.Path, str, typing.BinaryIO],
+        subset_fonts: bool = False,
     ) -> None:
 
         # canonize
@@ -67,7 +68,7 @@ class TestCase(unittest.TestCase):
         where_to = TestCase.get_assets_dir() / where_to.name
 
         # write
-        PDF.write(what=what, where_to=where_to)
+        PDF.write(what=what, where_to=where_to, subset_fonts=subset_fonts)
 
         # IF we are writing to a stream
         # THEN we can't really compare to the ground truth

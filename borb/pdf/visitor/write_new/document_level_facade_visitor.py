@@ -8,7 +8,7 @@ from borb.pdf.primitives import PDFType, reference
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
-class FacadeVisitor(WriteNewVisitor):
+class DocumentLevelFacadeVisitor(WriteNewVisitor):
     """Dispatch PDF writes and own the output buffer."""
 
     __SPACE = b" "[0]
@@ -18,14 +18,14 @@ class FacadeVisitor(WriteNewVisitor):
     # CONSTRUCTOR
     #
 
-    def __init__(self):
+    def __init__(self, subset_fonts: bool = False):
         """
-        Initialize the FacadeVisitor object to manage and coordinate multiple WriteNewVisitor instances.
+        Initialize the DocumentLevelFacadeVisitor object to manage and coordinate multiple WriteNewVisitor instances.
 
-        The constructor sets up the `FacadeVisitor` by preparing it to manage different
+        The constructor sets up the `DocumentLevelFacadeVisitor` by preparing it to manage different
         `WriteNewVisitor` objects, each responsible for handling specific tasks like
         writing PDF pages, text, annotations, or other document elements. This
-        initialization process enables the `FacadeVisitor` to serve as the central
+        initialization process enables the `DocumentLevelFacadeVisitor` to serve as the central
         controller for document writing and persistence, ensuring that all sections
         of the PDF are handled by the appropriate visitor.
         """
@@ -56,6 +56,7 @@ class FacadeVisitor(WriteNewVisitor):
         from borb.pdf.visitor.write_new.stream_visitor import StreamVisitor
         from borb.pdf.visitor.write_new.str_visitor import StrVisitor
         from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+        from borb.pdf.visitor.write_new.subset_fonts_visitor import SubsetFontsVisitor
         # fmt: on
 
         # build typing.List[WriteNewVisitor]
@@ -87,6 +88,8 @@ class FacadeVisitor(WriteNewVisitor):
             StreamVisitor(root=self),
             StrVisitor(root=self),
         ]
+        if subset_fonts:
+            self.__visitors = [SubsetFontsVisitor(root=self)] + self.__visitors
 
         self.__destination: bytes = b""  # type: ignore[annotation-unchecked]
 
@@ -94,7 +97,7 @@ class FacadeVisitor(WriteNewVisitor):
     # PRIVATE
     #
 
-    def _append_bytes(self, b: bytes) -> "FacadeVisitor":
+    def _append_bytes(self, b: bytes) -> "DocumentLevelFacadeVisitor":
         self.__destination += b
         return self
 

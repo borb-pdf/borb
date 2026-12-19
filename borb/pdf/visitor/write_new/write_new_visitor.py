@@ -43,9 +43,11 @@ class WriteNewVisitor(NodeVisitor):
 
         # IF the root is not a DocumentLevelFacadeVisitor
         # THEN return
-        from borb.pdf.visitor.write_new.facade_visitor import FacadeVisitor
+        from borb.pdf.visitor.write_new.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
 
-        if not isinstance(root, FacadeVisitor):
+        if not isinstance(root, DocumentLevelFacadeVisitor):
             return self
 
         # IF we are dealing with str
@@ -71,9 +73,11 @@ class WriteNewVisitor(NodeVisitor):
 
         # IF the root is not a DocumentLevelFacadeVisitor
         # THEN return
-        from borb.pdf.visitor.write_new.facade_visitor import FacadeVisitor
+        from borb.pdf.visitor.write_new.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
 
-        if not isinstance(root, FacadeVisitor):
+        if not isinstance(root, DocumentLevelFacadeVisitor):
             return self
 
         # IF we have not yet persisted any bytes
@@ -98,9 +102,11 @@ class WriteNewVisitor(NodeVisitor):
 
         # IF the root is not a DocumentLevelFacadeVisitor
         # THEN return
-        from borb.pdf.visitor.write_new.facade_visitor import FacadeVisitor
+        from borb.pdf.visitor.write_new.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
 
-        if not isinstance(root, FacadeVisitor):
+        if not isinstance(root, DocumentLevelFacadeVisitor):
             return self
 
         # IF we have not yet persisted any bytes
@@ -123,9 +129,11 @@ class WriteNewVisitor(NodeVisitor):
     def bytes(self) -> bytes:
         """Return the write facade's buffered bytes, or empty bytes without a facade."""
         r: typing.Optional[NodeVisitor] = self.__root
-        from borb.pdf.visitor.write_new.facade_visitor import FacadeVisitor
+        from borb.pdf.visitor.write_new.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
 
-        if r is not None and isinstance(r, FacadeVisitor):
+        if r is not None and isinstance(r, DocumentLevelFacadeVisitor):
             return r.bytes()
         return b""
 
@@ -148,8 +156,10 @@ class WriteNewVisitor(NodeVisitor):
     def tell(self) -> int:
         """Return the output offset in bytes, or -1 without a write facade."""
         r: typing.Optional[NodeVisitor] = self.__root
-        from borb.pdf.visitor.write_new.facade_visitor import FacadeVisitor
+        from borb.pdf.visitor.write_new.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
 
-        if r is not None and isinstance(r, FacadeVisitor):
+        if r is not None and isinstance(r, DocumentLevelFacadeVisitor):
             return r.tell()
         return -1

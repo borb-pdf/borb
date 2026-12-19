@@ -25,9 +25,9 @@ class FontUsage:
     #
 
     @staticmethod
-    def get_fonts_and_chars(
+    def get_chars_by_font_id(
         page: Page,
-    ) -> typing.List[typing.Tuple[Font, typing.List[str]]]:
+    ) -> typing.Dict[int, typing.List[str]]:
         """Return each observed font with its sorted, unique characters.
 
         Return fonts in first-use order, grouped by object identity. Only
@@ -39,4 +39,10 @@ class FontUsage:
         """
         pipe = FontUsagePipe()
         pipe.process_page(page=page)
-        return pipe.get_fonts_and_chars()
+        return pipe.get_chars_by_font_id()
+
+    @staticmethod
+    def get_glyph_ids_by_font_id(page: Page) -> typing.Dict[int, typing.List[int]]:
+        pipe = FontUsagePipe()
+        pipe.process_page(page=page)
+        return pipe.get_glyph_ids_by_font_id()

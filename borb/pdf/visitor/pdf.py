@@ -72,6 +72,7 @@ class PDF:
     def write(
         what: Document,
         where_to: typing.Union[pathlib.Path, str, typing.BinaryIO],
+        subset_fonts: bool = False,
     ) -> None:
         """Serialize a document and write the resulting PDF bytes.
 
@@ -82,9 +83,13 @@ class PDF:
         :param where_to: File path or io.BytesIO buffer.
         """
         # instantiate DocumentLevelFacadeVisitor
-        from borb.pdf.visitor.write_new.facade_visitor import FacadeVisitor
+        from borb.pdf.visitor.write_new.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
 
-        rv: FacadeVisitor = FacadeVisitor()
+        rv: DocumentLevelFacadeVisitor = DocumentLevelFacadeVisitor(
+            subset_fonts=subset_fonts
+        )
 
         # convert everything to bytes using visitor design pattern
         rv.visit(node=what)
