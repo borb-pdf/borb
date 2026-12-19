@@ -1,5 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+"""Subset embedded TrueType fonts during PDF writing."""
+
 import typing
 
 from borb.pdf.font.subsetting.font_usage import FontUsage
@@ -10,13 +12,14 @@ from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
 class SubsetFontsVisitor(WriteNewVisitor):
+    """Update embedded font streams after cross-reference creation."""
 
     #
     # CONSTRUCTOR
     #
 
     def __init__(self, root: typing.Optional[NodeVisitor] = None) -> None:
-        """Initialize a write visitor to be registered before cross-reference creation."""
+        """Initialize the visitor and its one-use guard."""
         super().__init__(root=root)
         self.__has_been_used: bool = False
 
@@ -29,15 +32,14 @@ class SubsetFontsVisitor(WriteNewVisitor):
     #
 
     def visit(self, node: typing.Any) -> bool:
-        """Subset a new borb document and delegate writing of its independent copy.
+        """Subset embedded TrueType font streams in place before serialization.
 
-        Return False for unsupported documents or when no font gets smaller,
-        so the normal writer handles the original document unchanged. This
-        first pass skips existing cross-reference tables, PDF conformance modes,
-        and resources that need scanning beyond the page content stream.
+        Collect glyph usage across pages once the cross-reference table is
+        available. Update the existing stream objects so their references remain
+        valid. Leave serialization to the other write visitors.
 
         :param node: Object currently being dispatched by the write facade.
-        :return: Whether this visitor handled writing the document.
+        :return: False if skipped; otherwise None so dispatch continues.
         """
         # IF whatever we've been passed is not a Document
         # THEN return
