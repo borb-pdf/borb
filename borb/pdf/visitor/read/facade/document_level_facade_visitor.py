@@ -147,6 +147,21 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         self.__references_being_resolved.add(id(ref))
         return self
 
+    def replace_xref_target(self, original: PDFType, replacement: PDFType) -> None:
+        """Replace an indirect object without changing its reference number.
+
+        Keep the cached parse result in sync so later reads see the same object.
+        """
+        for ref in self.__xref:
+            if ref.get_referenced_object() is not original:
+                continue
+            ref._reference__referenced_object = replacement  # type: ignore[attr-defined]
+            offset = ref.get_byte_offset()
+            if offset is not None and offset in self.__cache:
+                cached = self.__cache[offset]
+                if cached[0] is original:
+                    self.__cache[offset] = replacement, cached[1]
+
     def visit(
         self, node: typing.Union[bytes, PDFType]
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:

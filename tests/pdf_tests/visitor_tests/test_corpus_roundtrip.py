@@ -34,7 +34,9 @@ class TestCorpusRoundTrip(CorpusTestCase):
         return True
 
     def test_against_0017(self):
-        pdf_file: pathlib.Path = CorpusTestCase._CorpusTestCase__FIRST_PAGE_DIR / '0017.pdf'
+        pdf_file: pathlib.Path = (
+            CorpusTestCase._CorpusTestCase__FIRST_PAGE_DIR / "0017.pdf"
+        )
         self._test_against_file(pdf_file=pdf_file)
 
     def test_against_corpus(self) -> None:

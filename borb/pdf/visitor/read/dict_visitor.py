@@ -359,19 +359,32 @@ class DictVisitor(ReadVisitor):
             return retval
         return d
 
-    @staticmethod
-    def __convert_to_unicode_to_cmap_in_font(f: "Font") -> "Font":  # type: ignore[name-defined]
+    def __convert_to_unicode_to_cmap_in_font(self, f: "Font") -> "Font":  # type: ignore[name-defined]
+        from borb.pdf.font.cmap import CMap
         from borb.pdf.font.font import Font
+        from borb.pdf.primitives import stream
+        from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
 
         if not isinstance(f, Font):
             return f
-        if "ToUnicode" in f:
-            try:
-                from borb.pdf.font.cmap import CMap
+        original = f.get("ToUnicode")
+        if not isinstance(original, stream) or isinstance(original, CMap):
+            # Leave deferred references for the document reader to resolve.
+            return f
+        try:
+            cmap = CMap(original)
+        except Exception:
+            return f
 
-                f["ToUnicode"] = CMap(f["ToUnicode"])
-            except:
-                pass
+        # CMap is a new object. Keep the existing xref entry pointing to it so
+        # other fonts sharing the stream resolve to the same CMap and the
+        # writer can emit an indirect reference instead of an inline stream.
+        root = self.get_root()
+        if isinstance(root, DocumentLevelFacadeVisitor):
+            root.replace_xref_target(original=original, replacement=cmap)
+        f["ToUnicode"] = cmap
         return f
 
     #
@@ -473,7 +486,7 @@ class DictVisitor(ReadVisitor):
 
         # Type1Font
         retval = DictVisitor.__convert_to_type_1_font(retval)
-        retval = DictVisitor.__convert_to_unicode_to_cmap_in_font(retval)
+        retval = self.__convert_to_unicode_to_cmap_in_font(retval)
 
         # page
         retval = DictVisitor.__convert_to_page(retval)

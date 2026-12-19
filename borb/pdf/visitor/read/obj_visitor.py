@@ -192,6 +192,8 @@ class ObjVisitor(ReadVisitor):
         # THEN we do not need to process any further bytes AND return
         if has_seen_stream and has_seen_endstream:
             retval = stream()
+            # The input may be unfiltered; only keep filters declared in the PDF.
+            retval.pop("Filter", None)
             for k, v in obj_or_dict.items():
                 retval[k] = v
             retval["Bytes"] = stream_bytes
