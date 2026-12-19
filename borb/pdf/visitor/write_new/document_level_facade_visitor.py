@@ -5,6 +5,7 @@
 import typing
 
 from borb.pdf.primitives import PDFType, reference
+from borb.pdf.visitor.node_visitor import NodeVisitor
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 
@@ -59,8 +60,8 @@ class DocumentLevelFacadeVisitor(WriteNewVisitor):
         from borb.pdf.visitor.write_new.subset_fonts_visitor import SubsetFontsVisitor
         # fmt: on
 
-        # build typing.List[WriteNewVisitor]
-        self.__visitors: typing.List[WriteNewVisitor] = [  # type: ignore[annotation-unchecked]
+        # build the visitor list
+        self.__visitors: typing.List[NodeVisitor] = [  # type: ignore[annotation-unchecked]
             # PDF/A
             InjectMarkInfoVisitor(root=self),
             InjectsRGBOutputIntentVisitor(root=self),
@@ -89,7 +90,7 @@ class DocumentLevelFacadeVisitor(WriteNewVisitor):
             StrVisitor(root=self),
         ]
         if subset_fonts:
-            self.__visitors = [SubsetFontsVisitor(root=self)] + self.__visitors
+            self.__visitors.insert(0, SubsetFontsVisitor(root=self))
 
         self.__destination: bytes = b""  # type: ignore[annotation-unchecked]
 

@@ -4,6 +4,7 @@
 
 import typing
 
+from borb.pdf.font.font import Font
 from borb.pdf.font.subsetting.font_usage import FontUsage
 from borb.pdf.font.subsetting.true_type_font_subsetter import TrueTypeFontSubsetter
 from borb.pdf.primitives import reference, stream
@@ -39,7 +40,7 @@ class SubsetFontsVisitor(WriteNewVisitor):
         valid. Leave serialization to the other write visitors.
 
         :param node: Object currently being dispatched by the write facade.
-        :return: False if skipped; otherwise None so dispatch continues.
+        :return: False so dispatch continues.
         """
         # IF whatever we've been passed is not a Document
         # THEN return
@@ -61,25 +62,30 @@ class SubsetFontsVisitor(WriteNewVisitor):
 
         # loop over pages gather font information
         glyph_ids_by_font: typing.Dict[int, typing.Set[int]] = {}
+        incomplete_font_ids: typing.Set[int] = set()
         for page_nr in range(node.get_number_of_pages()):
             page = node.get_page(page_nr)
             for font_id, glyph_ids in FontUsage.get_glyph_ids_by_font_id(
                 page=page
             ).items():
+                if glyph_ids is None:
+                    incomplete_font_ids.add(font_id)
+                    continue
                 glyph_ids_by_font.setdefault(font_id, set()).update(glyph_ids)
 
-        # now we have all the chars per Font object
-        # we can go about replacing streams
-        font_file_stream_ids_to_replacement_streams = {}
+        # prepare replacement streams only for fonts tracked on every page
+        font_file_stream_ids_to_replacement_streams: typing.Dict[int, stream] = {}
         for ref in node.get("XRef", []):
             if not isinstance(ref, reference):
                 continue
-            ref_obj_id: int = id(ref.get_referenced_object())
-            if ref_obj_id not in glyph_ids_by_font:
-                continue
             original_font = ref.get_referenced_object()
+            if not isinstance(original_font, Font):
+                continue
+            font_id = id(original_font)
+            if font_id not in glyph_ids_by_font or font_id in incomplete_font_ids:
+                continue
             subset_font = TrueTypeFontSubsetter.subset(
-                font=original_font, glyph_ids=glyph_ids_by_font[ref_obj_id]
+                font=original_font, glyph_ids=glyph_ids_by_font[font_id]
             )
             font_file_stream_id = id(
                 original_font["DescendantFonts"][0]["FontDescriptor"]["FontFile2"]
@@ -95,12 +101,9 @@ class SubsetFontsVisitor(WriteNewVisitor):
         for ref in node.get("XRef", []):
             if not isinstance(ref, reference):
                 continue
-            ref_obj_id: int = id(ref.get_referenced_object())
-            if ref_obj_id not in font_file_stream_ids_to_replacement_streams:
-                continue
-
-            # change the referenced object
             original_stream = ref.get_referenced_object()
+            if not isinstance(original_stream, stream):
+                continue
             replacement_stream = font_file_stream_ids_to_replacement_streams.get(
                 id(original_stream)
             )
@@ -109,3 +112,5 @@ class SubsetFontsVisitor(WriteNewVisitor):
             original_stream["Bytes"] = replacement_stream["Bytes"]
             original_stream["Length"] = replacement_stream["Length"]
             original_stream["Length1"] = replacement_stream["Length1"]
+
+        return False

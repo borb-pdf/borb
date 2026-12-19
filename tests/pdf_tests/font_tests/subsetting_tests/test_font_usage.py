@@ -45,8 +45,8 @@ class TestFontUsage(TestCase):
 
         TestCase.write(what=d, where_to="test_paragraph.pdf")
 
-        for k, v in FontUsage.get_fonts_and_chars(d.get_page(0)):
-            print(f"{id(k)}: {''.join(v)}")
+        for font_id, chars in FontUsage.get_chars_by_font_id(d.get_page(0)).items():
+            print(f"{font_id}: {''.join(chars)}")
 
     def test_font_usage_with_embedded_true_type(self) -> None:
         """Collect unique characters from an embedded font's hex operands."""
@@ -64,8 +64,8 @@ class TestFontUsage(TestCase):
         self.assertIn(b"<0003>", content)  # A in this fixture
         self.assertIn(b"<0066>", content)  # V in this fixture
 
-        usage = FontUsage.get_fonts_and_chars(page=page)
-        self.assertEqual(len(usage), 1)
-        used_font, chars = usage[0]
-        self.assertIs(used_font, font)
-        self.assertEqual(chars, ["A", "V"])
+        usage = FontUsage.get_chars_by_font_id(page=page)
+        self.assertEqual(usage, {id(font): ["A", "V"]})
+        self.assertEqual(
+            FontUsage.get_glyph_ids_by_font_id(page=page), {id(font): [3, 102]}
+        )

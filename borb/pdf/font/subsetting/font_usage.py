@@ -37,7 +37,9 @@ class FontUsage:
         return pipe.get_chars_by_font_id()
 
     @staticmethod
-    def get_glyph_ids_by_font_id(page: Page) -> typing.Dict[int, typing.List[int]]:
+    def get_glyph_ids_by_font_id(
+        page: Page,
+    ) -> typing.Dict[int, typing.Optional[typing.List[int]]]:
         """Return sorted, unique glyph IDs keyed by font object identity.
 
         The collector reports None for fonts whose glyph usage is incomplete.
