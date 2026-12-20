@@ -16,8 +16,8 @@ class TestChartPadding(TestCase):
     @staticmethod
     def __create_chart_figure() -> typing.Any:
         """Return a fresh sine chart for the layout tests."""
-        from matplotlib.figure import Figure
-        from matplotlib.backends.backend_agg import FigureCanvasAgg
+        from matplotlib.figure import Figure  # type: ignore[import-not-found]
+        from matplotlib.backends.backend_agg import FigureCanvasAgg  # type: ignore[import-not-found]
         import math
 
         figure = Figure()
