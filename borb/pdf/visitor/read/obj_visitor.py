@@ -91,9 +91,8 @@ class ObjVisitor(ReadVisitor):
 
         facade = self.get_root()
         assert isinstance(facade, DocumentLevelFacadeVisitor)
-        object_id = object_nr, generation_nr
         obj_or_dict_and_i = facade.visit_indirect_object_value(
-            object_id=object_id, offset=i
+            generation_nr=generation_nr, object_nr=object_nr, offset=i
         )
         assert obj_or_dict_and_i is not None
         obj_or_dict, i = obj_or_dict_and_i
@@ -206,7 +205,10 @@ class ObjVisitor(ReadVisitor):
             for k, v in obj_or_dict.items():
                 retval[k] = v
             retval["Bytes"] = facade.decrypt_stream(
-                data=stream_bytes, object_id=object_id, value=retval
+                data=stream_bytes,
+                generation_nr=generation_nr,
+                object_nr=object_nr,
+                value=retval,
             )
             retval["Length"] = len(retval["Bytes"])
             return retval, i

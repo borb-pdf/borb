@@ -8,8 +8,8 @@ import stringprep
 import typing
 import unicodedata
 
+from borb.pdf.primitives import hexstr
 from borb.pdf.visitor.read.security.security_handler import SecurityHandler
-from borb.pdf.visitor.read.security.pdf_security_bytes import read_pdf_bytes
 
 
 class AES256SecurityHandler(SecurityHandler):
@@ -37,11 +37,21 @@ class AES256SecurityHandler(SecurityHandler):
         self.__ecb = modes.ECB
 
         supplied = self.__password_bytes(password)
-        owner = read_pdf_bytes(key="O", value=encryption.get("O"), length=48)
-        user = read_pdf_bytes(key="U", value=encryption.get("U"), length=48)
-        owner_key = read_pdf_bytes(key="OE", value=encryption.get("OE"), length=32)
-        user_key = read_pdf_bytes(key="UE", value=encryption.get("UE"), length=32)
-        perms = read_pdf_bytes(key="Perms", value=encryption.get("Perms"), length=16)
+        owner = AES256SecurityHandler.__read_pdf_bytes(
+            key="O", value=encryption.get("O"), length=48
+        )
+        user = AES256SecurityHandler.__read_pdf_bytes(
+            key="U", value=encryption.get("U"), length=48
+        )
+        owner_key = AES256SecurityHandler.__read_pdf_bytes(
+            key="OE", value=encryption.get("OE"), length=32
+        )
+        user_key = AES256SecurityHandler.__read_pdf_bytes(
+            key="UE", value=encryption.get("UE"), length=32
+        )
+        perms = AES256SecurityHandler.__read_pdf_bytes(
+            key="Perms", value=encryption.get("Perms"), length=16
+        )
 
         # ISO 32000-2, Algorithm 2.A: validate the credential and unwrap the file key.
         for entry, wrapped, associated_user in (
@@ -87,7 +97,9 @@ class AES256SecurityHandler(SecurityHandler):
         try:
             return unpadder.update(plaintext) + unpadder.finalize()
         except ValueError:
-            raise ValueError("Invalid padding in encrypted PDF string or stream.") from None
+            raise ValueError(
+                "Invalid padding in encrypted PDF string or stream."
+            ) from None
 
     @staticmethod
     def __password_bytes(password: typing.Union[str, bytes]) -> bytes:
@@ -126,8 +138,23 @@ class AES256SecurityHandler(SecurityHandler):
             )
         return normalized.encode("utf-8")[:127]
 
+    @staticmethod
+    def __read_pdf_bytes(
+        key: str, value: typing.Any, length: typing.Optional[int] = None
+    ) -> bytes:
+        """Read a literal or hexadecimal PDF byte string with an optional fixed length."""
+        if isinstance(value, hexstr):
+            data = value.to_bytes()
+        elif type(value) is str:
+            data = value.encode("latin-1")
+        else:
+            raise ValueError(f"Missing or invalid PDF encryption entry /{key}.")
+        if length is not None and len(data) != length:
+            raise ValueError(f"Invalid length for PDF encryption entry /{key}.")
+        return data
+
     def _decrypt(
-        self, cipher: str, data: bytes, object_id: typing.Tuple[int, int]
+        self, cipher: str, data: bytes, generation_nr: int, object_nr: int
     ) -> bytes:
         # AESV3 uses the file key rather than a separate key for each object.
         return AES256SecurityHandler.__decrypt_aes_payload(data=data, key=self.__key)

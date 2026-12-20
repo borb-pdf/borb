@@ -28,7 +28,9 @@ class AES128SecurityHandler:
         try:
             return unpadder.update(plaintext) + unpadder.finalize()
         except ValueError:
-            raise ValueError("Invalid padding in encrypted PDF string or stream.") from None
+            raise ValueError(
+                "Invalid padding in encrypted PDF string or stream."
+            ) from None
 
     #
     # PUBLIC

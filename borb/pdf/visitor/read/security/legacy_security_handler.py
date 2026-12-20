@@ -6,8 +6,8 @@ import hashlib
 import hmac
 import typing
 
+from borb.pdf.primitives import hexstr
 from borb.pdf.visitor.read.security.aes128_security_handler import AES128SecurityHandler
-from borb.pdf.visitor.read.security.pdf_security_bytes import read_pdf_bytes
 from borb.pdf.visitor.read.security.rc4_security_handler import RC4SecurityHandler
 from borb.pdf.visitor.read.security.security_handler import SecurityHandler
 
@@ -47,11 +47,15 @@ class LegacySecurityHandler(SecurityHandler):
         super().__init__(encryption=encryption)
         if not isinstance(file_ids, list) or not file_ids:
             raise ValueError("Legacy PDF encryption requires a trailer /ID.")
-        self.__file_id = read_pdf_bytes(key="ID", value=file_ids[0])
-        self.__owner_entry = read_pdf_bytes(
+        self.__file_id = LegacySecurityHandler.__read_pdf_bytes(
+            key="ID", value=file_ids[0]
+        )
+        self.__owner_entry = LegacySecurityHandler.__read_pdf_bytes(
             key="O", value=encryption.get("O"), length=32
         )
-        user_entry = read_pdf_bytes(key="U", value=encryption.get("U"), length=32)
+        user_entry = LegacySecurityHandler.__read_pdf_bytes(
+            key="U", value=encryption.get("U"), length=32
+        )
         perms = encryption.get("P")
         if type(perms) is not int or not -(2**31) <= perms < 2**31:
             raise ValueError("Invalid PDF permissions value.")
@@ -120,6 +124,21 @@ class LegacySecurityHandler(SecurityHandler):
             value = RC4SecurityHandler.decrypt(data=value, key=round_key)
         return hmac.compare_digest(value, user_entry[:16])
 
+    @staticmethod
+    def __read_pdf_bytes(
+        key: str, value: typing.Any, length: typing.Optional[int] = None
+    ) -> bytes:
+        """Read a literal or hexadecimal PDF byte string with an optional fixed length."""
+        if isinstance(value, hexstr):
+            data = value.to_bytes()
+        elif type(value) is str:
+            data = value.encode("latin-1")
+        else:
+            raise ValueError(f"Missing or invalid PDF encryption entry /{key}.")
+        if length is not None and len(data) != length:
+            raise ValueError(f"Invalid length for PDF encryption entry /{key}.")
+        return data
+
     def __unwrap_owner(self, padded_password: bytes) -> bytes:
         digest = hashlib.md5(padded_password).digest()
         if self.__revision >= 3:
@@ -133,11 +152,10 @@ class LegacySecurityHandler(SecurityHandler):
         return value
 
     def _decrypt(
-        self, cipher: str, data: bytes, object_id: typing.Tuple[int, int]
+        self, cipher: str, data: bytes, generation_nr: int, object_nr: int
     ) -> bytes:
-        object_no, generation = object_id
-        object_bytes = (object_no & 0xFFFFFF).to_bytes(3, "little")
-        object_bytes += (generation & 0xFFFF).to_bytes(2, "little")
+        object_bytes = (object_nr & 0xFFFFFF).to_bytes(3, "little")
+        object_bytes += (generation_nr & 0xFFFF).to_bytes(2, "little")
         if cipher == "AESV2":
             if self.__key_length != 16:
                 raise ValueError("AESV2 requires a 128-bit file key.")

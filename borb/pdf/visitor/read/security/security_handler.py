@@ -51,7 +51,7 @@ class SecurityHandler:
         return cipher
 
     def _decrypt(
-        self, cipher: str, data: bytes, object_id: typing.Tuple[int, int]
+        self, cipher: str, data: bytes, generation_nr: int, object_nr: int
     ) -> bytes:
         raise NotImplementedError
 
@@ -63,7 +63,7 @@ class SecurityHandler:
     #
 
     def decrypt_stream(
-        self, data: bytes, object_id: typing.Tuple[int, int], value: stream
+        self, data: bytes, generation_nr: int, object_nr: int, value: stream
     ) -> bytes:
         """Remove the stream's crypt layer before the ordinary filters run."""
         kind = value.get("Type")
@@ -101,16 +101,20 @@ class SecurityHandler:
         cipher = self.__get_cipher(filter_name)
         if cipher == "None":
             return data
-        return self._decrypt(cipher=cipher, data=data, object_id=object_id)
+        return self._decrypt(
+            cipher=cipher, data=data, generation_nr=generation_nr, object_nr=object_nr
+        )
 
     def decrypt_string(
-        self, data: bytes, object_id: typing.Tuple[int, int]
+        self, data: bytes, generation_nr: int, object_nr: int
     ) -> typing.Optional[bytes]:
         """Return decrypted string bytes, or None if the filter is Identity."""
         cipher = self.__get_cipher(self.__string_filter)
         if cipher == "None":
             return None
-        return self._decrypt(cipher=cipher, data=data, object_id=object_id)
+        return self._decrypt(
+            cipher=cipher, data=data, generation_nr=generation_nr, object_nr=object_nr
+        )
 
     @staticmethod
     def from_encryption_dictionary(

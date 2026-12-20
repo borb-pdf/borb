@@ -104,13 +104,16 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         return self
 
     def decrypt_stream(
-        self, data: bytes, object_id: typing.Tuple[int, int], value: stream
+        self, data: bytes, generation_nr: int, object_nr: int, value: stream
     ) -> bytes:
         """Return stream bytes with the crypt layer removed, if present."""
-        if self.__security_handler is None or object_id == self.__encrypt_object_id:
+        if (
+            self.__security_handler is None
+            or (object_nr, generation_nr) == self.__encrypt_object_id
+        ):
             return data
         return self.__security_handler.decrypt_stream(
-            data=data, object_id=object_id, value=value
+            data=data, generation_nr=generation_nr, object_nr=object_nr, value=value
         )
 
     def decrypt_string(self, data: bytes) -> typing.Optional[bytes]:
@@ -122,7 +125,10 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
             or object_id == self.__encrypt_object_id
         ):
             return None
-        return handler.decrypt_string(data=data, object_id=object_id)
+        object_nr, generation_nr = object_id
+        return handler.decrypt_string(
+            data=data, generation_nr=generation_nr, object_nr=object_nr
+        )
 
     def get_bytes(self) -> bytes:
         """Return the PDF bytes bound to this visitor."""
@@ -259,11 +265,11 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         return None
 
     def visit_indirect_object_value(
-        self, object_id: typing.Tuple[int, int], offset: int
+        self, generation_nr: int, object_nr: int, offset: int
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
         """Read an indirect object's value in its own decryption context."""
         previous = self.__active_object_id
-        self.__active_object_id = object_id
+        self.__active_object_id = (object_nr, generation_nr)
         try:
             return self.visit(offset)
         finally:
