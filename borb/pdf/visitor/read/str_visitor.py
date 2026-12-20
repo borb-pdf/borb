@@ -79,11 +79,29 @@ class StrVisitor(ReadVisitor):
                     j += 2
                     continue
 
-                # \ddd                  Character code ddd (octal)
-                try:
-                    tmp: bytes = self.get_bytes()[j : j + 3]
-                except:
-                    pass
+                if nxt_ch in (b"\r", b"\n"):
+                    j += 3 if self.get_bytes()[j + 1 : j + 3] == b"\r\n" else 2
+                    continue
+                # A literal byte may be encoded as one to three octal digits.
+                if nxt_ch and nxt_ch in b"01234567":
+                    end = j + 2
+                    while (
+                        end < min(j + 4, len(self.get_bytes()))
+                        and self.get_bytes()[end] in b"01234567"
+                    ):
+                        end += 1
+                    retval += bytes([int(self.get_bytes()[j + 1 : end], 8) & 255])
+                    j = end
+                    continue
+                # For an unknown escape, ignore the backslash.
+                j += 1
+                continue
+            if not ch:
+                return None
+            if ch == b"\r":
+                retval += b"\n"
+                j += 2 if self.get_bytes()[j : j + 2] == b"\r\n" else 1
+                continue
 
             # update nesting depth
             if ch == b"(":
@@ -101,4 +119,13 @@ class StrVisitor(ReadVisitor):
             j += 1
 
         # return
+        from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
+
+        facade = self.get_parent()
+        if isinstance(facade, DocumentLevelFacadeVisitor):
+            plaintext = facade.decrypt_string(retval)
+            if plaintext is not None:
+                retval = plaintext
         return retval.decode(encoding="latin-1"), j + 1

@@ -3,10 +3,12 @@
 """Dispatch reads for complete PDF documents."""
 
 import logging
+import re
 import typing
 
-from borb.pdf.primitives import PDFType, reference
+from borb.pdf.primitives import PDFType, reference, stream
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
+from borb.pdf.visitor.read.security.security_handler import SecurityHandler
 from borb.pdf.visitor.read.facade.facade_visitor import FacadeVisitor
 
 
@@ -17,9 +19,16 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
     # CONSTRUCTOR
     #
 
-    def __init__(self):
+    def __init__(
+        self, *, password: typing.Optional[typing.Union[str, bytes]] = None
+    ) -> None:
         """Register the document read visitors and initialize parsing state."""
         super().__init__(root=None)
+        self.__password = password
+        self.__probing_trailer: bool = False
+        self.__security_handler: typing.Optional[SecurityHandler] = None
+        self.__encrypt_object_id: typing.Optional[typing.Tuple[int, int]] = None
+        self.__active_object_id: typing.Optional[typing.Tuple[int, int]] = None
         from borb.pdf.visitor.read.read_visitor import ReadVisitor
         from borb.pdf.visitor.read.document_visitor import DocumentVisitor
         from borb.pdf.visitor.read.plaintext_xref_visitor import PlaintextXRefVisitor
@@ -35,10 +44,10 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         from borb.pdf.visitor.read.compressed_xref_visitor import CompressedXRefVisitor
         from borb.pdf.visitor.read.null_visitor import NullVisitor
         from borb.pdf.visitor.read.date_str_visitor import DateStrVisitor
-        from borb.pdf.visitor.read.reference_visitor.byte_offset_reference_visitor import (
+        from borb.pdf.visitor.read.reference.byte_offset_reference_visitor import (
             ByteOffsetReferenceVisitor,
         )
-        from borb.pdf.visitor.read.reference_visitor.obj_stm_reference_visitor import (
+        from borb.pdf.visitor.read.reference.obj_stm_reference_visitor import (
             ObjStmReferenceVisitor,
         )
 
@@ -94,6 +103,27 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         self.__xref.extend(refs)
         return self
 
+    def decrypt_stream(
+        self, data: bytes, object_id: typing.Tuple[int, int], value: stream
+    ) -> bytes:
+        """Return stream bytes with the crypt layer removed, if present."""
+        if self.__security_handler is None or object_id == self.__encrypt_object_id:
+            return data
+        return self.__security_handler.decrypt_stream(
+            data=data, object_id=object_id, value=value
+        )
+
+    def decrypt_string(self, data: bytes) -> typing.Optional[bytes]:
+        """Return plaintext bytes, or None when no string decryption applies."""
+        handler, object_id = self.__security_handler, self.__active_object_id
+        if (
+            handler is None
+            or object_id is None
+            or object_id == self.__encrypt_object_id
+        ):
+            return None
+        return handler.decrypt_string(data=data, object_id=object_id)
+
     def get_bytes(self) -> bytes:
         """Return the PDF bytes bound to this visitor."""
         return self.__source
@@ -140,6 +170,22 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
                 refs += [xref_table_entry]
         return refs
 
+    def is_decrypting_object(self) -> bool:
+        """Return whether a string token might still be ciphertext."""
+        return (
+            self.__security_handler is not None
+            and self.__active_object_id is not None
+            and self.__active_object_id != self.__encrypt_object_id
+        )
+
+    def is_encrypted(self) -> bool:
+        """Return whether a password security handler is active."""
+        return self.__security_handler is not None
+
+    def is_probing_trailer(self) -> bool:
+        """Return whether trailer references must remain unresolved."""
+        return self.__probing_trailer
+
     def mark_reference_as_being_resolved(
         self, ref: reference
     ) -> "DocumentLevelFacadeVisitor":
@@ -178,7 +224,11 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
             self.__source = node
             self.__cache = {}
             node = 0
-        if isinstance(node, int) and node in self.__cache:
+        if (
+            not self.__probing_trailer
+            and isinstance(node, int)
+            and node in self.__cache
+        ):
             return self.__cache[node]
         # print(f'stack depth: {DocumentLevelFacadeVisitor.__get_stack_size()}, byte pos: {node}')
         for v in self.__visitors:
@@ -189,7 +239,8 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
                 # IF the object is more than 256 bytes
                 # THEN store it in cache
                 if (
-                    isinstance(node, int)
+                    not self.__probing_trailer
+                    and isinstance(node, int)
                     and isinstance(w, tuple)
                     and len(w) == 2
                     and isinstance(w[1], int)
@@ -206,3 +257,63 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
             )
         # default case
         return None
+
+    def visit_indirect_object_value(
+        self, object_id: typing.Tuple[int, int], offset: int
+    ) -> typing.Optional[typing.Tuple[PDFType, int]]:
+        """Read an indirect object's value in its own decryption context."""
+        previous = self.__active_object_id
+        self.__active_object_id = object_id
+        try:
+            return self.visit(offset)
+        finally:
+            self.__active_object_id = previous
+
+    def visit_trailer(self, offset: int) -> typing.Optional[typing.Tuple[PDFType, int]]:
+        """Authenticate before following the trailer's object references."""
+        from borb.pdf.visitor.read.dict_visitor import DictVisitor
+
+        visitor = self.get_child_by_class(DictVisitor)
+        assert isinstance(visitor, DictVisitor)
+        self.__probing_trailer = True
+        try:
+            result = visitor.visit(offset)
+        finally:
+            self.__probing_trailer = False
+        if result is None or not isinstance(result[0], dict):
+            return result
+        encryption = next(
+            (
+                value
+                for key, value in result[0].items()
+                if re.sub(
+                    r"#([0-9A-Fa-f]{2})", lambda match: chr(int(match[1], 16)), key
+                )
+                == "Encrypt"
+            ),
+            None,
+        )
+        if encryption is not None:
+            if isinstance(encryption, reference):
+                if (
+                    encryption.get_byte_offset() is None
+                    or encryption.get_parent_stream_object_nr() is not None
+                ):
+                    raise ValueError(
+                        "The PDF encryption dictionary must be outside object streams."
+                    )
+                self.__encrypt_object_id = (
+                    encryption.get_object_nr(),
+                    encryption.get_generation_nr(),
+                )
+                resolved = self.visit(encryption)
+                encryption = resolved[0] if resolved is not None else None
+            if not isinstance(encryption, dict):
+                raise ValueError("Invalid PDF encryption dictionary.")
+            self.__security_handler = SecurityHandler.from_encryption_dictionary(
+                encryption=encryption,
+                file_ids=result[0].get("ID"),
+                password=self.__password or b"",
+            )
+        self.__password = None
+        return visitor.visit(offset)

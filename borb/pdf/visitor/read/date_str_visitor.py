@@ -37,6 +37,18 @@ class DateStrVisitor(ReadVisitor):
         if self.get_bytes()[node : node + 1] != DateStrVisitor.__STR_OPEN_BRACKET:
             return None
 
+        from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
+
+        facade = self.get_parent()
+        if (
+            isinstance(facade, DocumentLevelFacadeVisitor)
+            and facade.is_decrypting_object()
+        ):
+            # Ciphertext is not a date. Let the literal visitor decode it first.
+            return None
+
         # "D:20250427010437+00'00'"
 
         # D:

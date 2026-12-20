@@ -5,7 +5,6 @@
 import typing
 
 from borb.pdf.primitives import PDFType, reference
-from borb.pdf.visitor.node_visitor import NodeVisitor
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 

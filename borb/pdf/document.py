@@ -30,6 +30,7 @@ class Document(dict):
         :param on_non_conformance_throw_assert: Whether to record the assertion preference.
         """
         super().__init__()
+        self._was_read_encrypted: bool = False
         self.__conformance_at_create: typing.Optional[Conformance] = conformance
         self.__on_non_conformance_print_warning: bool = on_non_conformance_print_warning
         self.__on_non_conformance_throw_assert: bool = on_non_conformance_throw_assert

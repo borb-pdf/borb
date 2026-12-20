@@ -68,6 +68,22 @@ PDF.write(what=d, where_to="assets/output.pdf")
 
 ```
 
+## Read a password-protected PDF
+
+Install the optional crypto primitives with `pip install 'borb[encryption]'`.
+
+```python
+from borb.pdf import PDF
+
+document = PDF.read("protected.pdf", password=password)
+```
+
+Borb parses password-protected PDFs with Standard security handlers:
+AES-256 (revisions 5 and 6), AES-128 (revision 4), and legacy RC4 (revisions
+2–4, subject to the crypto backend's supported key lengths). Supply either the
+user or owner password. `PDF.write` rejects documents opened from encrypted
+input rather than silently writing them without protection.
+
 ## 🛠 License
 
 `borb` is dual-licensed under AGPL and a commercial license. 

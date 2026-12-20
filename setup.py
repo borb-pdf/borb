@@ -21,6 +21,7 @@ extras_require = {
         "sphinx",
         "sphinx-rtd-theme",
     ],
+    "encryption": ["cryptography>=41"],
     "genai": [
         "openai",  # used for generating images
     ],

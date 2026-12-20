@@ -87,6 +87,18 @@ class GenericReferenceVisitor(ReadVisitor):
                 i,
             )
 
+        # Do not follow trailer references before detecting encryption.
+        from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
+
+        facade = self.get_root()
+        if (
+            isinstance(facade, DocumentLevelFacadeVisitor)
+            and facade.is_probing_trailer()
+        ):
+            return ref, i
+
         # delegate
         referenced_object_and_blank = self._visit_from_object(node=ref)
         if referenced_object_and_blank is None:

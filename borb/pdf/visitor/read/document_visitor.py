@@ -90,36 +90,31 @@ class DocumentVisitor(ReadVisitor):
                 pdf_bytes=self.get_bytes(), start=start_of_xref
             )
 
-            # avoid using root_generic_visit
-            # as this would only trigger another compressed_xref_visitor
-            from borb.pdf.visitor.read.dict_visitor import DictVisitor
-
-            dict_visitor: DictVisitor = self.get_root().get_child_by_class(DictVisitor)  # type: ignore[attr-defined]
-            trailer_dictionary_and_j = dict_visitor.visit(start_of_trailer_dict_pos)
         else:
             start_of_trailer_dict_pos = PDFBytes.next_start_of_dictionary(
                 pdf_bytes=self.get_bytes(), start=j
             )
-            trailer_dictionary_and_j = self.go_to_root_visitor_and_visit(
-                start_of_trailer_dict_pos
-            )
 
-        # process trailer dictionary
-        # fmt: off
-        assert trailer_dictionary_and_j is not None
-        trailer_dictionary, j = trailer_dictionary_and_j
+        from borb.pdf.document import Document
+        from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
+
+        facade = self.get_root()
+        assert isinstance(facade, DocumentLevelFacadeVisitor)
+        trailer_result = facade.visit_trailer(start_of_trailer_dict_pos)
+        assert trailer_result is not None
+        trailer_dictionary, j = trailer_result
         assert isinstance(trailer_dictionary, dict)
-        # fmt: on
 
         # populate a (proper) Document
-        from borb.pdf.document import Document
-
         retval: Document = Document()
+        retval._was_read_encrypted = facade.is_encrypted()
         retval["XRef"] = self.get_root()._DocumentLevelFacadeVisitor__xref  # type: ignore[attr-defined]
         retval["Trailer"] = trailer_dictionary
 
         # handle recursive references
-        from borb.pdf.visitor.read.reference_visitor.deferred_reference_visitor import (
+        from borb.pdf.visitor.read.reference.deferred_reference_visitor import (
             DeferredReferenceVisitor,
         )
 

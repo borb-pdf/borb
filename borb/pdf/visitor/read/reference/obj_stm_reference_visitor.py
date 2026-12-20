@@ -5,10 +5,9 @@
 import typing
 
 from borb.pdf.primitives import PDFType, reference, stream
-from borb.pdf.visitor.node_visitor import NodeVisitor
 from borb.pdf.visitor.read.compression.decode_stream import decode_stream
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
-from borb.pdf.visitor.read.reference_visitor.generic_reference_visitor import (
+from borb.pdf.visitor.read.reference.generic_reference_visitor import (
     GenericReferenceVisitor,
 )
 
@@ -69,7 +68,7 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
                 for k, v in obj_to_scan.items():
                     if isinstance(v, reference):
                         obj_to_scan[k] = self.get_root().get_document_bound_reference(v)  # type: ignore[attr-defined]
-                    objs_to_scan += [v]
+                    objs_to_scan += [obj_to_scan[k]]
             if isinstance(obj_to_scan, list):
                 for k in range(0, len(obj_to_scan)):
                     if isinstance(obj_to_scan[k], reference):

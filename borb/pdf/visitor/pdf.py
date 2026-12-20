@@ -25,10 +25,19 @@ class PDF:
     #
 
     @staticmethod
-    def read(where_from: typing.Union[str, pathlib.Path]) -> typing.Optional[Document]:
+    def read(
+        where_from: typing.Union[str, pathlib.Path],
+        *,
+        password: typing.Optional[typing.Union[str, bytes]] = None,
+    ) -> typing.Optional[Document]:
         """Read a PDF file into a Document.
 
         :param where_from: Path to an existing PDF file.
+        :param password: User or owner password for an encrypted PDF.
+            Encrypted input requires the borb[encryption] extra.
+        :raises ValueError: If the password is missing or incorrect.
+        :raises ImportError: If encrypted input requires the missing extra.
+        :raises NotImplementedError: If the PDF uses an unsupported security handler.
         :return: The parsed document, or None if the visitor produces no result.
             File access and parsing errors can propagate.
         """
@@ -47,7 +56,7 @@ class PDF:
             DocumentLevelFacadeVisitor,
         )
 
-        rv = DocumentLevelFacadeVisitor()
+        rv = DocumentLevelFacadeVisitor(password=password)
         document_and_index = rv.visit(bts)
         if document_and_index is None:
             return None
@@ -81,7 +90,14 @@ class PDF:
 
         :param what: Document to serialize.
         :param where_to: File path or io.BytesIO buffer.
+        :raises NotImplementedError: If the document was read from encrypted input.
         """
+        # Do not silently drop password protection when saving.
+        if what._was_read_encrypted:
+            raise NotImplementedError(
+                "Writing a document read from an encrypted PDF is not supported."
+            )
+
         # instantiate DocumentLevelFacadeVisitor
         from borb.pdf.visitor.write_new.document_level_facade_visitor import (
             DocumentLevelFacadeVisitor,

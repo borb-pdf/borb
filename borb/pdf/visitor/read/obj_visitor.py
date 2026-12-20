@@ -85,7 +85,16 @@ class ObjVisitor(ReadVisitor):
             i += 1
 
         # read object
-        obj_or_dict_and_i = self.go_to_root_visitor_and_visit(i)
+        from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
+
+        facade = self.get_root()
+        assert isinstance(facade, DocumentLevelFacadeVisitor)
+        object_id = object_nr, generation_nr
+        obj_or_dict_and_i = facade.visit_indirect_object_value(
+            object_id=object_id, offset=i
+        )
         assert obj_or_dict_and_i is not None
         obj_or_dict, i = obj_or_dict_and_i
 
@@ -196,7 +205,10 @@ class ObjVisitor(ReadVisitor):
             retval.pop("Filter", None)
             for k, v in obj_or_dict.items():
                 retval[k] = v
-            retval["Bytes"] = stream_bytes
+            retval["Bytes"] = facade.decrypt_stream(
+                data=stream_bytes, object_id=object_id, value=retval
+            )
+            retval["Length"] = len(retval["Bytes"])
             return retval, i
 
         # default

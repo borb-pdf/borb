@@ -39,7 +39,7 @@ class ObjectStreamLevelFacadeVisitor(DocumentLevelFacadeVisitor):
         from borb.pdf.visitor.read.bool_visitor import BoolVisitor
         from borb.pdf.visitor.read.null_visitor import NullVisitor
         from borb.pdf.visitor.read.date_str_visitor import DateStrVisitor
-        from borb.pdf.visitor.read.reference_visitor.no_op_reference_visitor import (
+        from borb.pdf.visitor.read.reference.no_op_reference_visitor import (
             NoOpReferenceVisitor,
         )
 
