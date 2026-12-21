@@ -28,7 +28,6 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         self.__probing_trailer: bool = False
         self.__security_handler: typing.Optional[SecurityHandler] = None
         self.__encrypt_object_id: typing.Optional[typing.Tuple[int, int]] = None
-        self.__active_object_id: typing.Optional[typing.Tuple[int, int]] = None
         from borb.pdf.visitor.read.read_visitor import ReadVisitor
         from borb.pdf.visitor.read.document_visitor import DocumentVisitor
         from borb.pdf.visitor.read.plaintext_xref_visitor import PlaintextXRefVisitor
@@ -103,32 +102,19 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         self.__xref.extend(refs)
         return self
 
-    def decrypt_stream(
-        self, data: bytes, generation_nr: int, object_nr: int, value: stream
-    ) -> bytes:
+    def decrypt_stream(self, data: bytes, value: stream) -> bytes:
         """Return stream bytes with the crypt layer removed, if present."""
-        if (
-            self.__security_handler is None
-            or (object_nr, generation_nr) == self.__encrypt_object_id
-        ):
+        handler = self.__security_handler
+        if handler is None or not self.is_decrypting_object():
             return data
-        return self.__security_handler.decrypt_stream(
-            data=data, generation_nr=generation_nr, object_nr=object_nr, value=value
-        )
+        return handler.decrypt_stream(data=data, value=value)
 
     def decrypt_string(self, data: bytes) -> typing.Optional[bytes]:
         """Return plaintext bytes, or None when no string decryption applies."""
-        handler, object_id = self.__security_handler, self.__active_object_id
-        if (
-            handler is None
-            or object_id is None
-            or object_id == self.__encrypt_object_id
-        ):
+        handler = self.__security_handler
+        if handler is None or not self.is_decrypting_object():
             return None
-        object_nr, generation_nr = object_id
-        return handler.decrypt_string(
-            data=data, generation_nr=generation_nr, object_nr=object_nr
-        )
+        return handler.decrypt_string(data=data)
 
     def get_bytes(self) -> bytes:
         """Return the PDF bytes bound to this visitor."""
@@ -178,10 +164,12 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
 
     def is_decrypting_object(self) -> bool:
         """Return whether a string token might still be ciphertext."""
+        handler = self.__security_handler
         return (
-            self.__security_handler is not None
-            and self.__active_object_id is not None
-            and self.__active_object_id != self.__encrypt_object_id
+            handler is not None
+            and handler.object_nr is not None
+            and handler.generation_nr is not None
+            and (handler.object_nr, handler.generation_nr) != self.__encrypt_object_id
         )
 
     def is_encrypted(self) -> bool:
@@ -264,17 +252,6 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         # default case
         return None
 
-    def visit_indirect_object_value(
-        self, generation_nr: int, object_nr: int, offset: int
-    ) -> typing.Optional[typing.Tuple[PDFType, int]]:
-        """Read an indirect object's value in its own decryption context."""
-        previous = self.__active_object_id
-        self.__active_object_id = (object_nr, generation_nr)
-        try:
-            return self.visit(offset)
-        finally:
-            self.__active_object_id = previous
-
     def visit_trailer(self, offset: int) -> typing.Optional[typing.Tuple[PDFType, int]]:
         """Authenticate before following the trailer's object references."""
         from borb.pdf.visitor.read.dict_visitor import DictVisitor
@@ -316,7 +293,7 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
                 encryption = resolved[0] if resolved is not None else None
             if not isinstance(encryption, dict):
                 raise ValueError("Invalid PDF encryption dictionary.")
-            self.__security_handler = SecurityHandler.from_encryption_dictionary(
+            self.__security_handler = SecurityHandler.get_security_handler(
                 encryption=encryption,
                 file_ids=result[0].get("ID"),
                 password=self.__password or b"",

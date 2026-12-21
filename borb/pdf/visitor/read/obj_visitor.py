@@ -7,6 +7,12 @@ import typing
 from borb.pdf.primitives import PDFType, stream
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
+if typing.TYPE_CHECKING:
+    from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
+        DocumentLevelFacadeVisitor,
+    )
+    from borb.pdf.visitor.read.security.security_handler import SecurityHandler
+
 
 class ObjVisitor(ReadVisitor):
     """Read indirect PDF objects and streams."""
@@ -19,81 +25,11 @@ class ObjVisitor(ReadVisitor):
     # PRIVATE
     #
 
-    #
-    # PUBLIC
-    #
-
-    def visit(
-        self, node: typing.Union[int, bytes]
+    def __visit_object_body(
+        self, offset: int, facade: "DocumentLevelFacadeVisitor"
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
-        """Read an indirect object or stream from a byte offset.
-
-        Return the parsed value and next byte offset, or None if not recognized.
-        """
-        if not isinstance(node, int):
-            return None
-        if self.get_bytes()[node] not in b"0123456789":
-            return None
-
-        # read object nr
-        i: int = node
-        j: int = node
-        while self.get_bytes()[j] in b"0123456789":
-            j += 1
-        object_nr: int = int(self.get_bytes()[i:j].decode())
-
-        # read space
-        i = j
-        if self.get_bytes()[i : i + 1] != b" ":
-            return None
-        while self.get_bytes()[j : j + 1] == b" ":
-            j += 1
-
-        # read generation number
-        i = j
-        if self.get_bytes()[i] not in b"0123456789":
-            return None
-        while self.get_bytes()[j] in b"0123456789":
-            j += 1
-        generation_nr: int = int(self.get_bytes()[i:j].decode())
-
-        # read space
-        i = j
-        if self.get_bytes()[i : i + 1] != b" ":
-            return None
-        while self.get_bytes()[j : j + 1] == b" ":
-            j += 1
-
-        # read 'obj'
-        i = j
-        if self.get_bytes()[i : i + 3] != b"obj":
-            return None
-        i += 3
-
-        # read newline or SPACE (\n\r )
-        if self.get_bytes()[i : i + 2] == b"\n\n":
-            i += 2
-        if self.get_bytes()[i : i + 2] == b"\n\r":
-            i += 2
-        if self.get_bytes()[i : i + 2] == b"\r\n":
-            i += 2
-        if self.get_bytes()[i : i + 1] == b"\n":
-            i += 1
-        if self.get_bytes()[i : i + 1] == b"\r":
-            i += 1
-        if self.get_bytes()[i : i + 1] == b" ":
-            i += 1
-
-        # read object
-        from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
-            DocumentLevelFacadeVisitor,
-        )
-
-        facade = self.get_root()
-        assert isinstance(facade, DocumentLevelFacadeVisitor)
-        obj_or_dict_and_i = facade.visit_indirect_object_value(
-            generation_nr=generation_nr, object_nr=object_nr, offset=i
-        )
+        # The dictionary and stream are read with the same object numbers.
+        obj_or_dict_and_i = facade.visit(offset)
         assert obj_or_dict_and_i is not None
         obj_or_dict, i = obj_or_dict_and_i
 
@@ -204,14 +140,97 @@ class ObjVisitor(ReadVisitor):
             retval.pop("Filter", None)
             for k, v in obj_or_dict.items():
                 retval[k] = v
-            retval["Bytes"] = facade.decrypt_stream(
-                data=stream_bytes,
-                generation_nr=generation_nr,
-                object_nr=object_nr,
-                value=retval,
-            )
+            retval["Bytes"] = facade.decrypt_stream(data=stream_bytes, value=retval)
             retval["Length"] = len(retval["Bytes"])
             return retval, i
 
         # default
         return None
+
+    #
+    # PUBLIC
+    #
+
+    def visit(
+        self, node: typing.Union[int, bytes]
+    ) -> typing.Optional[typing.Tuple[PDFType, int]]:
+        """Read an indirect object or stream from a byte offset.
+
+        Return the parsed value and next byte offset, or None if not recognized.
+        """
+        if not isinstance(node, int):
+            return None
+        if self.get_bytes()[node] not in b"0123456789":
+            return None
+
+        # read object nr
+        i: int = node
+        j: int = node
+        while self.get_bytes()[j] in b"0123456789":
+            j += 1
+        object_nr: int = int(self.get_bytes()[i:j].decode())
+
+        # read space
+        i = j
+        if self.get_bytes()[i : i + 1] != b" ":
+            return None
+        while self.get_bytes()[j : j + 1] == b" ":
+            j += 1
+
+        # read generation number
+        i = j
+        if self.get_bytes()[i] not in b"0123456789":
+            return None
+        while self.get_bytes()[j] in b"0123456789":
+            j += 1
+        generation_nr: int = int(self.get_bytes()[i:j].decode())
+
+        # read space
+        i = j
+        if self.get_bytes()[i : i + 1] != b" ":
+            return None
+        while self.get_bytes()[j : j + 1] == b" ":
+            j += 1
+
+        # read 'obj'
+        i = j
+        if self.get_bytes()[i : i + 3] != b"obj":
+            return None
+        i += 3
+
+        # read newline or SPACE (\n\r )
+        if self.get_bytes()[i : i + 2] == b"\n\n":
+            i += 2
+        if self.get_bytes()[i : i + 2] == b"\n\r":
+            i += 2
+        if self.get_bytes()[i : i + 2] == b"\r\n":
+            i += 2
+        if self.get_bytes()[i : i + 1] == b"\n":
+            i += 1
+        if self.get_bytes()[i : i + 1] == b"\r":
+            i += 1
+        if self.get_bytes()[i : i + 1] == b" ":
+            i += 1
+
+        from borb.pdf.visitor.read.facade.document_level_facade_visitor import (
+            DocumentLevelFacadeVisitor,
+        )
+
+        facade = self.get_root()
+        assert isinstance(facade, DocumentLevelFacadeVisitor)
+        handler: typing.Optional["SecurityHandler"] = (
+            facade._DocumentLevelFacadeVisitor__security_handler  # type: ignore[attr-defined]
+        )
+        if handler is None:
+            return self.__visit_object_body(offset=i, facade=facade)
+
+        # A referenced object can be read before this object's body is finished.
+        previous_object_nr = handler.object_nr
+        previous_generation_nr = handler.generation_nr
+        handler.object_nr = object_nr
+        handler.generation_nr = generation_nr
+        try:
+            return self.__visit_object_body(offset=i, facade=facade)
+        finally:
+            handler.object_nr = previous_object_nr
+            handler.generation_nr = previous_generation_nr

@@ -18,7 +18,9 @@ class AES256Revision5SecurityHandler(AES256SecurityHandler):
     # PRIVATE
     #
 
-    def _hash(self, password: bytes, salt: bytes, associated_user: bytes) -> bytes:
+    def _get_password_hash(
+        self, password: bytes, salt: bytes, associated_user: bytes
+    ) -> bytes:
         return hashlib.sha256(password + salt + associated_user).digest()
 
     #

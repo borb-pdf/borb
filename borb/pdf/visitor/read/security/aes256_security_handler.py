@@ -36,20 +36,20 @@ class AES256SecurityHandler(SecurityHandler):
         self.__cbc = modes.CBC
         self.__ecb = modes.ECB
 
-        supplied = self.__password_bytes(password)
-        owner = AES256SecurityHandler.__read_pdf_bytes(
+        supplied = self.__get_password_bytes(password)
+        owner = AES256SecurityHandler.__get_pdf_bytes(
             key="O", value=encryption.get("O"), length=48
         )
-        user = AES256SecurityHandler.__read_pdf_bytes(
+        user = AES256SecurityHandler.__get_pdf_bytes(
             key="U", value=encryption.get("U"), length=48
         )
-        owner_key = AES256SecurityHandler.__read_pdf_bytes(
+        owner_key = AES256SecurityHandler.__get_pdf_bytes(
             key="OE", value=encryption.get("OE"), length=32
         )
-        user_key = AES256SecurityHandler.__read_pdf_bytes(
+        user_key = AES256SecurityHandler.__get_pdf_bytes(
             key="UE", value=encryption.get("UE"), length=32
         )
-        perms = AES256SecurityHandler.__read_pdf_bytes(
+        perms = AES256SecurityHandler.__get_pdf_bytes(
             key="Perms", value=encryption.get("Perms"), length=16
         )
 
@@ -58,9 +58,11 @@ class AES256SecurityHandler(SecurityHandler):
             (owner, owner_key, user),
             (user, user_key, b""),
         ):
-            validation = self._hash(supplied, entry[32:40], associated_user)
+            validation = self._get_password_hash(
+                supplied, entry[32:40], associated_user
+            )
             if hmac.compare_digest(validation, entry[:32]):
-                key = self._hash(supplied, entry[40:48], associated_user)
+                key = self._get_password_hash(supplied, entry[40:48], associated_user)
                 context = self.__cipher(
                     self.__aes(key), self.__cbc(bytes(16))
                 ).decryptor()
@@ -102,7 +104,7 @@ class AES256SecurityHandler(SecurityHandler):
             ) from None
 
     @staticmethod
-    def __password_bytes(password: typing.Union[str, bytes]) -> bytes:
+    def __get_password_bytes(password: typing.Union[str, bytes]) -> bytes:
         if isinstance(password, bytes):
             return password[:127]
         # RFC 4013: SASLprep uses Unicode 3.2 normalization and bidi rules.
@@ -139,10 +141,10 @@ class AES256SecurityHandler(SecurityHandler):
         return normalized.encode("utf-8")[:127]
 
     @staticmethod
-    def __read_pdf_bytes(
+    def __get_pdf_bytes(
         key: str, value: typing.Any, length: typing.Optional[int] = None
     ) -> bytes:
-        """Read a literal or hexadecimal PDF byte string with an optional fixed length."""
+        """Return the bytes of a PDF string, checking its length if given."""
         if isinstance(value, hexstr):
             data = value.to_bytes()
         elif type(value) is str:
@@ -162,7 +164,9 @@ class AES256SecurityHandler(SecurityHandler):
     def _get_cipher_names(self) -> typing.Tuple[str, ...]:
         return ("AESV3",)
 
-    def _hash(self, password: bytes, salt: bytes, associated_user: bytes) -> bytes:
+    def _get_password_hash(
+        self, password: bytes, salt: bytes, associated_user: bytes
+    ) -> bytes:
         # ISO 32000-2, Algorithm 2.B.
         digest = hashlib.sha256(password + salt + associated_user).digest()
         iteration = 0

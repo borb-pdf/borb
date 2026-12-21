@@ -47,13 +47,13 @@ class LegacySecurityHandler(SecurityHandler):
         super().__init__(encryption=encryption)
         if not isinstance(file_ids, list) or not file_ids:
             raise ValueError("Legacy PDF encryption requires a trailer /ID.")
-        self.__file_id = LegacySecurityHandler.__read_pdf_bytes(
+        self.__file_id = LegacySecurityHandler.__get_pdf_bytes(
             key="ID", value=file_ids[0]
         )
-        self.__owner_entry = LegacySecurityHandler.__read_pdf_bytes(
+        self.__owner_entry = LegacySecurityHandler.__get_pdf_bytes(
             key="O", value=encryption.get("O"), length=32
         )
-        user_entry = LegacySecurityHandler.__read_pdf_bytes(
+        user_entry = LegacySecurityHandler.__get_pdf_bytes(
             key="U", value=encryption.get("U"), length=32
         )
         perms = encryption.get("P")
@@ -61,12 +61,12 @@ class LegacySecurityHandler(SecurityHandler):
             raise ValueError("Invalid PDF permissions value.")
         self.__permissions = perms.to_bytes(4, "little", signed=True)
 
-        supplied = self.__encode_password(password)
+        supplied = self.__get_password_bytes(password)
         padded = (supplied + self.__PADDING)[:32]
-        key = self.__file_key(padded)
+        key = self.__get_file_key(padded)
         if not self.__matches_user_entry(key, user_entry):
             # The owner credential unwraps the padded user credential in /O.
-            key = self.__file_key(self.__unwrap_owner(padded))
+            key = self.__get_file_key(self.__get_padded_user_password(padded))
             if not self.__matches_user_entry(key, user_entry):
                 raise ValueError("The PDF password is missing or incorrect.")
         self.__file_key_bytes = key
@@ -75,8 +75,33 @@ class LegacySecurityHandler(SecurityHandler):
     # PRIVATE
     #
 
+    def __get_file_key(self, padded_password: bytes) -> bytes:
+        # ISO 32000-1 Algorithm 2: derive the file key from the padded credential.
+        data = (
+            padded_password + self.__owner_entry + self.__permissions + self.__file_id
+        )
+        if self.__revision == 4 and not self._encrypt_metadata:
+            data += b"\xff" * 4
+        digest = hashlib.md5(data).digest()
+        if self.__revision >= 3:
+            for _ in range(50):
+                digest = hashlib.md5(digest[: self.__key_length]).digest()
+        return digest[: self.__key_length]
+
+    def __get_padded_user_password(self, padded_password: bytes) -> bytes:
+        digest = hashlib.md5(padded_password).digest()
+        if self.__revision >= 3:
+            for _ in range(50):
+                digest = hashlib.md5(digest).digest()
+        key = digest[: self.__key_length]
+        value = self.__owner_entry
+        for round_nr in reversed(range(20 if self.__revision >= 3 else 1)):
+            round_key = bytes(item ^ round_nr for item in key)
+            value = RC4SecurityHandler.decrypt(data=value, key=round_key)
+        return value
+
     @staticmethod
-    def __encode_password(password: typing.Union[str, bytes]) -> bytes:
+    def __get_password_bytes(password: typing.Union[str, bytes]) -> bytes:
         if isinstance(password, bytes):
             return password[:32]
         # Annex D PDFDocEncoding differs from Latin-1 at these byte positions.
@@ -101,34 +126,11 @@ class LegacySecurityHandler(SecurityHandler):
                 )
         return bytes(result)
 
-    def __file_key(self, padded_password: bytes) -> bytes:
-        # ISO 32000-1 Algorithm 2: derive the file key from the padded credential.
-        data = (
-            padded_password + self.__owner_entry + self.__permissions + self.__file_id
-        )
-        if self.__revision == 4 and not self._encrypt_metadata:
-            data += b"\xff" * 4
-        digest = hashlib.md5(data).digest()
-        if self.__revision >= 3:
-            for _ in range(50):
-                digest = hashlib.md5(digest[: self.__key_length]).digest()
-        return digest[: self.__key_length]
-
-    def __matches_user_entry(self, key: bytes, user_entry: bytes) -> bool:
-        if self.__revision == 2:
-            value = RC4SecurityHandler.decrypt(data=self.__PADDING, key=key)
-            return hmac.compare_digest(value, user_entry)
-        value = hashlib.md5(self.__PADDING + self.__file_id).digest()
-        for round_nr in range(20):
-            round_key = bytes(item ^ round_nr for item in key)
-            value = RC4SecurityHandler.decrypt(data=value, key=round_key)
-        return hmac.compare_digest(value, user_entry[:16])
-
     @staticmethod
-    def __read_pdf_bytes(
+    def __get_pdf_bytes(
         key: str, value: typing.Any, length: typing.Optional[int] = None
     ) -> bytes:
-        """Read a literal or hexadecimal PDF byte string with an optional fixed length."""
+        """Return the bytes of a PDF string, checking its length if given."""
         if isinstance(value, hexstr):
             data = value.to_bytes()
         elif type(value) is str:
@@ -139,17 +141,15 @@ class LegacySecurityHandler(SecurityHandler):
             raise ValueError(f"Invalid length for PDF encryption entry /{key}.")
         return data
 
-    def __unwrap_owner(self, padded_password: bytes) -> bytes:
-        digest = hashlib.md5(padded_password).digest()
-        if self.__revision >= 3:
-            for _ in range(50):
-                digest = hashlib.md5(digest).digest()
-        key = digest[: self.__key_length]
-        value = self.__owner_entry
-        for round_nr in reversed(range(20 if self.__revision >= 3 else 1)):
+    def __matches_user_entry(self, key: bytes, user_entry: bytes) -> bool:
+        if self.__revision == 2:
+            value = RC4SecurityHandler.decrypt(data=self.__PADDING, key=key)
+            return hmac.compare_digest(value, user_entry)
+        value = hashlib.md5(self.__PADDING + self.__file_id).digest()
+        for round_nr in range(20):
             round_key = bytes(item ^ round_nr for item in key)
             value = RC4SecurityHandler.decrypt(data=value, key=round_key)
-        return value
+        return hmac.compare_digest(value, user_entry[:16])
 
     def _decrypt(
         self, cipher: str, data: bytes, generation_nr: int, object_nr: int

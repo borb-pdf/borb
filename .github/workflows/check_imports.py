@@ -161,6 +161,7 @@ if __name__ == "__main__":
         root=pathlib.Path(sys.argv[1]),
         known_exceptions=[
             "a4_portrait.py",
+            "aes128_security_handler.py",
             "aes256_security_handler.py",
             "avatar.py",
             "barcode.py",

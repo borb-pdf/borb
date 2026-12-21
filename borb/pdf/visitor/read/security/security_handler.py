@@ -15,7 +15,9 @@ class SecurityHandler:
     #
 
     def __init__(self, encryption: dict) -> None:
-        """Store the default crypt filters for this document."""
+        """Initialize the crypt filters and object context for this document."""
+        self.object_nr: typing.Optional[int] = None
+        self.generation_nr: typing.Optional[int] = None
         self.__filters = encryption.get("CF", {})
         self.__string_filter = encryption.get("StrF", "Identity")
         self.__stream_filter = encryption.get("StmF", "Identity")
@@ -62,10 +64,12 @@ class SecurityHandler:
     # PUBLIC
     #
 
-    def decrypt_stream(
-        self, data: bytes, generation_nr: int, object_nr: int, value: stream
-    ) -> bytes:
-        """Remove the stream's crypt layer before the ordinary filters run."""
+    def decrypt_stream(self, data: bytes, value: stream) -> bytes:
+        """Remove the active object's stream crypt layer before ordinary decoding."""
+        object_nr = self.object_nr
+        generation_nr = self.generation_nr
+        if object_nr is None or generation_nr is None:
+            return data
         kind = value.get("Type")
         if kind == "XRef":
             return data
@@ -105,10 +109,12 @@ class SecurityHandler:
             cipher=cipher, data=data, generation_nr=generation_nr, object_nr=object_nr
         )
 
-    def decrypt_string(
-        self, data: bytes, generation_nr: int, object_nr: int
-    ) -> typing.Optional[bytes]:
-        """Return decrypted string bytes, or None if the filter is Identity."""
+    def decrypt_string(self, data: bytes) -> typing.Optional[bytes]:
+        """Return decrypted string bytes, or None when no decryption applies."""
+        object_nr = self.object_nr
+        generation_nr = self.generation_nr
+        if object_nr is None or generation_nr is None:
+            return None
         cipher = self.__get_cipher(self.__string_filter)
         if cipher == "None":
             return None
@@ -117,10 +123,10 @@ class SecurityHandler:
         )
 
     @staticmethod
-    def from_encryption_dictionary(
+    def get_security_handler(
         encryption: dict, file_ids: typing.Any, password: typing.Union[str, bytes]
     ) -> "SecurityHandler":
-        """Authenticate with the handler declared by the PDF."""
+        """Return the authenticated handler selected by the encryption dictionary."""
         if encryption.get("Filter") != "Standard":
             raise NotImplementedError("Unsupported PDF security handler.")
         version, revision = encryption.get("V", 0), encryption.get("R")

@@ -14,12 +14,94 @@ from unittest.mock import patch
 from borb.pdf import PDF, Document, Page
 from borb.pdf.primitives import hexstr
 from borb.pdf.visitor.read.compression.decode_stream import decode_stream
+from borb.pdf.visitor.read.security.security_handler import SecurityHandler
 
 
 class TestReadEncrypted(unittest.TestCase):
     """Cover both xref formats, passwords, and the unencrypted path."""
 
     _FIXTURES = pathlib.Path(__file__).with_name("fixtures")
+
+    def test_object_context_follows_nested_references(self) -> None:
+        """Use the indirect object's identity for its strings and stream."""
+        # The mock handles authentication and records the identity used to decrypt
+        # each value. The PDF reader still has to resolve the actual references.
+        objects = (
+            (0, b"<< /Type /Catalog /Pages 2 0 R >>"),
+            (0, b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>"),
+            (
+                0,
+                b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] /Contents 4 2 R >>",
+            ),
+            (
+                2,
+                b"<< /Length 6 0 R /Label (stream-dict) >>\nstream\npayload\nendstream",
+            ),
+            (0, b"<< /Before (before) /Nested 7 3 R /After <6166746572> >>"),
+            (0, b"7"),
+            (3, b"(nested)"),
+            (0, b"<< /Filter /Standard /Label (encryption-dictionary) >>"),
+        )
+        data = bytearray(b"%PDF-1.6\n")
+        xref = bytearray(b"xref\n0 9\n0000000000 65535 f \n")
+        for object_nr, (generation_nr, value) in enumerate(objects, start=1):
+            xref.extend(f"{len(data):010d} {generation_nr:05d} n \n".encode("ascii"))
+            data.extend(f"{object_nr} {generation_nr} obj\n".encode("ascii"))
+            data.extend(value + b"\nendobj\n")
+        xref_offset = len(data)
+        data.extend(xref)
+        data.extend(b"trailer\n<< /Size 9 /Root 1 0 R /Info 5 0 R /Encrypt 8 0 R >>\n")
+        data.extend(f"startxref\n{xref_offset}\n%%EOF\n".encode("ascii"))
+
+        with patch.object(
+            SecurityHandler, "_get_cipher_names", return_value=("FixtureCipher",)
+        ):
+            handler = SecurityHandler(
+                encryption={
+                    "CF": {"Fixture": {"CFM": "FixtureCipher"}},
+                    "StmF": "Fixture",
+                    "StrF": "Fixture",
+                }
+            )
+            with tempfile.TemporaryDirectory() as directory:
+                path = pathlib.Path(directory) / "nested.pdf"
+                path.write_bytes(data)
+                with patch.object(
+                    SecurityHandler, "get_security_handler", return_value=handler
+                ), patch.object(
+                    handler, "_decrypt", side_effect=lambda **kwargs: kwargs["data"]
+                ) as decrypt:
+                    document = PDF.read(path, password="fixture")
+                with patch.object(
+                    SecurityHandler, "get_security_handler", return_value=handler
+                ), patch.object(
+                    handler, "_decrypt", side_effect=ValueError("parse error")
+                ), self.assertRaisesRegex(
+                    ValueError, "parse error"
+                ):
+                    PDF.read(path, password="fixture")
+
+        assert document is not None
+        calls = {
+            call.kwargs["data"]: (
+                call.kwargs["object_nr"],
+                call.kwargs["generation_nr"],
+            )
+            for call in decrypt.call_args_list
+        }
+        self.assertEqual(
+            calls,
+            {
+                b"stream-dict": (4, 2),
+                b"payload": (4, 2),
+                b"before": (5, 0),
+                b"nested": (7, 3),
+                b"after": (5, 0),
+            },
+        )
+        self.assertEqual(decrypt.call_count, len(calls))
+        self.assertIsNone(handler.object_nr)
+        self.assertIsNone(handler.generation_nr)
 
     @unittest.skipUnless(
         importlib.util.find_spec("cryptography"), "Install borb[encryption]."
