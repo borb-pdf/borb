@@ -1,8 +1,9 @@
-# Reading encrypted PDFs
+# PDF security
 
-Borb reads password-protected PDFs with the PDF Standard security handler.
-Borb parses the file and applies the PDF crypt filters; the optional
-`cryptography` dependency supplies the cipher primitives.
+The `borb.pdf.visitor.read.security` package authenticates passwords and
+decrypts content in PDFs that use the Standard security handler. The reader
+applies the PDF crypt filters; the optional `cryptography` dependency
+supplies the cipher primitives.
 
 ## Open a protected PDF
 

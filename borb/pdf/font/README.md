@@ -1,153 +1,51 @@
-### PDF Font Types Hierarchy
+# PDF fonts
 
-Understanding the hierarchy of font types in PDFs is crucial for working with text in the `borb` library. This section provides a detailed overview of font classifications, their properties, and how they interact with the PDF rendering process.
+The `borb.pdf.font` package represents PDF fonts, maps character codes to
+Unicode text, and measures text using font metrics.
 
-### Font Hierarchy Overview
+## Class hierarchy
 
-PDFs support a variety of font types, organized into a hierarchy that defines their structure and usage. Below is a visual representation of this hierarchy:
+This diagram shows the Python classes in borb, not every font type in the
+PDF specification. A `CompositeFont` uses a descendant font for its metrics;
+`CIDType0Font` is a descendant font, not a subclass of `CompositeFont`.
 
 ```mermaid
----
-title: PDF Font Types Hierarchy
----
 classDiagram
     Font <|-- SimpleFont
-    Font <|-- CompositeFont
-
-    %% Simple Fonts
     SimpleFont <|-- Type1Font
-    SimpleFont <|-- Type3Font
-    SimpleFont <|-- TrueTypeFont
     Type1Font <|-- StandardType1Font
-
-    %% Composite Fonts
-    CompositeFont <|-- CIDFont
-    CIDFont <|-- CIDType0Font
-    CIDFont <|-- CIDType2Font
-
-    %% Base Classes and Components
-    class Font {
-        +Type
-        +Subtype
-    }
-    class SimpleFont {
-    }
-    class CompositeFont {
-        +CMap
-        +CIDSystemInfo
-    }
-    class Type1Font {
-        +BaseFont
-        +Encoding
-        +FirstChar
-        +FontDescriptor
-        +LastChar
-        +Name
-        +ToUnicode
-        +Widths
-    }
-    class Type3Font {
-        +CharProcs
-        +Encoding
-        +FirstChar
-        +FontBBox
-        +FontDescriptor
-        +FontMatrix
-        +LastChar
-        +Resources
-        +ToUnicode
-        +Widths
-    }
-    class StandardType1Font {
-    }
-    class TrueTypeFont {
-        +CMap
-    }
-    class CIDFont {
-        +CIDToGIDMap
-        +VerticalMetrics (Optional)
-    }
-    class CIDType0Font {
-        +CFF Glyph Data
-    }
-    class CIDType2Font {
-        +TrueType Glyph Data
-    }
+    SimpleFont <|-- TrueTypeFont
+    Font <|-- CompositeFont
+    Font <|-- CIDType0Font
+    CompositeFont --> CIDType0Font : uses for metrics
 ```
 
-### Key Concepts
+## Decode text
 
-- **Simple Fonts**: Represent basic fonts that map characters directly to glyphs. Examples: Type 1, Type 3, and TrueType fonts.
+[Content-stream operators](../toolkit/source/operator/operator_Tj.py) read
+text operands using the selected font. [`Font.get_character()`](font.py)
+maps a character code to Unicode:
 
-- **Composite Fonts**: Support large character sets and complex mappings. Examples: CIDType0Font and CIDType2Font.
+1. Use the font's `/ToUnicode` CMap when it is present.
+2. Otherwise, for a simple font with a supported encoding, map the code to a
+   glyph name. Entries in `/Differences` override entries in the base
+   encoding. Use the Adobe Glyph List to map the resulting name to Unicode.
+3. Return the Unicode replacement character (U+FFFD) if no mapping is
+   available. The composite-font fallback without `/ToUnicode` is not
+   implemented here.
 
-- **Font Properties**: Fonts define various attributes, such as encoding, glyph data, and additional resources for rendering text accurately.
+`Font.get_character_code()` performs the reverse lookup and returns `-1` for
+unmapped text. Character codes, Unicode text, and glyph IDs are not
+interchangeable.
 
-### Operations on Font Objects
+## Use and subset fonts
 
-Working with fonts in borb involves two primary operations:
+Use [`Standard14Fonts`](simple_font/standard_14_fonts.py) for the standard
+PDF fonts, or [`TrueTypeFont.from_file()`](simple_font/true_type/true_type_font.py)
+to load a local `.ttf` file. Install the `text` extra to load TrueType fonts
+from files.
 
-- Reading text encoded with a specific font.
-- Writing text using the appropriate font type and encoding.
-
-#### Reading Text in a Given Font
-
-When reading text from a PDF, borb decodes content bytes using font-specific properties. The process involves multiple decision points, as outlined below:
-
-```mermaid
-flowchart TD
-    ContentBytes["Content Bytes"] --> ValueBytes
-    ValueBytes["Value Bytes"] --> SimpleFontChoice
-    SimpleFontChoice{"Simple Font?"} --> SimpleFontYes
-    SimpleFontChoice{"Simple Font?"} --> e00["TODO"]
-    
-    SimpleFontYes["Yes"] --> TrueTypeFontChoice
-    TrueTypeFontChoice{TrueType Font?} --> TrueTypeYes
-    TrueTypeFontChoice{TrueType Font?} --> TrueTypeNo
-    TrueTypeYes["Yes"] --> e01["Use the CMap"]
-    TrueTypeNo["No"] --> Standard14FontChoice
-    
-    Standard14FontChoice{"Standard 14?"} --> Standard14FontYes
-    Standard14FontChoice{"Standard 14?"} --> Standard14FontNo
-    
-    Standard14FontYes["Yes"] --> e02["Encoding defined"]
-    Standard14FontNo["No"] --> ToUnicodeChoice
-    
-    ToUnicodeChoice{"/ToUnicode?"} --> ToUnicodeYes
-    ToUnicodeChoice{"/ToUnicode?"} --> ToUnicodeNo
-
-    ToUnicodeYes["Yes"] --> e03["Use /ToUnicode \n to decode characters"]
-    ToUnicodeNo["No"] --> DifferencesChoice
-    
-    DifferencesChoice{"/Differences?"} --> DifferencesYes
-    DifferencesChoice{"/Differences?"} --> DifferencesNo
-    
-    DifferencesYes["Yes"] --> BaseEncodingChoice
-    DifferencesNo["No"] --> EncodingChoice
-    
-    BaseEncodingChoice{"/Encoding /BaseEncoding?"} --> BaseEncodingYes
-    BaseEncodingChoice{"/Encoding /BaseEncoding?"} --> BaseEncodingNo
-    
-    BaseEncodingYes["Yes"] --> e04["Use /Encoding /BaseEncoding"]
-    BaseEncodingNo["No"] --> e05["Use implied \n /Encoding /BaseEncoding"]
-    
-    EncodingChoice{"/Encoding?"} --> e06["Use /Encoding"]    
-    EncodingChoice{"/Encoding?"} --> e07["Use implied \n /Encoding"]
-```
-
-### Key Steps in Text Decoding
-
-- **Content Bytes**:  
-  Raw data from the PDF’s content stream, typically compressed.
-
-- **Value Bytes**:  
-  Content bytes after special characters are unescaped (e.g., `\\(` becomes `(`).
-
-- **Font Decision Points**:  
-  - Determine whether the font is a simple or composite font.  
-  - Identify the specific type (e.g., TrueType, Standard 14).
-
-- **Encoding Mechanisms**:  
-  - `/ToUnicode`: Use a Unicode mapping for character decoding.  
-  - `/Differences`: Map specific character codes to glyphs.  
-  - `/BaseEncoding`: Specify the base encoding (e.g., StandardEncoding, MacRoman).
+Pass `subset_fonts=True` to `PDF.write()` to reduce eligible embedded
+TrueType font programs in a new document. Subsetting is off by default.
+The [subsetting code](subsetting/true_type_font_subsetter.py) works from the
+glyph IDs used in the PDF, not the extracted Unicode text.
