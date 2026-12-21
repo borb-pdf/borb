@@ -23,7 +23,7 @@ class AES256SecurityHandler(SecurityHandler):
         """Validate the supplied password and the encryption dictionary."""
         super().__init__(encryption=encryption)
         try:
-            from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
+            from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes  # type: ignore[import-not-found]
         except ModuleNotFoundError as error:
             if error.name != "cryptography":
                 raise

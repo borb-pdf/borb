@@ -39,7 +39,7 @@ class RC4SecurityHandler:
                 "cryptography.hazmat.decrepit.ciphers.algorithms",
             ):
                 raise
-            from cryptography.hazmat.primitives.ciphers.algorithms import ARC4
+            from cryptography.hazmat.primitives.ciphers.algorithms import ARC4  # type: ignore[import-not-found]
 
         if len(key) * 8 not in ARC4.key_sizes:
             raise NotImplementedError(
