@@ -161,8 +161,7 @@ class Barcode(Image):
                 from barcode import Code39  # type: ignore[import-untyped, import-not-found]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'barcode' library to use the Barcode class. "
-                    "You can install it with 'pip install python-barcode'."
+                    "Generating barcodes requires 'python-barcode'. Install it with 'pip install python-barcode'."
                 )
 
             modules = [(d == "1") for d in Code39(barcode_data).build()[0]]
@@ -171,8 +170,7 @@ class Barcode(Image):
                 from barcode import Code128  # type: ignore[import-untyped, import-not-found]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'barcode' library to use the Barcode class. "
-                    "You can install it with 'pip install python-barcode'."
+                    "Generating barcodes requires 'python-barcode'. Install it with 'pip install python-barcode'."
                 )
 
             modules = [(d == "1") for d in Code128(barcode_data).build()[0]]
@@ -181,8 +179,7 @@ class Barcode(Image):
                 from barcode import EAN8  # type: ignore[import-untyped, import-not-found]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'barcode' library to use the Barcode class. "
-                    "You can install it with 'pip install python-barcode'."
+                    "Generating barcodes requires 'python-barcode'. Install it with 'pip install python-barcode'."
                 )
 
             modules = [(d == "1") for d in EAN8(barcode_data).build()[0]]
@@ -191,8 +188,7 @@ class Barcode(Image):
                 from barcode import EAN13  # type: ignore[import-untyped, import-not-found]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'barcode' library to use the Barcode class. "
-                    "You can install it with 'pip install python-barcode'."
+                    "Generating barcodes requires 'python-barcode'. Install it with 'pip install python-barcode'."
                 )
 
             modules = [(d == "1") for d in EAN13(barcode_data).build()[0]]
@@ -201,8 +197,7 @@ class Barcode(Image):
                 from barcode import EAN14  # type: ignore[import-untyped, import-not-found]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'barcode' library to use the Barcode class. "
-                    "You can install it with 'pip install python-barcode'."
+                    "Generating barcodes requires 'python-barcode'. Install it with 'pip install python-barcode'."
                 )
 
             modules = [(d == "1") for d in EAN14(barcode_data).build()[0]]
@@ -211,8 +206,7 @@ class Barcode(Image):
                 from barcode import ISBN10  # type: ignore[import-untyped, import-not-found]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'barcode' library to use the Barcode class. "
-                    "You can install it with 'pip install python-barcode'."
+                    "Generating barcodes requires 'python-barcode'. Install it with 'pip install python-barcode'."
                 )
 
             modules = [(d == "1") for d in ISBN10(barcode_data).build()[0]]
@@ -221,8 +215,7 @@ class Barcode(Image):
                 from barcode import ISBN13  # type: ignore[import-untyped]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'barcode' library to use the Barcode class. "
-                    "You can install it with 'pip install python-barcode'."
+                    "Generating barcodes requires 'python-barcode'. Install it with 'pip install python-barcode'."
                 )
 
             modules = [(d == "1") for d in ISBN13(barcode_data).build()[0]]
@@ -231,8 +224,7 @@ class Barcode(Image):
                 from barcode import ISSN  # type: ignore[import-untyped, import-not-found]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'barcode' library to use the Barcode class. "
-                    "You can install it with 'pip install python-barcode'."
+                    "Generating barcodes requires 'python-barcode'. Install it with 'pip install python-barcode'."
                 )
 
             modules = [(d == "1") for d in ISSN(barcode_data).build()[0]]
@@ -241,8 +233,7 @@ class Barcode(Image):
                 from barcode import JAN  # type: ignore[import-untyped, import-not-found]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'barcode' library to use the Barcode class. "
-                    "You can install it with 'pip install python-barcode'."
+                    "Generating barcodes requires 'python-barcode'. Install it with 'pip install python-barcode'."
                 )
 
             modules = [(d == "1") for d in JAN(barcode_data).build()[0]]
@@ -251,8 +242,7 @@ class Barcode(Image):
                 from barcode import PZN  # type: ignore[import-untyped, import-not-found]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'barcode' library to use the Barcode class. "
-                    "You can install it with 'pip install python-barcode'."
+                    "Generating barcodes requires 'python-barcode'. Install it with 'pip install python-barcode'."
                 )
 
             modules = [(d == "1") for d in PZN(barcode_data).build()[0]]
@@ -261,8 +251,7 @@ class Barcode(Image):
                 from barcode import UPCA  # type: ignore[import-untyped, import-not-found]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'barcode' library to use the Barcode class. "
-                    "You can install it with 'pip install python-barcode'."
+                    "Generating barcodes requires 'python-barcode'. Install it with 'pip install python-barcode'."
                 )
 
             modules = [(d == "1") for d in UPCA(barcode_data).build()[0]]
@@ -277,8 +266,7 @@ class Barcode(Image):
             import PIL.Image  # type: ignore[import-untyped, import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'Pillow' library to use the Barcode class. "
-                "You can install it with 'pip install Pillow'."
+                "Rendering barcodes requires 'Pillow'. Install it with 'pip install Pillow'."
             )
         img = PIL.Image.new(
             mode="RGB",

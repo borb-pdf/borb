@@ -138,11 +138,11 @@ class MultiColumnLayout(PageLayout):
         # check width
         assert (
             w <= w_avail
-        ), f"{layout_element} is too wide, needed {w} pts, {w_avail} pts available"
+        ), f"{type(layout_element).__name__} needs {w} pt of width; only {w_avail} pt is available."
 
         # check height
         # fmt: off
-        assert h <= h_avail_full, f"{layout_element} is too tall, needed {h} pts, {h_avail_full} pts available"
+        assert h <= h_avail_full, f"{type(layout_element).__name__} needs {h} pt of height; only {h_avail_full} pt is available."
         # fmt: on
 
         # IF we can fill the current column

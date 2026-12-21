@@ -30,8 +30,8 @@ class HexColor(RGBColor):
             hex = "".join([char * 2 for char in hex])
 
         # fmt: off
-        assert len(hex) == 6, f"Hex color code must be 6 characters long after processing, got: '{hex}'."
-        assert all([c in "0123456789ABCDEF" for c in hex]), f"Invalid hex color code '{hex}'. Must contain only hexadecimal digits (0-9, A-F)."
+        assert len(hex) == 6, "A hex color must have 3 or 6 digits, with an optional leading '#'."
+        assert all([c in "0123456789ABCDEF" for c in hex]), "A hex color must contain only hexadecimal digits (0–9, A–F)."
         # fmt: on
 
         # call to super

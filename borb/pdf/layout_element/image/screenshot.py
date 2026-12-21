@@ -141,7 +141,7 @@ class Screenshot(Image):
             )
         except OSError as e:
             logging.getLogger(__name__).warning(
-                f"ImageGrab failed (likely headless environment): {e}"
+                f"Could not capture the screen. Using a blank image. Details: {e}"
             )
 
             # Fallback: return a blank image with same expected size
@@ -156,8 +156,7 @@ class Screenshot(Image):
                 import PIL.Image  # type: ignore[import-untyped, import-not-found]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'Pillow' library to use the Screenshot class. "
-                    "You can install it with 'pip install Pillow'."
+                    "Capturing screenshots requires 'Pillow'. Install it with 'pip install Pillow'."
                 )
 
             # return empty image

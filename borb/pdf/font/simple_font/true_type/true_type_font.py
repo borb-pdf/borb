@@ -101,8 +101,7 @@ class TrueTypeFont(SimpleFont):
             from fontTools.pens.boundsPen import BoundsPen  # type: ignore[import-not-found, import-untyped]
         except ImportError:
             raise ImportError(
-                "Please install the 'fontTools' library to use the TrueTypeFont class. "
-                "You can install it with 'pip install fonttools'."
+                "Loading TrueType fonts requires 'fonttools'. Install it with 'pip install fonttools'."
             )
         units_per_em: float = ttf_font_file["head"].unitsPerEm
         min_x: float = 1000
@@ -216,8 +215,7 @@ class TrueTypeFont(SimpleFont):
             from fontTools.ttLib import TTFont  # type: ignore[import-not-found, import-untyped]
         except ImportError:
             raise ImportError(
-                "Please install the 'fontTools' library to use the TrueTypeFont class. "
-                "You can install it with 'pip install fonttools'."
+                "Loading TrueType fonts requires 'fonttools'. Install it with 'pip install fonttools'."
             )
         ttf_font_file: TTFont = TTFont(io.BytesIO(font_file_bytes))
         character_code_to_character_name: typing.Dict[int, str] = ttf_font_file.getBestCmap()
@@ -295,8 +293,7 @@ class TrueTypeFont(SimpleFont):
             from fontTools.ttLib import TTFont  # type: ignore[import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'fontTools' library to use the TrueTypeFont class. "
-                "You can install it with 'pip install fonttools'."
+                "Loading TrueType fonts requires 'fonttools'. Install it with 'pip install fonttools'."
             )
         ttf_font_file: TTFont = TTFont(io.BytesIO(font_file_bytes))
         character_code_to_character_name: typing.Dict[int, str] = ttf_font_file.getBestCmap()

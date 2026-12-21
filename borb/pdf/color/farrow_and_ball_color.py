@@ -205,7 +205,7 @@ class FarrowAndBallColor:
             except:
                 pass
         # fmt: off
-        assert min_color_name is not None, "No matching color name was found; min_color_name is None."
-        assert min_color is not None, "No matching color object was found; min_color is None."
+        assert min_color_name is not None, "No matching color name was found."
+        assert min_color is not None, "No matching color was found."
         # fmt: on
         return min_color_name, min_color

@@ -78,7 +78,7 @@ class CountryDropDownList(DropDownList):
         """
         assert (
             field_name is None or len(field_name) > 0
-        ), "The field_name must be None or a non-empty str."
+        ), "'field_name' must be a non-empty string or None."
         super().__init__(
             options=[
                 "Afghanistan",

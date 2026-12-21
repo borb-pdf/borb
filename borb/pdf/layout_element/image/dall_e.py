@@ -118,8 +118,7 @@ class DallE(Image):
             from openai import OpenAI  # type: ignore[import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'openai' library to use the DallE class. "
-                "You can install it with 'pip install openai'."
+                "Generating images with DALL-E requires 'openai'. Install it with 'pip install openai'."
             )
 
         client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])

@@ -79,7 +79,7 @@ class FreeTextAnnotation(Annotation):
         :param text_alignment: The alignment of the text within the annotation (e.g., left, center, right). Defaults to LEFT.
         :param vertical_alignment: The vertical alignment of the annotation within its bounding box (e.g., top, middle, bottom). Defaults to TOP.
         """
-        assert font_size >= 0, "The font_size must be a non-negative value."
+        assert font_size >= 0, "'font_size' must be non-negative."
         self.__font_color: Color = font_color
         self.__font_size: int = font_size
         self.__text_alignment: LayoutElement.TextAlignment = text_alignment

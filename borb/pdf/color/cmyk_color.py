@@ -28,10 +28,10 @@ class CMYKColor(Color):
         """
         super().__init__()
         # fmt: off
-        assert 0 <= cyan <= 1, f"Cyan component out of range: {cyan}. Must be between 0 and 1."
-        assert 0 <= key <= 1, f"Key component out of range: {key}. Must be between 0 and 1."
-        assert 0 <= magenta <= 1, f"Magenta component out of range: {magenta}. Must be between 0 and 1."
-        assert 0 <= yellow <= 1, f"Yellow component out of range: {yellow}. Must be between 0 and 1."
+        assert 0 <= cyan <= 1, f"'cyan' must be between 0 and 1, inclusive (got {cyan})."
+        assert 0 <= key <= 1, f"'key' must be between 0 and 1, inclusive (got {key})."
+        assert 0 <= magenta <= 1, f"'magenta' must be between 0 and 1, inclusive (got {magenta})."
+        assert 0 <= yellow <= 1, f"'yellow' must be between 0 and 1, inclusive (got {yellow})."
         # fmt: on
         self.__cyan: float = cyan
         self.__key: float = key

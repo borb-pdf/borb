@@ -347,8 +347,7 @@ class Slideshow(DocumentLayout):
             import matplotlib.pyplot  # type: ignore[import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'matplotlib' library to use the add_barchart method in the Slideshow class. "
-                "You can install it with 'pip install matplotlib'."
+                "Rendering charts requires 'matplotlib'. Install it with 'pip install matplotlib'."
             )
 
         fig, ax = matplotlib.pyplot.subplots()
@@ -403,8 +402,7 @@ class Slideshow(DocumentLayout):
             import matplotlib.pyplot  # type: ignore[import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'matplotlib' library to use the add_barchart_and_text method in the Slideshow class. "
-                "You can install it with 'pip install matplotlib'."
+                "Rendering charts requires 'matplotlib'. Install it with 'pip install matplotlib'."
             )
 
         fig, ax = matplotlib.pyplot.subplots()
@@ -740,8 +738,7 @@ class Slideshow(DocumentLayout):
             import matplotlib.pyplot  # type: ignore[import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'matplotlib' library to use the add_line_chart method in the Slideshow class. "
-                "You can install it with 'pip install matplotlib'."
+                "Rendering charts requires 'matplotlib'. Install it with 'pip install matplotlib'."
             )
 
         fig, ax = matplotlib.pyplot.subplots(layout="constrained")
@@ -802,8 +799,7 @@ class Slideshow(DocumentLayout):
             import matplotlib.pyplot  # type: ignore[import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'matplotlib' library to use the add_line_chart_and_text method in the Slideshow class. "
-                "You can install it with 'pip install matplotlib'."
+                "Rendering charts requires 'matplotlib'. Install it with 'pip install matplotlib'."
             )
 
         fig, ax = matplotlib.pyplot.subplots(layout="constrained")
@@ -1302,8 +1298,7 @@ class Slideshow(DocumentLayout):
             import matplotlib.pyplot  # type: ignore[import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'matplotlib' library to use the add_pie_chart method in the Slideshow class. "
-                "You can install it with 'pip install matplotlib'."
+                "Rendering charts requires 'matplotlib'. Install it with 'pip install matplotlib'."
             )
 
         fig, ax = matplotlib.pyplot.subplots()
@@ -1358,8 +1353,7 @@ class Slideshow(DocumentLayout):
             import matplotlib.pyplot  # type: ignore[import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'matplotlib' library to use the add_pie_chart_and_text method in the Slideshow class. "
-                "You can install it with 'pip install matplotlib'."
+                "Rendering charts requires 'matplotlib'. Install it with 'pip install matplotlib'."
             )
 
         fig, ax = matplotlib.pyplot.subplots()

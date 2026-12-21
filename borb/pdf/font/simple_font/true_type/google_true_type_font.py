@@ -26,7 +26,7 @@ class GoogleTrueTypeFont:
         # fmt: off
         import os
         google_fonts_api_key: typing.Optional[str] = os.environ.get("GOOGLE_FONTS_API_KEY")
-        assert google_fonts_api_key is not None, "GOOGLE_FONTS_API_KEY not found in os.environ"
+        assert google_fonts_api_key is not None, "Set the GOOGLE_FONTS_API_KEY environment variable to download Google Fonts."
         # fmt: on
 
         # download overview
@@ -36,8 +36,7 @@ class GoogleTrueTypeFont:
             import requests  # type: ignore[import-untyped]
         except ImportError:
             raise ImportError(
-                "Please install the 'requests' library to use the GoogleTrueTypeFont class. "
-                "You can install it with 'pip install requests'."
+                "Downloading Google Fonts requires 'requests'. Install it with 'pip install requests'."
             )
 
         try:
@@ -57,13 +56,13 @@ class GoogleTrueTypeFont:
                 font_names = [x for x in font_names if x is not None]
                 font_names = sorted(font_names, key=lambda x:GoogleTrueTypeFont.__levenshtein(x.upper(), font_name.upper()))
                 best_matching_font_name: str = font_names[0]
-                assert font_info_dictionary is not None, f"Unable to find font {font_name}, did you mean \'{best_matching_font_name}\'?"
+                assert font_info_dictionary is not None, f"Google Font {font_name!r} was not found. Did you mean {best_matching_font_name!r}?"
             # fmt: on
 
             # get URL
             # fmt: off
             true_type_font_file_url: typing.Optional[str] = font_info_dictionary.get("files", {}).get("regular", None)
-            assert true_type_font_file_url is not None, f"Unable to find URL for font {font_name}"
+            assert true_type_font_file_url is not None, f"No download URL was found for Google Font {font_name!r}."
             # fmt: on
 
             # download to temporary file
@@ -77,7 +76,7 @@ class GoogleTrueTypeFont:
             # return
             return temp_font_file
         except Exception as ex:
-            assert False, f"Unable to process font {font_name}"
+            assert False, f"Could not load Google Font {font_name!r}."
 
     @staticmethod
     def __levenshtein(s0: str, s1: str) -> int:

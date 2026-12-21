@@ -33,8 +33,8 @@ def decode_stream(stream_to_decode: stream) -> stream:
     :param stream_to_decode: A PDF stream containing a Bytes entry.
     """
     # fmt: off
-    assert isinstance(stream_to_decode, stream), "decode_stream only works on Stream objects"
-    assert ("Bytes" in stream_to_decode), "decode_stream only works on Stream objects with a `Bytes` key."
+    assert isinstance(stream_to_decode, stream), "Expected a PDF stream to decode."
+    assert ("Bytes" in stream_to_decode), "The PDF stream has no 'Bytes' entry."
     # fmt: on
 
     # IF stream already has /DecodedBytes
@@ -97,7 +97,7 @@ def decode_stream(stream_to_decode: stream) -> stream:
             continue
 
         # unknown filter
-        assert False, "Unknown /Filter %s" % filter_name
+        assert False, f"Unsupported PDF stream filter: {filter_name!r}."
 
     # set DecodedBytes
     stream_to_decode[name("DecodedBytes")] = transformed_bytes

@@ -90,11 +90,15 @@ class RadioButton(FormField):
         if not field_name.strip() or any(
             not (" " <= char <= "~") or char in ".()\\" for char in field_name
         ):
-            raise ValueError("field_name must be a non-empty, plain ASCII field name.")
+            raise ValueError(
+                "'field_name' must be non-empty printable ASCII and cannot contain periods, parentheses, or backslashes."
+            )
         if option_value == "Off" or not re.fullmatch(r"[A-Za-z0-9_-]+", option_value):
-            raise ValueError("option_value must be a PDF name other than Off.")
+            raise ValueError(
+                "'option_value' must be non-empty, use only ASCII letters, digits, hyphens, or underscores, and cannot be 'Off'."
+            )
         if size <= 0:
-            raise ValueError("size must be positive.")
+            raise ValueError("'size' must be greater than zero.")
 
         super().__init__(
             background_color=background_color,

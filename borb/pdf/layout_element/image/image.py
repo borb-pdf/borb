@@ -128,8 +128,7 @@ class Image(LayoutElement):
             import PIL.Image  # type: ignore[import-untyped, import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'Pillow' library to use the Image class. "
-                "You can install it with 'pip install Pillow'."
+                "Loading images requires 'Pillow'. Install it with 'pip install Pillow'."
             )
         if isinstance(self.__image_source, PIL.Image.Image):
             self.__image = self.__image_source
@@ -140,8 +139,7 @@ class Image(LayoutElement):
                 import requests  # type: ignore[import-untyped]
             except ImportError:
                 raise ImportError(
-                    "Please install the 'requests' library to use the Image class. "
-                    "You can install it with 'pip install requests'."
+                    "Loading images from URLs requires 'requests'. Install it with 'pip install requests'."
                 )
             response = requests.get(
                 self.__image_source,

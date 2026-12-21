@@ -223,7 +223,7 @@ class Document(dict):
 
             # IF we processed a Page
             # THEN move ahead by 1
-            assert isinstance(n, Page), "Document contains an object that is not a Page"
+            assert isinstance(n, Page), "Expected a Page in the document's page tree."
             if isinstance(n, Page):
                 i += 1
 
@@ -256,7 +256,9 @@ class Document(dict):
             return self.append_page(page)
 
         # check the index
-        assert 0 <= index < self.get_number_of_pages()
+        assert (
+            0 <= index < self.get_number_of_pages()
+        ), f"Page index {index} is out of range."
 
         # traverse the page-tree to insert the Page
         page_id_to_parent: typing.Dict[int, PDFType] = {}
@@ -303,7 +305,9 @@ class Document(dict):
             index = self.get_number_of_pages() - 1
 
         # check the index
-        assert 0 <= index < self.get_number_of_pages()
+        assert (
+            0 <= index < self.get_number_of_pages()
+        ), f"Page index {index} is out of range."
 
         # traverse the page-tree to remove the Page
         page_id_to_parent: typing.Dict[int, PDFType] = {}

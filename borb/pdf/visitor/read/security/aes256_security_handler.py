@@ -28,7 +28,7 @@ class AES256SecurityHandler(SecurityHandler):
             if error.name != "cryptography":
                 raise
             raise ImportError(
-                "Reading encrypted PDFs requires pip install 'borb[encryption]'."
+                "Reading encrypted PDFs requires 'cryptography'. Install it with \"pip install 'borb[encryption]'\"."
             ) from error
 
         self.__cipher = Cipher

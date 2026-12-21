@@ -143,8 +143,7 @@ class QRCode(Image):
             import segno  # type: ignore[import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'segno' library to use the QRCode class. "
-                "You can install it with 'pip install segno'."
+                "Generating QR codes requires 'segno'. Install it with 'pip install segno'."
             )
 
         if qr_code_type == QRCode.QRCodeType.MICRO:
@@ -184,8 +183,7 @@ class QRCode(Image):
             import PIL.Image  # type: ignore[import-untyped, import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'Pillow' library to use the QRCode class. "
-                "You can install it with 'pip install Pillow'."
+                "Rendering QR codes requires 'Pillow'. Install it with 'pip install Pillow'."
             )
 
         rgb_background_color: RGBColor = background_color.to_rgb_color()

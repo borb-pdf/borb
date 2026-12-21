@@ -248,7 +248,7 @@ class ImageEvent(Event):
         if len(samples) == expected + 1 and samples[-1] == 0x0A:
             samples = samples[:-1]
         if len(samples) != expected:
-            raise ValueError("Unexpected RGB sample count")
+            raise ValueError("Unexpected RGB sample count.")
 
         try:
             from PIL import ImageCms  # type: ignore[import-not-found]
@@ -280,7 +280,7 @@ class ImageEvent(Event):
                 with converted:
                     return converted.convert("RGBA")
         except ImageCms.PyCMSError as exc:
-            raise ValueError("Could not apply the embedded RGB profile") from exc
+            raise ValueError("Could not apply the embedded RGB profile.") from exc
 
     def __get_flate_image(self) -> typing.Any:
         """Decode plain Flate samples with no soft mask."""
@@ -343,11 +343,11 @@ class ImageEvent(Event):
             expected = stride * height
             raw = self.__inflate_limited(max_bytes=expected, payload=payload)
             if len(raw) != expected:
-                raise ValueError("Invalid Flate image sample data")
+                raise ValueError("Invalid Flate image sample data.")
             if predictor == 1:
                 return raw
             if any(raw[row] > 4 for row in range(0, expected, stride)):
-                raise ValueError("Invalid PNG row filter")
+                raise ValueError("Invalid PNG row filter.")
             assert read_png is not None
             used_png = True
             return read_png(
@@ -439,7 +439,9 @@ class ImageEvent(Event):
                 obj.get("Width"),
                 obj.get("Height"),
             ):
-                raise ValueError("Wrapped JPEG does not match the PDF image dictionary")
+                raise ValueError(
+                    "Wrapped JPEG does not match the PDF image dictionary."
+                )
             image.load()
             return image.convert("RGBA")
 
@@ -512,7 +514,7 @@ class ImageEvent(Event):
             # Preserve the legacy decoder's other supported filter chains.
             samples = decode_stream(xobject)["DecodedBytes"]
         if len(samples) != pixels or max(samples) > hival:
-            raise ValueError("Invalid indexed image samples")
+            raise ValueError("Invalid indexed image samples.")
         indexed = Image.frombytes("P", (width, height), samples)
         indexed.putpalette(palette_rgb.tobytes())
         return indexed.convert("RGBA")
@@ -736,7 +738,7 @@ class ImageEvent(Event):
             Image.MAX_IMAGE_PIXELS is not None
             and width * height > Image.MAX_IMAGE_PIXELS
         ):
-            raise ValueError("Image exceeds the Pillow pixel limit")
+            raise ValueError("Image exceeds the Pillow pixel limit.")
         return width, height
 
     def __get_png_predictor_image(self) -> typing.Any:
@@ -782,7 +784,7 @@ class ImageEvent(Event):
         decoder = zlib.decompressobj()
         data = decoder.decompress(payload, max_bytes + 1)
         if len(data) > max_bytes or not decoder.eof:
-            raise ValueError("Truncated or oversized Flate stream")
+            raise ValueError("Truncated or oversized Flate stream.")
         return data
 
     def __read_indexed_palette(
@@ -811,7 +813,7 @@ class ImageEvent(Event):
             return None
 
         if data is not None and len(data) != expected_bytes:
-            raise ValueError("Unexpected Indexed palette length")
+            raise ValueError("Unexpected Indexed palette length.")
         return data
 
     def __read_raw_or_flate(
@@ -836,14 +838,14 @@ class ImageEvent(Event):
         filter_name = source.get("Filter")
         if filter_name is None:
             if len(payload) > max_bytes:
-                raise ValueError("Oversized raw stream")
+                raise ValueError("Oversized raw stream.")
             data = bytes(payload)
         elif filter_name in ("FlateDecode", ["FlateDecode"]):
             data = self.__inflate_limited(max_bytes=max_bytes, payload=payload)
         else:
             return None
         if exact_bytes is not None and len(data) != exact_bytes:
-            raise ValueError("Unexpected decoded stream length")
+            raise ValueError("Unexpected decoded stream length.")
         return data
 
     #
@@ -870,7 +872,9 @@ class ImageEvent(Event):
 
         payload = self.get_image()
         if not isinstance(payload, (bytes, bytearray)):
-            raise UnidentifiedImageError("ImageEvent payload is not bytes")
+            raise UnidentifiedImageError(
+                "The image payload must be bytes or a bytearray."
+            )
 
         for decode in (
             self.__get_image_directly,
@@ -894,7 +898,9 @@ class ImageEvent(Event):
             if decoded is not None:
                 return decoded
 
-        raise UnidentifiedImageError("No decoder could decode the ImageEvent payload")
+        raise UnidentifiedImageError(
+            "Could not decode the PDF image with the available decoders."
+        )
 
     def get_page(self) -> Page:
         """Return the page associated with the image event."""

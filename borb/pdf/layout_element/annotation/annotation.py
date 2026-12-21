@@ -101,10 +101,9 @@ class Annotation(LayoutElement, dict):
 
         # (Required) The annotation rectangle, defining the location of the
         # annotation on the page in default user space units.
-        assert size[0] >= 0 and size[1] >= 0, (
-            "The annotation size must have non-negative dimensions. "
-            f"Received size: {size}. Ensure width (size[0]) and height (size[1]) are greater than or equal to 0."
-        )
+        assert (
+            size[0] >= 0 and size[1] >= 0
+        ), f"Annotation width and height must be non-negative (got {size})."
         self.__size: typing.Tuple[int, int] = size
         self["Rect"] = [0, 0, self.__size[0], self.__size[1]]
 

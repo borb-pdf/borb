@@ -101,8 +101,7 @@ class MarkovModelGenerator:
             import requests  # type: ignore[import-untyped]
         except ImportError:
             raise ImportError(
-                "Please install the 'requests' library to use the MarkovModelGenerator class. "
-                "You can install it with 'pip install requests'."
+                "Downloading text for Markov models requires 'requests'. Install it with 'pip install requests'."
             )
 
         text: str = ""

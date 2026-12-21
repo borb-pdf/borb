@@ -485,8 +485,8 @@ class Shape(LayoutElement):
         :param y_factor: The scale factor for the y-axis.
         :return: A new Shape object scaled by the given factors.
         """
-        assert x_factor != 0, "The x_factor must be a non-zero number."
-        assert y_factor != 0, "The y_factor must be a non-zero number."
+        assert x_factor != 0, "'x_factor' must be nonzero."
+        assert y_factor != 0, "'y_factor' must be nonzero."
         # fmt: off
         return Shape(
             coordinates=(

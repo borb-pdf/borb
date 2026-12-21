@@ -109,8 +109,8 @@ class ProgressBar(LayoutElement):
             padding_top=padding_top,
             vertical_alignment=vertical_alignment,
         )
-        assert value >= 0, "The value must be a non-negative value."
-        assert max_value > 0, "The max_value must be a non-negative value."
+        assert value >= 0, "'value' must be non-negative."
+        assert max_value > 0, "'max_value' must be non-negative."
         assert max_value >= value
         assert size[0] > 0
         assert size[1] > 0

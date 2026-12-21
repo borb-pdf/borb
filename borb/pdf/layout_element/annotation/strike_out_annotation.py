@@ -73,7 +73,7 @@ class StrikeOutAnnotation(Annotation):
         :param stroke_color: The color of the strikethrough line (default is yellow). Defaults to X11Color.YELLOW_MUNSELL.
         :param vertical_alignment: The vertical alignment of the annotation (e.g., top, middle, bottom). Defaults to TOP.
         """
-        assert line_width >= 0, "The line_width must be a non-negative value."
+        assert line_width >= 0, "'line_width' must be non-negative."
         super().__init__(
             background_color=background_color,
             border_color=border_color,

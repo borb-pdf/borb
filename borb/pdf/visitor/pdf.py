@@ -43,8 +43,8 @@ class PDF:
         """
         if isinstance(where_from, str):
             where_from = pathlib.Path(where_from)
-        assert isinstance(where_from, pathlib.Path)
-        assert where_from.exists()
+        assert isinstance(where_from, pathlib.Path), "'where_from' must be a file path."
+        assert where_from.exists(), f"PDF file does not exist: {where_from}."
 
         # read all bytes
         bts: bytes = b""

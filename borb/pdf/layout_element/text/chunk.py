@@ -174,7 +174,7 @@ class Chunk(LayoutElement):
         for c in s:
             c1: int = font.get_character_code(c)
             if c1 is None or c1 == -1:
-                assert False, f"Font {font['BaseFont']} can not represent {c}"
+                assert False, f"Font {font['BaseFont']!r} cannot represent {c!r}."
             c2 = hex(c1)[2:]
 
             # apply padding to each hex sequence

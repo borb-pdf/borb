@@ -25,9 +25,9 @@ class RGBColor(Color):
         """
         super().__init__()
         # fmt: off
-        assert 0 <= blue <= 255, f"Blue component out of range: {blue}. Must be between 0 and 255."
-        assert 0 <= green <= 255, f"Green component out of range: {green}. Must be between 0 and 255."
-        assert 0 <= red <= 255, f"Red component out of range: {red}. Must be between 0 and 255."
+        assert 0 <= blue <= 255, f"'blue' must be between 0 and 255, inclusive (got {blue})."
+        assert 0 <= green <= 255, f"'green' must be between 0 and 255, inclusive (got {green})."
+        assert 0 <= red <= 255, f"'red' must be between 0 and 255, inclusive (got {red})."
         # fmt: on
         self.__blue: int = blue
         self.__green: int = green

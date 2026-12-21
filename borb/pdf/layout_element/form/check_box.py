@@ -80,7 +80,7 @@ class CheckBox(FormField):
         """
         assert (
             field_name is None or len(field_name) > 0
-        ), "The field_name must be None or a non-empty str."
+        ), "'field_name' must be a non-empty string or None."
         super().__init__(
             background_color=background_color,
             border_color=border_color,

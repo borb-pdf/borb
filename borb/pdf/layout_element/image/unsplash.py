@@ -134,7 +134,7 @@ class Unsplash(Image):
         # fmt: off
         import os
         unsplash_access_key: typing.Optional[str] = os.environ.get("UNSPLASH_API_KEY")
-        assert unsplash_access_key is not None, "UNSPLASH_API_KEY not found in os.environ"
+        assert unsplash_access_key is not None, "Set the UNSPLASH_API_KEY environment variable to load images from Unsplash."
         # fmt: on
 
         # fetch json

@@ -41,8 +41,7 @@ class GetImages(Sink):
             import PIL.Image  # type: ignore[import-untyped, import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'Pillow' library to use the GetImages class. "
-                "You can install it with 'pip install Pillow'."
+                "Extracting images requires 'Pillow'. Install it with 'pip install Pillow'."
             )
         return {
             k: [i.get_image_as_pil_image() for i in v]  # type: ignore[arg-type]

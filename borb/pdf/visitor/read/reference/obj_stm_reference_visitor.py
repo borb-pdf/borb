@@ -52,7 +52,7 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
         retval_and_blank = obj_stm_root_visitor.visit(b)
         assert (
             retval_and_blank is not None
-        ), f"Unable to process (parent) object stream '{b[0:32].decode()} ... {b[-32:].decode()}'"
+        ), "Could not parse an object stored in a PDF object stream."
 
         # find all references mentioned in the object
         objs_to_scan: typing.List[PDFType] = [retval_and_blank[0]]
@@ -126,22 +126,22 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
 
         # ensure the parent reference exists
         # fmt: off
-        assert parent_ref is not None, f"Reference {node} points to a (parent) stream object reference {parent_stream_object_nr} 0 R that does not exist."
+        assert parent_ref is not None, f"Reference {node} points to a missing object stream: {parent_stream_object_nr} 0 R."
         # fmt: on
 
         # ensure the parent reference is a byte offset reference
         # fmt: off
-        assert parent_ref.get_byte_offset() is not None, f"Reference {node} points to a (parent) stream object reference that is not a byte-offset type reference."
+        assert parent_ref.get_byte_offset() is not None, f"The object stream for reference {node} has no file offset."
         # fmt: on
 
         # fetch the underlying stream
         # fmt: off
         parent_ref_byte_offset: typing.Optional[int] = parent_ref.get_byte_offset()
-        assert parent_ref_byte_offset is not None, f"Reference {node} does not point to a byte-offset."
+        assert parent_ref_byte_offset is not None, f"The object stream for reference {node} has no file offset."
         parent_stream_obj_and_blank = self.go_to_root_visitor_and_visit(parent_ref_byte_offset)
-        assert parent_stream_obj_and_blank is not None, f"Reference {node} points to a (parent) stream object reference, which did not resolve to an object."
+        assert parent_stream_obj_and_blank is not None, f"Could not read the object stream for reference {node}."
         parent_stream_obj, _ = parent_stream_obj_and_blank
-        assert isinstance(parent_stream_obj, stream), f"Reference {node} points to a (parent) stream object reference, which did not resolve to a stream object."
+        assert isinstance(parent_stream_obj, stream), f"Expected an object stream for reference {node}."
         # fmt: on
 
         # decode the stream object

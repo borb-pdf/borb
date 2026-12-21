@@ -76,8 +76,8 @@ class Space(LayoutElement):
             padding_top=padding_top,
             vertical_alignment=vertical_alignment,
         )
-        assert size[0] >= 0, "Width must be non-negative"
-        assert size[1] >= 0, "Height must be non-negative"
+        assert size[0] >= 0, "'width' must be non-negative."
+        assert size[1] >= 0, "'height' must be non-negative."
         self.__size: typing.Tuple[int, int] = size
 
     #

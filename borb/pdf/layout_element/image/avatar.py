@@ -311,8 +311,7 @@ class Avatar(Image):
             import py_avataaars  # type: ignore[import-untyped, import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'py_avataaars' library to use the Avatar class. "
-                "You can install it with 'pip install py_avataaars'."
+                "Rendering avatars requires 'py_avataaars'. Install it with 'pip install py_avataaars'."
             )
 
         if c is None:
@@ -354,8 +353,7 @@ class Avatar(Image):
             import py_avataaars  # type: ignore[import-untyped]
         except ImportError:
             raise ImportError(
-                "Please install the 'py_avataaars' library to use the Avatar class. "
-                "You can install it with 'pip install py_avataaars'."
+                "Rendering avatars requires 'py_avataaars'. Install it with 'pip install py_avataaars'."
             )
 
         return py_avataaars.PyAvataaar(

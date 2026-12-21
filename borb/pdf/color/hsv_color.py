@@ -31,9 +31,9 @@ class HSVColor(Color):
         """
         super().__init__()
         # fmt: off
-        assert 0 <= hue <= 360, f"Hue out of range: {hue}. Must be between 0 and 360."
-        assert 0 <= saturation <= 1, f"Saturation out of range: {saturation}. Must be between 0 and 1."
-        assert 0 <= value <= 1, f"Value out of range: {value}. Must be between 0 and 1."
+        assert 0 <= hue <= 360, f"'hue' must be between 0 and 360, inclusive (got {hue})."
+        assert 0 <= saturation <= 1, f"'saturation' must be between 0 and 1, inclusive (got {saturation})."
+        assert 0 <= value <= 1, f"'value' must be between 0 and 1, inclusive (got {value})."
         # fmt: on
         self.__hue: float = hue
         self.__saturation: float = saturation
@@ -104,7 +104,7 @@ class HSVColor(Color):
         elif hi == 5:
             r, g, b = self.__value, p, q
         else:
-            raise ValueError("Unexpected value for hi during HSV to RGB conversion.")
+            raise ValueError("Could not convert the hue from HSV to RGB.")
 
         # Convert to integer RGB values using rounding
         return RGBColor(red=round(r * 255), green=round(g * 255), blue=round(b * 255))

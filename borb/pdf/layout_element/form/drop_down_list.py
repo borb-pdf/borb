@@ -85,8 +85,8 @@ class DropDownList(FormField):
         """
         assert (
             field_name is None or len(field_name) > 0
-        ), "The field_name must be None or a non-empty str."
-        assert font_size > 0, "The font_size must be a non-negative value."
+        ), "'field_name' must be a non-empty string or None."
+        assert font_size > 0, "'font_size' must be non-negative."
         assert len(options) > 0
         super().__init__(
             background_color=background_color,

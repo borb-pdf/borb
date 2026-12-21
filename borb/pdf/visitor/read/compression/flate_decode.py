@@ -41,12 +41,12 @@ class FlateDecode:
 
         # check /Predictor
         # fmt: off
-        assert predictor in [1, 2, 10, 11, 12, 13, 14, 15,], "Illegal argument exception. predictor must be in [1, 2, 10, 11, 12, 13, 14, 15]."
+        assert predictor in [1, 2, 10, 11, 12, 13, 14, 15,], "Unsupported Flate predictor. Expected 1, 2, or a value from 10 to 15."
         # fmt: on
 
         # check /BitsPerComponent
         # fmt: off
-        assert bits_per_component in [1, 2, 4, 8], "Illegal argument exception. bits_per_component must be in [1, 2, 4, 8]."
+        assert bits_per_component in [1, 2, 4, 8], "Unsupported Flate sample depth. Expected 1, 2, 4, or 8 bits per component."
         # fmt: on
 
         # initial transform

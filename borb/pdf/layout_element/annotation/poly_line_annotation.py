@@ -149,7 +149,7 @@ class PolyLineAnnotation(Annotation):
         # dash pattern that shall represent the alternating horizontal and vertical
         # coordinates, respectively, of each vertex, in default user space.
         if isinstance(self.__shape.get_polygons()[0], list):
-            assert False, "A PolyLineAnnotation can only render 1 polygon"
+            assert False, "PolyLineAnnotation requires exactly one polygon."
         self["Vertices"] = [
             PolyLineAnnotation.__flatten_and_move_polygon(
                 polygon=self.__shape.get_polygons(),  # type: ignore[arg-type]

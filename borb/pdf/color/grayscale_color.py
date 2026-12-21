@@ -25,7 +25,7 @@ class GrayscaleColor(Color):
         """
         super().__init__()
         # fmt: off
-        assert 0 <= level <= 1, f"Grayscale intensity level out of range: {level}. Must be between 0 and 1."
+        assert 0 <= level <= 1, f"'level' must be between 0 and 1, inclusive (got {level})."
         # fmt: on
         self.__level: float = level
 

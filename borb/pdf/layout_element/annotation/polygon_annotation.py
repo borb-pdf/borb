@@ -149,7 +149,7 @@ class PolygonAnnotation(Annotation):
         # dash pattern that shall represent the alternating horizontal and vertical
         # coordinates, respectively, of each vertex, in default user space.
         if isinstance(self.__shape.get_polygons()[0], list):
-            assert False, "A PolygonAnnotation can only render 1 polygon"
+            assert False, "PolygonAnnotation requires exactly one polygon."
 
         self["Vertices"] = [
             PolygonAnnotation.__flatten_and_move_polygon(

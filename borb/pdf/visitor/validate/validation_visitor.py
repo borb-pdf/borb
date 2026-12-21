@@ -69,9 +69,11 @@ class ValidationVisitor(NodeVisitor):
         import warnings
 
         warnings.warn(
-            f"Conformance {', '.join(c.name for c in c.get_conformance())} — "
-            f"Clause {c.get_clause()}, Test {c.get_test_number()}: {c.get_description()} "
-            f"(Object: {ref_str})",
+            (
+                f"PDF conformance ({', '.join(c.name for c in c.get_conformance())}), "
+                f"clause {c.get_clause()}, test {c.get_test_number()}: {c.get_description()} "
+                f"(object: {ref_str})"
+            ),
             category=UserWarning,
             stacklevel=2,
         )

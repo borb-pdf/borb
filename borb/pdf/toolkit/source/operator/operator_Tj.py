@@ -50,10 +50,10 @@ class OperatorTj(Operator):
     ) -> typing.List[typing.List[float]]:
         assert len(m0) == 3 and all(
             [len(r) == 3 for r in m0]
-        ), "m0 must be a 3 by 3 matrix"
+        ), "'m0' must be a 3 × 3 matrix."
         assert len(m1) == 3 and all(
             [len(r) == 3 for r in m1]
-        ), "m1 must be a 3 by 3 matrix"
+        ), "'m1' must be a 3 × 3 matrix."
         return [
             [
                 m0[0][0] * m1[0][0] + m0[0][1] * m1[1][0] + m0[0][2] * m1[2][0],

@@ -130,8 +130,7 @@ class SoundAnnotation(Annotation):
             import ffmpeg  # type: ignore[import-untyped, import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'ffmpeg' library to use the SoundAnnotation class. "
-                "You can install it with 'pip install ffmpeg-python'."
+                "Adding sound annotations requires 'ffmpeg-python'. Install it with 'pip install ffmpeg-python'."
             )
         process = (
             ffmpeg.input(str(path_to_audio_file))

@@ -227,8 +227,7 @@ TQIDAQAB
             from cryptography.hazmat.primitives.asymmetric import rsa  # type: ignore[import-not-found]
         except ImportError:
             raise ImportError(
-                "Please install the 'cryptography' library to use the License class. "
-                "You can install it with 'pip install cryptography'."
+                "Registering licenses requires 'cryptography'. Install it with 'pip install cryptography'."
             )
 
         # read json, parse, fill in fields

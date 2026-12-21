@@ -137,7 +137,7 @@ class Equation(Image):
             from matplotlib.figure import Figure  # type: ignore[import-not-found,import-untyped]
         except ImportError as error:
             raise ImportError(
-                "Please install matplotlib to render Equation."
+                "Rendering equations requires 'matplotlib'. Install it with 'pip install matplotlib'."
             ) from error
 
         foreground: RGBColor = font_color.to_rgb_color()
