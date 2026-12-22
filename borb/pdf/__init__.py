@@ -85,6 +85,7 @@ from borb.pdf.layout_element.annotation.square_annotation import SquareAnnotatio
 from borb.pdf.layout_element.annotation.squiggly_annotation import SquigglyAnnotation
 from borb.pdf.layout_element.annotation.strike_out_annotation import StrikeOutAnnotation
 from borb.pdf.layout_element.annotation.text_annotation import TextAnnotation
+from borb.pdf.layout_element.annotation.three_d_annotation import ThreeDAnnotation
 from borb.pdf.layout_element.calendar.calendar_view import CalendarView
 from borb.pdf.layout_element.calendar.calendar_view import CalendarView
 from borb.pdf.layout_element.calendar.day_view import DayView
