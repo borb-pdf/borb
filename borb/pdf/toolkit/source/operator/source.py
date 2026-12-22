@@ -312,6 +312,7 @@ class Source(Pipe):
         """
         # fmt: off
         from borb.pdf.toolkit.source.operator.operator import Operator
+        from borb.pdf.toolkit.source.operator.operator_BI import OperatorBI
         self.operators = sorted(self.operators, key=lambda x: x.get_name())
         self.operators = sorted(self.operators, key=lambda x: len(x.get_name()), reverse=True)
         # fmt: on
@@ -385,6 +386,12 @@ class Source(Pipe):
                 for _ in range(0, operator.get_number_of_operands()):
                     args += [operands.pop(-1)]  # type: ignore[list-item]
                 args.reverse()
+                # BI consumes binary image data directly from the content stream.
+                if isinstance(operator, OperatorBI):
+                    operator.set_content_stream_bytes(
+                        content_stream_bytes=content_stream_bytes, position=j
+                    )
+
                 # print(f'pos:{i}, op: {operator.get_name()}, args: {args}')
                 operator.apply(
                     operands=args,  # type: ignore[arg-type]
@@ -392,6 +399,9 @@ class Source(Pipe):
                     source=self,
                 )
                 i = j
+                # BI has consumed everything up to and including EI.
+                if isinstance(operator, OperatorBI):
+                    i = operator.get_content_stream_bytes_position()
                 continue
 
             # move ahead 1 byte

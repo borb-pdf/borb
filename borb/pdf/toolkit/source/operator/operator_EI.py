@@ -36,8 +36,7 @@ class OperatorEI(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """Accept the inline image end marker without changing source state."""
-        # TODO
+        """Accept the EI marker; OperatorBI consumes it with the image."""
         pass
 
     def get_name(self) -> str:
