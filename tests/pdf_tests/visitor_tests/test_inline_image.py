@@ -54,6 +54,7 @@ class TestInlineImage(TestCase):
         d = PDF.read(
             where_from=pathlib.Path(TestInlineImage.__FIRST_PAGE_DIR / "0492.pdf")
         )
+        assert d is not None
 
         images = Pipeline([Source(), GetImages()]).process(d)[0]
 
