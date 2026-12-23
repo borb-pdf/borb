@@ -37,7 +37,7 @@ class CMap(stream):
 
         # e.g. <815c> <815c>
         m: typing.Optional[re.Match] = re.match(
-            "(?P<arg0><[0-9abcdefABCDEF]+>) +(?P<arg1><[0-9abcdefABCDEF]+>)", s
+            "(?P<arg0><[0-9abcdefABCDEF]+>)[ \t]*(?P<arg1><[0-9abcdefABCDEF]+>)", s
         )
         if m is not None:
             arg0: int = int(m.group("arg0")[1:-1], 16)
@@ -49,7 +49,9 @@ class CMap(stream):
             return
 
         # e.g. <27> /quotesingle
-        m = re.match("(?P<arg0><[0123456789abcdefABCDEF]+>) +(?P<arg1>/[a-zA-Z]+)", s)
+        m = re.match(
+            "(?P<arg0><[0123456789abcdefABCDEF]+>)[ \t]*(?P<arg1>/[a-zA-Z]+)", s
+        )
         if m is not None:
             arg0: int = int(m.group("arg0")[1:-1], 16)  # type: ignore[no-redef]
             arg1: str = m.group("arg1")  # type: ignore[no-redef]
@@ -61,7 +63,7 @@ class CMap(stream):
         import re
 
         m: typing.Optional[re.Match] = re.match(
-            "(?P<arg0><[0-9abcdefABCDEF]+>) +(?P<arg1><[0-9abcdefABCDEF]+>) +(?P<arg2><[0-9abcdefABCDEF]+>)",
+            "(?P<arg0><[0-9abcdefABCDEF]+>)[ \t]*(?P<arg1><[0-9abcdefABCDEF]+>)[ \t]*(?P<arg2><[0-9abcdefABCDEF]+>)",
             s,
         )
         if m is not None:
@@ -99,7 +101,7 @@ class CMap(stream):
 
             # <nr> begincodespacerange <hex> <hex> endcodespacerange
             m = re.match(
-                "(?P<arg0>[0-9]+) +begincodespacerange +(?P<arg1><[0-9abcdefABCDEF]+>) +(?P<arg2><[0-9abcdefABCDEF]+>) +endcodespacerange",
+                "(?P<arg0>[0-9]+) +begincodespacerange +(?P<arg1><[0-9abcdefABCDEF]+>)[ \t]*(?P<arg2><[0-9abcdefABCDEF]+>) +endcodespacerange",
                 line,
             )
             if m is not None:

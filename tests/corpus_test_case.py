@@ -20,6 +20,7 @@ class CorpusTestCase(TestCase):
         '0051.pdf',
         '0135.pdf',
         '0166.pdf',
+        '0237.pdf',
     ]
     # fmt: on
 
