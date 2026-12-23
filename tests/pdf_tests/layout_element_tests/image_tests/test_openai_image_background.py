@@ -2,15 +2,15 @@ import unittest
 
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.document import Document
-from borb.pdf.layout_element.image.dall_e import DallE
+from borb.pdf.layout_element.image.openai_image import OpenAIImage
 from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestDallEBackground(TestCase):
+class TestOpenAIImageBackground(TestCase):
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_background(self):
+    def test_openai_image_background(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -23,12 +23,12 @@ class TestDallEBackground(TestCase):
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
         try:
-            from tests.secrets import populate_os_environ  # type: ignore[import-not-found]
+            from tests.secrets import populate_os_environ  # type: ignore[import-not-found,import-untyped]
 
             populate_os_environ()
         except:
             pass
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             background_color=X11Color.YELLOW_MUNSELL,
             padding_top=10,
@@ -41,4 +41,4 @@ class TestDallEBackground(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to="test_dall_e_background.pdf")
+        TestCase.write(what=d, where_to="test_openai_image_background.pdf")

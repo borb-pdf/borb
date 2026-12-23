@@ -36,8 +36,8 @@ classDiagram
     Avatar --|> Image
     Barcode --|> Image
     Chart --|> Image
-    DallE --|> Image
     Equation --|> Image
+    OpenAIImage --|> Image
     QRCode --|> Image
     Screenshot --|> Image
     Unsplash --|> Image

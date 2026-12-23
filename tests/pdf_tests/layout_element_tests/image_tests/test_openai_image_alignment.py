@@ -1,24 +1,24 @@
 import unittest
 
 from borb.pdf.document import Document
-from borb.pdf.layout_element.image.dall_e import DallE
+from borb.pdf.layout_element.image.openai_image import OpenAIImage
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestDallEAlignment(TestCase):
+class TestOpenAIImageAlignment(TestCase):
 
     def setUp(self):
         try:
-            from tests.secrets import populate_os_environ  # type: ignore[import-not-found]
+            from tests.secrets import populate_os_environ  # type: ignore[import-not-found,import-untyped]
 
             populate_os_environ()
         except:
             pass
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_alignment_left_top(self):
+    def test_openai_image_alignment_left_top(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -30,7 +30,7 @@ class TestDallEAlignment(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             horizontal_alignment=LayoutElement.HorizontalAlignment.LEFT,
@@ -40,10 +40,10 @@ class TestDallEAlignment(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_alignment_left_top.pdf")
+        TestCase.write(what=d, where_to=f"test_openai_image_alignment_left_top.pdf")
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_alignment_left_middle(self):
+    def test_openai_image_alignment_left_middle(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -55,7 +55,7 @@ class TestDallEAlignment(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             horizontal_alignment=LayoutElement.HorizontalAlignment.LEFT,
@@ -65,10 +65,10 @@ class TestDallEAlignment(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_alignment_left_middle.pdf")
+        TestCase.write(what=d, where_to=f"test_openai_image_alignment_left_middle.pdf")
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_alignment_left_bottom(self):
+    def test_openai_image_alignment_left_bottom(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -80,7 +80,7 @@ class TestDallEAlignment(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             horizontal_alignment=LayoutElement.HorizontalAlignment.LEFT,
@@ -90,10 +90,10 @@ class TestDallEAlignment(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_alignment_left_bottom.pdf")
+        TestCase.write(what=d, where_to=f"test_openai_image_alignment_left_bottom.pdf")
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_alignment_middle_top(self):
+    def test_openai_image_alignment_middle_top(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -105,7 +105,7 @@ class TestDallEAlignment(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             horizontal_alignment=LayoutElement.HorizontalAlignment.MIDDLE,
@@ -115,10 +115,10 @@ class TestDallEAlignment(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_alignment_middle_top.pdf")
+        TestCase.write(what=d, where_to=f"test_openai_image_alignment_middle_top.pdf")
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_alignment_middle_middle(self):
+    def test_openai_image_alignment_middle_middle(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -130,7 +130,7 @@ class TestDallEAlignment(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             horizontal_alignment=LayoutElement.HorizontalAlignment.MIDDLE,
@@ -140,10 +140,12 @@ class TestDallEAlignment(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_alignment_middle_middle.pdf")
+        TestCase.write(
+            what=d, where_to=f"test_openai_image_alignment_middle_middle.pdf"
+        )
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_alignment_middle_bottom(self):
+    def test_openai_image_alignment_middle_bottom(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -155,7 +157,7 @@ class TestDallEAlignment(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             horizontal_alignment=LayoutElement.HorizontalAlignment.MIDDLE,
@@ -165,10 +167,12 @@ class TestDallEAlignment(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_alignment_middle_bottom.pdf")
+        TestCase.write(
+            what=d, where_to=f"test_openai_image_alignment_middle_bottom.pdf"
+        )
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_alignment_right_top(self):
+    def test_openai_image_alignment_right_top(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -180,7 +184,7 @@ class TestDallEAlignment(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
@@ -190,10 +194,10 @@ class TestDallEAlignment(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_alignment_right_top.pdf")
+        TestCase.write(what=d, where_to=f"test_openai_image_alignment_right_top.pdf")
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_alignment_right_middle(self):
+    def test_openai_image_alignment_right_middle(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -205,7 +209,7 @@ class TestDallEAlignment(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
@@ -215,10 +219,10 @@ class TestDallEAlignment(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_alignment_right_middle.pdf")
+        TestCase.write(what=d, where_to=f"test_openai_image_alignment_right_middle.pdf")
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_alignment_right_bottom(self):
+    def test_openai_image_alignment_right_bottom(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -230,7 +234,7 @@ class TestDallEAlignment(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
@@ -240,4 +244,4 @@ class TestDallEAlignment(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_alignment_right_bottom.pdf")
+        TestCase.write(what=d, where_to=f"test_openai_image_alignment_right_bottom.pdf")

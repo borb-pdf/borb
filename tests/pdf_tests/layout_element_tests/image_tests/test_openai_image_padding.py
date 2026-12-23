@@ -1,24 +1,24 @@
 import unittest
 
 from borb.pdf.document import Document
-from borb.pdf.layout_element.image.dall_e import DallE
+from borb.pdf.layout_element.image.openai_image import OpenAIImage
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-class TestDallEPadding(TestCase):
+class TestOpenAIImagePadding(TestCase):
 
     def setUp(self):
         try:
-            from tests.secrets import populate_os_environ  # type: ignore[import-not-found]
+            from tests.secrets import populate_os_environ  # type: ignore[import-not-found,import-untyped]
 
             populate_os_environ()
         except:
             pass
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_padding_left(self):
+    def test_openai_image_padding_left(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -30,7 +30,7 @@ class TestDallEPadding(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             padding_left=100,
@@ -41,10 +41,10 @@ class TestDallEPadding(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_padding_left.pdf")
+        TestCase.write(what=d, where_to=f"test_openai_image_padding_left.pdf")
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_padding_top(self):
+    def test_openai_image_padding_top(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -56,7 +56,7 @@ class TestDallEPadding(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             padding_top=100,
@@ -67,10 +67,10 @@ class TestDallEPadding(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_padding_top.pdf")
+        TestCase.write(what=d, where_to=f"test_openai_image_padding_top.pdf")
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_padding_right(self):
+    def test_openai_image_padding_right(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -82,7 +82,7 @@ class TestDallEPadding(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             padding_right=100,
@@ -93,10 +93,10 @@ class TestDallEPadding(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_padding_right.pdf")
+        TestCase.write(what=d, where_to=f"test_openai_image_padding_right.pdf")
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_dall_e_padding_bottom(self):
+    def test_openai_image_padding_bottom(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -108,7 +108,7 @@ class TestDallEPadding(TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        DallE(
+        OpenAIImage(
             prompt="A rotund yellow bird, enjoying life",
             size=(100, 100),
             padding_bottom=100,
@@ -119,4 +119,4 @@ class TestDallEPadding(TestCase):
             page=p,
         )
 
-        TestCase.write(what=d, where_to=f"test_dall_e_padding_bottom.pdf")
+        TestCase.write(what=d, where_to=f"test_openai_image_padding_bottom.pdf")
