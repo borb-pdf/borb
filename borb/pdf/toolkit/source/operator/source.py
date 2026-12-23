@@ -369,7 +369,7 @@ class Source(Pipe):
 
             # operators
             j = i + 1
-            while any(
+            while j <= len(content_stream_bytes) and any(
                 [
                     x.get_name().startswith(content_stream_bytes[i:j].decode())
                     for x in self.operators
