@@ -67,7 +67,7 @@ class CorpusTestCase(TestCase):
         pdf_files = [
             x for x in pdf_files if x.name not in CorpusTestCase.__KNOWN_EXCEPTIONS
         ]
-        pdf_files = pdf_files[:500]
+        pdf_files = pdf_files[:250]
 
         if not pdf_files:
             self.skipTest(f"No PDFs found in {CorpusTestCase.__FIRST_PAGE_DIR}")

@@ -1,9 +1,16 @@
+import importlib.util
+import unittest
+
 from borb.pdf.document import Document
 from borb.pdf.layout_element.text.code_snippet import CodeSnippet
 from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
+@unittest.skipUnless(
+    importlib.util.find_spec("pygments") is not None,
+    "Pygments is required for this visual reference.",
+)
 class TestCodeSnippetFontSize(TestCase):
 
     def test_code_snippet_font_size(self):

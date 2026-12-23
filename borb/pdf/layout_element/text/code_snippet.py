@@ -81,7 +81,7 @@ class CodeSnippet(LayoutElement):
         :param padding_left: The left padding of the snippet (default is 0).
         :param padding_right: The right padding of the snippet (default is 0).
         :param padding_top: The top padding of the snippet (default is 0).
-        :param remove_common_indent: Whether or not to remove the common indent (prefix) from all lines of code (default is True).
+        :param remove_common_indent: Whether to remove only the common leading whitespace (default is True). Relative indentation is preserved.
         :param vertical_alignment: The vertical alignment of the snippet (default is top).
         """
         super().__init__(
@@ -322,30 +322,14 @@ class CodeSnippet(LayoutElement):
         theme: typing.Dict[str, str] = {},
     ) -> typing.List[typing.List[Chunk]]:
 
-        # try to format the code using black
-        try:
-            import black  # type: ignore[import-untyped, import-not-found]
+        # normalize line endings and expand tabs to four-column tab stops
+        code = code.replace("\r\n", "\n").replace("\r", "\n").expandtabs(4)
 
-            code = black.format_str(code, mode=black.Mode())
-        except:
-            pass
-
-        # remove common indent (prefix)
+        # remove common leading whitespace, without reformatting the code
         if remove_common_indent:
-            lines: typing.List[str] = code.split("\n")
-            common_indent: str = ""
-            while (
-                len(lines) > 0
-                and len(common_indent) < len(lines[0])
-                and all([line.startswith(common_indent) for line in lines])
-            ):
-                common_indent = lines[0][: len(common_indent) + 1]
-            if len(common_indent) > 0:
-                common_indent = common_indent[:-1]
-            lines = [line[len(common_indent) :] for line in lines]
-            code = "\n".join([line for line in lines])
-            if len(code) > 0 and code.endswith("\n"):
-                code = code[:-1]
+            from textwrap import dedent
+
+            code = dedent(code)
 
         # try to apply a syntax highlighter
         output: typing.List[typing.List[Chunk]] = [[]]
@@ -353,20 +337,20 @@ class CodeSnippet(LayoutElement):
             from pygments import lexers  # type: ignore[import]
 
             for ttype, value in lexers.get_lexer_by_name("python").get_tokens(code):
-                # IF the value is a newline,
-                # THEN start a new line
-                if value == "\n":
-                    output += [[]]
-                    continue
-                # default
-                output[-1] += [
-                    Chunk(
-                        text=value,
-                        font_color=HexColor(theme.get(str(ttype), "#000000")),
-                        font_size=font_size,
-                        font=Standard14Fonts.get("Courier"),
-                    )
-                ]
+                # split multiline tokens without losing their indentation
+                for i, line in enumerate(value.split("\n")):
+                    if i > 0:
+                        output += [[]]
+                    if line == "":
+                        continue
+                    output[-1] += [
+                        Chunk(
+                            text=line,
+                            font_color=HexColor(theme.get(str(ttype), "#000000")),
+                            font_size=font_size,
+                            font=Standard14Fonts.get("Courier"),
+                        )
+                    ]
         # IF that fails
         # THEN process the text as is
         except:

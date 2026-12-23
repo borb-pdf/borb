@@ -341,7 +341,8 @@ class HeterogeneousParagraph(LayoutElement):
             available_space=(
                 available_space[2] - self.get_padding_left() - self.get_padding_right(),
                 available_space[3] - self.get_padding_top() - self.get_padding_bottom(),
-            )
+            ),
+            preserve_whitespaces=self.__preserve_whitespaces,
         )
 
         # paint lines
