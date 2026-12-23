@@ -1,5 +1,7 @@
 """Run and report benchmarks on first-page PDFs from the borb corpus."""
 
+import contextlib
+import io
 import pathlib
 from time import perf_counter
 
@@ -64,7 +66,7 @@ class CorpusTestCase(TestCase):
         pdf_files = [
             x for x in pdf_files if x.name not in CorpusTestCase.__KNOWN_EXCEPTIONS
         ]
-        pdf_files = pdf_files[:200]
+        pdf_files = pdf_files[:500]
 
         if not pdf_files:
             self.skipTest(f"No PDFs found in {CorpusTestCase.__FIRST_PAGE_DIR}")
@@ -77,7 +79,10 @@ class CorpusTestCase(TestCase):
         for pdf_file in pdf_files:
             started = perf_counter()
             try:
-                if self._test_against_file(pdf_file):
+                # suppress routine output from the individual PDF test
+                with contextlib.redirect_stdout(io.StringIO()):
+                    result = self._test_against_file(pdf_file)
+                if result:
                     passed += 1
                 else:
                     failures.append(pdf_file.name)

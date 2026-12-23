@@ -57,6 +57,7 @@ class VisualAssert:
         png: pathlib.Path = pdf.parent / f"{pdf.stem}_{year}_{month}_{day}_tmp.png"
         cmd = [
             "gs",
+            "-q",
             "-dSAFER",  # security sandbox
             "-dBATCH",  # exit after processing
             "-dNOPAUSE",  # no pause after each page
@@ -67,7 +68,7 @@ class VisualAssert:
             f"-sOutputFile={png}",  # output filename
             str(pdf),  # input PDF
         ]
-        cmp: CompletedProcess = subprocess.run(cmd, check=True)
+        cmp = subprocess.run(cmd, check=True, capture_output=True)
         return png, cmp.returncode
 
     #
