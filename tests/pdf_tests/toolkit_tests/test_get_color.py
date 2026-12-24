@@ -1,3 +1,5 @@
+import random
+
 from borb.pdf import (
     Document,
     Page,
@@ -19,6 +21,7 @@ class TestGetColor(TestCase):
     def test_get_color(self):
 
         # step 1: build PDF
+        random.seed(0)
         d: Document = Document()
         p: Page = Page()
         d.append_page(p)

@@ -1,3 +1,5 @@
+import random
+
 from borb.pdf import (
     Document,
     Page,
@@ -15,6 +17,7 @@ class TestReadWrite(TestCase):
     def test_read_write(self):
 
         # STEP 1: create PDF
+        random.seed(0)
         d: Document = Document()
         p: Page = Page()
         d.append_page(p)
