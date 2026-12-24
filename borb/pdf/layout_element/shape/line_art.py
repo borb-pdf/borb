@@ -6454,7 +6454,7 @@ class LineArt:
         )
 
     @staticmethod
-    def lissajours(
+    def lissajous(
         x_frequency: int,
         y_frequency: int,
         dash_pattern: typing.Optional[typing.List[int]] = None,
@@ -6463,10 +6463,10 @@ class LineArt:
         line_width: int = 1,
         stroke_color: typing.Optional[Color] = X11Color.BLACK,
     ) -> Shape:
-        """Return a Shape object depicting a lissajours figure.
+        """Return a Shape object depicting a lissajous figure.
 
         This function creates and returns a Shape object that visually represents
-        a lissajours figure.
+        a lissajous figure.
 
         :param x_frequency:
         :param y_frequency:

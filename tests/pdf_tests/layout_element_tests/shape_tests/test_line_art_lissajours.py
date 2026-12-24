@@ -6,10 +6,9 @@ from borb.pdf.page import Page
 from tests.test_case import TestCase
 
 
-@unittest.skipIf(True, "Takes a long time to execute")
-class TestLineArtLissajours(unittest.TestCase):
+class TestLineArtLissajous(TestCase):
 
-    def test_line_art_lissajours_001_001(self):
+    def test_line_art_lissajous_001_001(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -21,14 +20,14 @@ class TestLineArtLissajours(unittest.TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        LineArt.lissajours(x_frequency=1, y_frequency=1).paint(
+        LineArt.lissajous(x_frequency=1, y_frequency=1).paint(
             available_space=(x, y, w, h),
             page=p,
         )
 
-        TestCase.write("test_line_art_lissajours_001_001.pdf", d)
+        TestCase.write(what=d, where_to="test_line_art_lissajous_001_001.pdf")
 
-    def test_line_art_lissajours_001_002(self):
+    def test_line_art_lissajous_001_002(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -40,14 +39,14 @@ class TestLineArtLissajours(unittest.TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        LineArt.lissajours(x_frequency=1, y_frequency=2).paint(
+        LineArt.lissajous(x_frequency=1, y_frequency=2).paint(
             available_space=(x, y, w, h),
             page=p,
         )
 
-        TestCase.write("test_line_art_lissajours_001_002.pdf", d)
+        TestCase.write(what=d, where_to="test_line_art_lissajous_001_002.pdf")
 
-    def test_line_art_lissajours_001_003(self):
+    def test_line_art_lissajous_001_003(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -59,14 +58,14 @@ class TestLineArtLissajours(unittest.TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        LineArt.lissajours(x_frequency=1, y_frequency=3).paint(
+        LineArt.lissajous(x_frequency=1, y_frequency=3).paint(
             available_space=(x, y, w, h),
             page=p,
         )
 
-        TestCase.write("test_line_art_lissajours_001_003.pdf", d)
+        TestCase.write(what=d, where_to="test_line_art_lissajous_001_003.pdf")
 
-    def test_line_art_lissajours_002_001(self):
+    def test_line_art_lissajous_002_001(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -78,14 +77,14 @@ class TestLineArtLissajours(unittest.TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        LineArt.lissajours(x_frequency=2, y_frequency=1).paint(
+        LineArt.lissajous(x_frequency=2, y_frequency=1).paint(
             available_space=(x, y, w, h),
             page=p,
         )
 
-        TestCase.write("test_line_art_lissajours_002_001.pdf", d)
+        TestCase.write(what=d, where_to="test_line_art_lissajous_002_001.pdf")
 
-    def test_line_art_lissajours_002_002(self):
+    def test_line_art_lissajous_002_002(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -97,14 +96,14 @@ class TestLineArtLissajours(unittest.TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        LineArt.lissajours(x_frequency=2, y_frequency=2).paint(
+        LineArt.lissajous(x_frequency=2, y_frequency=2).paint(
             available_space=(x, y, w, h),
             page=p,
         )
 
-        TestCase.write("test_line_art_lissajours_002_002.pdf", d)
+        TestCase.write(what=d, where_to="test_line_art_lissajous_002_002.pdf")
 
-    def test_line_art_lissajours_002_003(self):
+    def test_line_art_lissajous_002_003(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -116,14 +115,14 @@ class TestLineArtLissajours(unittest.TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        LineArt.lissajours(x_frequency=2, y_frequency=3).paint(
+        LineArt.lissajous(x_frequency=2, y_frequency=3).paint(
             available_space=(x, y, w, h),
             page=p,
         )
 
-        TestCase.write("test_line_art_lissajours_002_003.pdf", d)
+        TestCase.write(what=d, where_to="test_line_art_lissajous_002_003.pdf")
 
-    def test_line_art_lissajours_003_001(self):
+    def test_line_art_lissajous_003_001(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -135,14 +134,14 @@ class TestLineArtLissajours(unittest.TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        LineArt.lissajours(x_frequency=3, y_frequency=1).paint(
+        LineArt.lissajous(x_frequency=3, y_frequency=1).paint(
             available_space=(x, y, w, h),
             page=p,
         )
 
-        TestCase.write("test_line_art_lissajours_003_001.pdf", d)
+        TestCase.write(what=d, where_to="test_line_art_lissajous_003_001.pdf")
 
-    def test_line_art_lissajours_003_002(self):
+    def test_line_art_lissajous_003_002(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -154,14 +153,14 @@ class TestLineArtLissajours(unittest.TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        LineArt.lissajours(x_frequency=3, y_frequency=2).paint(
+        LineArt.lissajous(x_frequency=3, y_frequency=2).paint(
             available_space=(x, y, w, h),
             page=p,
         )
 
-        TestCase.write("test_line_art_lissajours_003_002.pdf", d)
+        TestCase.write(what=d, where_to="test_line_art_lissajous_003_002.pdf")
 
-    def test_line_art_lissajours_003_003(self):
+    def test_line_art_lissajous_003_003(self):
         d: Document = Document()
 
         p: Page = Page()
@@ -173,9 +172,9 @@ class TestLineArtLissajours(unittest.TestCase):
         w: int = p.get_size()[0] - 2 * (p.get_size()[0] // 10)
         h: int = p.get_size()[1] - 2 * (p.get_size()[1] // 10)
 
-        LineArt.lissajours(x_frequency=3, y_frequency=3).paint(
+        LineArt.lissajous(x_frequency=3, y_frequency=3).paint(
             available_space=(x, y, w, h),
             page=p,
         )
 
-        TestCase.write("test_line_art_lissajours_003_003.pdf", d)
+        TestCase.write(what=d, where_to="test_line_art_lissajous_003_003.pdf")

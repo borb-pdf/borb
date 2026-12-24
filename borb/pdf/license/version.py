@@ -111,4 +111,4 @@ class Version:
             pass
 
         # default
-        return Version("3.0.9")
+        return Version("3.1.0")
