@@ -2,6 +2,7 @@ import ast
 import collections
 import pathlib
 import re
+import sys
 import tokenize
 import typing
 
@@ -141,3 +142,24 @@ class CheckSomethingTemplate:
             return
 
         self.__check_scope(file=file, prefix="", scope=tree)
+
+
+if __name__ == "__main__":
+    checker = CheckSomethingTemplate(
+        root=pathlib.Path(sys.argv[1]), known_exceptions=[]
+    )
+    checker.perform_check_on_directory()
+    warnings: typing.List[WarningType] = checker.get_warnings()
+    if not warnings:
+        print(
+            f"Finished checking {checker.get_number_of_files_checked()} file(s), everything OK"
+        )
+    else:
+        print(
+            f"Finished checking {checker.get_number_of_files_checked()} file(s), found {len(warnings)} warnings:"
+        )
+        for warning in warnings:
+            print(
+                f"{warning.file}:{warning.function or ''}:{warning.line_number or ''} {warning.text}"
+            )
+        sys.exit(1)

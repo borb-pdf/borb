@@ -46,6 +46,53 @@ class OperatorTj(Operator):
         return [x2, y2, z2]
 
     @staticmethod
+    def __get_glyph_width(font: Font, code: int) -> float:
+        """Return the width of an encoded glyph in thousandths of an em."""
+        if isinstance(font, SimpleFont):
+            widths = font.get("Widths") or []
+            index = code - font.get("FirstChar", 0)
+            if 0 <= index < len(widths):
+                return float(widths[index])
+            if not widths:
+                # The standard fourteen fonts supply their own built-in metrics.
+                try:
+                    return float(
+                        font.get_width(text=font.get_character(code), font_size=1000)
+                    )
+                except (IndexError, KeyError, ValueError):
+                    pass
+            return float((font.get("FontDescriptor") or {}).get("MissingWidth", 0))
+
+        if isinstance(font, CompositeFont):
+            descendants = font.get("DescendantFonts") or []
+            if not descendants:
+                return 0.0
+            descendant = descendants[0]
+            widths = descendant.get("W") or []
+
+            # A CID width table contains either a starting CID and a list
+            # of widths, or an inclusive CID range and a uniform width.
+            i = 0
+            while i + 1 < len(widths):
+                first = widths[i]
+                if not isinstance(first, int):
+                    break
+                values = widths[i + 1]
+                if isinstance(values, list):
+                    if first <= code < first + len(values):
+                        return float(values[code - first])
+                    i += 2
+                    continue
+                if i + 2 >= len(widths) or not isinstance(values, int):
+                    break
+                if first <= code <= values:
+                    return float(widths[i + 2])
+                i += 3
+            return float(descendant.get("DW", 1000))
+
+        return 0.0
+
+    @staticmethod
     def __mul(
         m0: typing.List[typing.List[float]], m1: typing.List[typing.List[float]]
     ) -> typing.List[typing.List[float]]:
@@ -124,53 +171,6 @@ class OperatorTj(Operator):
 
         # return
         return s2
-
-    @staticmethod
-    def __get_glyph_width(font: Font, code: int) -> float:
-        """Return the width of an encoded glyph in thousandths of an em."""
-        if isinstance(font, SimpleFont):
-            widths = font.get("Widths") or []
-            index = code - font.get("FirstChar", 0)
-            if 0 <= index < len(widths):
-                return float(widths[index])
-            if not widths:
-                # The standard fourteen fonts supply their own built-in metrics.
-                try:
-                    return float(
-                        font.get_width(text=font.get_character(code), font_size=1000)
-                    )
-                except (IndexError, KeyError, ValueError):
-                    pass
-            return float((font.get("FontDescriptor") or {}).get("MissingWidth", 0))
-
-        if isinstance(font, CompositeFont):
-            descendants = font.get("DescendantFonts") or []
-            if not descendants:
-                return 0.0
-            descendant = descendants[0]
-            widths = descendant.get("W") or []
-
-            # A CID width table contains either a starting CID and a list
-            # of widths, or an inclusive CID range and a uniform width.
-            i = 0
-            while i + 1 < len(widths):
-                first = widths[i]
-                if not isinstance(first, int):
-                    break
-                values = widths[i + 1]
-                if isinstance(values, list):
-                    if first <= code < first + len(values):
-                        return float(values[code - first])
-                    i += 2
-                    continue
-                if i + 2 >= len(widths) or not isinstance(values, int):
-                    break
-                if first <= code <= values:
-                    return float(widths[i + 2])
-                i += 3
-            return float(descendant.get("DW", 1000))
-
-        return 0.0
 
     #
     # PUBLIC
