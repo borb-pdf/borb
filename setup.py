@@ -83,7 +83,7 @@ setuptools.setup(
         "Source": "https://github.com/borb-pdf/borb",
         "Tracker": "https://github.com/borb-pdf/borb/issues",
     },
-    python_requires=">=3.6",
+    python_requires=">=3.10",
     url="https://github.com/borb-pdf/borb",
     version="3.0.9",
 )
