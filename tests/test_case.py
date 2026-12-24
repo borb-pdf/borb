@@ -22,7 +22,9 @@ class TestCase(unittest.TestCase):
 
     @staticmethod
     def get_assets_dir() -> pathlib.Path:
-        return TestCase.get_project_dir() / "tests" / "assets"
+        assets_dir: pathlib.Path = TestCase.get_project_dir() / "tests" / "assets"
+        assets_dir.mkdir(parents=True, exist_ok=True)
+        return assets_dir
 
     @staticmethod
     def get_ground_truth_dir() -> pathlib.Path:

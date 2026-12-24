@@ -1,8 +1,6 @@
 import base64
 import io
-import pathlib
 import sys
-import tempfile
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
@@ -51,15 +49,13 @@ class TestOpenAIImage(TestCase):
             output_format="png",
             n=1,
         )
-        with tempfile.TemporaryDirectory() as directory:
-            output = pathlib.Path(directory) / "test_openai_image.pdf"
-            PDF.write(what=d, where_to=output)
-            result = PDF.read(where_from=output)
-            assert result is not None
-            images = Pipeline([Source(), GetImages()]).process(result)[0]
-            self.assertEqual(len(images), 1)
-            self.assertEqual(images[0].size, (16, 16))
-            self.assertEqual(images[0].convert("RGB").getpixel((0, 0)), (128, 128, 128))
+        TestCase.write(what=d, where_to="test_openai_image.pdf")
+        result = TestCase.read(where_from="test_openai_image.pdf")
+        assert result is not None
+        images = Pipeline([Source(), GetImages()]).process(result)[0]
+        self.assertEqual(len(images), 1)
+        self.assertEqual(images[0].size, (16, 16))
+        self.assertEqual(images[0].convert("RGB").getpixel((0, 0)), (128, 128, 128))
 
     def test_openai_image_image_sizes(self) -> None:
         """Request the closest supported image size for the PDF layout."""

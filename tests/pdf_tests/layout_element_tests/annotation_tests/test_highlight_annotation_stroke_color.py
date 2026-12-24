@@ -1,6 +1,3 @@
-from pathlib import Path
-from tempfile import TemporaryDirectory
-
 from borb.pdf import PDF, Document, Page, X11Color
 from borb.pdf.layout_element.annotation.highlight_annotation import HighlightAnnotation
 from tests.test_case import TestCase
@@ -17,10 +14,12 @@ class TestHighlightAnnotationStrokeColor(TestCase):
             available_space=(60, 60, 400, 600), page=page
         )
 
-        with TemporaryDirectory() as directory:
-            output = Path(directory) / "highlight.pdf"
-            PDF.write(what=document, where_to=output)
-            reopened = PDF.read(where_from=output)
+        TestCase.write(
+            what=document, where_to="test_highlight_annotation_stroke_color.pdf"
+        )
+        reopened = TestCase.read(
+            where_from="test_highlight_annotation_stroke_color.pdf"
+        )
 
         assert reopened is not None
         (annotation,) = reopened.get_page(0)["Annots"]

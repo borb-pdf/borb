@@ -1,6 +1,3 @@
-import pathlib
-import tempfile
-
 from borb.pdf import Document, Page, PDF, RadioButton
 from tests.test_case import TestCase
 
@@ -40,17 +37,15 @@ class TestRadioButtonGroup(TestCase):
         self.assertIs(group["Kids"][1]["Parent"], group)
 
         # verify that the group survives serialization
-        with tempfile.TemporaryDirectory() as directory:
-            path = pathlib.Path(directory) / "radio_button_group.pdf"
-            PDF.write(what=d, where_to=path)
-            result = PDF.read(where_from=path)
-            assert result is not None
-            read_fields = result["Trailer"]["Root"]["AcroForm"]["Fields"]
-            self.assertEqual(len(read_fields), 2)
-            self.assertEqual(read_fields[0]["V"], "Yes")
-            self.assertEqual(read_fields[0]["DV"], "No")
-            self.assertEqual(len(read_fields[0]["Kids"]), 2)
-            self.assertEqual([x["AS"] for x in read_fields[0]["Kids"]], ["Yes", "Off"])
+        TestCase.write(what=d, where_to="test_radio_button_group.pdf")
+        result = TestCase.read(where_from="test_radio_button_group.pdf")
+        assert result is not None
+        read_fields = result["Trailer"]["Root"]["AcroForm"]["Fields"]
+        self.assertEqual(len(read_fields), 2)
+        self.assertEqual(read_fields[0]["V"], "Yes")
+        self.assertEqual(read_fields[0]["DV"], "No")
+        self.assertEqual(len(read_fields[0]["Kids"]), 2)
+        self.assertEqual([x["AS"] for x in read_fields[0]["Kids"]], ["Yes", "Off"])
 
     def test_radio_button_group_duplicate_option(self) -> None:
         d: Document = Document()

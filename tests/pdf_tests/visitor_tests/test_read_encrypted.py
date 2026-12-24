@@ -7,7 +7,6 @@ import importlib.util
 import io
 import pathlib
 import sys
-import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -15,9 +14,10 @@ from borb.pdf import PDF, Document, Page
 from borb.pdf.primitives import hexstr
 from borb.pdf.visitor.read.compression.decode_stream import decode_stream
 from borb.pdf.visitor.read.security.security_handler import SecurityHandler
+from tests.test_case import TestCase
 
 
-class TestReadEncrypted(unittest.TestCase):
+class TestReadEncrypted(TestCase):
     """Cover both xref formats, passwords, and the unencrypted path."""
 
     _FIXTURES = pathlib.Path(__file__).with_name("fixtures")
@@ -63,23 +63,22 @@ class TestReadEncrypted(unittest.TestCase):
                     "StrF": "Fixture",
                 }
             )
-            with tempfile.TemporaryDirectory() as directory:
-                path = pathlib.Path(directory) / "nested.pdf"
-                path.write_bytes(data)
-                with patch.object(
-                    SecurityHandler, "get_security_handler", return_value=handler
-                ), patch.object(
-                    handler, "_decrypt", side_effect=lambda **kwargs: kwargs["data"]
-                ) as decrypt:
-                    document = PDF.read(path, password="fixture")
-                with patch.object(
-                    SecurityHandler, "get_security_handler", return_value=handler
-                ), patch.object(
-                    handler, "_decrypt", side_effect=ValueError("parse error")
-                ), self.assertRaisesRegex(
-                    ValueError, "parse error"
-                ):
-                    PDF.read(path, password="fixture")
+            path = TestCase.get_assets_dir() / "test_read_encrypted_nested.pdf"
+            path.write_bytes(data)
+            with patch.object(
+                SecurityHandler, "get_security_handler", return_value=handler
+            ), patch.object(
+                handler, "_decrypt", side_effect=lambda **kwargs: kwargs["data"]
+            ) as decrypt:
+                document = PDF.read(path, password="fixture")
+            with patch.object(
+                SecurityHandler, "get_security_handler", return_value=handler
+            ), patch.object(
+                handler, "_decrypt", side_effect=ValueError("parse error")
+            ), self.assertRaisesRegex(
+                ValueError, "parse error"
+            ):
+                PDF.read(path, password="fixture")
 
         assert document is not None
         calls = {
@@ -193,35 +192,31 @@ class TestReadEncrypted(unittest.TestCase):
         data = (self._FIXTURES / "aes128-r4.pdf").read_bytes()
         modified = data.replace(b"/V 4 ", b"/V 3 ", 1)
         self.assertNotEqual(data, modified)
-        with tempfile.TemporaryDirectory() as directory:
-            path = pathlib.Path(directory) / "unsupported.pdf"
-            path.write_bytes(modified)
-            with patch.dict(sys.modules, {"cryptography": None}):
-                with self.assertRaisesRegex(NotImplementedError, "version or revision"):
-                    PDF.read(path, password="read-secret")
+        path = TestCase.get_assets_dir() / "test_read_encrypted_unsupported.pdf"
+        path.write_bytes(modified)
+        with patch.dict(sys.modules, {"cryptography": None}):
+            with self.assertRaisesRegex(NotImplementedError, "version or revision"):
+                PDF.read(path, password="read-secret")
 
     def test_require_crypto_only_for_encrypted_input(self) -> None:
         """Allow plain reads without installing the encryption extra."""
-        with tempfile.TemporaryDirectory() as directory:
-            plain = pathlib.Path(directory) / "plain.pdf"
-            doc = Document()
-            doc.append_page(Page())
-            PDF.write(what=doc, where_to=plain)
-            ordinary_import = builtins.__import__
+        plain = TestCase.get_assets_dir() / "test_read_encrypted_plain.pdf"
+        doc = Document()
+        doc.append_page(Page())
+        PDF.write(what=doc, where_to=plain)
+        ordinary_import = builtins.__import__
 
-            def without_crypto(name, *args, **kwargs):
-                if name.startswith("cryptography"):
-                    raise ModuleNotFoundError(name="cryptography")
-                return ordinary_import(name, *args, **kwargs)
+        def without_crypto(name, *args, **kwargs):
+            if name.startswith("cryptography"):
+                raise ModuleNotFoundError(name="cryptography")
+            return ordinary_import(name, *args, **kwargs)
 
-            with patch("builtins.__import__", side_effect=without_crypto):
-                reopened = PDF.read(plain)
-                assert reopened is not None
-                self.assertEqual(reopened.get_number_of_pages(), 1)
-                with self.assertRaisesRegex(ImportError, r"borb\[encryption\]"):
-                    PDF.read(
-                        self._FIXTURES / "aes256-table.pdf", password="read-secret"
-                    )
+        with patch("builtins.__import__", side_effect=without_crypto):
+            reopened = PDF.read(plain)
+            assert reopened is not None
+            self.assertEqual(reopened.get_number_of_pages(), 1)
+            with self.assertRaisesRegex(ImportError, r"borb\[encryption\]"):
+                PDF.read(self._FIXTURES / "aes256-table.pdf", password="read-secret")
 
     @unittest.skipUnless(
         importlib.util.find_spec("cryptography"), "Install borb[encryption]."
@@ -231,8 +226,7 @@ class TestReadEncrypted(unittest.TestCase):
         data = (self._FIXTURES / "aes256-table.pdf").read_bytes()
         modified = data.replace(b"/P -1028 ", b"/P -1032 ", 1)
         self.assertNotEqual(data, modified)
-        with tempfile.TemporaryDirectory() as directory:
-            path = pathlib.Path(directory) / "invalid-permissions.pdf"
-            path.write_bytes(modified)
-            with self.assertRaisesRegex(ValueError, "permissions block"):
-                PDF.read(path, password="read-secret")
+        path = TestCase.get_assets_dir() / "test_read_encrypted_invalid_permissions.pdf"
+        path.write_bytes(modified)
+        with self.assertRaisesRegex(ValueError, "permissions block"):
+            PDF.read(path, password="read-secret")

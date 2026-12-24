@@ -1,11 +1,10 @@
 import pathlib
-import tempfile
-import unittest
 
 from borb.pdf import PDF, Document, Page
+from tests.test_case import TestCase
 
 
-class TestDocumentXRef(unittest.TestCase):
+class TestDocumentXRef(TestCase):
     """Check cross-reference offsets in newly written and rewritten PDFs."""
 
     def _assert_xref_offsets(self, pdf_file: pathlib.Path, size: int) -> None:
@@ -33,19 +32,18 @@ class TestDocumentXRef(unittest.TestCase):
         document = Document()
         document.append_page(Page())
 
-        with tempfile.TemporaryDirectory() as directory:
-            original = pathlib.Path(directory) / "original.pdf"
-            rewritten = pathlib.Path(directory) / "rewritten.pdf"
-            PDF.write(what=document, where_to=original)
-            loaded = PDF.read(where_from=original)
-            assert loaded is not None
-            self.assertEqual(loaded["XRef"][0].get_object_nr(), 0)
-            size = int(loaded["Trailer"]["Size"])
-            self._assert_xref_offsets(pdf_file=original, size=size)
+        original = TestCase.get_assets_dir() / "test_document_xref_original.pdf"
+        rewritten = TestCase.get_assets_dir() / "test_document_xref_rewritten.pdf"
+        PDF.write(what=document, where_to=original)
+        loaded = PDF.read(where_from=original)
+        assert loaded is not None
+        self.assertEqual(loaded["XRef"][0].get_object_nr(), 0)
+        size = int(loaded["Trailer"]["Size"])
+        self._assert_xref_offsets(pdf_file=original, size=size)
 
-            PDF.write(what=loaded, where_to=rewritten)
-            self._assert_xref_offsets(pdf_file=rewritten, size=size)
+        PDF.write(what=loaded, where_to=rewritten)
+        self._assert_xref_offsets(pdf_file=rewritten, size=size)
 
-            reopened = PDF.read(where_from=rewritten)
-            assert reopened is not None
-            self.assertEqual(reopened.get_number_of_pages(), 1)
+        reopened = PDF.read(where_from=rewritten)
+        assert reopened is not None
+        self.assertEqual(reopened.get_number_of_pages(), 1)

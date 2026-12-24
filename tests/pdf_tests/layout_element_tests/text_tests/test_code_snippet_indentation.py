@@ -1,9 +1,7 @@
 """Verify indentation handling in code snippets."""
 
 import json
-import pathlib
 import sys
-import tempfile
 import typing
 from unittest.mock import patch
 
@@ -62,10 +60,11 @@ class TestCodeSnippetIndentation(TestCase):
             available_space=(60, 60, 400, 600), page=page
         )
 
-        with tempfile.TemporaryDirectory() as directory:
-            events_file = pathlib.Path(directory) / "events.json"
-            Pipeline([Source(), GetEventsAsJSON(where_to=events_file)]).process(page)
-            events = json.loads(events_file.read_text())["0"]
+        events_file = (
+            TestCase.get_assets_dir() / "test_code_snippet_indentation_events.json"
+        )
+        Pipeline([Source(), GetEventsAsJSON(where_to=events_file)]).process(page)
+        events = json.loads(events_file.read_text())["0"]
 
         outer = next(e for e in events if e.get("text", "").startswith("if"))
         inner = next(e for e in events if e.get("text", "").startswith("print"))

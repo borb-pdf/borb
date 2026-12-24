@@ -1,6 +1,3 @@
-import pathlib
-import tempfile
-
 from borb.pdf import (
     Document,
     Event,
@@ -55,10 +52,8 @@ class TestDrawBoundingBoxes(TestCase):
         )
 
         # Exercise the existing-document workflow, just as the original test did.
-        with tempfile.TemporaryDirectory() as directory:
-            source = pathlib.Path(directory) / "source.pdf"
-            PDF.write(what=document, where_to=source)
-            reopened = PDF.read(where_from=source)
+        TestCase.write(what=document, where_to="test_draw_bounding_boxes_source.pdf")
+        reopened = TestCase.read(where_from="test_draw_bounding_boxes_source.pdf")
         self.assertIsNotNone(reopened)
         assert reopened is not None
 

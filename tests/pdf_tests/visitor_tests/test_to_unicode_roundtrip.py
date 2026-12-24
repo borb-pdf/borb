@@ -1,15 +1,13 @@
-import pathlib
-import tempfile
-import unittest
 import zlib
 
 from borb.pdf import PDF, Document, Page
 from borb.pdf.font.cmap import CMap
 from borb.pdf.font.simple_font.type_1_font import Type1Font
 from borb.pdf.primitives import name, stream
+from tests.test_case import TestCase
 
 
-class TestToUnicodeRoundTrip(unittest.TestCase):
+class TestToUnicodeRoundTrip(TestCase):
     """Check that fonts can share an indirect Unicode mapping across a rewrite."""
 
     def _assert_shared_cmap(self, document: Document) -> tuple[int, int]:
@@ -46,15 +44,12 @@ class TestToUnicodeRoundTrip(unittest.TestCase):
         font_b["ToUnicode"] = cmap
         page["Resources"] = {name("Font"): {name("F1"): font_a, name("F2"): font_b}}
 
-        with tempfile.TemporaryDirectory() as directory:
-            original = pathlib.Path(directory) / "original.pdf"
-            rewritten = pathlib.Path(directory) / "rewritten.pdf"
-            PDF.write(what=document, where_to=original)
-            loaded = PDF.read(where_from=original)
-            assert loaded is not None
-            ref = self._assert_shared_cmap(document=loaded)
+        TestCase.write(what=document, where_to="test_to_unicode_roundtrip_original.pdf")
+        loaded = TestCase.read(where_from="test_to_unicode_roundtrip_original.pdf")
+        assert loaded is not None
+        ref = self._assert_shared_cmap(document=loaded)
 
-            PDF.write(what=loaded, where_to=rewritten)
-            reopened = PDF.read(where_from=rewritten)
-            assert reopened is not None
-            self.assertEqual(self._assert_shared_cmap(document=reopened), ref)
+        TestCase.write(what=loaded, where_to="test_to_unicode_roundtrip_rewritten.pdf")
+        reopened = TestCase.read(where_from="test_to_unicode_roundtrip_rewritten.pdf")
+        assert reopened is not None
+        self.assertEqual(self._assert_shared_cmap(document=reopened), ref)
