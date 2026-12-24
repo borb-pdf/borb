@@ -53,4 +53,10 @@ class TestGetRegularExpression(unittest.TestCase):
         assert len(matches) == 1
         assert 0 in matches
         assert len(matches[0]) == 2
-        assert matches[0][0].bounding_boxes == [(385, 668, 64, 12), (454, 668, 39, 12)]
+        # Text event bounds retain fractional point measurements.
+        expected = [(385, 668, 64.032, 12), (454, 668, 39.348, 12)]
+        actual = matches[0][0].bounding_boxes
+        self.assertEqual(len(actual), len(expected))
+        for actual_box, expected_box in zip(actual, expected):
+            for actual_value, expected_value in zip(actual_box, expected_box):
+                self.assertAlmostEqual(actual_value, expected_value, places=3)

@@ -39,8 +39,9 @@ class OperatorTL(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """Store the supplied leading on the operator without updating the source."""
-        self.__leading = operands[0]
+        """Set the text leading on the source."""
+        assert isinstance(operands[0], (int, float))
+        source.leading = operands[0]
         pass
 
     def get_name(self) -> str:

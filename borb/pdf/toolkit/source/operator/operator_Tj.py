@@ -3,12 +3,13 @@
 """Handle the 'Tj' PDF operator.
 
 The string contains character codes interpreted through the active font.
-The event bounds assume horizontal, nonrotated text.
+Horizontal glyph advances are calculated in text space before transformation.
 """
 
 import typing
 
 from borb.pdf.font.composite_font.composite_font import CompositeFont
+from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.simple_font import SimpleFont
 from borb.pdf.page import Page
 from borb.pdf.primitives import PDFType, hexstr
@@ -124,6 +125,53 @@ class OperatorTj(Operator):
         # return
         return s2
 
+    @staticmethod
+    def __get_glyph_width(font: Font, code: int) -> float:
+        """Return the width of an encoded glyph in thousandths of an em."""
+        if isinstance(font, SimpleFont):
+            widths = font.get("Widths") or []
+            index = code - font.get("FirstChar", 0)
+            if 0 <= index < len(widths):
+                return float(widths[index])
+            if not widths:
+                # The standard fourteen fonts supply their own built-in metrics.
+                try:
+                    return float(
+                        font.get_width(text=font.get_character(code), font_size=1000)
+                    )
+                except (IndexError, KeyError, ValueError):
+                    pass
+            return float((font.get("FontDescriptor") or {}).get("MissingWidth", 0))
+
+        if isinstance(font, CompositeFont):
+            descendants = font.get("DescendantFonts") or []
+            if not descendants:
+                return 0.0
+            descendant = descendants[0]
+            widths = descendant.get("W") or []
+
+            # A CID width table contains either a starting CID and a list
+            # of widths, or an inclusive CID range and a uniform width.
+            i = 0
+            while i + 1 < len(widths):
+                first = widths[i]
+                if not isinstance(first, int):
+                    break
+                values = widths[i + 1]
+                if isinstance(values, list):
+                    if first <= code < first + len(values):
+                        return float(values[code - first])
+                    i += 2
+                    continue
+                if i + 2 >= len(widths) or not isinstance(values, int):
+                    break
+                if first <= code <= values:
+                    return float(widths[i + 2])
+                i += 3
+            return float(descendant.get("DW", 1000))
+
+        return 0.0
+
     #
     # PUBLIC
     #
@@ -137,103 +185,99 @@ class OperatorTj(Operator):
         """Decode and show a text string, then advance the text position."""
         assert isinstance(operands[0], str)
 
-        # Determine text being rendered
-        text_being_rendered: typing.Optional[str] = None
-        if isinstance(source.font, SimpleFont):
-            unescaped_operand: bytes = b""
-            if isinstance(operands[0], hexstr):
-                unescaped_operand = operands[0].to_bytes()
-            if isinstance(operands[0], str) and not isinstance(operands[0], hexstr):
-                # fmt: off
-                unescaped_operand = OperatorTj.__unescape_special_chars_in_ascii_mode(operands[0]).encode("latin-1")
-                # fmt: on
-            text_being_rendered = "".join(
-                [source.font.get_character(c) for c in unescaped_operand]
+        # Decode the raw character codes, keeping their byte lengths.
+        font = source.font
+        assert isinstance(font, (SimpleFont, CompositeFont))
+        data = (
+            operands[0].to_bytes()
+            if isinstance(operands[0], hexstr)
+            else OperatorTj.__unescape_special_chars_in_ascii_mode(operands[0]).encode(
+                "latin-1"
             )
+        )
+        codes: typing.List[typing.Tuple[int, int]] = []
+        if isinstance(font, SimpleFont):
+            codes = [(code, 1) for code in data]
+        else:
+            i = 0
+            while i < len(data):
+                if i + 1 < len(data):
+                    code = int.from_bytes(data[i : i + 2], "big")
+                    if font.get("Encoding") in ("Identity-H", "Identity-V") or (
+                        isinstance(operands[0], hexstr)
+                        and font.get_character(code) not in ("\ufffd", None)
+                    ):
+                        codes.append((code, 2))
+                        i += 2
+                        continue
+                codes.append((data[i], 1))
+                i += 1
 
-        if isinstance(source.font, CompositeFont):
-            if isinstance(operands[0], hexstr):
-                i: int = 0
-                hexstr_as_bytes: bytes = operands[0].to_bytes()
-                while i < len(hexstr_as_bytes):
-                    # IF a two byte code is present to map the next two (hex) bytes to a char
-                    # THEN use this two byte code
-                    if i < len(hexstr_as_bytes) - 1:
-                        two_byte_code: int = (
-                            hexstr_as_bytes[i] * 256 + hexstr_as_bytes[i + 1]
-                        )
-                        if source.font.get_character(two_byte_code) not in ["�", None]:  # type: ignore[attr-defined]
-                            text_being_rendered = (text_being_rendered or "") + source.font.get_character(  # type: ignore[attr-defined, operator]
-                                two_byte_code
-                            )
-                            i += 2
-                            continue
+        if not codes:
+            return
 
-                    # default (single byte code)
-                    text_being_rendered = (text_being_rendered or "") + source.font.get_character(hexstr_as_bytes[i])  # type: ignore[attr-defined, operator]
-                    i += 1
+        # The text matrix and CTM map text-space distances into page space.
+        matrix = OperatorTj.__mul(source.text_matrix, source.transformation_matrix)
+        horizontal_scale = source.horizontal_scaling / 100
+        advance: float = 0.0
+        left: float = 0.0
+        right: float = 0.0
+        text: typing.List[str] = []
+        glyph_positions: typing.List[typing.Tuple[float, float]] = []
+        widths: typing.Dict[int, float] = {}
 
-            if isinstance(operands[0], str) and not isinstance(operands[0], hexstr):
-                # fmt: off
-                unescaped_operand = OperatorTj.__unescape_special_chars_in_ascii_mode(operands[0]).encode("latin-1")
-                text_being_rendered = "".join([source.font.get_character(c) for c in unescaped_operand])
-                # fmt: on
+        for code, byte_count in codes:
+            character = font.get_character(code)
+            text.append(character)
+            origin = OperatorTj.__cross(matrix, [advance, source.text_rise, 1])
+            glyph_positions.extend([(origin[0], origin[1])] * len(character))
 
-        assert text_being_rendered is not None
+            # For Identity-H, character codes are CIDs. Keep using the code
+            # instead of reverse-mapping Unicode text, which can be ambiguous.
+            if code not in widths:
+                widths[code] = OperatorTj.__get_glyph_width(font, code)
+            glyph_width = widths[code] * source.font_size / 1000 * horizontal_scale
+            left = min(left, advance, advance + glyph_width)
+            right = max(right, advance, advance + glyph_width)
 
-        # Determine width
-        width: float = 0.0
-        if isinstance(source.font, SimpleFont):
-            assert text_being_rendered is not None
-            width = (
-                source.font.get_width(
-                    font_size=1000,
-                    text=text_being_rendered,
-                    character_spacing=source.character_spacing,
-                    word_spacing=source.word_spacing,
-                )
-                / 1000
-            )
+            # Character and word spacing are already in text-space units.
+            # Word spacing applies to a single-byte code 32 only.
+            spacing = source.character_spacing
+            if code == 32 and byte_count == 1:
+                spacing += source.word_spacing
+            advance += glyph_width + spacing * horizontal_scale
 
-        # Determine corner points
-        # fmt: off
-        mtx = OperatorTj.__mul(source.text_matrix, source.transformation_matrix)
-        mtx[0][0] *= source.font_size
-        mtx[1][1] *= source.font_size
-        bottom_left_corner = OperatorTj.__cross(mtx, [0, source.text_rise, 1])
-        bottom_right_corner = OperatorTj.__cross(mtx,[width, source.text_rise, 1])
-        top_left_corner = OperatorTj.__cross(mtx, [0, source.text_rise + source.font_size, 1])
-        # fmt: on
+        # Transform the four corners of the typographic text rectangle.
+        corners = [
+            OperatorTj.__cross(matrix, [x, y, 1])
+            for x in (left, right)
+            for y in (source.text_rise, source.text_rise + source.font_size)
+        ]
+        x = min(v[0] for v in corners)
+        y = min(v[1] for v in corners)
+        width = max(v[0] for v in corners) - x
+        height = max(v[1] for v in corners) - y
 
-        # determine x,y, width, height
-        # (assumes horizontal, non-rotated writing)
-        # fmt: off
-        x = round(min([bottom_left_corner[0], bottom_right_corner[0]]))
-        y = round(min([bottom_left_corner[1], bottom_right_corner[1]]))
-        user_space_width: int = round(abs(bottom_left_corner[0] - bottom_right_corner[0]))
-        user_space_height = round(abs(top_left_corner[1] - bottom_right_corner[1]))
-        # fmt: on
-
-        # calculate effective font size
-        effective_font_size: float = (mtx[0][1] ** 2 + mtx[1][1] ** 2) ** 0.5
-
-        # Trigger event
+        # Emit a single event per text operand, including individual origins.
         source.text(
             fill_color=source.non_stroke_color,
-            font_size=effective_font_size,
-            font=source.font,
-            height=user_space_height,
-            s=text_being_rendered,
+            font_size=abs(source.font_size)
+            * (matrix[1][0] ** 2 + matrix[1][1] ** 2) ** 0.5,
+            font=font,
+            height=height,
+            s="".join(text),
             stroke_color=source.stroke_color,
             text_rendering_mode=source.text_rendering_mode,
-            width=user_space_width,
+            width=width,
             x=x,
             y=y,
+            glyph_positions=glyph_positions,
         )
 
-        # Update text rendering location
-        # This code only takes into account the text-matrix
-        source.text_matrix[2][0] += user_space_width
+        # Advance in text space, then apply the text matrix basis. Do not
+        # use the rounded width of the page-space rectangle.
+        source.text_matrix[2][0] += advance * source.text_matrix[0][0]
+        source.text_matrix[2][1] += advance * source.text_matrix[0][1]
 
     def get_name(self) -> str:
         """Return the operator token 'Tj'."""

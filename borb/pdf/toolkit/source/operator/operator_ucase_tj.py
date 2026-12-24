@@ -84,19 +84,19 @@ class OperatorTJ(Operator):
                 self.__apply_Tj(page=page, source=source, text_to_render=operand)
             if isinstance(operand, float) or isinstance(operand, int):
                 tx: float = (
-                    operand
+                    -operand
                     * 0.001
                     * source.font_size
                     * (source.horizontal_scaling * 0.01)
                 )
                 ty: float = 0.0
                 source.text_matrix = OperatorTJ.__mul(
-                    source.text_matrix,
                     [
                         [1.0, 0.0, 0.0],
                         [0.0, 1.0, 0.0],
                         [tx, ty, 1.0],
                     ],
+                    source.text_matrix,
                 )
         pass
 

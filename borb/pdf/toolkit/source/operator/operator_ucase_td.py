@@ -73,7 +73,7 @@ class OperatorTD(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """Store the leading on the delegated operator and move the text position."""
+        """Set the text leading and move the text position."""
         assert isinstance(operands[0], float) or isinstance(operands[0], int)
         assert isinstance(operands[1], float) or isinstance(operands[1], int)
         tx: typing.Union[float, int] = operands[0]

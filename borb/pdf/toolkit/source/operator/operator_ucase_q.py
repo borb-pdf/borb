@@ -44,6 +44,12 @@ class OperatorQ(Operator):
         graphics_state = source.graphics_state_stack[-1]
         source.graphics_state_stack.pop(-1)
         source.character_spacing = graphics_state["character_spacing"]
+        source.font = graphics_state["font"]
+        source.font_size = graphics_state["font_size"]
+        source.horizontal_scaling = graphics_state["horizontal_scaling"]
+        source.word_spacing = graphics_state["word_spacing"]
+        source.text_rise = graphics_state["text_rise"]
+        source.text_rendering_mode = graphics_state["text_rendering_mode"]
         source.flatness_tolerance = graphics_state["flatness_tolerance"]
         source.leading = graphics_state["leading"]
         source.line_cap_style = graphics_state["line_cap_style"]

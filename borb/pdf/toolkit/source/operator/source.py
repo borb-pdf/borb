@@ -441,6 +441,7 @@ class Source(Pipe):
         width: float,
         x: float,
         y: float,
+        glyph_positions: typing.List[typing.Tuple[float, float]],
     ):
         """Send a text event for the current page if a downstream pipe is set.
 
@@ -467,6 +468,7 @@ class Source(Pipe):
                 fill_color=fill_color,
                 font_size=font_size,
                 font=font,
+                glyph_positions=glyph_positions,
                 height=height,
                 page=self.__page,
                 s=s,

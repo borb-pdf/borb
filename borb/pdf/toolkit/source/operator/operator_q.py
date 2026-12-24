@@ -45,6 +45,12 @@ class Operatorq(Operator):
         source.graphics_state_stack += [
             {
                 "character_spacing": source.character_spacing,
+                "font": source.font,
+                "font_size": source.font_size,
+                "horizontal_scaling": source.horizontal_scaling,
+                "word_spacing": source.word_spacing,
+                "text_rise": source.text_rise,
+                "text_rendering_mode": source.text_rendering_mode,
                 "flatness_tolerance": source.flatness_tolerance,
                 "leading": source.leading,
                 "line_cap_style": source.line_cap_style,

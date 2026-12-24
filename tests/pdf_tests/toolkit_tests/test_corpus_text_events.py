@@ -6,36 +6,22 @@ from borb.pdf.toolkit.source.event.text_event import TextEvent
 from tests import corpus_test_case
 
 
-def _glyph_positions(
-    text: str, width: float, x: float, y: float
-) -> list[tuple[int, int]]:
-    """Estimate glyph positions by distributing characters across a text run."""
-    return [(int(x + i * (width / len(text))), int(y)) for i in range(len(text))]
-
-
 class _CollectGlyphPositions(Sink):
-    """Collect estimated glyph positions from text events."""
+    """Collect glyph positions from text events."""
 
     def __init__(self) -> None:
         """Initialize the position collection."""
         super().__init__()
-        self._positions: list[tuple[int, int]] = []
+        self._positions: list[tuple[float, float]] = []
 
-    def get_output(self) -> list[tuple[int, int]]:
+    def get_output(self) -> list[tuple[float, float]]:
         """Return the collected positions."""
         return self._positions
 
     def process(self, event: Event) -> None:
         """Collect positions from a text event."""
         if isinstance(event, TextEvent):
-            self._positions.extend(
-                _glyph_positions(
-                    text=event.get_text(),
-                    width=int(event.get_width()),
-                    x=int(event.get_x()),
-                    y=int(event.get_y()),
-                )
-            )
+            self._positions.extend(event.get_glyph_positions())
 
 
 class TestCorpusTextEvents(corpus_test_case.CorpusTestCase):
@@ -50,14 +36,11 @@ class TestCorpusTextEvents(corpus_test_case.CorpusTestCase):
             return False
 
         ops_file = pdf_file.parent.parent / "first-page-ops" / f"{pdf_file.stem}.json"
-        reference = [
-            position
-            for op in json.loads(ops_file.read_text(encoding="utf-8"))
-            for position in _glyph_positions(
-                text=op["text"], width=op["width"], x=op["x"], y=op["y"]
-            )
-        ]
-        actual: list[tuple[int, int]] = Pipeline(
+        glyphs = json.loads(ops_file.read_text(encoding="utf-8"))
+        if any("cid" not in glyph for glyph in glyphs):
+            raise ValueError("The corpus glyph references need to be regenerated.")
+        reference = [(glyph["x"], glyph["y"]) for glyph in glyphs]
+        actual: list[tuple[float, float]] = Pipeline(
             [Source(), _CollectGlyphPositions()]
         ).process(document.get_page(0))
 

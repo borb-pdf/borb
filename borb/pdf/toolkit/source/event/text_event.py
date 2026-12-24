@@ -21,6 +21,7 @@ class TextEvent(Event):
         fill_color: Color,
         font_size: float,
         font: Font,
+        glyph_positions: typing.List[typing.Tuple[float, float]],
         height: float,
         page: Page,
         s: str,
@@ -35,6 +36,7 @@ class TextEvent(Event):
         :param fill_color: The fill color used to render the text.
         :param font_size: The size of the font.
         :param font: The font used to render the text.
+        :param glyph_positions: Page-space origins of the decoded characters.
         :param height: The height of the text bounding box in user space.
         :param page: The page on which the text is rendered.
         :param s: The text string to be rendered.
@@ -56,6 +58,9 @@ class TextEvent(Event):
         self.__width: float = width
         self.__x: float = x
         self.__y: float = y
+        self.__glyph_positions: typing.List[typing.Tuple[float, float]] = (
+            glyph_positions
+        )
 
     #
     # PRIVATE
@@ -89,6 +94,10 @@ class TextEvent(Event):
     def get_font_size(self) -> float:
         """Return the effective font size in points."""
         return self.__font_size
+
+    def get_glyph_positions(self) -> typing.List[typing.Tuple[float, float]]:
+        """Return the page-space origin of each decoded character."""
+        return self.__glyph_positions
 
     def get_height(self) -> float:
         """Return the height of the text bounds in user space."""
