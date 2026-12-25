@@ -26,6 +26,7 @@ class ImageEvent(Event):
         x: float,
         xobject_resource: name,
         y: float,
+        resources: typing.Optional[dict] = None,
     ):
         """Store the image payload, placement, and resource name.
 
@@ -37,10 +38,14 @@ class ImageEvent(Event):
         :param xobject_resource: The name of the XObject resource representing the
             image.
         :param y: The y-coordinate where the image will be placed.
+        :param resources: Resource dictionary of the content stream that emitted the image.
         """
         self.__height: float = height
         self.__image: PDFType = image
         self.__page: Page = page
+        self.__resources = (
+            resources if resources is not None else page.get("Resources", {})
+        )
         self.__width: float = width
         self.__x: float = x
         self.__xobject_resource: name = xobject_resource
@@ -1029,14 +1034,14 @@ class ImageEvent(Event):
             return image.convert("RGBA")
 
     def __get_image_xobject(self) -> stream | None:
-        """Resolve this event's image XObject from its page resources."""
-        resources = self.get_page().get("Resources")
+        """Resolve this event's image XObject from its original resource scope."""
+        resources = self.__resources
         if not isinstance(resources, dict):
             return None
         xobjects = resources.get("XObject")
         if not isinstance(xobjects, dict):
             return None
-        obj = xobjects.get(self.get_xobject_resource())
+        obj = xobjects.get(self.get_xobject_resource_name())
         if not isinstance(obj, stream) or obj.get("Subtype") != "Image":
             return None
         return obj
@@ -1824,7 +1829,7 @@ class ImageEvent(Event):
         """Return the horizontal image position in user space."""
         return self.__x
 
-    def get_xobject_resource(self) -> name:
+    def get_xobject_resource_name(self) -> name:
         """Return the resource name of the image XObject."""
         return self.__xobject_resource
 

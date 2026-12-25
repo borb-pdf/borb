@@ -18,7 +18,7 @@ from borb.pdf.toolkit.source.operator.source import (
 class OperatorTf(Operator):
     """Handler for the 'Tf' PDF operator.
 
-    Select a font from the page resources and set its size.
+    Select a font from the active resources and set its size.
     """
 
     #
@@ -39,10 +39,15 @@ class OperatorTf(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """Select a font from the page resources and set its size."""
+        """Select a font from the active resources and set its size."""
         assert isinstance(operands[0], name)
         assert isinstance(operands[1], float) or isinstance(operands[1], int)
-        source.font = page.get("Resources", {}).get("Font", {}).get(operands[0], None)
+        from borb.pdf.font.font import Font
+
+        # The text-showing operator validates which font types it supports.
+        source.font = typing.cast(
+            Font, source.get_resource(resource_name=operands[0], resource_type="Font")
+        )
         source.font_size = operands[1]
         pass
 

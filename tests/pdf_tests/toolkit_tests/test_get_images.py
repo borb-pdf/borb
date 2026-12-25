@@ -109,6 +109,7 @@ class TestGetImages(TestCase):
 
     def test_get_images_from_0021(self):
         # This PDF contains JPEGs and Flate-compressed RGB images with grayscale soft masks.
+        # Three additional images are painted by Form XObjects.
 
         # step 1: read PDF
         d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0021.pdf")
@@ -123,7 +124,7 @@ class TestGetImages(TestCase):
 
         assert 0 in images
         assert isinstance(images[0], list)
-        assert len(images[0]) == 11
+        assert len(images[0]) == 14
 
     def test_get_images_from_0024(self):
         # This PDF contains Flate-compressed RGB images with black-matte soft masks.

@@ -74,9 +74,10 @@ class Operatorcm(Operator):
         d: typing.Union[float, int] = operands[3]
         e: typing.Union[float, int] = operands[4]
         f: typing.Union[float, int] = operands[5]
+        # With row vectors, the new matrix maps into the existing user space.
         source.transformation_matrix = Operatorcm.__mul(
-            source.transformation_matrix,
             [[a, b, 0], [c, d, 0], [e, f, 1]],
+            source.transformation_matrix,
         )
         pass
 

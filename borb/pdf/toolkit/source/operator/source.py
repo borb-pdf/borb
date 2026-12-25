@@ -6,6 +6,7 @@ import typing
 
 from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
+from borb.pdf.document import Document
 from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
 from borb.pdf.page import Page
@@ -21,6 +22,7 @@ PointType: typing.TypeAlias = typing.Tuple[float, float]  # x, y
 LineType: typing.TypeAlias = typing.Tuple[PointType, PointType]  # from_point, to_point
 ShapeType: typing.TypeAlias = typing.List[LineType]  # lines making up the shape
 GlyphType: typing.TypeAlias = typing.Tuple[bytes, str, float]  # bytes, text, width
+ResourceStackType: typing.TypeAlias = typing.List[typing.Union[Document, Page, stream]]
 
 
 class Source(Pipe):
@@ -223,129 +225,53 @@ class Source(Pipe):
             [0.0, 1.0, 0.0],
             [0.0, 0.0, 1.0],
         ]
-        self.__page: typing.Optional[Page] = None  # type: ignore[annotation-unchecked]
+        self.resource_stack: ResourceStackType = []  # type: ignore[annotation-unchecked]
 
     #
     # PRIVATE
     #
 
-    #
-    # PUBLIC
-    #
+    def __get_page(self) -> Page:
+        """Return the physical page associated with the active content stream."""
+        for resource in reversed(self.resource_stack):
+            if isinstance(resource, Page):
+                return resource
+        raise ValueError("The resource stack does not contain a page.")
 
-    def fill(
-        self,
-        fill_color: Color,
-        shape: ShapeType,
-        use_even_odd_rule: bool,
-    ):
-        """Send a shape-fill event for the current page if a downstream pipe is set.
+    def __get_resources(self) -> dict:
+        """Return the resource dictionary applicable to the current stream."""
+        # A form with its own Resources dictionary has an independent scope.
+        # Legacy forms without Resources inherit from the page, not another form.
+        scopes = self.resource_stack
+        if scopes and isinstance(scopes[-1], stream) and "Resources" not in scopes[-1]:
+            scopes = [scope for scope in scopes if not isinstance(scope, stream)]
+        for scope in reversed(scopes):
+            if "Resources" in scope:
+                resources = scope.get("Resources")
+                return resources if isinstance(resources, dict) else {}
+        return {}
 
-        :param fill_color: Color used to fill the shape.
-        :param shape: Path to fill.
-        :param use_even_odd_rule: Whether to use even-odd rather than nonzero winding.
-        """
-        next: typing.Optional[Pipe] = self.get_next()
-        if next is None:
-            return
-        from borb.pdf.toolkit.source.event.shape_fill_event import ShapeFillEvent
-
-        assert self.__page is not None
-        next.process(
-            ShapeFillEvent(
-                fill_color=fill_color,
-                shape=shape,
-                use_even_odd_rule=use_even_odd_rule,
-                page=self.__page,
-            )
-        )
-
-    def image(
-        self,
-        x: float,
-        y: float,
-        width: float,
-        height: float,
-        image: PDFType,
-        xobject_resource: name,
-    ) -> None:
-        """Send an image event for the current page if a downstream pipe is set.
-
-        :param x: Horizontal position in user space.
-        :param y: Vertical position in user space.
-        :param width: Display width in user space.
-        :param height: Display height in user space.
-        :param image: Image payload from the content stream interpreter.
-        :param xobject_resource: Name of the image XObject resource.
-        """
-        next: typing.Optional[Pipe] = self.get_next()
-        if next is None:
-            return
-        from borb.pdf.toolkit.source.event.image_event import ImageEvent
-
-        assert self.__page is not None
-        next.process(
-            ImageEvent(
-                x=x,
-                y=y,
-                width=width,
-                height=height,
-                image=image,
-                xobject_resource=xobject_resource,
-                page=self.__page,
-            )
-        )
-
-    def process(self, event: Event) -> None:
-        """Forward the event to the next pipe if one is configured."""
-        next: typing.Optional[Pipe] = self.get_next()
-        if next is not None:
-            next.process(event)
-
-    def process_page(self, page: Page) -> None:
-        """Decode and interpret a page’s content streams.
-
-        Parse operands with the content-stream visitor, then dispatch recognized
-        operators with their operands. The caller sends the end-page event.
-
-        :param page: Page whose Contents entry is interpreted.
-        """
-        # fmt: off
+    def __process_content_stream(self, content_stream_bytes: bytes, page: Page) -> None:
+        """Interpret decoded page or form content with the registered operators."""
         from borb.pdf.toolkit.source.operator.operator import Operator
         from borb.pdf.toolkit.source.operator.operator_BI import OperatorBI
-        self.operators = sorted(self.operators, key=lambda x: x.get_name())
-        self.operators = sorted(self.operators, key=lambda x: len(x.get_name()), reverse=True)
-        # fmt: on
-
-        # set __page
-        self.__page = page
-
-        # decompress /Contents /Bytes
-
-        content_stream_bytes: bytes = b""
-        if isinstance(page["Contents"], list):
-            content_stream_bytes = b"".join(
-                [decode_stream(cs).get("DecodedBytes", b"") for cs in page["Contents"]]
-            )
-        if isinstance(page["Contents"], stream):
-            content_stream_bytes = decode_stream(page["Contents"]).get(
-                "DecodedBytes", b""
-            )
-        content_stream_bytes = bytes(content_stream_bytes)
 
         # re-use the visitor(s)
         visitor: ContentStreamLevelFacadeVisitor = ContentStreamLevelFacadeVisitor()
+        # Bind the stream once. The existing visitor can parse at absolute
+        # offsets, so recursive forms need no new parser or stream copies.
+        visitor.visit(content_stream_bytes)
         operands: typing.List[
             typing.Union[PDFType, typing.Literal[b"<<"], typing.Literal[b"["]]
         ] = []
         i: int = 0
         while i < len(content_stream_bytes):
 
-            # process things using DocumentLevelFacadeVisitor
-            operand_and_pos = visitor.visit(content_stream_bytes[i:])
+            # process operands using the content-stream visitor
+            operand_and_pos = visitor.visit(i)
             if operand_and_pos is not None:
                 operands += [operand_and_pos[0]]
-                i += operand_and_pos[1]
+                i = operand_and_pos[1]
                 continue
 
             # space
@@ -407,6 +333,166 @@ class Source(Pipe):
             # move ahead 1 byte
             i += 1
 
+    def __process_document(self, document: Document) -> None:
+        """Interpret each page in document order."""
+        for page_nr in range(document.get_number_of_pages()):
+            self.process(what=document.get_page(page_nr), resource_stack=[document])
+
+    def __process_page(self, page: Page) -> None:
+        """Collect the page contents and interpret them as a single stream."""
+        from borb.pdf.toolkit.source.event.end_page_event import EndPageEvent
+
+        document = page.get_document()
+        self.resource_stack = [document, page] if document is not None else [page]
+        content_stream_bytes: bytes = b""
+        contents = page.get("Contents")
+        if isinstance(contents, list):
+            content_stream_bytes = b"".join(
+                decode_stream(cs).get("DecodedBytes", b"") for cs in contents
+            )
+        elif isinstance(contents, stream):
+            content_stream_bytes = bytes(
+                decode_stream(contents).get("DecodedBytes", b"")
+            )
+        self.process(what=content_stream_bytes, resource_stack=self.resource_stack)
+        self.process(what=EndPageEvent(page=page))
+
+    #
+    # PUBLIC
+    #
+
+    def fill(
+        self,
+        fill_color: Color,
+        shape: ShapeType,
+        use_even_odd_rule: bool,
+    ):
+        """Send a shape-fill event for the current page if a downstream pipe is set.
+
+        :param fill_color: Color used to fill the shape.
+        :param shape: Path to fill.
+        :param use_even_odd_rule: Whether to use even-odd rather than nonzero winding.
+        """
+        next: typing.Optional[Pipe] = self.get_next()
+        if next is None:
+            return
+        from borb.pdf.toolkit.source.event.shape_fill_event import ShapeFillEvent
+
+        next.process(
+            ShapeFillEvent(
+                fill_color=fill_color,
+                shape=shape,
+                use_even_odd_rule=use_even_odd_rule,
+                page=self.__get_page(),
+            )
+        )
+
+    def get_image_bounds(self) -> typing.Tuple[float, float, float, float]:
+        """Return page-space image bounds, with dimensions of at least one point."""
+        m = self.transformation_matrix
+        xs = [
+            m[2][0],
+            m[2][0] + m[0][0],
+            m[2][0] + m[1][0],
+            m[2][0] + m[0][0] + m[1][0],
+        ]
+        ys = [
+            m[2][1],
+            m[2][1] + m[0][1],
+            m[2][1] + m[1][1],
+            m[2][1] + m[0][1] + m[1][1],
+        ]
+        return min(xs), min(ys), max(max(xs) - min(xs), 1), max(max(ys) - min(ys), 1)
+
+    def get_resource(
+        self, resource_name: name, resource_type: str
+    ) -> typing.Optional[PDFType]:
+        """Return a named resource from the active resource dictionary, if present."""
+        resources = self.__get_resources().get(resource_type, {})
+        return resources.get(resource_name) if isinstance(resources, dict) else None
+
+    def image(
+        self,
+        x: float,
+        y: float,
+        width: float,
+        height: float,
+        image: PDFType,
+        xobject_resource: name,
+    ) -> None:
+        """Send an image event for the current page if a downstream pipe is set.
+
+        :param x: Horizontal position in user space.
+        :param y: Vertical position in user space.
+        :param width: Display width in user space.
+        :param height: Display height in user space.
+        :param image: Image payload from the content stream interpreter.
+        :param xobject_resource: Name of the image XObject resource.
+        """
+        next: typing.Optional[Pipe] = self.get_next()
+        if next is None:
+            return
+        from borb.pdf.toolkit.source.event.image_event import ImageEvent
+
+        next.process(
+            ImageEvent(
+                x=x,
+                y=y,
+                width=width,
+                height=height,
+                image=image,
+                xobject_resource=xobject_resource,
+                page=self.__get_page(),
+                resources=self.__get_resources(),
+            )
+        )
+
+    def process(
+        self,
+        what: typing.Union[Document, Page, bytes, Event],
+        resource_stack: typing.Optional[ResourceStackType] = None,
+    ) -> None:
+        """Interpret a document, page, or decoded content stream, or forward an event.
+
+        :param what: Object or bytes to process, or an event to forward.
+        :param resource_stack: Optional document, page and enclosing form scopes.
+            The active stack is restored when processing finishes, even on errors.
+        """
+        if isinstance(what, Event):
+            next: typing.Optional[Pipe] = self.get_next()
+            if next is not None:
+                next.process(what)
+            return
+
+        previous_stack = self.resource_stack
+        self.resource_stack = (
+            list(resource_stack) if resource_stack is not None else list(previous_stack)
+        )
+        try:
+            if isinstance(what, Document):
+                self.__process_document(document=what)
+            elif isinstance(what, Page):
+                self.__process_page(page=what)
+            elif isinstance(what, bytes):
+                # Standalone bytes are also useful for operator tests or tools
+                # that do not yet have a document. Give their events a page.
+                if not self.resource_stack:
+                    document = Document()
+                    page = Page()
+                    document.append_page(page)
+                    self.resource_stack = [document, page]
+                self.operators = sorted(self.operators, key=lambda x: x.get_name())
+                self.operators = sorted(
+                    self.operators, key=lambda x: len(x.get_name()), reverse=True
+                )
+                self.__process_content_stream(
+                    content_stream_bytes=what, page=self.__get_page()
+                )
+            else:
+                raise TypeError("Source requires a Document, Page, bytes or Event.")
+        finally:
+            self.resource_stack = previous_stack
+
     def stroke(self, line_width: float, shape: ShapeType, stroke_color: Color):
         """Send a shape-stroke event for the current page if a downstream pipe is set.
 
@@ -419,13 +505,12 @@ class Source(Pipe):
             return
         from borb.pdf.toolkit.source.event.shape_stroke_event import ShapeStrokeEvent
 
-        assert self.__page is not None
         next.process(
             ShapeStrokeEvent(
                 line_width=line_width,
                 shape=shape,
                 stroke_color=stroke_color,
-                page=self.__page,
+                page=self.__get_page(),
             )
         )
 
@@ -461,7 +546,6 @@ class Source(Pipe):
             return
         from borb.pdf.toolkit.source.event.text_event import TextEvent
 
-        assert self.__page is not None
         next.process(
             TextEvent(
                 stroke_color=stroke_color,
@@ -470,7 +554,7 @@ class Source(Pipe):
                 font=font,
                 glyph_positions=glyph_positions,
                 height=height,
-                page=self.__page,
+                page=self.__get_page(),
                 s=s,
                 text_rendering_mode=text_rendering_mode,
                 width=width,

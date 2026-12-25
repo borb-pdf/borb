@@ -11,7 +11,7 @@ class TestSource(unittest.TestCase):
         page = Page()
         page["Contents"]["DecodedBytes"] = b"1 0 0 1 10 20 cm"
         source = Source()
-        source.process_page(page=page)
+        source.process(what=page)
         self.assertEqual(source.transformation_matrix[2], [10, 20, 1])
 
     def test_single_character_operator_at_eof(self) -> None:
@@ -19,5 +19,5 @@ class TestSource(unittest.TestCase):
         page = Page()
         page["Contents"]["DecodedBytes"] = b"q Q"
         source = Source()
-        source.process_page(page=page)
+        source.process(what=page)
         self.assertEqual(source.graphics_state_stack, [])

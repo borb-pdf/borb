@@ -45,6 +45,9 @@ class Operatorq(Operator):
         source.graphics_state_stack += [
             {
                 "character_spacing": source.character_spacing,
+                "color_rendering_intent": source.color_rendering_intent,
+                "dash_array": copy.deepcopy(source.dash_array),
+                "dash_phase": source.dash_phase,
                 "font": source.font,
                 "font_size": source.font_size,
                 "horizontal_scaling": source.horizontal_scaling,
@@ -55,7 +58,10 @@ class Operatorq(Operator):
                 "leading": source.leading,
                 "line_cap_style": source.line_cap_style,
                 "line_join_style": source.line_join_style,
+                "line_width": source.line_width,
                 "miter_limit": source.miter_limit,
+                "non_stroke_color": source.non_stroke_color,
+                "non_stroke_color_space": source.non_stroke_color_space,
                 "stroke_color": source.stroke_color,
                 "stroke_color_space": source.stroke_color_space,
                 "text_line_matrix": copy.deepcopy(source.text_line_matrix),

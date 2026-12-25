@@ -64,7 +64,7 @@ class OperatorBI(Operator):
     def __get_inline_image(
         data: bytes,
         offset: int,
-        page: Page,
+        source: Source,
         visit_operand: typing.Callable[[int], typing.Optional[tuple[PDFType, int]]],
     ) -> tuple[stream, int]:
         """Return a normalized inline image and the next content-stream offset.
@@ -104,7 +104,7 @@ class OperatorBI(Operator):
 
         if "ColorSpace" in image:
             image[name("ColorSpace")] = OperatorBI.__normalize_color_space(
-                page=page, space=image["ColorSpace"]
+                source=source, space=image["ColorSpace"]
             )
         filters = image.get("Filter")
         if filters is not None:
@@ -146,26 +146,26 @@ class OperatorBI(Operator):
         return None
 
     @staticmethod
-    def __normalize_color_space(page: Page, space: PDFType) -> PDFType:
-        """Expand color space aliases and resolve a named page color space."""
-        resources = page.get("Resources", {})
-        color_spaces = (
-            resources.get("ColorSpace", {}) if isinstance(resources, dict) else {}
-        )
+    def __normalize_color_space(source: Source, space: PDFType) -> PDFType:
+        """Expand color space aliases and resolve a named resource color space."""
         if isinstance(space, name):
             space = name(OperatorBI.__SPACES.get(space, space))
-            if space not in OperatorBI.__SPACES.values() and isinstance(
-                color_spaces, dict
-            ):
-                space = color_spaces.get(space, space)
+            if space not in OperatorBI.__SPACES.values():
+                resource = source.get_resource(
+                    resource_name=space, resource_type="ColorSpace"
+                )
+                if resource is not None:
+                    space = resource
         if isinstance(space, list) and len(space) == 4 and space[0] in ("I", "Indexed"):
             base = space[1]
             if isinstance(base, name):
                 base = name(OperatorBI.__SPACES.get(base, base))
-                if base not in OperatorBI.__SPACES.values() and isinstance(
-                    color_spaces, dict
-                ):
-                    base = color_spaces.get(base, base)
+                if base not in OperatorBI.__SPACES.values():
+                    resource = source.get_resource(
+                        resource_name=base, resource_type="ColorSpace"
+                    )
+                    if resource is not None:
+                        base = resource
             return [name("Indexed"), base, *space[2:]]
         return space
 
@@ -205,7 +205,7 @@ class OperatorBI(Operator):
         image, position = self.__get_inline_image(
             data=data,
             offset=self.__content_stream_bytes_position,
-            page=page,
+            source=source,
             visit_operand=visitor.visit,
         )
         self.__content_stream_bytes_position = position
@@ -217,12 +217,12 @@ class OperatorBI(Operator):
 
         # Use the same position and display size as Do, without adding an
         # artificial XObject to the page resources.
-        m = source.transformation_matrix
+        x, y, width, height = source.get_image_bounds()
         source.image(
-            x=m[2][0],
-            y=m[2][1],
-            width=max(abs(m[0][0] + m[1][0]), 1),
-            height=max(abs(m[0][1] + m[1][1]), 1),
+            x=x,
+            y=y,
+            width=width,
+            height=height,
             image=payload,  # type: ignore[arg-type]
             xobject_resource=name(""),
         )

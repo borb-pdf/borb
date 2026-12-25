@@ -33,7 +33,7 @@ class FontUsage:
         :return: Map from Python font object IDs to character lists.
         """
         pipe = FontUsagePipe()
-        pipe.process_page(page=page)
+        pipe.process(what=page)
         return pipe.get_chars_by_font_id()
 
     @staticmethod
@@ -48,5 +48,5 @@ class FontUsage:
         :return: Map from Python font object IDs to glyph ID lists or None.
         """
         pipe = FontUsagePipe()
-        pipe.process_page(page=page)
+        pipe.process(what=page)
         return pipe.get_glyph_ids_by_font_id()

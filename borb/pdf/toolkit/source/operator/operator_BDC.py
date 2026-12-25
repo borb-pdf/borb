@@ -43,13 +43,15 @@ class OperatorBDC(Operator):
         assert isinstance(operands[0], name)
         assert isinstance(operands[1], dict) or isinstance(operands[1], name)
         tag: name = operands[0]
-        property_dictionary: typing.Dict[name, PDFType] = {}
+        property_dictionary: typing.Dict[typing.Union[name, str], PDFType] = {}
         if isinstance(operands[1], dict):
-            property_dictionary = operands[1]  # type: ignore[assignment]
+            property_dictionary = operands[1]
         if isinstance(operands[1], name):
-            property_dictionary = (
-                page.get("Resources", {}).get("Properties", {}).get(operands[0], {})
+            resource = source.get_resource(
+                resource_name=operands[1], resource_type="Properties"
             )
+            if isinstance(resource, dict):
+                property_dictionary = resource
         # TODO
         pass
 

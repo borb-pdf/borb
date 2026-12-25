@@ -2,13 +2,13 @@
 # -*- coding: utf-8 -*-
 """Handle the 'Do' PDF operator.
 
-The single operand names an entry in the page’s XObject resources.
+The single operand names an entry in the active XObject resources.
 """
 
 import typing
 
 from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType, name
+from borb.pdf.primitives import PDFType, name, stream
 from borb.pdf.toolkit.source.operator.operator import Operator
 from borb.pdf.toolkit.source.operator.source import (
     Source,
@@ -30,16 +30,65 @@ class OperatorDo(Operator):
     #
 
     @staticmethod
-    def __cross(
-        m: typing.List[typing.List[float]], v: typing.List[float]
-    ) -> typing.List[float]:
-        x: float = v[0]
-        y: float = v[1]
-        z: float = v[2]
-        x2 = x * m[0][0] + y * m[1][0] + z * m[2][0]
-        y2 = x * m[0][1] + y * m[1][1] + z * m[2][1]
-        z2 = x * m[0][2] + y * m[1][2] + z * m[2][2]
-        return [x2, y2, z2]
+    def __apply_form(form: stream, page: Page, source: Source) -> None:
+        """Interpret a Form XObject with its matrix and isolated graphics state."""
+        from borb.pdf.toolkit.source.operator.operator_cm import Operatorcm
+        from borb.pdf.toolkit.source.operator.operator_q import Operatorq
+        from borb.pdf.toolkit.source.operator.operator_ucase_q import OperatorQ
+        from borb.pdf.visitor.read.compression.decode_stream import decode_stream
+
+        # Repeated use of a form is valid, recursive invocation is not.
+        if any(scope is form for scope in source.resource_stack):
+            raise ValueError("A Form XObject contains a recursive reference.")
+        if sum(isinstance(scope, stream) for scope in source.resource_stack) >= 64:
+            raise ValueError("The Form XObject nesting depth exceeds 64.")
+        if "Resources" in form and not isinstance(form["Resources"], dict):
+            raise ValueError("A Form XObject requires a resource dictionary.")
+        matrix = form.get("Matrix", [1, 0, 0, 1, 0, 0])
+        if (
+            not isinstance(matrix, list)
+            or len(matrix) != 6
+            or not all(isinstance(value, (int, float)) for value in matrix)
+        ):
+            raise ValueError("A Form XObject requires a six-number matrix.")
+        content_stream_bytes = bytes(decode_stream(form).get("DecodedBytes", b""))
+
+        # Implicit q/Q around Do. A private stack prevents an unbalanced Q
+        # inside a form from consuming a saved graphics state of its caller.
+        previous_stack = source.graphics_state_stack
+        previous_path = source.path
+        previous_compatibility_section = source.is_in_compatibility_section
+        source.graphics_state_stack = []
+        Operatorq().apply(operands=[], page=page, source=source)
+        saved_state = source.graphics_state_stack.pop()
+        source.path = []
+        source.is_in_compatibility_section = False
+        try:
+            Operatorcm().apply(operands=matrix, page=page, source=source)
+            # The same Source and operators process the form. BBox clipping
+            # and transparency group compositing are not yet interpreted.
+            source.process(
+                what=content_stream_bytes, resource_stack=source.resource_stack + [form]
+            )
+        finally:
+            source.graphics_state_stack = [saved_state]
+            OperatorQ().apply(operands=[], page=page, source=source)
+            source.graphics_state_stack = previous_stack
+            source.path = previous_path
+            source.is_in_compatibility_section = previous_compatibility_section
+
+    @staticmethod
+    def __apply_image(image: dict, resource_name: name, source: Source) -> None:
+        """Emit the image using the transformed bounds of its unit square."""
+        x, y, width, height = source.get_image_bounds()
+        source.image(
+            x=x,
+            y=y,
+            width=width,
+            height=height,
+            image=image["Bytes"],
+            xobject_resource=resource_name,
+        )
 
     #
     # PUBLIC
@@ -51,53 +100,28 @@ class OperatorDo(Operator):
         page: Page,
         source: Source,
     ) -> None:
-        """Emit an image event for a named image XObject; ignore other XObject types."""
-        # look up XObject
+        """Paint a named image or interpret a named Form XObject."""
         assert isinstance(operands[0], name)
-        xobject_resource_name: name = operands[0]
-        xobject: typing.Optional[PDFType] = (
-            page.get("Resources", {})
-            .get("XObject", {})
-            .get(xobject_resource_name, None)
+        xobject = source.get_resource(
+            resource_name=operands[0], resource_type="XObject"
         )
+        if not isinstance(xobject, dict):
+            return
 
         # /Image
-        if (
-            xobject is not None
-            and isinstance(xobject, dict)
-            and xobject.get("Subtype", None) == "Image"
-        ):
-
-            # calculate position
-            v: typing.List[float] = OperatorDo.__cross(
-                m=source.transformation_matrix, v=[0, 0, 1]
-            )
-            x: float = v[0]
-            y: float = v[1]
-
-            # calculate display size
-            v = OperatorDo.__cross(m=source.transformation_matrix, v=[1, 1, 0])
-            width: float = max(abs(v[0]), 1)
-            height: float = max(abs(v[1]), 1)
-
-            # call rendering method
-            source.image(
-                x=x,
-                y=y,
-                width=width,
-                height=height,
-                image=xobject["Bytes"],
-                xobject_resource=xobject_resource_name,
+        if xobject.get("Subtype") == "Image":
+            OperatorDo.__apply_image(
+                image=xobject, resource_name=operands[0], source=source
             )
             return
 
         # /Form
-        # TODO
+        if isinstance(xobject, stream) and xobject.get("Subtype") == "Form":
+            OperatorDo.__apply_form(form=xobject, page=page, source=source)
+            return
 
         # /PS
         # TODO
-
-        pass
 
     def get_name(self) -> str:
         """Return the operator token 'Do'."""

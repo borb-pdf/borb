@@ -50,28 +50,15 @@ class Pipeline:
         if source is None:
             return
 
-        # IF document_or_page is a Document
-        # THEN iterate over all Page object(s) in the Document
-        from borb.pdf.toolkit.source.event.end_page_event import EndPageEvent
-
-        if isinstance(document_or_page, Document):
-            for i in range(0, document_or_page.get_number_of_pages()):
-                page: Page = document_or_page.get_page(i)
-                source.process_page(page=page)
-                source.process(EndPageEvent(page=page))
-
-        # IF document_or_page is a Page
-        # THEN process the Page
-        if isinstance(document_or_page, Page):
-            source.process_page(page=document_or_page)
-            source.process(EndPageEvent(page=document_or_page))
+        source.process(what=document_or_page)
 
         # IF the final element in the Pipe is a sink
         # THEN get its output
         from borb.pdf.toolkit.sink.sink import Sink
 
-        if isinstance(self.__pipes[-1], Sink):
-            return self.__pipes[-1].get_output()
+        final_pipe = self.__pipes[-1]
+        if isinstance(final_pipe, Sink):
+            return final_pipe.get_output()
 
         # default
         return None
