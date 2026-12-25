@@ -50,31 +50,221 @@ class ImageEvent(Event):
     # PRIVATE
     #
 
-    def __get_ccitt_group4_image(self) -> typing.Any:
-        """Decode a standalone, unmasked, grayscale Group 4 XObject."""
+    def __get_cal_rgb_jpeg_image(self) -> typing.Any:
+        """Decode an ASCII85-wrapped CalRGB JPEG using its calibration."""
+        from io import BytesIO
+        from PIL import Image  # type: ignore[import-not-found]
+
+        source = self.__get_image_xobject()
+        if (
+            source is None
+            or source.get("Filter") != ["ASCII85Decode", "DCTDecode"]
+            or source.get("BitsPerComponent") != 8
+            or source.get("ImageMask", False)
+            or source.get("Mask") is not None
+            or source.get("SMask") is not None
+            or source.get("Decode") not in (None, [0, 1] * 3)
+        ):
+            return None
+        space = source.get("ColorSpace")
+        if not isinstance(space, list) or len(space) != 2 or space[0] != "CalRGB":
+            return None
+        size = self.__get_pixel_dimensions(source=source)
+        if size is None:
+            return None
+        payload = self.__read_ascii85_payload(payload=self.get_image())
+        with Image.open(BytesIO(payload), formats=("JPEG",)) as image:
+            if image.mode != "RGB" or image.size != size:
+                return None
+            return self.__get_color_image(data=image.tobytes(), size=size, space=space)
+
+    @staticmethod
+    def __get_calculator_function(
+        program: bytes,
+    ) -> typing.Callable[[tuple[float, ...]], list[float]]:
+        """Parse the bounded arithmetic and stack subset of PDF Type 4 functions.
+
+        This is a PDF calculator, not a general PostScript interpreter. No
+        external commands, variables, file access or loops are evaluated.
+        """
+        import math
+        import re
+
+        tokens = re.findall(
+            r"\{|\}|[^\s{}]+", re.sub(r"%[^\r\n]*", "", program.decode("ascii"))
+        )
+        if len(tokens) > 1024 or not tokens or tokens[0] != "{" or tokens[-1] != "}":
+            raise ValueError("Invalid PDF calculator function.")
+        blocks: list[list] = [[]]
+        for token in tokens:
+            if token == "{":
+                if len(blocks) > 8:
+                    raise ValueError("PDF calculator nesting is too deep.")
+                blocks.append([])
+            elif token == "}":
+                if len(blocks) < 2:
+                    raise ValueError("Unbalanced PDF calculator function.")
+                block = blocks.pop()
+                blocks[-1].append(tuple(block))
+            else:
+                try:
+                    value: typing.Any = int(token)
+                except ValueError:
+                    try:
+                        value = float(token)
+                        if not math.isfinite(value):
+                            raise ValueError("Invalid calculator number.")
+                    except ValueError:
+                        value = token
+                blocks[-1].append(value)
+        if (
+            len(blocks) != 1
+            or len(blocks[0]) != 1
+            or not isinstance(blocks[0][0], tuple)
+        ):
+            raise ValueError("Invalid PDF calculator procedure.")
+        procedure = blocks[0][0]
+
+        def evaluate(values: tuple[float, ...]) -> list[float]:
+            stack: list[typing.Any] = list(values)
+            remaining = 4096
+
+            def execute(code: tuple) -> None:
+                import operator
+
+                nonlocal remaining
+                arithmetic = {
+                    "add": operator.add,
+                    "sub": operator.sub,
+                    "mul": operator.mul,
+                    "div": operator.truediv,
+                }
+                comparisons = {
+                    "eq": operator.eq,
+                    "ne": operator.ne,
+                    "lt": operator.lt,
+                    "le": operator.le,
+                    "gt": operator.gt,
+                    "ge": operator.ge,
+                }
+                for token in code:
+                    remaining -= 1
+                    if remaining < 0:
+                        raise ValueError("PDF calculator execution limit exceeded.")
+                    if isinstance(token, (int, float, tuple)):
+                        stack.append(token)
+                    elif token in arithmetic:
+                        b, a = pop_number(), pop_number()
+                        stack.append(arithmetic[token](a, b))
+                    elif token in comparisons:
+                        b, a = pop_number(), pop_number()
+                        stack.append(comparisons[token](a, b))
+                    elif token == "cvr":
+                        stack.append(float(pop_number()))
+                    elif token == "cvi":
+                        stack.append(int(pop_number()))
+                    elif token == "neg":
+                        stack.append(-pop_number())
+                    elif token == "abs":
+                        stack.append(abs(pop_number()))
+                    elif token == "dup":
+                        stack.append(stack[-1])
+                    elif token == "exch":
+                        stack[-1], stack[-2] = stack[-2], stack[-1]
+                    elif token == "pop":
+                        stack.pop()
+                    elif token == "index":
+                        index = pop_integer()
+                        if not 0 <= index < len(stack):
+                            raise ValueError("Invalid calculator stack index.")
+                        stack.append(stack[-1 - index])
+                    elif token == "copy":
+                        count = pop_integer()
+                        if not 0 <= count <= len(stack):
+                            raise ValueError("Invalid calculator copy count.")
+                        if count:
+                            stack.extend(stack[-count:])
+                    elif token == "roll":
+                        shift, count = pop_integer(), pop_integer()
+                        if not 0 <= count <= len(stack):
+                            raise ValueError("Invalid calculator roll count.")
+                        if count:
+                            shift %= count
+                            if shift:
+                                stack[-count:] = stack[-shift:] + stack[-count:-shift]
+                    elif token in ("if", "ifelse"):
+                        otherwise = stack.pop() if token == "ifelse" else ()
+                        branch = stack.pop()
+                        condition = stack.pop()
+                        if (
+                            not isinstance(condition, bool)
+                            or not isinstance(branch, tuple)
+                            or not isinstance(otherwise, tuple)
+                        ):
+                            raise ValueError("Invalid calculator conditional.")
+                        execute(branch if condition else otherwise)
+                    elif token in ("true", "false"):
+                        stack.append(token == "true")
+                    else:
+                        raise ValueError("Unsupported PDF calculator operator.")
+                    if len(stack) > 128:
+                        raise ValueError("PDF calculator stack is too large.")
+
+            def pop_integer() -> int:
+                value = pop_number()
+                if type(value) is not int:
+                    raise ValueError("Expected an integer calculator operand.")
+                return int(value)
+
+            def pop_number() -> float:
+                value = stack.pop()
+                if type(value) not in (int, float) or not math.isfinite(value):
+                    raise ValueError("Invalid calculator operand.")
+                return value
+
+            try:
+                execute(procedure)
+                if not all(
+                    type(value) in (int, float) and math.isfinite(value)
+                    for value in stack
+                ):
+                    raise ValueError("Invalid PDF calculator result.")
+                return [float(value) for value in stack]
+            except (ArithmeticError, IndexError, TypeError) as error:
+                raise ValueError("Invalid PDF calculator operation.") from error
+
+        return evaluate
+
+    def __get_ccitt_group4_bitmap(
+        self, *, payload: object, source: stream, stencil: bool = False
+    ) -> typing.Any:
+        """Decode a Group 4 image or stencil to opaque black and white pixels."""
         from PIL import Image  # type: ignore[import-not-found]
         from struct import pack
         import io
 
-        xobject = self.__get_image_xobject()
+        xobject = source
         if (
-            xobject is None
-            or xobject.get("Subtype") != "Image"
+            xobject.get("Subtype") != "Image"
             or xobject.get("Filter") not in ("CCITTFaxDecode", ["CCITTFaxDecode"])
             or xobject.get("BitsPerComponent") != 1
-            or xobject.get("ImageMask", False)
+            or bool(xobject.get("ImageMask", False)) != stencil
             or xobject.get("Mask") is not None
             or xobject.get("SMask") is not None
         ):
             return None
 
         space = xobject.get("ColorSpace")
-        if space != "DeviceGray" and not (
-            isinstance(space, list)
-            and len(space) == 2
-            and space[0] == "ICCBased"
-            and isinstance(space[1], stream)
-            and space[1].get("N") == 1
+        if (
+            not stencil
+            and space != "DeviceGray"
+            and not (
+                isinstance(space, list)
+                and len(space) == 2
+                and space[0] == "ICCBased"
+                and isinstance(space[1], stream)
+                and space[1].get("N") == 1
+            )
         ):
             return None
 
@@ -107,7 +297,6 @@ class ImageEvent(Event):
 
         # PDF BlackIs1 and a reversed Decode array each flip polarity.
         photometric = int(bool(params.get("BlackIs1", False)) ^ (decode == [1, 0]))
-        payload = self.get_image()
         if not isinstance(payload, (bytes, bytearray)) or not 0 < len(payload) < 2**32:
             return None
 
@@ -139,6 +328,375 @@ class ImageEvent(Event):
         with Image.open(io.BytesIO(header + payload), formats=("TIFF",)) as image:
             image.load()
             return image.convert("RGBA")
+
+    def __get_ccitt_group4_image(self) -> typing.Any:
+        """Decode a standalone, unmasked, grayscale Group 4 XObject."""
+        source = self.__get_image_xobject()
+        if source is None:
+            return None
+        return self.__get_ccitt_group4_bitmap(payload=self.get_image(), source=source)
+
+    def __get_ccitt_group4_stencil(self) -> typing.Any:
+        """Decode a Group 4 stencil as a black silhouette with transparent cutouts.
+
+        The rendering color is not part of ImageEvent; the opaque black pixels
+        represent the stencil coverage rather than the original paint color.
+        """
+        from PIL import Image  # type: ignore[import-not-found]
+
+        source = self.__get_image_xobject()
+        if source is None or not source.get("ImageMask", False):
+            return None
+        bitmap = self.__get_ccitt_group4_bitmap(
+            payload=self.get_image(), source=source, stencil=True
+        )
+        if bitmap is None:
+            return None
+        with bitmap:
+            with bitmap.convert("L") as gray:
+                with gray.point(list(range(255, -1, -1))) as alpha:
+                    image = Image.new("RGBA", bitmap.size, (0, 0, 0, 0))
+                    image.putalpha(alpha)
+                    return image
+
+    @staticmethod
+    def __get_color_channels(space: object) -> int | None:
+        """Return the number of components for supported base color spaces."""
+        if space == "DeviceGray":
+            return 1
+        if space == "DeviceRGB":
+            return 3
+        if space == "DeviceCMYK":
+            return 4
+        if isinstance(space, list) and len(space) >= 4:
+            if space[0] == "Separation" and isinstance(space[1], str):
+                return 1
+            if (
+                space[0] == "DeviceN"
+                and isinstance(space[1], list)
+                and 0 < len(space[1]) <= 16
+                and all(isinstance(component, str) for component in space[1])
+            ):
+                return len(space[1])
+        if isinstance(space, list) and len(space) == 2:
+            if space[0] == "CalRGB":
+                return 3
+            if space[0] == "ICCBased" and isinstance(space[1], stream):
+                n = space[1].get("N")
+                if isinstance(n, int) and n in (1, 3, 4):
+                    return n
+        return None
+
+    def __get_color_image(
+        self,
+        *,
+        data: bytes,
+        intent: str = "RelativeColorimetric",
+        size: tuple[int, int],
+        space: object,
+    ) -> typing.Any:
+        """Convert device, ICCBased, or D65 CalRGB samples into RGBA."""
+        from io import BytesIO
+        import math
+        from PIL import Image  # type: ignore[import-not-found]
+
+        channels = self.__get_color_channels(space)
+        if channels is None:
+            return None
+        if isinstance(space, list) and space[0] in ("Separation", "DeviceN"):
+            return self.__get_spot_color_image(
+                data=data, intent=intent, size=size, space=space
+            )
+        mode = {1: "L", 3: "RGB", 4: "CMYK"}[channels]
+        with Image.frombytes(mode, size, data) as image:
+            if isinstance(space, str):
+                return image.convert("RGBA")
+            assert isinstance(space, list)
+            if space[0] == "ICCBased":
+                try:
+                    from PIL import ImageCms  # type: ignore[import-not-found]
+                except ImportError:
+                    return None
+                intents = {
+                    "RelativeColorimetric": ImageCms.Intent.RELATIVE_COLORIMETRIC,
+                    "AbsoluteColorimetric": ImageCms.Intent.ABSOLUTE_COLORIMETRIC,
+                    "Perceptual": ImageCms.Intent.PERCEPTUAL,
+                    "Saturation": ImageCms.Intent.SATURATION,
+                }
+                if intent not in intents:
+                    return None
+                profile = space[1]
+                if profile.get("Range") not in (None, [0, 1] * channels):
+                    return None
+                icc = self.__read_raw_or_flate(
+                    max_bytes=4 * 1024 * 1024,
+                    payload=profile.get("Bytes"),
+                    source=profile,
+                )
+                if icc is None:
+                    return None
+                try:
+                    with BytesIO(icc) as profile_file:
+                        converted = ImageCms.profileToProfile(
+                            image,
+                            ImageCms.getOpenProfile(profile_file),
+                            ImageCms.createProfile("sRGB"),
+                            outputMode="RGB",
+                            renderingIntent=intents[intent],
+                        )
+                    if converted is None:
+                        return None
+                    with converted:
+                        return converted.convert("RGBA")
+                except ImageCms.PyCMSError:
+                    return None
+
+            # CalRGB's samples are raised to Gamma, then transformed to XYZ.
+            # Only D65 (sRGB's white point) and a zero black point are supported.
+            params = space[1]
+            if not isinstance(params, dict):
+                return None
+            white = params.get("WhitePoint")
+            gamma = params.get("Gamma", [1, 1, 1])
+            matrix = params.get("Matrix", [1, 0, 0, 0, 1, 0, 0, 0, 1])
+            if (
+                not isinstance(white, list)
+                or len(white) != 3
+                or any(
+                    not isinstance(v, (int, float)) or not math.isfinite(v)
+                    for v in white
+                )
+                or any(abs(v - e) > 0.002 for v, e in zip(white, [0.95047, 1, 1.08883]))
+                or params.get("BlackPoint") not in (None, [0, 0, 0])
+                or not isinstance(gamma, list)
+                or len(gamma) != 3
+                or any(
+                    not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0
+                    for v in gamma
+                )
+                or not isinstance(matrix, list)
+                or len(matrix) != 9
+                or any(
+                    not isinstance(v, (int, float)) or not math.isfinite(v)
+                    for v in matrix
+                )
+            ):
+                return None
+
+            # XYZ to linear sRGB; then apply the standard sRGB transfer curve.
+            def encode(v: float) -> int:
+                v = min(1.0, max(0.0, v))
+                return round(
+                    255
+                    * (12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055)
+                )
+
+            # Precompute the gamma curves for the three source channels.
+            curves = [[(i / 255) ** g for i in range(256)] for g in gamma]
+            rgb = bytearray()
+            for offset in range(0, len(data), 3):
+                a, b, c = (curves[i][data[offset + i]] for i in range(3))
+                x = matrix[0] * a + matrix[3] * b + matrix[6] * c
+                y = matrix[1] * a + matrix[4] * b + matrix[7] * c
+                z = matrix[2] * a + matrix[5] * b + matrix[8] * c
+                rgb.extend(
+                    (
+                        encode(3.2404542 * x - 1.5371385 * y - 0.4985314 * z),
+                        encode(-0.9692660 * x + 1.8760108 * y + 0.0415560 * z),
+                        encode(0.0556434 * x - 0.2040259 * y + 1.0572252 * z),
+                    )
+                )
+            with Image.frombytes("RGB", size, bytes(rgb)) as converted:
+                return converted.convert("RGBA")
+
+    def __get_extended_alpha(
+        self, *, source: stream, size: tuple[int, int]
+    ) -> typing.Any:
+        """Decode an explicit stencil or a same-sized grayscale soft mask."""
+        from io import BytesIO
+        from PIL import Image  # type: ignore[import-not-found]
+
+        mask = source.get("SMask")
+        if mask is not None:
+            if (
+                not isinstance(mask, stream)
+                or mask.get("ColorSpace") != "DeviceGray"
+                or self.__get_pixel_dimensions(source=mask) != size
+                or mask.get("Matte") is not None
+                or mask.get("SMask") is not None
+                or mask.get("Mask") is not None
+                or mask.get("ImageMask", False)
+            ):
+                raise ValueError("Unsupported soft mask.")
+            bits = mask.get("BitsPerComponent")
+            if bits not in (1, 2, 4, 8):
+                raise ValueError("Unsupported soft mask bit depth.")
+            if mask.get("Filter") in ("DCTDecode", ["DCTDecode"]):
+                payload = mask.get("Bytes")
+                if (
+                    bits != 8
+                    or mask.get("DecodeParms") not in (None, {}, [None])
+                    or not isinstance(payload, (bytes, bytearray))
+                ):
+                    raise ValueError("Unsupported JPEG soft mask.")
+                with Image.open(BytesIO(payload), formats=("JPEG",)) as jpeg:
+                    if jpeg.mode != "L" or jpeg.size != size:
+                        raise ValueError(
+                            "JPEG soft mask dimensions or mode do not match."
+                        )
+                    samples = jpeg.tobytes()
+            else:
+                samples = self.__read_image_samples(
+                    bits=bits,
+                    channels=1,
+                    height=size[1],
+                    payload=mask.get("Bytes"),
+                    source=mask,
+                    width=size[0],
+                )
+            data = self.__scale_samples(
+                bits=bits, channels=1, data=samples, decode=mask.get("Decode")
+            )
+            return Image.frombytes("L", size, data)
+
+        mask = source.get("Mask")
+        if mask is None:
+            return None
+        if (
+            not isinstance(mask, stream)
+            or self.__get_pixel_dimensions(source=mask) != size
+        ):
+            raise ValueError("Unsupported explicit mask.")
+        if mask.get("Filter") in (None, "FlateDecode", ["FlateDecode"]):
+            return self.__get_stencil_alpha(source=mask, payload=mask.get("Bytes"))
+        bitmap = self.__get_ccitt_group4_bitmap(
+            payload=mask.get("Bytes"), source=mask, stencil=True
+        )
+        if bitmap is None:
+            raise ValueError("Unsupported explicit mask.")
+        with bitmap:
+            with bitmap.convert("L") as gray:
+                return gray.point(list(range(255, -1, -1)))
+
+    def __get_extended_indexed_image(self) -> typing.Any:
+        """Decode packed Indexed samples, including ICCBased and CalRGB palettes."""
+        from PIL import Image  # type: ignore[import-not-found]
+        from borb.pdf.primitives import hexstr
+
+        source = self.__get_image_xobject()
+        if source is None or source.get("ImageMask", False):
+            return None
+        space = source.get("ColorSpace")
+        bits = source.get("BitsPerComponent")
+        if (
+            not isinstance(space, list)
+            or len(space) != 4
+            or space[0] != "Indexed"
+            or bits not in (1, 2, 4, 8)
+        ):
+            return None
+        base, hival, lookup = space[1:]
+        channels = self.__get_color_channels(base)
+        size = self.__get_pixel_dimensions(source=source)
+        if (
+            channels is None
+            or size is None
+            or not isinstance(hival, int)
+            or not 0 <= hival <= 255
+        ):
+            return None
+        max_value = (1 << bits) - 1
+        decode = source.get("Decode", [0, max_value])
+        if decode not in ([0, max_value], [max_value, 0]):
+            return None
+        if isinstance(lookup, stream):
+            palette = self.__read_image_samples(
+                allow_trailing_eol=True,
+                bits=8,
+                channels=channels,
+                height=1,
+                payload=lookup.get("Bytes"),
+                source=lookup,
+                width=hival + 1,
+            )
+        elif isinstance(lookup, hexstr):
+            palette = lookup.to_bytes()
+        elif isinstance(lookup, str):
+            palette = lookup.encode("latin-1")
+        elif isinstance(lookup, (bytes, bytearray)):
+            palette = bytes(lookup)
+        else:
+            return None
+        if len(palette) != (hival + 1) * channels:
+            return None
+        palette_image = self.__get_color_image(
+            data=palette,
+            intent=source.get("Intent", "RelativeColorimetric"),
+            size=(hival + 1, 1),
+            space=base,
+        )
+        if palette_image is None:
+            return None
+        with palette_image:
+            with palette_image.convert("RGB") as rgb:
+                colors = rgb.tobytes()
+
+        indices = self.__read_image_samples(
+            bits=bits,
+            channels=1,
+            height=size[1],
+            payload=self.get_image(),
+            source=source,
+            width=size[0],
+        )
+        if decode == [max_value, 0]:
+            indices = bytes(max_value - i for i in indices)
+        indices = indices.translate(bytes(min(i, hival) for i in range(256)))
+
+        with Image.frombytes("P", size, indices) as indexed:
+            indexed.putpalette(colors, rawmode="RGB")
+            result = indexed.convert("RGBA")
+        alpha = self.__get_extended_alpha(source=source, size=size)
+        if alpha is not None:
+            with alpha:
+                result.putalpha(alpha)
+        return result
+
+    def __get_extended_sample_image(self) -> typing.Any:
+        """Decode packed device samples and ICC images with predictors or masks."""
+        source = self.__get_image_xobject()
+        if source is None or source.get("ImageMask", False):
+            return None
+        space = source.get("ColorSpace")
+        bits = source.get("BitsPerComponent")
+        size = self.__get_pixel_dimensions(source=source)
+        channels = self.__get_color_channels(space)
+        if bits not in (1, 2, 4, 8) or size is None or channels is None:
+            return None
+        samples = self.__read_image_samples(
+            bits=bits,
+            channels=channels,
+            height=size[1],
+            payload=self.get_image(),
+            source=source,
+            width=size[0],
+        )
+        data = self.__scale_samples(
+            bits=bits, channels=channels, data=samples, decode=source.get("Decode")
+        )
+        result = self.__get_color_image(
+            data=data,
+            intent=source.get("Intent", "RelativeColorimetric"),
+            size=size,
+            space=space,
+        )
+        if result is None:
+            return None
+        alpha = self.__get_extended_alpha(source=source, size=size)
+        if alpha is not None:
+            with alpha:
+                result.putalpha(alpha)
+        return result
 
     def __get_flate_black_matte_image(self) -> typing.Any:
         """Decode 8-bit Flate RGB preblended against a black matte."""
@@ -393,6 +951,22 @@ class ImageEvent(Event):
     def __get_flate_image_with_soft_mask(self) -> typing.Any:
         """Decode plain Flate samples with a grayscale soft mask."""
         return self.__get_flate_image_with_optional_softmask(masked=True)
+
+    def __get_flate_stencil(self) -> typing.Any:
+        """Decode a raw or Flate stencil to black pixels and coverage alpha."""
+        from PIL import Image  # type: ignore[import-not-found]
+
+        source = self.__get_image_xobject()
+        if (
+            source is None
+            or not source.get("ImageMask", False)
+            or source.get("Filter") not in (None, "FlateDecode", ["FlateDecode"])
+        ):
+            return None
+        with self.__get_stencil_alpha(source=source, payload=self.get_image()) as alpha:
+            image = Image.new("RGBA", alpha.size, (0, 0, 0, 0))
+            image.putalpha(alpha)
+            return image
 
     def __get_flate_wrapped_jpeg_image(self) -> typing.Any:
         """Decode an unmasked RGB JPEG wrapped in Flate."""
@@ -776,6 +1350,178 @@ class ImageEvent(Event):
             masked=None, read_png=read_png
         )
 
+    def __get_sampled_function(
+        self, function: stream, outputs: int
+    ) -> typing.Callable[[tuple[float, ...]], list[float]]:
+        """Read a one-dimensional linear PDF Type 0 sampled function."""
+        import math
+
+        sizes = function.get("Size")
+        domain = function.get("Domain")
+        ranges = function.get("Range")
+        bits = function.get("BitsPerSample")
+        if (
+            not isinstance(sizes, list)
+            or len(sizes) != 1
+            or not isinstance(sizes[0], int)
+            or not 1 <= sizes[0] <= 65536
+            or not isinstance(domain, list)
+            or len(domain) != 2
+            or domain[0] >= domain[1]
+            or not isinstance(ranges, list)
+            or len(ranges) != outputs * 2
+            or bits not in (8, 16)
+            or function.get("Order", 1) != 1
+        ):
+            raise ValueError("Unsupported sampled tint function.")
+        count = sizes[0]
+        encode = function.get("Encode", [0, count - 1])
+        decode = function.get("Decode", ranges)
+        if (
+            not isinstance(encode, list)
+            or not isinstance(decode, list)
+            or len(encode) != 2
+            or len(decode) != outputs * 2
+            or not all(
+                isinstance(v, (int, float)) and math.isfinite(v)
+                for v in encode + decode
+            )
+        ):
+            raise ValueError("Invalid sampled function ranges.")
+        raw = self.__read_raw_or_flate(
+            max_bytes=count * outputs * (bits // 8),
+            payload=function.get("Bytes"),
+            source=function,
+        )
+        if raw is None or len(raw) != count * outputs * (bits // 8):
+            raise ValueError("Invalid sampled tint data.")
+        step = bits // 8
+        samples = [
+            int.from_bytes(raw[i : i + step], "big") / ((1 << bits) - 1)
+            for i in range(0, len(raw), step)
+        ]
+
+        def evaluate(values: tuple[float, ...]) -> list[float]:
+            x = (values[0] - domain[0]) / (domain[1] - domain[0])
+            position = min(count - 1, max(0.0, encode[0] + x * (encode[1] - encode[0])))
+            low, high = math.floor(position), math.ceil(position)
+            fraction = position - low
+            return [
+                decode[2 * i]
+                + (
+                    samples[low * outputs + i] * (1 - fraction)
+                    + samples[high * outputs + i] * fraction
+                )
+                * (decode[2 * i + 1] - decode[2 * i])
+                for i in range(outputs)
+            ]
+
+        return evaluate
+
+    def __get_spot_color_image(
+        self, *, data: bytes, intent: str, size: tuple[int, int], space: list
+    ) -> typing.Any:
+        """Evaluate a Separation or DeviceN tint transform into its alternate space."""
+        import functools
+        import math
+
+        channels = self.__get_color_channels(space)
+        alternate = space[2]
+        outputs = self.__get_color_channels(alternate)
+        function = space[3]
+        if (
+            channels is None
+            or outputs is None
+            or (
+                isinstance(alternate, list)
+                and alternate[0] in ("Separation", "DeviceN")
+            )
+            or not isinstance(function, dict)
+            or len(data) != size[0] * size[1] * channels
+        ):
+            return None
+        domain = function.get("Domain")
+        ranges = function.get("Range")
+        if (
+            not isinstance(domain, list)
+            or len(domain) != 2 * channels
+            or not isinstance(ranges, list)
+            or len(ranges) != 2 * outputs
+            or not all(
+                isinstance(v, (int, float)) and math.isfinite(v)
+                for v in domain + ranges
+            )
+            or any(domain[i] >= domain[i + 1] for i in range(0, len(domain), 2))
+            or any(ranges[i] > ranges[i + 1] for i in range(0, len(ranges), 2))
+        ):
+            return None
+        function_type = function.get("FunctionType")
+        if function_type == 0 and channels == 1 and isinstance(function, stream):
+            evaluate = self.__get_sampled_function(function, outputs)
+        elif function_type == 4 and isinstance(function, stream):
+            program = self.__read_raw_or_flate(
+                max_bytes=65536, payload=function.get("Bytes"), source=function
+            )
+            if program is None:
+                return None
+            evaluate = self.__get_calculator_function(program)
+        else:
+            return None
+
+        @functools.lru_cache(maxsize=4096)
+        def convert(tints: bytes) -> bytes:
+            values = tuple(
+                min(domain[2 * i + 1], max(domain[2 * i], tint / 255))
+                for i, tint in enumerate(tints)
+            )
+            result = evaluate(values)
+            if len(result) != outputs or not all(math.isfinite(v) for v in result):
+                raise ValueError("Tint function returned an invalid color.")
+            return bytes(
+                round(
+                    255
+                    * min(1.0, max(0.0, min(ranges[2 * i + 1], max(ranges[2 * i], v))))
+                )
+                for i, v in enumerate(result)
+            )
+
+        converted = bytearray()
+        for offset in range(0, len(data), channels):
+            converted.extend(convert(data[offset : offset + channels]))
+        return self.__get_color_image(
+            data=bytes(converted), intent=intent, size=size, space=alternate
+        )
+
+    def __get_stencil_alpha(self, *, source: stream, payload: object) -> typing.Any:
+        """Decode a packed one-bit stencil into an alpha mask."""
+        from PIL import Image  # type: ignore[import-not-found]
+
+        size = self.__get_pixel_dimensions(source=source)
+        if (
+            size is None
+            or not source.get("ImageMask", False)
+            or source.get("BitsPerComponent", 1) != 1
+            or source.get("SMask") is not None
+            or source.get("Mask") is not None
+            or source.get("Decode") not in (None, [0, 1], [1, 0])
+        ):
+            raise ValueError("Unsupported image stencil.")
+        # Some writers append a line ending after the packed stencil rows.
+        # Accept that exact padding, but not additional sample data.
+        samples = self.__read_image_samples(
+            allow_trailing_eol=True,
+            bits=1,
+            channels=1,
+            height=size[1],
+            payload=payload,
+            source=source,
+            width=size[0],
+        )
+        data = self.__scale_samples(
+            bits=1, channels=1, data=samples, decode=source.get("Decode")
+        )
+        return Image.frombytes("L", size, data.translate(bytes(range(255, -1, -1))))
+
     @staticmethod
     def __inflate_limited(*, max_bytes: int, payload: bytes | bytearray) -> bytes:
         """Inflate a complete zlib stream, with a cap on decoded bytes."""
@@ -786,6 +1532,132 @@ class ImageEvent(Event):
         if len(data) > max_bytes or not decoder.eof:
             raise ValueError("Truncated or oversized Flate stream.")
         return data
+
+    @staticmethod
+    def __read_ascii85_payload(*, payload: object) -> bytes:
+        """Remove an ASCII85 wrapper from a PDF stream."""
+        from borb.pdf.visitor.read.compression.ascii85_decode import ASCII85Decode
+
+        if not isinstance(payload, (bytes, bytearray)) or not payload:
+            raise ValueError("Invalid ASCII85 payload.")
+        try:
+            return ASCII85Decode.decode(bytes(payload))
+        except (ValueError, IndexError) as error:
+            raise ValueError("Invalid ASCII85 payload.") from error
+
+    def __read_image_samples(
+        self,
+        *,
+        allow_trailing_eol: bool = False,
+        bits: int,
+        channels: int,
+        height: int,
+        payload: object,
+        source: stream,
+        width: int,
+    ) -> bytes:
+        """Read byte-aligned rows and unpack 1-, 2-, 4- or 8-bit image samples."""
+        if not isinstance(payload, (bytes, bytearray)):
+            raise ValueError("Invalid image payload.")
+        filters = source.get("Filter")
+        filters = filters if isinstance(filters, list) else [filters] if filters else []
+        params = source.get("DecodeParms") or {}
+        if isinstance(params, list):
+            params = params[-1] or {} if params else {}
+        if not isinstance(params, dict):
+            raise ValueError("Invalid image decode parameters.")
+        if filters and filters[0] == "ASCII85Decode":
+            payload = self.__read_ascii85_payload(payload=payload)
+            filters = filters[1:]
+        if filters not in ([], ["FlateDecode"]):
+            raise ValueError("Unsupported image sample filter.")
+        predictor = params.get("Predictor", 1)
+        if predictor != 1 and (
+            params.get("Columns", 1) != width
+            or params.get("Colors", 1) != channels
+            or params.get("BitsPerComponent", 8) != bits
+        ):
+            raise ValueError("Image predictor dimensions do not match samples.")
+        stride = (width * channels * bits + 7) // 8
+        if predictor not in (1, 2, 10, 11, 12, 13, 14, 15) or (
+            predictor == 2 and bits != 8
+        ):
+            raise ValueError("Unsupported image predictor.")
+        expected = (stride + int(predictor >= 10)) * height
+        # Some Indexed lookup streams include a final CR or LF. Accept only
+        # that exact surplus; never truncate arbitrary oversized pixel data.
+        max_bytes = expected + (2 if allow_trailing_eol and predictor == 1 else 0)
+        raw = (
+            self.__inflate_limited(max_bytes=max_bytes, payload=payload)
+            if filters
+            else bytes(payload)
+        )
+        if (
+            allow_trailing_eol
+            and predictor == 1
+            and raw[expected:] in (b"\r", b"\n", b"\r\n")
+        ):
+            raw = raw[:expected]
+        if len(raw) != expected:
+            raise ValueError("Unexpected image sample count.")
+
+        # TIFF predictor 2 stores differences between neighboring samples.
+        if predictor == 2:
+            decoded = bytearray(raw)
+            for row in range(0, expected, stride):
+                for i in range(row + channels, row + stride):
+                    decoded[i] = (decoded[i] + decoded[i - channels]) & 255
+            raw = bytes(decoded)
+
+        # PNG predictors prepend one filter byte to each scanline.
+        if predictor >= 10:
+            bpp = max(1, (channels * bits + 7) // 8)
+            previous = bytearray(stride)
+            decoded = bytearray()
+            for offset in range(0, expected, stride + 1):
+                filter_type = raw[offset]
+                if filter_type > 4 or (
+                    predictor != 15 and filter_type != predictor - 10
+                ):
+                    raise ValueError("Unexpected PNG row filter.")
+                row_data = bytearray(raw[offset + 1 : offset + 1 + stride])
+                if filter_type:
+                    for i in range(stride):
+                        a = row_data[i - bpp] if i >= bpp else 0
+                        b = previous[i]
+                        c = previous[i - bpp] if i >= bpp else 0
+                        if filter_type == 1:
+                            factor = a
+                        elif filter_type == 2:
+                            factor = b
+                        elif filter_type == 3:
+                            factor = (a + b) // 2
+                        else:
+                            p = a + b - c
+                            pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                            factor = (
+                                a if pa <= pb and pa <= pc else b if pb <= pc else c
+                            )
+                        row_data[i] = (row_data[i] + factor) & 255
+                decoded.extend(row_data)
+                previous = row_data
+            raw = bytes(decoded)
+
+        if bits == 8:
+            return raw
+        # The final byte of a row may contain padding bits; never treat them
+        # as pixels. Map each input byte to its unpacked samples.
+        max_value = (1 << bits) - 1
+        table = [
+            bytes((b >> shift) & max_value for shift in range(8 - bits, -1, -bits))
+            for b in range(256)
+        ]
+        return b"".join(
+            b"".join(table[b] for b in raw[offset : offset + stride])[
+                : width * channels
+            ]
+            for offset in range(0, len(raw), stride)
+        )
 
     def __read_indexed_palette(
         self, *, allow_other_filters: bool = False, expected_bytes: int, lookup: object
@@ -848,6 +1720,36 @@ class ImageEvent(Event):
             raise ValueError("Unexpected decoded stream length.")
         return data
 
+    @staticmethod
+    def __scale_samples(
+        *, bits: int, channels: int, data: bytes, decode: object
+    ) -> bytes:
+        """Apply component Decode ranges and normalize samples to eight bits."""
+        if decode is None:
+            decode = [0, 1] * channels
+        if (
+            not isinstance(decode, list)
+            or len(decode) != 2 * channels
+            or any(not isinstance(x, (int, float)) or not 0 <= x <= 1 for x in decode)
+        ):
+            raise ValueError("Unsupported image Decode range.")
+        if bits == 8 and decode == [0, 1] * channels:
+            return data
+        scale = (1 << bits) - 1
+        tables = [
+            bytes(
+                round(
+                    255
+                    * (decode[c * 2] + (decode[c * 2 + 1] - decode[c * 2]) * i / scale)
+                )
+                for i in range(scale + 1)
+            )
+            for c in range(channels)
+        ]
+        if channels == 1:
+            return data.translate(tables[0] + bytes(256 - len(tables[0])))
+        return bytes(tables[i % channels][v] for i, v in enumerate(data))
+
     #
     # PUBLIC
     #
@@ -862,6 +1764,9 @@ class ImageEvent(Event):
 
     def get_image_as_pil_image(self) -> typing.Any:
         """Decode the stored payload into a new Pillow RGBA image.
+
+        A standalone stencil is returned as black pixels with its coverage
+        represented by alpha; the event does not contain its paint color.
 
         :raises ImportError: If Pillow is not installed.
         :raises PIL.UnidentifiedImageError: If no decoder accepts the payload.
@@ -889,6 +1794,11 @@ class ImageEvent(Event):
             self.__get_flate_wrapped_jpeg_image,
             self.__get_indexed_rgb_color_key_image,
             self.__get_indexed_rgb_1bit_soft_mask_image,
+            self.__get_extended_indexed_image,
+            self.__get_extended_sample_image,
+            self.__get_cal_rgb_jpeg_image,
+            self.__get_ccitt_group4_stencil,
+            self.__get_flate_stencil,
         ):
             try:
                 decoded = decode()
