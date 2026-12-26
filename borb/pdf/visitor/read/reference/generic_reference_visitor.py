@@ -20,18 +20,21 @@ class GenericReferenceVisitor(ReadVisitor):
     #
 
     def _get_document_bound_reference(self, r: reference) -> typing.Optional[reference]:
+        """Find the corresponding reference in the document's cross-reference table."""
         return self.get_root().get_document_bound_reference(r)  # type: ignore[attr-defined]
 
     def _is_being_resolved(self, r: reference) -> bool:
+        """Check whether reference resolution is already in progress."""
         return self.get_root().get_reference_is_being_resolved(r)  # type: ignore[attr-defined]
 
     def _mark_as_being_resolved(self, r: reference) -> None:
+        """Mark a reference before recursively reading its target."""
         return self.get_root().mark_reference_as_being_resolved(r)  # type: ignore[attr-defined]
 
     def _visit_from_bytes(
         self, node: typing.Union[int, PDFType]
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
-
+        """Read an indirect reference at the supplied offset and dispatch its resolution."""
         if not isinstance(node, int):
             return None
         if self.get_bytes()[node] not in b"0123456789":
@@ -110,6 +113,7 @@ class GenericReferenceVisitor(ReadVisitor):
     def _visit_from_object(
         self, node: reference
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
+        """Return None so a concrete reference visitor can implement resolution."""
         return None
 
     #

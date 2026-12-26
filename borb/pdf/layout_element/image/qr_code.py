@@ -139,6 +139,7 @@ class QRCode(Image):
         background_color: Color = X11Color.WHITE,
         stroke_color: Color = X11Color.BLACK,
     ) -> "PIL.Image.Image":  # type: ignore[name-defined]
+        """Generate the QR code image for the specified data."""
         try:
             import segno  # type: ignore[import-not-found]
         except ImportError:

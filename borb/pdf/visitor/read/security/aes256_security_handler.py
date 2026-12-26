@@ -72,7 +72,12 @@ class AES256SecurityHandler(SecurityHandler):
             raise ValueError("The PDF password is missing or incorrect.")
 
         permissions = encryption.get("P")
-        if type(permissions) is not int or not -(2**31) <= permissions < 2**31:
+        # The permissions field must be an integer, not a boolean.
+        if type(permissions) is not int:
+            raise ValueError("Invalid PDF permissions value.")
+
+        # The PDF permissions value must fit in a signed 32-bit integer.
+        if not -(2**31) <= permissions < 2**31:
             raise ValueError("Invalid PDF permissions value.")
         expected = permissions.to_bytes(4, "little", signed=True) + b"\xff" * 4
         expected += (b"T" if self._encrypt_metadata else b"F") + b"adb"
@@ -91,7 +96,12 @@ class AES256SecurityHandler(SecurityHandler):
         from cryptography.hazmat.primitives.padding import PKCS7  # type: ignore[import-not-found]
         from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes  # type: ignore[import-not-found]
 
-        if len(data) < 32 or len(data) % 16:
+        # AES data needs an IV and at least one cipher block.
+        if len(data) < 32:
+            raise ValueError("Invalid encrypted PDF string or stream length.")
+
+        # The payload must be a whole number of AES blocks.
+        if len(data) % 16:
             raise ValueError("Invalid encrypted PDF string or stream length.")
         context = Cipher(algorithms.AES(key), modes.CBC(data[:16])).decryptor()
         plaintext = context.update(data[16:]) + context.finalize()
@@ -105,6 +115,7 @@ class AES256SecurityHandler(SecurityHandler):
 
     @staticmethod
     def __get_password_bytes(password: typing.Union[str, bytes]) -> bytes:
+        """Prepare the password bytes using SASLprep and the PDF length limit."""
         if isinstance(password, bytes):
             return password[:127]
         # RFC 4013: SASLprep uses Unicode 3.2 normalization and bidi rules.
@@ -130,14 +141,21 @@ class AES256SecurityHandler(SecurityHandler):
             raise ValueError(
                 "The PDF password contains a character prohibited by SASLprep."
             )
-        if any(map(stringprep.in_table_d1, normalized)) and (
-            any(map(stringprep.in_table_d2, normalized))
-            or not stringprep.in_table_d1(normalized[0])
-            or not stringprep.in_table_d1(normalized[-1])
-        ):
-            raise ValueError(
-                "The PDF password violates the SASLprep bidirectional rules."
-            )
+        # If any RandALCat character is present, SASLprep forbids LCat
+        # characters and requires RandALCat at both ends of the password.
+        if any(map(stringprep.in_table_d1, normalized)):
+            if any(map(stringprep.in_table_d2, normalized)):
+                raise ValueError(
+                    "The PDF password violates the SASLprep bidirectional rules."
+                )
+            if not stringprep.in_table_d1(normalized[0]):
+                raise ValueError(
+                    "The PDF password violates the SASLprep bidirectional rules."
+                )
+            if not stringprep.in_table_d1(normalized[-1]):
+                raise ValueError(
+                    "The PDF password violates the SASLprep bidirectional rules."
+                )
         return normalized.encode("utf-8")[:127]
 
     @staticmethod
@@ -158,19 +176,24 @@ class AES256SecurityHandler(SecurityHandler):
     def _decrypt(
         self, cipher: str, data: bytes, generation_nr: int, object_nr: int
     ) -> bytes:
+        """Decrypt an AESV3 payload using the authenticated file key."""
         # AESV3 uses the file key rather than a separate key for each object.
         return AES256SecurityHandler.__decrypt_aes_payload(data=data, key=self.__key)
 
     def _get_cipher_names(self) -> typing.Tuple[str, ...]:
+        """Return the crypt filter algorithms supported by this security handler."""
         return ("AESV3",)
 
     def _get_password_hash(
         self, password: bytes, salt: bytes, associated_user: bytes
     ) -> bytes:
+        """Compute the revision 6 password hash using Algorithm 2.B."""
         # ISO 32000-2, Algorithm 2.B.
         digest = hashlib.sha256(password + salt + associated_user).digest()
         iteration = 0
         encrypted = bytes(1)
+        # Algorithm 2.B requires at least 64 rounds. The final ciphertext
+        # byte determines whether additional rounds are needed.
         while iteration < 64 or encrypted[-1] > iteration - 32:
             block = (password + digest + associated_user) * 64
             context = self.__cipher(

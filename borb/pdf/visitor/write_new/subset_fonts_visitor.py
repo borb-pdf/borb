@@ -68,6 +68,7 @@ class SubsetFontsVisitor(WriteNewVisitor):
             for font_id, glyph_ids in FontUsage.get_glyph_ids_by_font_id(
                 page=page
             ).items():
+                # None marks a font whose glyph IDs were not fully tracked.
                 if glyph_ids is None:
                     incomplete_font_ids.add(font_id)
                     continue
@@ -82,7 +83,12 @@ class SubsetFontsVisitor(WriteNewVisitor):
             if not isinstance(original_font, Font):
                 continue
             font_id = id(original_font)
-            if font_id not in glyph_ids_by_font or font_id in incomplete_font_ids:
+            # An unused font has no recorded glyph IDs to subset.
+            if font_id not in glyph_ids_by_font:
+                continue
+
+            # Incomplete usage could remove glyphs needed by another page.
+            if font_id in incomplete_font_ids:
                 continue
             subset_font = TrueTypeFontSubsetter.subset(
                 font=original_font, glyph_ids=glyph_ids_by_font[font_id]
@@ -104,6 +110,7 @@ class SubsetFontsVisitor(WriteNewVisitor):
             original_stream = ref.get_referenced_object()
             if not isinstance(original_stream, stream):
                 continue
+            # Replace only the original FontFile2 streams selected above.
             replacement_stream = font_file_stream_ids_to_replacement_streams.get(
                 id(original_stream)
             )

@@ -26,7 +26,8 @@ class Font(dict):
     #
 
     def __build_character_encoding_dictionaries(self) -> None:
-
+        """Populate the forward and reverse character-code caches."""
+        # Reuse the mappings if they have already been loaded.
         if len(self.__character_to_character_code) > 0:
             return
 
@@ -42,16 +43,20 @@ class Font(dict):
             from borb.pdf.font.cmap import CMap
 
             assert isinstance(cmap, CMap)
-            for k in range(cmap.first_character_code(), cmap.last_character_code() + 1):
-                try:
-                    v: str = cmap.get_character(character_code=k)  # type: ignore[no-redef]
-                    if v in self.__character_to_character_code:
-                        continue
-                    self.__character_code_to_character[k] = v
-                    self.__character_to_character_code[v] = k
-                except:
-                    pass
-            return
+            # Iterate over actual mappings instead of assuming the CMap is
+            # nonempty and covers a contiguous range of character codes.
+            codes: typing.List[int] = cmap.get_character_codes()
+            for k in codes:
+                v: str = cmap.get_character(character_code=k)
+                self.__character_code_to_character[k] = v
+                # Preserve all source codes in the forward map, but keep the
+                # first matching code for reverse lookups.
+                self.__character_to_character_code.setdefault(v, k)
+
+            # An empty ToUnicode map provides no information. Continue with
+            # the font's encoding when one is available.
+            if codes:
+                return
 
         # •If the font is a simple font that uses one of the predefined encodings MacRomanEncoding,
         # MacExpertEncoding, or WinAnsiEncoding, or that has an encoding whose Differences array includes

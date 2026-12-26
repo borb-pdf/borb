@@ -51,6 +51,7 @@ class CorpusTestCase(TestCase):
         )
 
     def _test_against_file(self, pdf_file: pathlib.Path) -> bool:
+        """Run the subclass's check on a single first-page PDF."""
         raise NotImplementedError()
 
     #

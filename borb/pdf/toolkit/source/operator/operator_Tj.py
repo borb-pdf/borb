@@ -83,7 +83,12 @@ class OperatorTj(Operator):
                         return float(values[code - first])
                     i += 2
                     continue
-                if i + 2 >= len(widths) or not isinstance(values, int):
+                # The CID width range is incomplete; stop reading this table.
+                if i + 2 >= len(widths):
+                    break
+
+                # The range width must be numeric in the supported representation.
+                if not isinstance(values, int):
                     break
                 if first <= code <= values:
                     return float(widths[i + 2])
@@ -96,6 +101,7 @@ class OperatorTj(Operator):
     def __mul(
         m0: typing.List[typing.List[float]], m1: typing.List[typing.List[float]]
     ) -> typing.List[typing.List[float]]:
+        """Multiply two matrices used to transform text coordinates."""
         assert len(m0) == 3 and all(
             [len(r) == 3 for r in m0]
         ), "'m0' must be a 3 × 3 matrix."
@@ -188,13 +194,15 @@ class OperatorTj(Operator):
         # Decode the raw character codes, keeping their byte lengths.
         font = source.font
         assert isinstance(font, (SimpleFont, CompositeFont))
-        data = (
-            operands[0].to_bytes()
-            if isinstance(operands[0], hexstr)
-            else OperatorTj.__unescape_special_chars_in_ascii_mode(operands[0]).encode(
-                "latin-1"
+        # A hexstr already contains the encoded character bytes. A literal
+        # string may still contain PDF escapes that need to be interpreted.
+        if isinstance(operands[0], hexstr):
+            data = operands[0].to_bytes()
+        else:
+            text_operand = OperatorTj.__unescape_special_chars_in_ascii_mode(
+                operands[0]
             )
-        )
+            data = text_operand.encode("latin-1")
         codes: typing.List[typing.Tuple[int, int]] = []
         if isinstance(font, SimpleFont):
             codes = [(code, 1) for code in data]
@@ -203,16 +211,24 @@ class OperatorTj(Operator):
             while i < len(data):
                 if i + 1 < len(data):
                     code = int.from_bytes(data[i : i + 2], "big")
-                    if font.get("Encoding") in ("Identity-H", "Identity-V") or (
-                        isinstance(operands[0], hexstr)
-                        and font.get_character(code) not in ("\ufffd", None)
-                    ):
+                    # Identity encodings always use two-byte character codes.
+                    if font.get("Encoding") in ("Identity-H", "Identity-V"):
                         codes.append((code, 2))
                         i += 2
                         continue
+
+                    # For other composite fonts, try a mapped two-byte code
+                    # when the original operand was hexadecimal.
+                    if isinstance(operands[0], hexstr):
+                        if font.get_character(code) not in ("\ufffd", None):
+                            codes.append((code, 2))
+                            i += 2
+                            continue
+                # No two-byte mapping was selected; consume one byte.
                 codes.append((data[i], 1))
                 i += 1
 
+        # An empty operand neither paints text nor advances the text matrix.
         if not codes:
             return
 

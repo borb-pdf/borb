@@ -76,8 +76,16 @@ class OperatorID(Operator):
 
             marker = data[offset]
             offset += 1
-            if in_scan and (marker == 0 or 0xD0 <= marker <= 0xD7):
-                continue
+            if in_scan:
+                # A stuffed FF 00 byte inside scan data is not a marker.
+                if marker == 0:
+                    continue
+
+                # Restart markers have no length or payload.
+                if 0xD0 <= marker <= 0xD7:
+                    continue
+
+            # EOI identifies the exact end of the embedded JPEG.
             if marker == 0xD9:
                 return offset
             if marker == 0x01:  # TEM is a standalone marker.
@@ -124,18 +132,28 @@ class OperatorID(Operator):
         """Get dimensions, bits per sample and samples per pixel."""
         width, height = image.get("Width"), image.get("Height")
         bits = image.get("BitsPerComponent", 1 if image.get("ImageMask") else None)
-        if (
-            type(width) is not int
-            or type(height) is not int
-            or min(width, height) <= 0
-            or type(bits) is not int
-            or bits not in (1, 2, 4, 8, 16)
-        ):
+        # Image dimensions must be integer pixel counts.
+        if type(width) is not int or type(height) is not int:
+            raise ValueError("Invalid inline image dimensions or bits per component.")
+
+        # Both dimensions must be positive.
+        if min(width, height) <= 0:
+            raise ValueError("Invalid inline image dimensions or bits per component.")
+
+        # The sample depth must be an integer.
+        if type(bits) is not int:
+            raise ValueError("Invalid inline image dimensions or bits per component.")
+
+        # Reject unsupported sample depths before computing row lengths.
+        if bits not in (1, 2, 4, 8, 16):
             raise ValueError("Invalid inline image dimensions or bits per component.")
         space = image.get("ColorSpace")
-        if image.get("ImageMask") or (
-            isinstance(space, list) and space and space[0] == "Indexed"
-        ):
+        # A stencil has one coverage sample per pixel.
+        if image.get("ImageMask"):
+            return width, height, bits, 1
+
+        # An Indexed image has one palette index per pixel.
+        if isinstance(space, list) and space and (space[0] == "Indexed"):
             return width, height, bits, 1
         if isinstance(space, str):
             channels = {"DeviceGray": 1, "DeviceRGB": 3, "DeviceCMYK": 4}.get(space)
@@ -215,10 +233,13 @@ class OperatorID(Operator):
         filters = image.get("Filter", [])
         if isinstance(filters, str):
             filters = [filters]
+        # Uncompressed data ends after the final byte-aligned row.
         if not filters:
             width, height, bits, channels = OperatorID.__get_sample_layout(image=image)
             return offset + ((width * bits * channels + 7) // 8) * height
 
+        # A compressed image ends at its outer filter's own end marker.
+        # Searching for EI inside arbitrary binary samples is not safe.
         outer = filters[0]
         if outer in ("ASCIIHexDecode", "ASCII85Decode"):
             marker = b">" if outer == "ASCIIHexDecode" else b"~>"
@@ -261,25 +282,41 @@ class OperatorID(Operator):
             )
             index += 1
         remaining = filters[index:]
+        # Only the supported compression types can be packaged for Pillow.
         if remaining not in ([], ["FlateDecode"], ["DCTDecode"]):
             return None
 
         space = image.get("ColorSpace")
-        if image.get("ImageMask") or not isinstance(space, str):
+        # Stencil coverage is not an ordinary color image.
+        if image.get("ImageMask"):
+            return None
+
+        # This wrapper only handles named device color spaces.
+        if not isinstance(space, str):
             return None
         channels = {"DeviceGray": 1, "DeviceRGB": 3, "DeviceCMYK": 4}.get(space)
-        if channels is None or image.get("Decode") not in (None, [0, 1] * channels):
+        # This wrapper needs a known number of color channels.
+        if channels is None:
             return None
+
+        # Non-default decode mappings require sample conversion.
+        if image.get("Decode") not in (None, [0, 1] * channels):
+            return None
+        # JPEG already has a standalone container; no header is needed.
         if remaining == ["DCTDecode"]:
             return payload
 
         width, height, bits, _ = OperatorID.__get_sample_layout(image=image)
-        if (
-            width >= 2**31
-            or height >= 2**31
-            or len(payload) >= 2**31
-            or (bits != 8 and (channels != 1 or bits not in (1, 2, 4)))
-        ):
+        # The image dimensions must fit signed 32-bit fields.
+        if width >= 2**31 or height >= 2**31:
+            return None
+
+        # The payload length must fit the wrapper's signed 32-bit field.
+        if len(payload) >= 2**31:
+            return None
+
+        # Packed samples are supported only for grayscale images.
+        if bits != 8 and (channels != 1 or bits not in (1, 2, 4)):
             return None
 
         compressed = remaining == ["FlateDecode"]
@@ -304,12 +341,15 @@ class OperatorID(Operator):
             if not isinstance(params, dict):
                 return None
             predictor = params.get("Predictor", 1)
-            if predictor != 1 and (
-                params.get("Columns", 1) != width
-                or params.get("Colors", 1) != channels
-                or params.get("BitsPerComponent", 8) != bits
-            ):
-                return None
+            # A predictor describes the same sample layout as the image.
+            # Predictor 1 has no row transformation to configure.
+            if predictor != 1:
+                if params.get("Columns", 1) != width:
+                    return None
+                if params.get("Colors", 1) != channels:
+                    return None
+                if params.get("BitsPerComponent", 8) != bits:
+                    return None
             if predictor in (10, 11, 12, 13, 14, 15) and channels in (1, 3):
                 return OperatorID.__get_png(
                     bits=bits,
@@ -318,8 +358,13 @@ class OperatorID(Operator):
                     height=height,
                     width=width,
                 )
-            if predictor != 1 and (predictor != 2 or bits != 8):
-                return None
+            # Remaining Flate samples can use the TIFF wrapper: either no
+            # predictor or eight-bit horizontal differencing.
+            if predictor != 1:
+                if predictor != 2:
+                    return None
+                if bits != 8:
+                    return None
 
         return (
             OperatorID.__get_tiff_header(

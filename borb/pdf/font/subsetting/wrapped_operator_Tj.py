@@ -38,10 +38,13 @@ class WrappedOperatorTj(OperatorTj):
         source: Source,
     ) -> None:
         """Report non-empty text before handing it to the real Tj operator."""
+        # Only report actual text strings with a selected font. PDF names
+        # are also str instances but are not text-showing operands.
         font = source.font
         if operands and font is not None:
             text = operands[0]
             if isinstance(text, str) and not isinstance(text, name) and text:
                 self.__on_text(font, text)
 
+        # Always delegate to Tj so rendering and text advancement are unchanged.
         super().apply(operands=operands, page=page, source=source)

@@ -28,6 +28,7 @@ class TrueTypeFont(SimpleFont):
     def __get_cmap_for_type_0_font(
         ttf_font_file: "fontTools.ttLib.ttFont.TTFont",  # type: ignore[name-defined]
     ) -> stream:
+        """Build a ToUnicode CMap from TrueType glyph names."""
         # fmt: off
         cmap_prefix: str = ""
         cmap_prefix += "/CIDInit /ProcSet findresource begin\n"
@@ -49,15 +50,12 @@ class TrueTypeFont(SimpleFont):
         pairs: typing.List[typing.Tuple[str, str]] = []
         for character_code, character_name in enumerate(ttf_font_file.glyphOrder):
             g_unicode = fontTools.agl.toUnicode(character_name)
+            # Glyph names without a Unicode representation cannot be mapped.
             if len(g_unicode) == 0:
                 continue
-            g_hex: str = ""
-            if len(g_unicode) == 1:
-                g_hex = hex(ord(g_unicode))[2:]
-            if len(g_unicode) == 2:
-                g_hex = hex(ord(g_unicode[0]))[2:] + hex(ord(g_unicode[1]))[2:]
-            while len(g_hex) < 4:
-                g_hex = "0" + g_hex
+            # A ToUnicode destination contains UTF-16BE code units, not
+            # the hexadecimal representation of individual code points.
+            g_hex: str = g_unicode.encode("utf-16-be").hex()
             i_hex: str = hex(character_code)[2:]
             while len(i_hex) < 4:
                 i_hex = "0" + i_hex
@@ -95,7 +93,7 @@ class TrueTypeFont(SimpleFont):
 
     @staticmethod
     def __get_font_descriptor(ttf_font_file: "fontTools.ttLib.ttFont.TTFont") -> dict:  # type: ignore[name-defined]
-
+        """Build the PDF font descriptor from the TrueType font metrics."""
         # determine FontBBox, CapHeight
         try:
             from fontTools.pens.boundsPen import BoundsPen  # type: ignore[import-not-found, import-untyped]
@@ -201,7 +199,7 @@ class TrueTypeFont(SimpleFont):
 
     @staticmethod
     def __true_type_from_file(where_from: pathlib.Path) -> "Font":
-
+        """Build a simple TrueType font from the supplied font file."""
         # get the bytes
         font_file_bytes: bytes = b""
         with open(where_from, "rb") as font_file_handle:
@@ -279,7 +277,7 @@ class TrueTypeFont(SimpleFont):
 
     @staticmethod
     def __type_0_font_from_file(where_from: pathlib.Path) -> "Font":
-
+        """Build an Identity-encoded composite font from a TrueType file."""
         # get the bytes
         font_file_bytes: bytes = b""
         with open(where_from, "rb") as font_file_handle:

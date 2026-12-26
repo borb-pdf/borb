@@ -153,7 +153,7 @@ class Barcode(Image):
         background_color: Color = X11Color.WHITE,
         stroke_color: Color = X11Color.BLACK,
     ) -> "PIL.Image.Image":  # type: ignore[name-defined]
-
+        """Generate the barcode image for the specified data."""
         # determine raw modules using barcode library
         modules: typing.List[bool] = []
         if barcode_type == Barcode.BarcodeType.CODE_39:

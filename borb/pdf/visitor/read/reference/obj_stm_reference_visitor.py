@@ -33,12 +33,13 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
     def __get_references_related_to_parent_object_stream(
         self, object_nr: int
     ) -> typing.List[reference]:
+        """Return cross-reference entries that refer to the same parent object stream."""
         return self.get_root().get_references_related_to_parent_object_stream(object_nr)  # type: ignore[attr-defined]
 
     def __go_to_pseudo_root_visitor_and_visit(
         self, b: bytes
     ) -> typing.Tuple[PDFType, int]:
-
+        """Parse a stored object and bind its references to the containing document."""
         # build a copy of the DocumentLevelFacadeVisitor
         from borb.pdf.visitor.read.facade.obj_stream_level_facade_visitor import (
             ObjectStreamLevelFacadeVisitor,
@@ -94,7 +95,7 @@ class ObjStmReferenceVisitor(GenericReferenceVisitor):
     def _visit_from_object(
         self, node: reference
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
-
+        """Resolve an indirect reference by reading the objects in its parent object stream."""
         # look up (parent) stream object
         parent_stream_object_nr: typing.Optional[int] = (
             node.get_parent_stream_object_nr()

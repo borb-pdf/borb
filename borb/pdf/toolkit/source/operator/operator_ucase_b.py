@@ -28,6 +28,7 @@ class OperatorB(Operator):
 
     @staticmethod
     def __apply_S(page: Page, source: Source):
+        """Dispatch the stroke operator for the current path."""
         S_operator: typing.Optional[Operator] = next(
             iter([x for x in source.operators if x.get_name() == "S"]),
             None,
@@ -42,6 +43,7 @@ class OperatorB(Operator):
 
     @staticmethod
     def __apply_f(page: Page, source: Source):
+        """Dispatch the nonzero-winding fill operator for the current path."""
         f_operator: typing.Optional[Operator] = next(
             iter([x for x in source.operators if x.get_name() == "f"]),
             None,

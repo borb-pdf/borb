@@ -28,6 +28,7 @@ class ObjVisitor(ReadVisitor):
     def __visit_object_body(
         self, offset: int, facade: "DocumentLevelFacadeVisitor"
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
+        """Read the object value and any following stream using the active object context."""
         # The dictionary and stream are read with the same object numbers.
         obj_or_dict_and_i = facade.visit(offset)
         assert obj_or_dict_and_i is not None
@@ -140,6 +141,7 @@ class ObjVisitor(ReadVisitor):
             retval.pop("Filter", None)
             for k, v in obj_or_dict.items():
                 retval[k] = v
+            # Remove encryption before any ordinary stream filter is applied.
             retval["Bytes"] = facade.decrypt_stream(data=stream_bytes, value=retval)
             retval["Length"] = len(retval["Bytes"])
             return retval, i
@@ -221,6 +223,7 @@ class ObjVisitor(ReadVisitor):
         handler: typing.Optional["SecurityHandler"] = (
             facade._DocumentLevelFacadeVisitor__security_handler  # type: ignore[attr-defined]
         )
+        # Plain PDFs do not need an encryption context.
         if handler is None:
             return self.__visit_object_body(offset=i, facade=facade)
 

@@ -130,6 +130,7 @@ class Screenshot(Image):
         all_screens: bool = False,
         xdisplay: typing.Optional[str] = None,
     ) -> "PIL.Image.Image":  # type: ignore[name-defined]
+        """Capture a screenshot using the available image capture mechanism."""
         try:
             from PIL import ImageGrab  # type: ignore[import-untyped, import-not-found]
 

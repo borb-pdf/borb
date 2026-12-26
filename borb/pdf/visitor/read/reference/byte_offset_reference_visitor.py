@@ -37,7 +37,7 @@ class ByteOffsetReferenceVisitor(GenericReferenceVisitor):
     def _visit_from_object(
         self, node: reference
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
-
+        """Resolve a reference that points to an indirect object at a file offset."""
         # IF there is no byte offset
         # THEN return
         node_byte_offset: typing.Optional[int] = node.get_byte_offset()

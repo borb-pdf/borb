@@ -51,6 +51,7 @@ class XRefVisitor(ReadVisitor):
         key: bytes,
         default_value: typing.Any = None,
     ) -> typing.Optional[PDFType]:
+        """Read a dictionary entry directly from the cross-reference dictionary bytes."""
         # IF the key does not start with a leading /
         # THEN change the key
         if not key.startswith(b"/"):

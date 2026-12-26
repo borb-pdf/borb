@@ -101,6 +101,31 @@ class TestTextPositions(unittest.TestCase):
             [(100, 200), (100, 176), (100, 158), (100, 140)],
         )
 
+    def test_ligature_positions(self) -> None:
+        """Keep all characters of a ligature at the same encoded glyph origin."""
+        font = CompositeFont()
+        font[name("Encoding")] = name("Identity-H")
+        font[name("ToUnicode")] = CMap(
+            {
+                name("DecodedBytes"): b"2 beginbfrange\n"
+                b"<0001><0001><006600660069>\n"
+                b"<0002><0002><0041>\nendbfrange"
+            }
+        )
+        descendant = CIDType0Font()
+        descendant[name("W")] = [1, [600, 800]]
+        font[name("DescendantFonts")] = [descendant]
+
+        events = self.__get_events(
+            b"BT /F1 10 Tf 1 0 0 1 100 200 Tm <00010002> Tj ET", font
+        )
+        self.assertEqual(events[0].get_text(), "ffiA")
+        self.assertEqual(
+            events[0].get_glyph_positions(),
+            [(100, 200), (100, 200), (100, 200), (106, 200)],
+        )
+        self.assertAlmostEqual(events[0].get_width(), 14)
+
     def test_scaled_ctm(self) -> None:
         """Do not transform the text advance twice under a scaled CTM."""
         events = self.__get_events(

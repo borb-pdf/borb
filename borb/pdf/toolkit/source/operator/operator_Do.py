@@ -37,19 +37,28 @@ class OperatorDo(Operator):
         from borb.pdf.toolkit.source.operator.operator_ucase_q import OperatorQ
         from borb.pdf.visitor.read.compression.decode_stream import decode_stream
 
-        # Repeated use of a form is valid, recursive invocation is not.
+        # Repeated painting of the same form is valid, but a form may not
+        # invoke itself while it is already on the resource stack.
         if any(scope is form for scope in source.resource_stack):
             raise ValueError("A Form XObject contains a recursive reference.")
+        # Limit recursive form interpretation to the supported nesting depth.
         if sum(isinstance(scope, stream) for scope in source.resource_stack) >= 64:
             raise ValueError("The Form XObject nesting depth exceeds 64.")
+        # An explicit form resource dictionary must be usable; only an absent
+        # Resources entry permits the legacy page-level fallback.
         if "Resources" in form and not isinstance(form["Resources"], dict):
             raise ValueError("A Form XObject requires a resource dictionary.")
         matrix = form.get("Matrix", [1, 0, 0, 1, 0, 0])
-        if (
-            not isinstance(matrix, list)
-            or len(matrix) != 6
-            or not all(isinstance(value, (int, float)) for value in matrix)
-        ):
+        # The form matrix must be an array.
+        if not isinstance(matrix, list):
+            raise ValueError("A Form XObject requires a six-number matrix.")
+
+        # PDF transformation matrices contain six operands.
+        if len(matrix) != 6:
+            raise ValueError("A Form XObject requires a six-number matrix.")
+
+        # All six operands must be numeric.
+        if not all((isinstance(value, (int, float)) for value in matrix)):
             raise ValueError("A Form XObject requires a six-number matrix.")
         content_stream_bytes = bytes(decode_stream(form).get("DecodedBytes", b""))
 
@@ -105,6 +114,7 @@ class OperatorDo(Operator):
         xobject = source.get_resource(
             resource_name=operands[0], resource_type="XObject"
         )
+        # An unresolved name (or non-dictionary resource) cannot be painted.
         if not isinstance(xobject, dict):
             return
 
@@ -115,7 +125,7 @@ class OperatorDo(Operator):
             )
             return
 
-        # /Form
+        # /Form: interpret the nested stream rather than treating it as pixels.
         if isinstance(xobject, stream) and xobject.get("Subtype") == "Form":
             OperatorDo.__apply_form(form=xobject, page=page, source=source)
             return

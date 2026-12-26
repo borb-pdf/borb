@@ -99,6 +99,7 @@ class DocumentLevelFacadeVisitor(WriteNewVisitor):
     #
 
     def _append_bytes(self, b: bytes) -> "DocumentLevelFacadeVisitor":
+        """Append bytes to the serialized document output."""
         self.__destination += b
         return self
 

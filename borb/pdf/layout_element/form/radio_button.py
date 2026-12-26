@@ -87,13 +87,25 @@ class RadioButton(FormField):
         :param vertical_alignment: Vertical alignment within the layout.
         :raises ValueError: If the field name, option value or size is invalid.
         """
-        if not field_name.strip() or any(
-            not (" " <= char <= "~") or char in ".()\\" for char in field_name
-        ):
+        # A radio group needs a non-empty field name.
+        if not field_name.strip():
             raise ValueError(
                 "'field_name' must be non-empty printable ASCII and cannot contain periods, parentheses, or backslashes."
             )
-        if option_value == "Off" or not re.fullmatch(r"[A-Za-z0-9_-]+", option_value):
+
+        # Restrict field names to characters that can be represented safely here.
+        if any((not " " <= char <= "~" or char in ".()\\" for char in field_name)):
+            raise ValueError(
+                "'field_name' must be non-empty printable ASCII and cannot contain periods, parentheses, or backslashes."
+            )
+        # Off is reserved for the unselected appearance.
+        if option_value == "Off":
+            raise ValueError(
+                "'option_value' must be non-empty, use only ASCII letters, digits, hyphens, or underscores, and cannot be 'Off'."
+            )
+
+        # Option values become PDF names and must use the supported characters.
+        if not re.fullmatch("[A-Za-z0-9_-]+", option_value):
             raise ValueError(
                 "'option_value' must be non-empty, use only ASCII letters, digits, hyphens, or underscores, and cannot be 'Off'."
             )
@@ -138,6 +150,7 @@ class RadioButton(FormField):
     #
 
     def __build_appearance(self, selected: bool) -> stream:
+        """Build the normal appearance stream for the selected or unselected state."""
         center: float = self.__size / 2
         outline_width: float = min(1.0, self.__size / 8)
         commands: str = (
@@ -163,6 +176,7 @@ class RadioButton(FormField):
 
     @staticmethod
     def __circle_path(center: float, radius: float) -> str:
+        """Return PDF path commands approximating a circle with cubic Bézier curves."""
         # Cubic Bézier approximation using four quarter circles.
         low: float = center - radius
         high: float = center + radius
@@ -179,10 +193,12 @@ class RadioButton(FormField):
 
     @staticmethod
     def __format_color(color: Color) -> str:
+        """Return the normalized RGB operands for a PDF color operator."""
         rgb = color.to_rgb_color()
         return f"{rgb.get_red() / 255:.6f} {rgb.get_green() / 255:.6f} {rgb.get_blue() / 255:.6f}"
 
     def __get_group(self, page: Page) -> typing.Dict[str, typing.Any]:
+        """Find the existing radio group or register a new group in the AcroForm."""
         document = page.get_document()
         if document is None:
             raise ValueError(
@@ -195,12 +211,20 @@ class RadioButton(FormField):
         for field in fields:
             if field.get("T") != self.__field_name:
                 continue
-            if (
-                field.get("FT") != "Btn"
-                or not field.get("Ff", 0) & radio_flag
-                or field.get("Ff", 0) & (1 << 16)
-                or not isinstance(field.get("Kids"), list)
-            ):
+            # An existing field with this name must be a button field.
+            if field.get("FT") != "Btn":
+                raise ValueError(f"{self.__field_name!r} is not a radio group.")
+
+            # The radio flag distinguishes radio groups from checkboxes.
+            if not field.get("Ff", 0) & radio_flag:
+                raise ValueError(f"{self.__field_name!r} is not a radio group.")
+
+            # A push button cannot be used as a radio group.
+            if field.get("Ff", 0) & 1 << 16:
+                raise ValueError(f"{self.__field_name!r} is not a radio group.")
+
+            # The group must have a list of child widgets.
+            if not isinstance(field.get("Kids"), list):
                 raise ValueError(f"{self.__field_name!r} is not a radio group.")
             return field
 
@@ -243,10 +267,14 @@ class RadioButton(FormField):
             with an existing field, option, selection or reset value.
         """
         group = self.__get_group(page=page)
+
+        # Each option needs a distinct appearance state within its group.
         if any(self.__option_value in kid["AP"]["N"] for kid in group["Kids"]):
             raise ValueError(f"Duplicate radio option {self.__option_value!r}.")
+        # Setting the current value cannot override another selected option.
         if self.__value and group["V"] != "Off":
             raise ValueError("A radio group can have only one initial selection.")
+        # The reset value is independent of the current selection.
         if self.__default_value and group["DV"] != "Off":
             raise ValueError("A radio group can have only one reset selection.")
 

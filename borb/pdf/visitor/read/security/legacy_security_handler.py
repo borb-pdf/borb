@@ -31,7 +31,16 @@ class LegacySecurityHandler(SecurityHandler):
         bits = encryption.get("Length", 128 if self.__revision == 4 else 40)
         if self.__revision == 2:
             bits = 40
-        if type(bits) is not int or not 40 <= bits <= 128 or bits % 8:
+        # The key length must be an integer in bits.
+        if type(bits) is not int:
+            raise ValueError("Invalid legacy PDF encryption key length.")
+
+        # Legacy encryption supports keys from 40 to 128 bits.
+        if not 40 <= bits <= 128:
+            raise ValueError("Invalid legacy PDF encryption key length.")
+
+        # The key must contain a whole number of bytes.
+        if bits % 8:
             raise ValueError("Invalid legacy PDF encryption key length.")
         self.__key_length = bits // 8
         if self.__revision < 4:
@@ -45,7 +54,12 @@ class LegacySecurityHandler(SecurityHandler):
                 StrF="Legacy",
             )
         super().__init__(encryption=encryption)
-        if not isinstance(file_ids, list) or not file_ids:
+        # The legacy key calculation needs the trailer ID array.
+        if not isinstance(file_ids, list):
+            raise ValueError("Legacy PDF encryption requires a trailer /ID.")
+
+        # The first file identifier must be present.
+        if not file_ids:
             raise ValueError("Legacy PDF encryption requires a trailer /ID.")
         self.__file_id = LegacySecurityHandler.__get_pdf_bytes(
             key="ID", value=file_ids[0]
@@ -57,7 +71,12 @@ class LegacySecurityHandler(SecurityHandler):
             key="U", value=encryption.get("U"), length=32
         )
         perms = encryption.get("P")
-        if type(perms) is not int or not -(2**31) <= perms < 2**31:
+        # The permissions field must be an integer, not a boolean.
+        if type(perms) is not int:
+            raise ValueError("Invalid PDF permissions value.")
+
+        # The PDF permissions value must fit in a signed 32-bit integer.
+        if not -(2**31) <= perms < 2**31:
             raise ValueError("Invalid PDF permissions value.")
         self.__permissions = perms.to_bytes(4, "little", signed=True)
 
@@ -76,6 +95,7 @@ class LegacySecurityHandler(SecurityHandler):
     #
 
     def __get_file_key(self, padded_password: bytes) -> bytes:
+        """Derive the legacy file key from the padded user password and encryption entries."""
         # ISO 32000-1 Algorithm 2: derive the file key from the padded credential.
         data = (
             padded_password + self.__owner_entry + self.__permissions + self.__file_id
@@ -89,6 +109,7 @@ class LegacySecurityHandler(SecurityHandler):
         return digest[: self.__key_length]
 
     def __get_padded_user_password(self, padded_password: bytes) -> bytes:
+        """Recover the padded user password from the owner entry."""
         digest = hashlib.md5(padded_password).digest()
         if self.__revision >= 3:
             for _ in range(50):
@@ -102,6 +123,7 @@ class LegacySecurityHandler(SecurityHandler):
 
     @staticmethod
     def __get_password_bytes(password: typing.Union[str, bytes]) -> bytes:
+        """Convert a legacy password to PDFDocEncoding bytes, or retain supplied bytes."""
         if isinstance(password, bytes):
             return password[:32]
         # Annex D PDFDocEncoding differs from Latin-1 at these byte positions.
@@ -114,16 +136,25 @@ class LegacySecurityHandler(SecurityHandler):
         for char in password[:32]:
             if char in mapping:
                 result.append(mapping[char])
-            elif (
-                ord(char) < 0x18
-                or 0x20 <= ord(char) < 0x7F
-                or (0xA1 <= ord(char) <= 0xFF and ord(char) != 0xAD)
-            ):
+                continue
+
+            # PDFDocEncoding retains these low control codes.
+            if ord(char) < 0x18:
                 result.append(ord(char))
-            else:
-                raise ValueError(
-                    "The PDF password is not representable in PDFDocEncoding."
-                )
+                continue
+
+            # Printable ASCII maps directly to its byte value.
+            if 0x20 <= ord(char) < 0x7F:
+                result.append(ord(char))
+                continue
+
+            # Most Latin-1 characters above A0 are also unchanged. AD is
+            # undefined in PDFDocEncoding and is deliberately excluded.
+            if 0xA1 <= ord(char) <= 0xFF and ord(char) != 0xAD:
+                result.append(ord(char))
+                continue
+
+            raise ValueError("The PDF password is not representable in PDFDocEncoding.")
         return bytes(result)
 
     @staticmethod
@@ -142,6 +173,7 @@ class LegacySecurityHandler(SecurityHandler):
         return data
 
     def __matches_user_entry(self, key: bytes, user_entry: bytes) -> bool:
+        """Compare the derived user entry with the stored authentication value."""
         if self.__revision == 2:
             value = RC4SecurityHandler.decrypt(data=self.__PADDING, key=key)
             return hmac.compare_digest(value, user_entry)
@@ -154,6 +186,7 @@ class LegacySecurityHandler(SecurityHandler):
     def _decrypt(
         self, cipher: str, data: bytes, generation_nr: int, object_nr: int
     ) -> bytes:
+        """Derive the object-specific key and decrypt using the selected legacy cipher."""
         object_bytes = (object_nr & 0xFFFFFF).to_bytes(3, "little")
         object_bytes += (generation_nr & 0xFFFF).to_bytes(2, "little")
         if cipher == "AESV2":
@@ -167,6 +200,7 @@ class LegacySecurityHandler(SecurityHandler):
         return RC4SecurityHandler.decrypt(data=data, key=key)
 
     def _get_cipher_names(self) -> typing.Tuple[str, ...]:
+        """Return the legacy crypt filter algorithms supported by this revision."""
         return ("AESV2", "V2") if self.__revision == 4 else ("V2",)
 
     #

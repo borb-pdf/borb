@@ -518,3 +518,155 @@ class TestImageEvent(TestCase):
                 )
                 with self.assertRaises(UnidentifiedImageError):
                     self._get_event(source).get_image_as_pil_image()
+
+    def test_ccitt_group4_byte_aligned_rows(self) -> None:
+        # Row 1: white. Row 2: horizontal mode with zero white and eight
+        # black pixels. Row 3: two vertical transitions, repeating row 2.
+        rows = ["1", "00100110101000101", "11"]
+        data = "".join(row + "0" * (-len(row) % 8) for row in rows)
+        data += "000000000001000000000001"
+        payload = int(data, 2).to_bytes(len(data) // 8, "big")
+        source = stream(
+            {
+                "Bytes": payload,
+                "Filter": name("CCITTFaxDecode"),
+                "Width": 8,
+                "Height": 3,
+                "BitsPerComponent": 1,
+                "ColorSpace": name("DeviceGray"),
+                "Subtype": name("Image"),
+                "DecodeParms": {
+                    "Columns": 8,
+                    "Rows": 3,
+                    "K": -1,
+                    "EncodedByteAlign": True,
+                },
+            }
+        )
+        with self._get_event(source).get_image_as_pil_image() as image:
+            self.assertEqual(image.size, (8, 3))
+            self.assertEqual(image.getpixel((0, 0)), (255, 255, 255, 255))
+            self.assertEqual(image.getpixel((7, 1)), (0, 0, 0, 255))
+            self.assertEqual(image.getpixel((0, 2)), (0, 0, 0, 255))
+
+    def test_indexed_image_with_different_sized_jpeg_mask(self) -> None:
+        from PIL import Image
+
+        with Image.frombytes("L", (4, 2), bytes([0, 0, 255, 255] * 2)) as opacity:
+            with io.BytesIO() as data:
+                opacity.save(data, format="JPEG", quality=100)
+                mask = stream(
+                    {
+                        "Bytes": data.getvalue(),
+                        "Filter": name("DCTDecode"),
+                        "Width": 4,
+                        "Height": 2,
+                        "BitsPerComponent": 8,
+                        "ColorSpace": name("DeviceGray"),
+                        "Subtype": name("Image"),
+                    }
+                )
+        source = self._get_flate_stream(
+            b"\x00\x01",
+            Width=2,
+            Height=1,
+            BitsPerComponent=8,
+            Subtype=name("Image"),
+            ColorSpace=[
+                name("Indexed"),
+                name("DeviceRGB"),
+                1,
+                hexstr("ff000000ff00"),
+            ],
+            SMask=mask,
+        )
+        with self._get_event(source).get_image_as_pil_image() as image:
+            self.assertEqual(image.size, (2, 1))
+            self.assertEqual(image.getpixel((0, 0)), (255, 0, 0, 0))
+            self.assertEqual(image.getpixel((1, 0)), (0, 255, 0, 255))
+
+    def test_jpx_off_by_one_tile_part_count(self) -> None:
+        from PIL import Image, features
+        from struct import pack
+
+        if not features.check("jpg_2000"):
+            self.skipTest("Pillow has no JPEG 2000 support.")
+
+        # Make an actual JPEG 2000 image with two tile-parts. The second
+        # part contains no packets, so the decoded pixels are unchanged.
+        with Image.new("RGB", (8, 8), (255, 0, 0)) as original:
+            with io.BytesIO() as data:
+                original.save(data, format="JPEG2000", no_jp2=True, num_resolutions=2)
+                payload = bytearray(data.getvalue())
+        first = payload.index(b"\xff\x90")
+        self.assertEqual(payload[first + 11], 1)
+        payload[-2:] = (
+            b"\xff\x90" + pack(">HHIBB", 10, 0, 14, 1, 1) + b"\xff\x93\xff\xd9"
+        )
+        # Both tile-parts incorrectly declare one part rather than two.
+        source = stream(
+            {
+                "Bytes": bytes(payload),
+                "Filter": name("JPXDecode"),
+                "Width": 8,
+                "Height": 8,
+                "BitsPerComponent": 8,
+                "ColorSpace": name("DeviceRGB"),
+                "Subtype": name("Image"),
+            }
+        )
+        with self._get_event(source).get_image_as_pil_image() as image:
+            self.assertEqual(image.size, (8, 8))
+            self.assertEqual(image.tobytes(), bytes([255, 0, 0, 255] * 64))
+        self.assertEqual(source["Bytes"], bytes(payload))
+
+    def test_oversized_soft_mask_honors_declared_samples(self) -> None:
+        from PIL import UnidentifiedImageError
+
+        mask = self._get_flate_stream(
+            bytes([12, 240, 100, 200]),
+            Width=2,
+            Height=1,
+            BitsPerComponent=8,
+            Subtype=name("Image"),
+            ColorSpace=name("DeviceGray"),
+        )
+        source = self._get_flate_stream(
+            bytes([255, 0, 0, 0, 255, 0]),
+            Width=2,
+            Height=1,
+            BitsPerComponent=8,
+            Subtype=name("Image"),
+            ColorSpace=name("DeviceRGB"),
+            SMask=mask,
+        )
+        with self._get_event(source).get_image_as_pil_image() as image:
+            self.assertEqual(image.getpixel((0, 0)), (255, 0, 0, 12))
+            self.assertEqual(image.getpixel((1, 0)), (0, 255, 0, 240))
+        mask["Bytes"] = zlib.compress(bytes([12, 240, 100]))
+        with self.assertRaises(UnidentifiedImageError):
+            self._get_event(source).get_image_as_pil_image()
+
+    def test_sixteen_bit_samples_and_soft_mask(self) -> None:
+        from struct import pack
+
+        mask = self._get_flate_stream(
+            pack(">HH", 0x8000, 0xFFFF),
+            Width=2,
+            Height=1,
+            BitsPerComponent=16,
+            Subtype=name("Image"),
+            ColorSpace=name("DeviceGray"),
+        )
+        source = self._get_flate_stream(
+            pack(">6H", 0xFFFF, 0x8000, 0, 0, 0xFFFF, 0),
+            Width=2,
+            Height=1,
+            BitsPerComponent=16,
+            Subtype=name("Image"),
+            ColorSpace=name("DeviceRGB"),
+            SMask=mask,
+        )
+        with self._get_event(source).get_image_as_pil_image() as image:
+            self.assertEqual(image.getpixel((0, 0)), (255, 128, 0, 128))
+            self.assertEqual(image.getpixel((1, 0)), (0, 255, 0, 255))

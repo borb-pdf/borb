@@ -37,11 +37,33 @@ class FontUsagePipe(Source):
     # PRIVATE
     #
 
+    @staticmethod
+    def __has_identity_glyph_ids(font: Font) -> bool:
+        """Check whether character codes can be used as original TrueType glyph IDs."""
+        descendants = font.get("DescendantFonts")
+
+        # A composite font must provide one descendant dictionary.
+        if not isinstance(descendants, list):
+            return False
+        if len(descendants) != 1:
+            return False
+        descendant = descendants[0]
+        if not isinstance(descendant, dict):
+            return False
+
+        # Only CIDFontType2 represents the TrueType outlines we can subset.
+        if descendant.get("Subtype") != "CIDFontType2":
+            return False
+
+        # An explicit non-Identity mapping would require CID-to-GID conversion.
+        return descendant.get("CIDToGIDMap") == "Identity"
+
     def __record_text(self, font: Font, text: str) -> None:
         """Record characters and, where possible, the original glyph IDs."""
         font_id = id(font)
         chars = self.__chars_by_font_id.setdefault(font_id, set())
 
+        # Literal text provides Unicode characters, but not verified glyph IDs.
         if not isinstance(text, hexstr):
             chars.update(text)
             self.__glyph_ids_by_font_id[font_id] = None
@@ -54,15 +76,10 @@ class FontUsagePipe(Source):
         if len(data) % 2:
             raise ValueError("Expected two-byte character codes in the text operand.")
 
-        descendants = font.get("DescendantFonts")
+        # Only an Identity-mapped TrueType descendant lets us treat each CID
+        # as an original glyph ID. Other fonts still contribute characters.
         glyph_ids: typing.Optional[typing.Set[int]] = None
-        if (
-            isinstance(descendants, list)
-            and len(descendants) == 1
-            and isinstance(descendants[0], dict)
-            and descendants[0].get("Subtype") == "CIDFontType2"
-            and descendants[0].get("CIDToGIDMap") == "Identity"
-        ):
+        if self.__has_identity_glyph_ids(font):
             glyph_ids = self.__glyph_ids_by_font_id.setdefault(font_id, set())
         else:
             self.__glyph_ids_by_font_id[font_id] = None
@@ -70,7 +87,12 @@ class FontUsagePipe(Source):
         for offset in range(0, len(data), 2):
             code = int.from_bytes(data[offset : offset + 2], "big")
             character = font.get_character(code)
-            if character is None or character == "\ufffd":
+            # Reject codes that have no Unicode mapping.
+            if character is None:
+                raise ValueError(f"Font cannot map character code {code:#06x}.")
+
+            # The replacement character also indicates an unsuccessful mapping.
+            if character == "\ufffd":
                 raise ValueError(f"Font cannot map character code {code:#06x}.")
             chars.update(character)
             if glyph_ids is not None:

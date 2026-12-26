@@ -243,12 +243,22 @@ class Source(Pipe):
         # A form with its own Resources dictionary has an independent scope.
         # Legacy forms without Resources inherit from the page, not another form.
         scopes = self.resource_stack
-        if scopes and isinstance(scopes[-1], stream) and "Resources" not in scopes[-1]:
-            scopes = [scope for scope in scopes if not isinstance(scope, stream)]
+        if scopes:
+            last_scope = scopes[-1]
+            if isinstance(last_scope, stream) and "Resources" not in last_scope:
+                scopes = [scope for scope in scopes if not isinstance(scope, stream)]
+
+        # Search from the innermost scope outwards. A Resources entry ends
+        # the search, even if it is empty; it is not merged with its parent.
         for scope in reversed(scopes):
-            if "Resources" in scope:
-                resources = scope.get("Resources")
-                return resources if isinstance(resources, dict) else {}
+            if "Resources" not in scope:
+                continue
+            resources = scope.get("Resources")
+            if not isinstance(resources, dict):
+                return {}
+            return resources
+
+        # No scope declares resources.
         return {}
 
     def __process_content_stream(self, content_stream_bytes: bytes, page: Page) -> None:
@@ -318,7 +328,8 @@ class Source(Pipe):
                         content_stream_bytes=content_stream_bytes, position=j
                     )
 
-                # print(f'pos:{i}, op: {operator.get_name()}, args: {args}')
+                # Use the registered operator instance, including wrappers
+                # installed by callers such as FontUsagePipe.
                 operator.apply(
                     operands=args,  # type: ignore[arg-type]
                     page=page,
@@ -343,9 +354,14 @@ class Source(Pipe):
         from borb.pdf.toolkit.source.event.end_page_event import EndPageEvent
 
         document = page.get_document()
-        self.resource_stack = [document, page] if document is not None else [page]
+        # A detached Page has no Document scope.
+        self.resource_stack = [page]
+        if document is not None:
+            self.resource_stack = [document, page]
+
         content_stream_bytes: bytes = b""
         contents = page.get("Contents")
+        # /Contents may be an array of streams or a single stream.
         if isinstance(contents, list):
             content_stream_bytes = b"".join(
                 decode_stream(cs).get("DecodedBytes", b"") for cs in contents
@@ -354,6 +370,7 @@ class Source(Pipe):
             content_stream_bytes = bytes(
                 decode_stream(contents).get("DecodedBytes", b"")
             )
+        # Interpret all page bytes before emitting a single end-page event.
         self.process(what=content_stream_bytes, resource_stack=self.resource_stack)
         self.process(what=EndPageEvent(page=page))
 
@@ -389,6 +406,8 @@ class Source(Pipe):
 
     def get_image_bounds(self) -> typing.Tuple[float, float, float, float]:
         """Return page-space image bounds, with dimensions of at least one point."""
+        # An image occupies the unit square in image space. Transform all
+        # four corners, not just its origin, to include rotation and shear.
         m = self.transformation_matrix
         xs = [
             m[2][0],
@@ -409,7 +428,11 @@ class Source(Pipe):
     ) -> typing.Optional[PDFType]:
         """Return a named resource from the active resource dictionary, if present."""
         resources = self.__get_resources().get(resource_type, {})
-        return resources.get(resource_name) if isinstance(resources, dict) else None
+
+        # The requested category may be absent or malformed.
+        if not isinstance(resources, dict):
+            return None
+        return resources.get(resource_name)
 
     def image(
         self,
@@ -458,6 +481,7 @@ class Source(Pipe):
         :param resource_stack: Optional document, page and enclosing form scopes.
             The active stack is restored when processing finishes, even on errors.
         """
+        # Events have already been interpreted; send them downstream.
         if isinstance(what, Event):
             next: typing.Optional[Pipe] = self.get_next()
             if next is not None:
@@ -465,15 +489,24 @@ class Source(Pipe):
             return
 
         previous_stack = self.resource_stack
-        self.resource_stack = (
-            list(resource_stack) if resource_stack is not None else list(previous_stack)
-        )
+        # Work with a copy so nested content can modify its own resource scope.
+        if resource_stack is None:
+            self.resource_stack = list(previous_stack)
+        else:
+            self.resource_stack = list(resource_stack)
         try:
+            # A document delegates to its pages in document order.
             if isinstance(what, Document):
                 self.__process_document(document=what)
-            elif isinstance(what, Page):
+                return
+
+            # A page gathers its content streams and emits one end-page event.
+            if isinstance(what, Page):
                 self.__process_page(page=what)
-            elif isinstance(what, bytes):
+                return
+
+            # Decoded bytes can belong to a page or a nested form.
+            if isinstance(what, bytes):
                 # Standalone bytes are also useful for operator tests or tools
                 # that do not yet have a document. Give their events a page.
                 if not self.resource_stack:
@@ -481,6 +514,7 @@ class Source(Pipe):
                     page = Page()
                     document.append_page(page)
                     self.resource_stack = [document, page]
+                # Prefer longer operator names and sort names of equal length.
                 self.operators = sorted(self.operators, key=lambda x: x.get_name())
                 self.operators = sorted(
                     self.operators, key=lambda x: len(x.get_name()), reverse=True
@@ -488,9 +522,12 @@ class Source(Pipe):
                 self.__process_content_stream(
                     content_stream_bytes=what, page=self.__get_page()
                 )
-            else:
-                raise TypeError("Source requires a Document, Page, bytes or Event.")
+                return
+
+            # No interpreter is registered for this input type.
+            raise TypeError("Source requires a Document, Page, bytes or Event.")
         finally:
+            # Restore the caller's scope even if a nested operator raises.
             self.resource_stack = previous_stack
 
     def stroke(self, line_width: float, shape: ShapeType, stroke_color: Color):
@@ -540,6 +577,7 @@ class Source(Pipe):
         :param width: Width of the text bounds in user space.
         :param x: Horizontal position in user space.
         :param y: Vertical position in user space.
+        :param glyph_positions: Page-space origins reported for the decoded characters.
         """
         next: typing.Optional[Pipe] = self.get_next()
         if next is None:

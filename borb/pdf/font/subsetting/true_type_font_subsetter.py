@@ -44,23 +44,41 @@ class TrueTypeFontSubsetter:
         from fontTools import subset  # type: ignore[import-not-found,import-untyped]
         from fontTools.ttLib import TTFont  # type: ignore[import-not-found,import-untyped]
 
-        if font.get("Subtype") != "Type0" or font.get("Encoding") not in (
-            "Identity-H",
-            "Identity-V",
-        ):
+        # Only composite TrueType fonts are supported by this subsetter.
+        if font.get("Subtype") != "Type0":
+            raise ValueError(
+                "Expected a Type0 font with Identity-H or Identity-V encoding."
+            )
+
+        # Identity encoding lets us retain the existing character codes.
+        if font.get("Encoding") not in ("Identity-H", "Identity-V"):
             raise ValueError(
                 "Expected a Type0 font with Identity-H or Identity-V encoding."
             )
 
         descendants = font.get("DescendantFonts")
-        if not isinstance(descendants, list) or len(descendants) != 1:
+        # A Type0 font needs an array of descendant fonts.
+        if not isinstance(descendants, list):
+            raise ValueError("Expected exactly one descendant font.")
+
+        # This subsetter supports exactly one descendant.
+        if len(descendants) != 1:
             raise ValueError("Expected exactly one descendant font.")
         descendant = descendants[0]
-        if (
-            not isinstance(descendant, dict)
-            or descendant.get("Subtype") != "CIDFontType2"
-            or descendant.get("CIDToGIDMap") != "Identity"
-        ):
+        # The descendant font must be a dictionary.
+        if not isinstance(descendant, dict):
+            raise ValueError(
+                "Expected a CIDFontType2 descendant with an Identity CIDToGIDMap."
+            )
+
+        # Only TrueType descendants have the font program we can subset here.
+        if descendant.get("Subtype") != "CIDFontType2":
+            raise ValueError(
+                "Expected a CIDFontType2 descendant with an Identity CIDToGIDMap."
+            )
+
+        # Keeping glyph IDs unchanged requires an Identity CIDToGIDMap.
+        if descendant.get("CIDToGIDMap") != "Identity":
             raise ValueError(
                 "Expected a CIDFontType2 descendant with an Identity CIDToGIDMap."
             )
@@ -69,12 +87,22 @@ class TrueTypeFontSubsetter:
         if not isinstance(descriptor, dict):
             raise ValueError("Expected a FontDescriptor dictionary.")
         embedded_font = descriptor.get("FontFile2")
-        if not isinstance(embedded_font, stream) or embedded_font.get("F") is not None:
+        # FontFile2 must be an embedded TrueType stream.
+        if not isinstance(embedded_font, stream):
+            raise ValueError("Expected an embedded FontFile2 stream.")
+
+        # An external font file is not part of this PDF.
+        if embedded_font.get("F") is not None:
             raise ValueError("Expected an embedded FontFile2 stream.")
 
         used_glyphs: typing.Set[int] = set()
         for glyph_id in glyph_ids:
-            if type(glyph_id) is not int or glyph_id < 0:
+            # Glyph IDs must be integer indices, not booleans or floats.
+            if type(glyph_id) is not int:
+                raise ValueError("Glyph IDs must be non-negative integers.")
+
+            # Negative indices cannot identify glyphs.
+            if glyph_id < 0:
                 raise ValueError("Glyph IDs must be non-negative integers.")
             used_glyphs.add(glyph_id)
         if not used_glyphs:

@@ -21,6 +21,7 @@ class AES256Revision5SecurityHandler(AES256SecurityHandler):
     def _get_password_hash(
         self, password: bytes, salt: bytes, associated_user: bytes
     ) -> bytes:
+        """Compute the revision 5 password hash using SHA-256."""
         return hashlib.sha256(password + salt + associated_user).digest()
 
     #

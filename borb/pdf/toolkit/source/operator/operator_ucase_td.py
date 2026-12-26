@@ -32,6 +32,7 @@ class OperatorTD(Operator):
 
     @staticmethod
     def __apply_TL(leading: typing.Union[float, int], page: Page, source: Source):
+        """Dispatch the operator that sets text leading."""
         TL_operator: typing.Optional[Operator] = next(
             iter([x for x in source.operators if x.get_name() == "TL"]),
             None,
@@ -51,6 +52,7 @@ class OperatorTD(Operator):
         tx: typing.Union[float, int],
         ty: typing.Union[float, int],
     ):
+        """Dispatch the operator that moves the text position."""
         Td_operator: typing.Optional[Operator] = next(
             iter([x for x in source.operators if x.get_name() == "Td"]),
             None,

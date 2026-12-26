@@ -63,6 +63,7 @@ class ValidationVisitor(NodeVisitor):
 
     @staticmethod
     def __print_warning(c: ConformanceCheck, r: typing.Optional[reference]) -> None:
+        """Report the failed conformance check and the associated object reference."""
         ref_str = f"{r}" if r else "<unknown object reference>"
 
         # print warning

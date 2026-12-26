@@ -110,9 +110,14 @@ class OpenAIImage(Image):
 
     @staticmethod
     def __get_image(prompt: str, size: typing.Tuple[int, int]) -> bytes:
-
+        """Generate a PNG using the requested prompt and closest supported aspect ratio."""
         # determine the closest supported aspect ratio for the requested size
-        if size[0] <= 0 or size[1] <= 0:
+        # The requested image must have a positive width.
+        if size[0] <= 0:
+            raise ValueError("The image width and height must be positive.")
+
+        # The requested image must have a positive height.
+        if size[1] <= 0:
             raise ValueError("The image width and height must be positive.")
         ratio: float = size[0] / size[1]
         image_sizes: typing.Dict[str, float] = {
@@ -142,7 +147,12 @@ class OpenAIImage(Image):
         )
 
         # GPT Image returns base64-encoded image data rather than a URL.
-        if not response.data or not response.data[0].b64_json:
+        # The response must contain at least one image.
+        if not response.data:
+            raise ValueError("OpenAI returned no image data.")
+
+        # The first image must contain the actual base64-encoded payload.
+        if not response.data[0].b64_json:
             raise ValueError("OpenAI returned no image data.")
         return base64.b64decode(response.data[0].b64_json, validate=True)
 

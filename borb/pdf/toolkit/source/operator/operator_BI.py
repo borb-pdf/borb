@@ -82,13 +82,27 @@ class OperatorBI(Operator):
 
             try:
                 key = visit_operand(offset)
-                if key is None or not isinstance(key[0], name) or key[1] <= offset:
+                # The dictionary key must be readable.
+                if key is None:
+                    raise ValueError("Expected an inline image dictionary key or ID.")
+
+                # Inline image dictionary keys must be PDF names.
+                if not isinstance(key[0], name):
+                    raise ValueError("Expected an inline image dictionary key or ID.")
+
+                # The parser must advance past the key.
+                if key[1] <= offset:
                     raise ValueError("Expected an inline image dictionary key or ID.")
                 offset = OperatorBI.__skip_whitespace_and_comments(
                     data=data, offset=key[1]
                 )
                 value = visit_operand(offset)
-                if value is None or value[1] <= offset:
+                # The dictionary value must be readable.
+                if value is None:
+                    raise ValueError("Expected an inline image dictionary value.")
+
+                # The parser must advance past the value.
+                if value[1] <= offset:
                     raise ValueError("Expected an inline image dictionary value.")
             except (AssertionError, IndexError, UnicodeError) as error:
                 raise ValueError("Invalid inline image dictionary.") from error
@@ -98,7 +112,12 @@ class OperatorBI(Operator):
             offset = value[1]
 
         # ID consumes one separator (CRLF is one line ending), not all whitespace.
-        if after_id >= len(data) or data[after_id] not in OperatorBI.__WHITE:
+        # The ID operator must be followed by a delimiter and image data.
+        if after_id >= len(data):
+            raise ValueError("Expected whitespace after the inline image ID operator.")
+
+        # The delimiter after ID must be whitespace.
+        if data[after_id] not in OperatorBI.__WHITE:
             raise ValueError("Expected whitespace after the inline image ID operator.")
         start = after_id + (2 if data[after_id : after_id + 2] == b"\r\n" else 1)
 
@@ -109,7 +128,12 @@ class OperatorBI(Operator):
         filters = image.get("Filter")
         if filters is not None:
             entries = filters if isinstance(filters, list) else [filters]
-            if not entries or not all(isinstance(item, name) for item in entries):
+            # An inline Filter array must not be empty.
+            if not entries:
+                raise ValueError("Expected names in the inline image Filter entry.")
+
+            # Each filter must name a PDF decoding operation.
+            if not all((isinstance(item, name) for item in entries)):
                 raise ValueError("Expected names in the inline image Filter entry.")
             expanded = [name(OperatorBI.__FILTERS.get(item, item)) for item in entries]
             image[name("Filter")] = (
@@ -118,7 +142,12 @@ class OperatorBI(Operator):
 
         end = OperatorID.get_data_end(data=data, image=image, offset=start)
         # Whitespace is required before EI, but is not part of the image samples.
-        if end >= len(data) or data[end] not in OperatorBI.__WHITE:
+        # The content stream must continue past the image bytes.
+        if end >= len(data):
+            raise ValueError("Expected whitespace and EI after inline image data.")
+
+        # Whitespace separates the image bytes from the EI operator.
+        if data[end] not in OperatorBI.__WHITE:
             raise ValueError("Expected whitespace and EI after inline image data.")
         after_ei = OperatorBI.__get_token_end(
             data=data,
@@ -139,9 +168,16 @@ class OperatorBI(Operator):
     def __get_token_end(data: bytes, offset: int, token: bytes) -> int | None:
         """Return the end of a complete keyword, rather than a prefix match."""
         end = offset + len(token)
-        if data[offset:end] == token and (
-            end == len(data) or data[end] in OperatorBI.__BOUNDARY
-        ):
+        # The bytes must match the complete requested token.
+        if data[offset:end] != token:
+            return None
+
+        # A token at the end of the stream needs no following delimiter.
+        if end == len(data):
+            return end
+
+        # Otherwise a delimiter must separate it from the next token.
+        if data[end] in OperatorBI.__BOUNDARY:
             return end
         return None
 
@@ -156,7 +192,12 @@ class OperatorBI(Operator):
                 )
                 if resource is not None:
                     space = resource
-        if isinstance(space, list) and len(space) == 4 and space[0] in ("I", "Indexed"):
+        # Only Indexed arrays need their base color space expanded here.
+        if not isinstance(space, list):
+            return space
+        if len(space) != 4:
+            return space
+        if space[0] in ("I", "Indexed"):
             base = space[1]
             if isinstance(base, name):
                 base = name(OperatorBI.__SPACES.get(base, base))
@@ -212,6 +253,9 @@ class OperatorBI(Operator):
 
         # Wrap samples in an image format. Leave pixel decoding to ImageEvent.
         payload = OperatorID.get_image_payload(image=image)
+
+        # Unsupported image types have already been consumed in full.
+        # Resume at the next operator without emitting an image event.
         if payload is None:
             return
 

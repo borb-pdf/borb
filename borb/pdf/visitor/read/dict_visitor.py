@@ -360,6 +360,7 @@ class DictVisitor(ReadVisitor):
         return d
 
     def __convert_to_unicode_to_cmap_in_font(self, f: "Font") -> "Font":  # type: ignore[name-defined]
+        """Replace a raw ToUnicode stream with its parsed CMap object when possible."""
         from borb.pdf.font.cmap import CMap
         from borb.pdf.font.font import Font
         from borb.pdf.primitives import stream
@@ -370,8 +371,12 @@ class DictVisitor(ReadVisitor):
         if not isinstance(f, Font):
             return f
         original = f.get("ToUnicode")
-        if not isinstance(original, stream) or isinstance(original, CMap):
-            # Leave deferred references for the document reader to resolve.
+        # Only a stream can hold the original ToUnicode data.
+        if not isinstance(original, stream):
+            return f
+
+        # A previously converted CMap does not need replacing again.
+        if isinstance(original, CMap):
             return f
         try:
             cmap = CMap(original)

@@ -21,7 +21,7 @@ class GoogleTrueTypeFont:
 
     @staticmethod
     def __download_google_font_to_temp_file(font_name: str) -> pathlib.Path:
-
+        """Download the regular variant of a named Google Font to a temporary file."""
         # get UNSPLASH_API_KEY
         # fmt: off
         import os

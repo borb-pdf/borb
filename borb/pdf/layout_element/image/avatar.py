@@ -307,6 +307,7 @@ class Avatar(Image):
 
     @staticmethod
     def __get_closest_matching_avataaars_color(c: typing.Optional[Color]) -> typing.Any:
+        """Return the closest available avatar color by squared RGB distance."""
         try:
             import py_avataaars  # type: ignore[import-untyped, import-not-found]
         except ImportError:
@@ -349,6 +350,7 @@ class Avatar(Image):
         return c_min
 
     def __get_image_bytes(self) -> bytes:
+        """Render the configured avatar and return its encoded image bytes."""
         try:
             import py_avataaars  # type: ignore[import-untyped]
         except ImportError:

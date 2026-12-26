@@ -20,7 +20,12 @@ class AES128SecurityHandler:
         from cryptography.hazmat.primitives.padding import PKCS7  # type: ignore[import-not-found]
         from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes  # type: ignore[import-not-found]
 
-        if len(data) < 32 or len(data) % 16:
+        # AES data needs an IV and at least one cipher block.
+        if len(data) < 32:
+            raise ValueError("Invalid encrypted PDF string or stream length.")
+
+        # The payload must be a whole number of AES blocks.
+        if len(data) % 16:
             raise ValueError("Invalid encrypted PDF string or stream length.")
         context = Cipher(algorithms.AES(key), modes.CBC(data[:16])).decryptor()
         plaintext = context.update(data[16:]) + context.finalize()

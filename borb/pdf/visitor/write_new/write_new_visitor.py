@@ -35,6 +35,7 @@ class WriteNewVisitor(NodeVisitor):
     def _append_bytes_or_str(
         self, bytes_or_str: typing.Union[bytes, str]
     ) -> "WriteNewVisitor":
+        """Append raw bytes or a Latin-1 encoded string to the output."""
         # IF the root is None
         # THEN return
         root: typing.Optional[NodeVisitor] = self.__root
@@ -65,6 +66,7 @@ class WriteNewVisitor(NodeVisitor):
         return self
 
     def _append_newline_to_output_stream(self) -> "WriteNewVisitor":
+        """Append a newline when the existing output requires one."""
         # IF the root is None
         # THEN return
         root: typing.Optional[NodeVisitor] = self.__root
@@ -94,6 +96,7 @@ class WriteNewVisitor(NodeVisitor):
         return self
 
     def _append_space_to_output_stream(self) -> "WriteNewVisitor":
+        """Append a space when the existing output requires one."""
         # IF the root is None
         # THEN return
         root: typing.Optional[NodeVisitor] = self.__root

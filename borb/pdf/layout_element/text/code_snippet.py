@@ -321,7 +321,7 @@ class CodeSnippet(LayoutElement):
         remove_common_indent: bool = True,
         theme: typing.Dict[str, str] = {},
     ) -> typing.List[typing.List[Chunk]]:
-
+        """Convert code into lines of syntax-colored chunks while preserving relative indentation."""
         # normalize line endings and expand tabs to four-column tab stops
         code = code.replace("\r\n", "\n").replace("\r", "\n").expandtabs(4)
 

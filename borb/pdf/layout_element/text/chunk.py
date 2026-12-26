@@ -162,7 +162,7 @@ class Chunk(LayoutElement):
 
     @staticmethod
     def __escape_special_chars_in_hex_mode(font: Font, s: str) -> str:
-
+        """Encode each character as a padded hexadecimal PDF string using the font."""
         # IF the font uses Identity-H OR Identity-V encoding
         # THEN use four bytes
         number_of_bytes_per_char: int = 2

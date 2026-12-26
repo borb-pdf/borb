@@ -121,7 +121,7 @@ class Unsplash(Image):
         keywords: typing.List[str],
         size: typing.Optional[typing.Tuple[int, int]] = None,
     ) -> str:
-
+        """Return the URL of an Unsplash image matching the search keywords."""
         # calculate desired aspect ratio
         desired_aspect_ratio: typing.Optional[float] = None
         if size is not None:

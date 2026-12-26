@@ -6,7 +6,7 @@ import collections
 import typing
 
 from borb.pdf.document import Document
-from borb.pdf.primitives import reference
+from borb.pdf.primitives import name, reference
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
 
 ReferencedObjectType = collections.namedtuple(
@@ -34,13 +34,17 @@ class DocumentVisitor(WriteNewVisitor):
 
         Return True if the visitor handled the node; otherwise, return False.
         """
-        # check whether this is a document
+        # Other visitors handle nodes that are not documents.
         if not isinstance(node, Document):
             return False
+
+        # The cross-reference table must be built before writing the document.
         if "XRef" not in node:
             return False
         if len(node["XRef"]) == 0:
             return False
+
+        # The trailer identifies the document catalog and other root objects.
         if "Trailer" not in node:
             return False
 
@@ -58,12 +62,8 @@ class DocumentVisitor(WriteNewVisitor):
         xref: typing.List[reference] = node["XRef"]
         for i, xref_entry in enumerate(xref):
 
-            # IF we are handling the special '0 65535 R'
-            # THEN skip
-            if (
-                xref_entry.get_object_nr() == 0
-                and xref_entry.get_generation_nr() == 65535
-            ):
+            # Object 0 is reserved and never written as an indirect object.
+            if xref_entry.get_object_nr() == 0:
                 continue
 
             # IF the xref entry is not in use
@@ -102,20 +102,73 @@ class DocumentVisitor(WriteNewVisitor):
             # recurse
             self.go_to_root_and_visit(obj)  # type: ignore[arg-type]
 
-        # The reader can include object 0 in XRef; write its free row only once.
-        xref_entries = [entry for entry in xref if entry.get_object_nr() != 0]
+        # XRef entries can arrive in the order of multiple input sections.
+        # A plain-text table is indexed by object number, not by list position.
+        xref_by_object_nr: typing.Dict[int, reference] = {}
+        for xref_entry in xref:
+            # Write the reserved object 0 separately, even if it is in XRef.
+            if xref_entry.get_object_nr() == 0:
+                continue
+            xref_by_object_nr[xref_entry.get_object_nr()] = xref_entry
+        xref_size: int = max(xref_by_object_nr, default=0) + 1
+
+        # Object 0 links to the first free object. Include gaps in the table
+        # and link all free entries back to object 0.
+        free_object_nrs: typing.List[int] = [0]
+        for object_nr in range(1, xref_size):
+            # A missing object number still needs a free row in the table.
+            if object_nr not in xref_by_object_nr:
+                free_object_nrs.append(object_nr)
+                continue
+
+            # Preserve the free entries that were already present in the input.
+            if not xref_by_object_nr[object_nr].is_in_use():
+                free_object_nrs.append(object_nr)
+
+        # The last free entry points back to object 0.
+        next_free_object: typing.Dict[int, int] = dict(
+            zip(free_object_nrs, free_object_nrs[1:] + [0])
+        )
+
         xref_tell: int = self.tell()
         self._append_bytes_or_str(b"xref\n")
-        self._append_bytes_or_str(f"0 {len(xref_entries) + 1}\n")
-        self._append_bytes_or_str("0000000000 65535 f\r\n")
-        for xref_entry in xref_entries:
+        self._append_bytes_or_str(f"0 {xref_size}\n")
+        for object_nr in range(xref_size):
+            entry = xref_by_object_nr.get(object_nr)
+            # Free rows contain the next free object number, not a byte offset.
+            if object_nr in next_free_object:
+                # Reserve object 0 and missing entries with generation 65535.
+                generation_nr: int = 65535
+                if entry is not None:
+                    generation_nr = entry.get_generation_nr()
+                self._append_bytes_or_str(
+                    f"{next_free_object[object_nr]:010d} {generation_nr:05d} f\r\n"
+                )
+                continue
+
+            # In-use rows point to the indirect objects written above.
+            assert entry is not None
+            byte_offset = entry.get_byte_offset()
+            assert byte_offset is not None
             self._append_bytes_or_str(
-                f"{xref_entry.get_byte_offset():010d} 00000 n\r\n"
+                f"{byte_offset:010d} {entry.get_generation_nr():05d} n\r\n"
             )
+
+        # A full rewrite has no previous XRef section or hybrid XRef stream.
+        trailer = dict(node["Trailer"])
+        trailer[name("Size")] = xref_size
+        trailer.pop("Prev", None)
+        trailer.pop("XRefStm", None)
+
+        # An XRef-stream dictionary may have served as the input trailer.
+        # Its stream-specific entries do not belong in a plain-text trailer.
+        if trailer.get("Type") == "XRef":
+            for key in ("Type", "W", "Index", "Length", "Filter", "DecodeParms"):
+                trailer.pop(key, None)
 
         # write_new trailer
         self._append_bytes_or_str(b"trailer\n")
-        self.go_to_root_and_visit(node["Trailer"])
+        self.go_to_root_and_visit(trailer)
         self._append_bytes_or_str(b"\n")
 
         # write_new xref

@@ -117,7 +117,7 @@ class Image(LayoutElement):
     #
 
     def __get_image(self) -> None:
-
+        """Load the image from its configured source, unless it is already loaded."""
         # IF the image has already been loaded
         # THEN return
         if self.__image is not None:

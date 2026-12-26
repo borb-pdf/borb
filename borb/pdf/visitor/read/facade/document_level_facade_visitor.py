@@ -82,6 +82,7 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
 
     @staticmethod
     def __get_stack_size(size=2):
+        """Return the current Python call stack depth for diagnostics."""
         import sys
 
         frame = sys._getframe(size)
@@ -105,14 +106,24 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
     def decrypt_stream(self, data: bytes, value: stream) -> bytes:
         """Return stream bytes with the crypt layer removed, if present."""
         handler = self.__security_handler
-        if handler is None or not self.is_decrypting_object():
+        # An unencrypted document has no crypt handler.
+        if handler is None:
+            return data
+
+        # Only decrypt the active encrypted indirect object's data.
+        if not self.is_decrypting_object():
             return data
         return handler.decrypt_stream(data=data, value=value)
 
     def decrypt_string(self, data: bytes) -> typing.Optional[bytes]:
         """Return plaintext bytes, or None when no string decryption applies."""
         handler = self.__security_handler
-        if handler is None or not self.is_decrypting_object():
+        # An unencrypted document has no crypt handler.
+        if handler is None:
+            return None
+
+        # Leave strings alone when they are not in an encrypted object.
+        if not self.is_decrypting_object():
             return None
         return handler.decrypt_string(data=data)
 
@@ -130,7 +141,7 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
     def get_document_bound_reference(
         self, ref: reference
     ) -> typing.Optional[reference]:
-        """Return the last xref entry matching `r` by object and generation number.
+        """Return the last xref entry matching `ref` by object and generation number.
 
         Return None if no entry matches.
         """
@@ -165,12 +176,21 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
     def is_decrypting_object(self) -> bool:
         """Return whether a string token might still be ciphertext."""
         handler = self.__security_handler
-        return (
-            handler is not None
-            and handler.object_nr is not None
-            and handler.generation_nr is not None
-            and (handler.object_nr, handler.generation_nr) != self.__encrypt_object_id
-        )
+        # No encryption dictionary was found in the document.
+        if handler is None:
+            return False
+
+        # Do not decrypt objects that are not being read as indirect objects.
+        if handler.object_nr is None:
+            return False
+        if handler.generation_nr is None:
+            return False
+
+        # The encryption dictionary itself is always plaintext.
+        if (handler.object_nr, handler.generation_nr) == self.__encrypt_object_id:
+            return False
+
+        return True
 
     def is_encrypted(self) -> bool:
         """Return whether a password security handler is active."""
@@ -224,25 +244,34 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
             and node in self.__cache
         ):
             return self.__cache[node]
-        # print(f'stack depth: {DocumentLevelFacadeVisitor.__get_stack_size()}, byte pos: {node}')
-        for v in self.__visitors:
-            if v is self:
+        for visitor in self.__visitors:
+            # Do not dispatch back to this facade.
+            if visitor is self:
                 continue
-            w = v.visit(node)
-            if w is not None:
-                # IF the object is more than 256 bytes
-                # THEN store it in cache
-                if (
-                    not self.__probing_trailer
-                    and isinstance(node, int)
-                    and isinstance(w, tuple)
-                    and len(w) == 2
-                    and isinstance(w[1], int)
-                    and abs(w[1] - node) > 256
-                ):
-                    self.__cache[node] = w
-                # return
-                return w
+
+            result = visitor.visit(node)
+            if result is None:
+                continue
+
+            # During the initial trailer probe, references are not resolved
+            # and objects may not yet be decrypted. Do not cache that result.
+            if self.__probing_trailer:
+                return result
+
+            # Only results obtained from a byte offset can be cached.
+            if not isinstance(node, int):
+                return result
+            if not isinstance(result, tuple):
+                return result
+            if len(result) != 2:
+                return result
+            if not isinstance(result[1], int):
+                return result
+
+            # The cache is reserved for objects spanning more than 256 bytes.
+            if abs(result[1] - node) > 256:
+                self.__cache[node] = result
+            return result
         # debug
         if isinstance(node, int):
             logger = logging.getLogger(__name__)
@@ -263,7 +292,12 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
             result = visitor.visit(offset)
         finally:
             self.__probing_trailer = False
-        if result is None or not isinstance(result[0], dict):
+        # An unreadable trailer must be handled by the caller.
+        if result is None:
+            return result
+
+        # Only a trailer dictionary can declare encryption.
+        if not isinstance(result[0], dict):
             return result
         encryption = next(
             (
@@ -278,10 +312,14 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
         )
         if encryption is not None:
             if isinstance(encryption, reference):
-                if (
-                    encryption.get_byte_offset() is None
-                    or encryption.get_parent_stream_object_nr() is not None
-                ):
+                # The encryption dictionary requires its own indirect object offset.
+                if encryption.get_byte_offset() is None:
+                    raise ValueError(
+                        "The PDF encryption dictionary must be outside object streams."
+                    )
+
+                # The encryption dictionary cannot itself be stored in an object stream.
+                if encryption.get_parent_stream_object_nr() is not None:
                     raise ValueError(
                         "The PDF encryption dictionary must be outside object streams."
                     )

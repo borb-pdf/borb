@@ -40,7 +40,12 @@ class ThreeDAnnotation(Annotation):
         :param vertical_alignment:      Vertical alignment within the placement box.
         :raises ValueError:             If the size is not positive or the U3D signature is missing.
         """
-        if size[0] <= 0 or size[1] <= 0:
+        # The annotation rectangle must have a positive width.
+        if size[0] <= 0:
+            raise ValueError("A 3D annotation must have a positive width and height.")
+
+        # The annotation rectangle must have a positive height.
+        if size[1] <= 0:
             raise ValueError("A 3D annotation must have a positive width and height.")
 
         model_bytes = model.read_bytes() if isinstance(model, pathlib.Path) else model

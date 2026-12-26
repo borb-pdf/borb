@@ -32,6 +32,7 @@ class OperatorTJ(Operator):
 
     @staticmethod
     def __apply_Tj(page: Page, source: Source, text_to_render: str):
+        """Dispatch text through the registered Tj operator."""
         Tj_operator: typing.Optional[Operator] = next(
             iter([x for x in source.operators if x.get_name() == "Tj"]),
             None,
@@ -48,6 +49,7 @@ class OperatorTJ(Operator):
     def __mul(
         m0: typing.List[typing.List[float]], m1: typing.List[typing.List[float]]
     ) -> typing.List[typing.List[float]]:
+        """Multiply two matrices used in text positioning."""
         return [
             [
                 m0[0][0] * m1[0][0] + m0[0][1] * m1[1][0] + m0[0][2] * m1[2][0],
