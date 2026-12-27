@@ -36,7 +36,6 @@ class TestType3Font(TestCase):
 
         self.assertEqual(font.get_character(65), "A")
         self.assertEqual(font.get_character_code("B"), 66)
-        # self.assertEqual(font.__get_font_matrix(), [0.002, 0.001, 0, 0.003, 0, 0])
         self.assertAlmostEqual(font.get_glyph_width(65), 800)
         self.assertAlmostEqual(font.get_glyph_width(66), 1000)
         self.assertEqual(font.get_width("AB", font_size=10), 18)
@@ -57,11 +56,14 @@ class TestType3Font(TestCase):
         font["CharProcs"]["custom"] = stream({"DecodedBytes": b"400 0 d0\n"})
 
         # A custom CharProcs name is not necessarily a Unicode character.
-        # self.assertEqual(font.__get_glyph_name(65), name("custom"))
         self.assertEqual(font.get_character(65), "\ufffd")
-        # self.assertIs(font.__get_glyph_stream(65), font["CharProcs"]["custom"])
-        # self.assertIs(font.__get_glyph_stream(66), font["CharProcs"]["B"])
-        # self.assertIsNone(font.__get_glyph_stream(67))
+        self.assertIs(
+            font._Type3Font__get_glyph_stream(65), font["CharProcs"]["custom"]  # type: ignore[attr-defined]
+        )
+        self.assertIs(
+            font._Type3Font__get_glyph_stream(66), font["CharProcs"]["B"]  # type: ignore[attr-defined]
+        )
+        self.assertIsNone(font._Type3Font__get_glyph_stream(67))  # type: ignore[attr-defined]
 
     def test_type_3_roundtrip(self) -> None:
         document = Document()
@@ -90,7 +92,7 @@ class TestType3Font(TestCase):
         self.assertEqual(parsed.get_character(65), "fi")
         self.assertEqual(parsed.get_character(66), "V")
         self.assertAlmostEqual(parsed.get_glyph_width(65), 800)
-        glyph = parsed.__get_glyph_stream(65)
+        glyph = parsed._Type3Font__get_glyph_stream(65)  # type: ignore[attr-defined]
         assert glyph is not None
         self.assertEqual(
             decode_stream(glyph)["DecodedBytes"], b"400 0 d0 0 0 200 300 re f\n"
@@ -104,7 +106,7 @@ class TestType3Font(TestCase):
         font_02 = written.get_page(0)["Resources"]["Font"]["F1"]
         self.assertIsInstance(font_02, Type3Font)
         self.assertEqual(font_02.get_character(65), "fi")
-        glyph_02 = font_02.__get_glyph_stream(65)
+        glyph_02 = font_02._Type3Font__get_glyph_stream(65)  # type: ignore[attr-defined]
         assert glyph_02 is not None
         self.assertEqual(
             decode_stream(glyph_02)["DecodedBytes"],

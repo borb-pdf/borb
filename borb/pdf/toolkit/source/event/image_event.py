@@ -97,6 +97,10 @@ class ImageEvent(Event):
         A standalone stencil is returned as black pixels with its coverage
         represented by alpha; the event does not contain its paint color.
         """
+        # Inline ICCBased images retain their own stream and profile.
+        if isinstance(self.__image, stream):
+            return decode_image_stream(self.__image)
+
         # Use the image dictionary from the event's original resource scope.
         source = self.__get_image_xobject()
         if source is None:

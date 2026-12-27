@@ -95,6 +95,13 @@ class CMap(stream):
                     # byte string. Record a replacement character for this code.
                     self.__character_code_to_character[code] = "�"
 
+    def __first_character_code(self) -> int:
+        """Return the lowest mapped character code.
+
+        :raises ValueError: If the CMap contains no mappings.
+        """
+        return min(self.__character_code_to_character.keys())
+
     @staticmethod
     def __get_hex_bytes(s: str) -> bytes:
         """Convert a PDF hexadecimal string to bytes."""
@@ -104,6 +111,13 @@ class CMap(stream):
         if len(digits) % 2:
             digits += "0"
         return bytes.fromhex(digits)
+
+    def __last_character_code(self) -> int:
+        """Return the highest mapped character code.
+
+        :raises ValueError: If the CMap contains no mappings.
+        """
+        return max(self.__character_code_to_character.keys())
 
     def __parse_cmap_bytes(self, cmap_bytes: bytes) -> None:
         """Read the supported name and character mapping entries from CMap data."""
@@ -139,13 +153,6 @@ class CMap(stream):
     # PUBLIC
     #
 
-    def first_character_code(self) -> int:
-        """Return the lowest mapped character code.
-
-        :raises ValueError: If the CMap contains no mappings.
-        """
-        return min(self.__character_code_to_character.keys())
-
     def get_character(self, character_code: int) -> str:
         """Map a PDF character code to Unicode text.
 
@@ -167,10 +174,3 @@ class CMap(stream):
     def get_character_codes(self) -> typing.List[int]:
         """Return the sorted character codes explicitly mapped by this CMap."""
         return sorted(self.__character_code_to_character.keys())
-
-    def last_character_code(self) -> int:
-        """Return the highest mapped character code.
-
-        :raises ValueError: If the CMap contains no mappings.
-        """
-        return max(self.__character_code_to_character.keys())

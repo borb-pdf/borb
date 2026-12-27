@@ -251,7 +251,7 @@ class OperatorBI(Operator):
         )
         self.__content_stream_bytes_position = position
 
-        # Wrap samples in an image format. Leave pixel decoding to ImageEvent.
+        # Package the samples. Leave pixel and color decoding to ImageEvent.
         payload = OperatorID.get_image_payload(image=image)
 
         # Unsupported image types have already been consumed in full.

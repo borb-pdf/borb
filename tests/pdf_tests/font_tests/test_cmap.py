@@ -21,7 +21,7 @@ class TestCMap(unittest.TestCase):
                         )
                     }
                 )
-                self.assertEqual(cmap.first_character_code(), 0x41)
+                self.assertEqual(cmap._CMap__first_character_code(), 0x41)  # type: ignore[attr-defined]
                 self.assertEqual(cmap.get_character(0x41), "Ω")
 
     def test_bfrange_whitespace(self) -> None:
@@ -39,8 +39,8 @@ class TestCMap(unittest.TestCase):
                         )
                     }
                 )
-                self.assertEqual(cmap.first_character_code(), 0x21)
-                self.assertEqual(cmap.last_character_code(), 0x23)
+                self.assertEqual(cmap._CMap__first_character_code(), 0x21)  # type: ignore[attr-defined]
+                self.assertEqual(cmap._CMap__last_character_code(), 0x23)  # type: ignore[attr-defined]
                 self.assertEqual(cmap.get_character(0x21), "\t")
                 self.assertEqual(cmap.get_character(0x22), "\n")
                 self.assertEqual(cmap.get_character(0x23), "\v")

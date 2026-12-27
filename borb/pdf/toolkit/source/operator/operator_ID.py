@@ -159,6 +159,14 @@ class OperatorID(Operator):
             channels = {"DeviceGray": 1, "DeviceRGB": 3, "DeviceCMYK": 4}.get(space)
             if channels is not None:
                 return width, height, bits, channels
+        if isinstance(space, list) and len(space) == 2 and space[0] == "ICCBased":
+            from borb.pdf.visitor.read.image_decoder.image_color_space import (
+                ImageColorSpace,
+            )
+
+            channels = ImageColorSpace.get_color_channels(space)
+            if channels is not None:
+                return width, height, bits, channels
         raise ValueError("Unsupported inline image color space.")
 
     @staticmethod
@@ -256,11 +264,12 @@ class OperatorID(Operator):
         raise ValueError(f"Unsupported outer inline image filter: {outer}.")
 
     @staticmethod
-    def get_image_payload(*, image: stream) -> bytes | None:
+    def get_image_payload(*, image: stream) -> bytes | stream | None:
         """Package a supported inline image for the standard lazy image decoder.
 
         Only ASCII transport filters are stripped here. JPEG and Flate data are
-        passed through unchanged. Return None for a framed but unsupported image.
+        passed through unchanged. Retain the image dictionary for raw ICC samples.
+        Return None for a framed but unsupported image.
         """
         filters = image.get("Filter", [])
         if isinstance(filters, str):
@@ -291,7 +300,17 @@ class OperatorID(Operator):
         if image.get("ImageMask"):
             return None
 
-        # This wrapper only handles named device color spaces.
+        # Keep the embedded profile for unfiltered ICCBased samples.
+        # The shared stream decoder applies the profile when pixels are requested.
+        if (
+            not filters
+            and isinstance(space, list)
+            and len(space) == 2
+            and space[0] == "ICCBased"
+        ):
+            return image
+
+        # The standalone wrapper only handles named device color spaces.
         if not isinstance(space, str):
             return None
         channels = {"DeviceGray": 1, "DeviceRGB": 3, "DeviceCMYK": 4}.get(space)

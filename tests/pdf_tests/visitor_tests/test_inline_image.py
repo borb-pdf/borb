@@ -50,6 +50,60 @@ class TestInlineImage(TestCase):
         text = Pipeline([Source(), GetText()]).process(d)
         self.assertIn("After image", text[0])
 
+    def test_inline_image_icc_based(self) -> None:
+        try:
+            from PIL import ImageCms  # type: ignore[import-not-found]
+        except ImportError:
+            self.skipTest("Pillow with ICC support is required.")
+
+        profile = ImageCms.ImageCmsProfile(ImageCms.createProfile("sRGB")).tobytes()
+        d = Document()
+        p = Page()
+        d.append_page(p)
+        p[name("Resources")] = {
+            name("Font"): {name("F1"): Standard14Fonts.get("Helvetica")},
+            name("ColorSpace"): {
+                name("CS1"): [
+                    name("ICCBased"),
+                    stream({name("Bytes"): zlib.compress(profile), name("N"): 3}),
+                ]
+            },
+        }
+
+        # Two three-component pixels, including a false EI marker.
+        pixels = b" EI \x00\xff"
+        p[name("Contents")] = stream(
+            {
+                name("Bytes"): zlib.compress(
+                    b"q 60 0 0 10 100 200 cm "
+                    b"BI /W 2 /H 1 /BPC 8 /CS /CS1 ID " + pixels + b" EI Q\n"
+                    b"BT /F1 12 Tf 100 180 Td (After image) Tj ET\n"
+                )
+            }
+        )
+
+        images = Pipeline([Source(), GetImages()]).process(d)[0]
+        self.assertEqual(len(images), 1)
+        self.assertEqual(images[0].size, (2, 1))
+        self.assertEqual(images[0].convert("RGB").tobytes(), pixels)
+        text = Pipeline([Source(), GetText()]).process(d)
+        self.assertIn("After image", text[0])
+
+    def test_inline_images_from_0093(self) -> None:
+        pdf = TestInlineImage.__FIRST_PAGE_DIR / "0093.pdf"
+        if not pdf.is_file():
+            self.skipTest("Corpus PDF not available.")
+        d = PDF.read(where_from=pdf)
+        assert d is not None
+
+        # The second image is a two-pixel unfiltered ICCBased inline image.
+        images = Pipeline([Source(), GetImages()]).process(d)[0]
+        self.assertEqual(len(images), 2)
+        self.assertEqual(images[1].size, (2, 1))
+        self.assertEqual(images[1].tobytes(), b"\x00\x00\x00\xff" * 2)
+        text = Pipeline([Source(), GetText()]).process(d)
+        self.assertIn("Copyright", text[0])
+
     def test_inline_images_from_0492(self) -> None:
         d = PDF.read(
             where_from=pathlib.Path(TestInlineImage.__FIRST_PAGE_DIR / "0492.pdf")
