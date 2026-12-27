@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestWatermarkBackground(TestCase):
 
-    def test_watermark_background(self):
+    def test_watermark_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

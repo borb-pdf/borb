@@ -19,7 +19,7 @@ from tests.test_case import TestCase
 
 class TestGetRegularExpression(unittest.TestCase):
 
-    def test_get_regular_expression(self):
+    def test_get_regular_expression(self) -> None:
 
         # step 1: build PDF
         d: Document = Document()
@@ -42,12 +42,15 @@ class TestGetRegularExpression(unittest.TestCase):
         TestCase.write(what=d, where_to="test_get_regular_expression.pdf")
 
         # step 2: read PDF
-        d: Document = TestCase.read("test_get_regular_expression.pdf")
+        reopened: typing.Optional[Document] = TestCase.read(
+            "test_get_regular_expression.pdf"
+        )
+        assert reopened is not None
 
         # step 3: process
         matches: typing.List[MatchType] = Pipeline(
             [Source(), GetRegularExpression(pattern="philosophos .* esset")]
-        ).process(d)
+        ).process(reopened)
 
         # step 4: check some stuff
         assert len(matches) == 1

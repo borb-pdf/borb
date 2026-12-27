@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestTextAreaBackground(TestCase):
 
-    def test_text_area_background(self):
+    def test_text_area_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

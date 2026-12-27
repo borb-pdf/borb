@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestRomanNumeralOrderedListBackground(TestCase):
 
-    def test_roman_numeral_ordered_list_background(self):
+    def test_roman_numeral_ordered_list_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

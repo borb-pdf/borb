@@ -12,7 +12,7 @@ from tests.test_case import TestCase
 
 class TestColorScheme(TestCase):
 
-    def test_color_scheme_complimentary_colors(self):
+    def test_color_scheme_complimentary_colors(self) -> None:
 
         # create Document
         d: Document = Document()
@@ -46,7 +46,7 @@ class TestColorScheme(TestCase):
             where_to="test_color_scheme_complimentary_colors.pdf",
         )
 
-    def test_color_scheme_analogous_colors(self):
+    def test_color_scheme_analogous_colors(self) -> None:
 
         # create Document
         d: Document = Document()
@@ -80,7 +80,7 @@ class TestColorScheme(TestCase):
             where_to="test_color_scheme_analogous_colors.pdf",
         )
 
-    def test_color_scheme_triadic_colors(self):
+    def test_color_scheme_triadic_colors(self) -> None:
 
         # create Document
         d: Document = Document()
@@ -114,7 +114,7 @@ class TestColorScheme(TestCase):
             where_to="test_color_scheme_triadic_colors.pdf",
         )
 
-    def test_color_scheme_tetradic_colors(self):
+    def test_color_scheme_tetradic_colors(self) -> None:
 
         # create Document
         d: Document = Document()
@@ -148,7 +148,7 @@ class TestColorScheme(TestCase):
             where_to="test_color_scheme_tetradic_colors.pdf",
         )
 
-    def test_color_scheme_split_complementary_colors(self):
+    def test_color_scheme_split_complementary_colors(self) -> None:
 
         # create Document
         d: Document = Document()
@@ -182,7 +182,7 @@ class TestColorScheme(TestCase):
             where_to="test_color_scheme_split_complementary_colors.pdf",
         )
 
-    def test_color_scheme_shades(self):
+    def test_color_scheme_shades(self) -> None:
 
         # create Document
         d: Document = Document()
@@ -213,7 +213,7 @@ class TestColorScheme(TestCase):
 
         TestCase.write(what=d, where_to="test_color_scheme_shades.pdf")
 
-    def test_color_scheme_tints(self):
+    def test_color_scheme_tints(self) -> None:
 
         # create Document
         d: Document = Document()
@@ -244,7 +244,7 @@ class TestColorScheme(TestCase):
 
         TestCase.write(what=d, where_to="test_color_scheme_tints.pdf")
 
-    def test_color_scheme_monochromatic(self):
+    def test_color_scheme_monochromatic(self) -> None:
 
         # create Document
         d: Document = Document()
@@ -255,8 +255,9 @@ class TestColorScheme(TestCase):
 
         # create Color object(s)
         colors: typing.List[Color] = [
-            X11Color.YELLOW_MUNSELL
-        ] + ColorScheme.monochromatic(X11Color.YELLOW_MUNSELL, steps=10)
+            X11Color.YELLOW_MUNSELL,
+            *ColorScheme.monochromatic(X11Color.YELLOW_MUNSELL, steps=10),
+        ]
 
         N: int = int(math.sqrt(len(colors))) + 1
         k: int = 0

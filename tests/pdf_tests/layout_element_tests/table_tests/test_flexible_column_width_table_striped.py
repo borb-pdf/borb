@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestFlexibleColumnWidthTableStriped(TestCase):
 
-    def test_flexible_column_width_table_striped(self):
+    def test_flexible_column_width_table_striped(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

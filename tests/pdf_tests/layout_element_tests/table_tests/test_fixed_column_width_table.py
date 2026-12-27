@@ -15,7 +15,7 @@ from tests.test_case import TestCase
 
 class TestFixedColumnWidthTable(TestCase):
 
-    def test_fixed_column_width_table_of_shape(self):
+    def test_fixed_column_width_table_of_shape(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -75,7 +75,7 @@ class TestFixedColumnWidthTable(TestCase):
 
         TestCase.write(what=d, where_to="test_fixed_column_width_table_of_shape.pdf")
 
-    def test_fixed_column_width_table_of_chunk(self):
+    def test_fixed_column_width_table_of_chunk(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -104,7 +104,7 @@ class TestFixedColumnWidthTable(TestCase):
 
         TestCase.write(what=d, where_to="test_fixed_column_width_table_of_chunk.pdf")
 
-    def test_fixed_column_width_table_of_paragraph(self):
+    def test_fixed_column_width_table_of_paragraph(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -149,7 +149,7 @@ class TestFixedColumnWidthTable(TestCase):
             what=d, where_to="test_fixed_column_width_table_of_paragraph.pdf"
         )
 
-    def test_fixed_column_width_table_of_images(self):
+    def test_fixed_column_width_table_of_images(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -214,7 +214,7 @@ class TestFixedColumnWidthTable(TestCase):
 
         TestCase.write(what=d, where_to="test_fixed_column_width_table_of_images.pdf")
 
-    def test_fixed_column_width_table_of_lists(self):
+    def test_fixed_column_width_table_of_lists(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

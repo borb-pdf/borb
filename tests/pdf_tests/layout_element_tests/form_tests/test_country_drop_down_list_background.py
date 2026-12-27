@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestCountryDropDownListBackground(TestCase):
 
-    def test_country_drop_down_list_background(self):
+    def test_country_drop_down_list_background(self) -> None:
 
         d: Document = Document()
 

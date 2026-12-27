@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestButton(TestCase):
 
-    def test_button(self):
+    def test_button(self) -> None:
 
         d: Document = Document()
 

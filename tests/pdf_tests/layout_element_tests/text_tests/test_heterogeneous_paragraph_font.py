@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestHeterogeneousParagraphFont(TestCase):
 
-    def test_heterogeneous_paragraph_font(self):
+    def test_heterogeneous_paragraph_font(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestUnsplash(TestCase):
 
-    def test_unsplash(self):
+    def test_unsplash(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

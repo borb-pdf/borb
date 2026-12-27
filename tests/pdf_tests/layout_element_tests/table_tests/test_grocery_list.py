@@ -101,7 +101,7 @@ class TestGroceryList(TestCase):
     # PUBLIC
     #
 
-    def test_grocery_list(self):
+    def test_grocery_list(self) -> None:
 
         doc: Document = Document()
 
@@ -111,7 +111,10 @@ class TestGroceryList(TestCase):
         layout: MultiColumnLayout = MultiColumnLayout(page=page, number_of_columns=4)
 
         TestGroceryList.__require_google_fonts_api_key()
-        sansation_font: Font = GoogleTrueTypeFont.from_google_font_api(name="Sansation")
+        sansation_font: typing.Optional[Font] = GoogleTrueTypeFont.from_google_font_api(
+            name="Sansation"
+        )
+        assert sansation_font is not None
 
         layout.append_layout_element(
             Paragraph(

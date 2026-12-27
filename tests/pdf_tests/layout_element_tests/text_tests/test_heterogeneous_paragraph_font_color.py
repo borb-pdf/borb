@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestHeterogeneousParagraphFontColor(TestCase):
 
-    def test_heterogeneous_paragraph_font_color(self):
+    def test_heterogeneous_paragraph_font_color(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

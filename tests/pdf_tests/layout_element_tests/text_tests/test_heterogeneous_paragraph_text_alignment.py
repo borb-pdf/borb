@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestHeterogeneousParagraphTextAlignment(TestCase):
 
-    def test_heterogeneous_paragraph_text_alignment_left(self):
+    def test_heterogeneous_paragraph_text_alignment_left(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -45,7 +45,7 @@ class TestHeterogeneousParagraphTextAlignment(TestCase):
             where_to="test_heterogeneous_paragraph_text_alignment_left.pdf",
         )
 
-    def test_heterogeneous_paragraph_text_alignment_centered(self):
+    def test_heterogeneous_paragraph_text_alignment_centered(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -81,7 +81,7 @@ class TestHeterogeneousParagraphTextAlignment(TestCase):
             where_to="test_heterogeneous_paragraph_text_alignment_centered.pdf",
         )
 
-    def test_heterogeneous_paragraph_text_alignment_right(self):
+    def test_heterogeneous_paragraph_text_alignment_right(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -117,7 +117,7 @@ class TestHeterogeneousParagraphTextAlignment(TestCase):
             where_to="test_heterogeneous_paragraph_text_alignment_right.pdf",
         )
 
-    def test_heterogeneous_paragraph_text_alignment_justified(self):
+    def test_heterogeneous_paragraph_text_alignment_justified(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

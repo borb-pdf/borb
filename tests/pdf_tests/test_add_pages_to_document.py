@@ -11,7 +11,7 @@ from tests.test_case import TestCase
 
 class TestAddPagesToDocument(TestCase):
 
-    def test_add_pages_to_document(self):
+    def test_add_pages_to_document(self) -> None:
 
         # first document
         doc01: Document = Document()
@@ -28,9 +28,9 @@ class TestAddPagesToDocument(TestCase):
 
         # second document
         doc02: Document = Document()
-        page: Page = Page()
+        page = Page()
         doc02.append_page(page)
-        layout: SingleColumnLayout = SingleColumnLayout(page)
+        layout = SingleColumnLayout(page)
         for _ in range(0, 5):
             layout.append_layout_element(
                 Paragraph(

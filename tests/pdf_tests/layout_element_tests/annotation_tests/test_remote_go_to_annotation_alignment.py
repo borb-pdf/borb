@@ -15,7 +15,7 @@ from tests.test_case import TestCase
 
 class TestRemoteGoToAnnotationAlignment(TestCase):
 
-    def test_remote_go_to_annotation_left_top(self):
+    def test_remote_go_to_annotation_left_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -56,7 +56,7 @@ class TestRemoteGoToAnnotationAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_remote_go_to_annotation_left_top.pdf")
 
-    def test_remote_go_to_annotation_left_middle(self):
+    def test_remote_go_to_annotation_left_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -97,7 +97,7 @@ class TestRemoteGoToAnnotationAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_remote_go_to_annotation_left_middle.pdf")
 
-    def test_remote_go_to_annotation_left_bottom(self):
+    def test_remote_go_to_annotation_left_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -138,7 +138,7 @@ class TestRemoteGoToAnnotationAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_remote_go_to_annotation_left_bottom.pdf")
 
-    def test_remote_go_to_annotation_middle_top(self):
+    def test_remote_go_to_annotation_middle_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -179,7 +179,7 @@ class TestRemoteGoToAnnotationAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_remote_go_to_annotation_middle_top.pdf")
 
-    def test_remote_go_to_annotation_middle_middle(self):
+    def test_remote_go_to_annotation_middle_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -222,7 +222,7 @@ class TestRemoteGoToAnnotationAlignment(TestCase):
             what=d, where_to="test_remote_go_to_annotation_middle_middle.pdf"
         )
 
-    def test_remote_go_to_annotation_middle_bottom(self):
+    def test_remote_go_to_annotation_middle_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -265,7 +265,7 @@ class TestRemoteGoToAnnotationAlignment(TestCase):
             what=d, where_to="test_remote_go_to_annotation_middle_bottom.pdf"
         )
 
-    def test_remote_go_to_annotation_right_top(self):
+    def test_remote_go_to_annotation_right_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -306,7 +306,7 @@ class TestRemoteGoToAnnotationAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_remote_go_to_annotation_right_top.pdf")
 
-    def test_remote_go_to_annotation_right_middle(self):
+    def test_remote_go_to_annotation_right_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -347,7 +347,7 @@ class TestRemoteGoToAnnotationAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_remote_go_to_annotation_right_middle.pdf")
 
-    def test_remote_go_to_annotation_right_bottom(self):
+    def test_remote_go_to_annotation_right_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

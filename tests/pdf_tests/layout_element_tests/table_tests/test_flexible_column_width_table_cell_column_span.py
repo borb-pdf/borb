@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestFlexibleColumnWidthTableCellColumnSpan(TestCase):
 
-    def test_flexible_column_width_table_cell_column_span(self):
+    def test_flexible_column_width_table_cell_column_span(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

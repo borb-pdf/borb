@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtStickyNote(unittest.TestCase):
 
-    def test_line_art_sticky_note(self):
+    def test_line_art_sticky_note(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

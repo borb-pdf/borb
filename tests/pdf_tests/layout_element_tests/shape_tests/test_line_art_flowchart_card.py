@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFlowchartCard(unittest.TestCase):
 
-    def test_line_art_flowchart_card(self):
+    def test_line_art_flowchart_card(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -11,7 +11,7 @@ from tests.test_case import TestCase
 
 class TestSelfTruncatingHeterogeneousParagraphFont(TestCase):
 
-    def test_self_truncating_heterogeneous_paragraph_font(self):
+    def test_self_truncating_heterogeneous_paragraph_font(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

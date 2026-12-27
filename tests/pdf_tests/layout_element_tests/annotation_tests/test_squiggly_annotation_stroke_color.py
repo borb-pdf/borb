@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestSquigglyAnnotationStrokeColor(TestCase):
 
-    def test_squiggly_annotation_stroke_color(self):
+    def test_squiggly_annotation_stroke_color(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

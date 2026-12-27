@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestPolygonAnnotationStrokeColor(TestCase):
 
-    def test_polygon_annotation_stroke_color(self):
+    def test_polygon_annotation_stroke_color(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

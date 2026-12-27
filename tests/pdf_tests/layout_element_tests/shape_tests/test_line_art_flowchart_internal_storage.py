@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFlowchartInternalStorage(unittest.TestCase):
 
-    def test_line_art_flowchart_internal_storage(self):
+    def test_line_art_flowchart_internal_storage(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -51,7 +51,7 @@ class TestHeterogeneousParagraphSpeed(TestCase):
         # return
         return delta
 
-    def test_heterogeneous_paragraph_speed(self):
+    def test_heterogeneous_paragraph_speed(self) -> None:
 
         layout_speed_in_seconds: typing.List[float] = []
         for i in range(0, 100):

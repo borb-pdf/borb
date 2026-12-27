@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestABCOrderedListBackground(TestCase):
 
-    def test_abc_ordered_list_background(self):
+    def test_abc_ordered_list_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestAvatarBackground(TestCase):
 
-    def test_avatar_background(self):
+    def test_avatar_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

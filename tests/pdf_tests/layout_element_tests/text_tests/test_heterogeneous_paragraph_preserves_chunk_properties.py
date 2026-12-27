@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestHeterogeneousParagraphPreservesChunkProperties(TestCase):
 
-    def test_heterogeneous_paragraph_preserves_font_color(self):
+    def test_heterogeneous_paragraph_preserves_font_color(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -51,7 +51,7 @@ class TestHeterogeneousParagraphPreservesChunkProperties(TestCase):
             where_to="test_heterogeneous_paragraph_preserves_font_color.pdf",
         )
 
-    def test_heterogeneous_paragraph_preserves_font(self):
+    def test_heterogeneous_paragraph_preserves_font(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -89,7 +89,7 @@ class TestHeterogeneousParagraphPreservesChunkProperties(TestCase):
             what=d, where_to="test_heterogeneous_paragraph_preserves_font.pdf"
         )
 
-    def test_heterogeneous_paragraph_preserves_font_size(self):
+    def test_heterogeneous_paragraph_preserves_font_size(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -125,7 +125,7 @@ class TestHeterogeneousParagraphPreservesChunkProperties(TestCase):
             where_to="test_heterogeneous_paragraph_preserves_font_size.pdf",
         )
 
-    def test_heterogeneous_paragraph_preserves_border(self):
+    def test_heterogeneous_paragraph_preserves_border(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -167,7 +167,7 @@ class TestHeterogeneousParagraphPreservesChunkProperties(TestCase):
             what=d, where_to="test_heterogeneous_paragraph_preserves_border.pdf"
         )
 
-    def test_heterogeneous_paragraph_preserves_background_color(self):
+    def test_heterogeneous_paragraph_preserves_background_color(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

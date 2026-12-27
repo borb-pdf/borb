@@ -11,7 +11,7 @@ from tests.test_case import TestCase
 
 class TestUnorderedListMultilineParagraph(TestCase):
 
-    def test_unordered_list_multiline_paragraph(self):
+    def test_unordered_list_multiline_paragraph(self) -> None:
 
         doc: Document = Document()
 

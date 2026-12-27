@@ -11,7 +11,7 @@ from tests.test_case import TestCase
 
 class TestSelfTruncatingHeterogeneousParagraphBackground(TestCase):
 
-    def test_self_truncating_heterogeneous_paragraph_background(self):
+    def test_self_truncating_heterogeneous_paragraph_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

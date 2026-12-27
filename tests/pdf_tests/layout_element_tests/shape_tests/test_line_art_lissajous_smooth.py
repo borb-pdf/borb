@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtLissajousSmooth(TestCase):
 
-    def test_line_art_lissajous_001_001_smooth(self):
+    def test_line_art_lissajous_001_001_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -27,7 +27,7 @@ class TestLineArtLissajousSmooth(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_001_001_smooth.pdf")
 
-    def test_line_art_lissajous_001_002_smooth(self):
+    def test_line_art_lissajous_001_002_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -46,7 +46,7 @@ class TestLineArtLissajousSmooth(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_001_002_smooth.pdf")
 
-    def test_line_art_lissajous_001_003_smooth(self):
+    def test_line_art_lissajous_001_003_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -65,7 +65,7 @@ class TestLineArtLissajousSmooth(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_001_003_smooth.pdf")
 
-    def test_line_art_lissajous_002_001_smooth(self):
+    def test_line_art_lissajous_002_001_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -84,7 +84,7 @@ class TestLineArtLissajousSmooth(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_002_001_smooth.pdf")
 
-    def test_line_art_lissajous_002_002_smooth(self):
+    def test_line_art_lissajous_002_002_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -103,7 +103,7 @@ class TestLineArtLissajousSmooth(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_002_002_smooth.pdf")
 
-    def test_line_art_lissajous_002_003_smooth(self):
+    def test_line_art_lissajous_002_003_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -122,7 +122,7 @@ class TestLineArtLissajousSmooth(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_002_003_smooth.pdf")
 
-    def test_line_art_lissajous_003_001_smooth(self):
+    def test_line_art_lissajous_003_001_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -141,7 +141,7 @@ class TestLineArtLissajousSmooth(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_003_001_smooth.pdf")
 
-    def test_line_art_lissajous_003_002_smooth(self):
+    def test_line_art_lissajous_003_002_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -160,7 +160,7 @@ class TestLineArtLissajousSmooth(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_003_002_smooth.pdf")
 
-    def test_line_art_lissajous_003_003_smooth(self):
+    def test_line_art_lissajous_003_003_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

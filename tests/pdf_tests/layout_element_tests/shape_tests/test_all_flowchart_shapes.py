@@ -16,7 +16,7 @@ from tests.test_case import TestCase
 
 class TestAllFlowchartShapes(TestCase):
 
-    def test_all_flowchart_shapes(self):
+    def test_all_flowchart_shapes(self) -> None:
 
         flowchart_methods = []
         for name, method in LineArt.__dict__.items():
@@ -50,7 +50,7 @@ class TestAllFlowchartShapes(TestCase):
             # produce names
             K: int = min(number_of_columns, len(flowchart_methods))
             for i in range(0, K):
-                name: str = flowchart_methods[i][0]
+                name = flowchart_methods[i][0]
                 name = name.replace("flowchart_", "")
                 name = name.replace("_", " ")
                 table.append_layout_element(
@@ -69,8 +69,10 @@ class TestAllFlowchartShapes(TestCase):
                 v = flowchart_methods[i][1]
                 shape: typing.Optional[Shape] = v(fill_color=X11Color.YELLOW_MUNSELL)
                 if shape is not None:
-                    shape._LayoutElement__horizontal_alignment = (
-                        LayoutElement.HorizontalAlignment.MIDDLE
+                    setattr(
+                        shape,
+                        "_LayoutElement__horizontal_alignment",
+                        LayoutElement.HorizontalAlignment.MIDDLE,
                     )
                     table.append_layout_element(shape.scale_to_fit(size=(40, 40)))
                 else:

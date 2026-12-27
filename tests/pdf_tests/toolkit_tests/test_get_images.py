@@ -1,5 +1,6 @@
 import pathlib
 import random
+import typing
 
 from borb.pdf import (
     Document,
@@ -25,7 +26,7 @@ class TestGetImages(TestCase):
     FIRST_PAGE_PDF_DIR: pathlib.Path = CORPUS_DIR / "first-page-pdf"
     # fmt: on
 
-    def test_get_images(self):
+    def test_get_images(self) -> None:
 
         # step 1: build PDF
         d: Document = Document()
@@ -56,7 +57,8 @@ class TestGetImages(TestCase):
         TestCase.write(what=d, where_to="test_get_images.pdf")
 
         # step 2: read PDF
-        d: Document = TestCase.read("test_get_images.pdf")
+        reopened: typing.Optional[Document] = TestCase.read("test_get_images.pdf")
+        assert reopened is not None
 
         # step 3: process
         images = Pipeline(
@@ -64,18 +66,21 @@ class TestGetImages(TestCase):
                 Source(),
                 GetImages(),
             ]
-        ).process(d)
+        ).process(reopened)
 
         # step 4: check some stuff
         assert 0 in images
         assert isinstance(images[0], list)
         assert len(images[0]) > 0
 
-    def test_get_images_from_0013(self):
+    def test_get_images_from_0013(self) -> None:
         # This PDF contains a 1-bit CCITT Group 4 image.
 
         # step 1: read PDF
-        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0013.pdf")
+        d: typing.Optional[Document] = PDF.read(
+            where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0013.pdf"
+        )
+        assert d is not None
 
         # step 2: process
         images = Pipeline(
@@ -89,11 +94,14 @@ class TestGetImages(TestCase):
         assert isinstance(images[0], list)
         assert len(images[0]) == 1
 
-    def test_get_images_from_0017(self):
+    def test_get_images_from_0017(self) -> None:
         # This PDF contains a Flate-compressed Indexed CMYK image and a CMYK JPEG.
 
         # step 1: read PDF
-        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0017.pdf")
+        d: typing.Optional[Document] = PDF.read(
+            where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0017.pdf"
+        )
+        assert d is not None
 
         # step 2: process
         images = Pipeline(
@@ -107,12 +115,15 @@ class TestGetImages(TestCase):
         assert isinstance(images[0], list)
         assert len(images[0]) == 2
 
-    def test_get_images_from_0021(self):
+    def test_get_images_from_0021(self) -> None:
         # This PDF contains JPEGs and Flate-compressed RGB images with grayscale soft masks.
         # Three additional images are painted by Form XObjects.
 
         # step 1: read PDF
-        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0021.pdf")
+        d: typing.Optional[Document] = PDF.read(
+            where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0021.pdf"
+        )
+        assert d is not None
 
         # step 2: process
         images = Pipeline(
@@ -126,11 +137,14 @@ class TestGetImages(TestCase):
         assert isinstance(images[0], list)
         assert len(images[0]) == 14
 
-    def test_get_images_from_0024(self):
+    def test_get_images_from_0024(self) -> None:
         # This PDF contains Flate-compressed RGB images with black-matte soft masks.
 
         # step 1: read PDF
-        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0024.pdf")
+        d: typing.Optional[Document] = PDF.read(
+            where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0024.pdf"
+        )
+        assert d is not None
 
         # step 2: process
         images = Pipeline(
@@ -144,12 +158,15 @@ class TestGetImages(TestCase):
         assert isinstance(images[0], list)
         assert len(images[0]) == 11
 
-    def test_get_images_from_0026(self):
+    def test_get_images_from_0026(self) -> None:
         # This PDF contains a Flate-compressed RGB image and a grayscale soft mask.
         # Both streams use PNG Predictor 15.
 
         # step 1: read PDF
-        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0026.pdf")
+        d: typing.Optional[Document] = PDF.read(
+            where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0026.pdf"
+        )
+        assert d is not None
 
         # step 2: process
         images = Pipeline(
@@ -163,11 +180,14 @@ class TestGetImages(TestCase):
         assert isinstance(images[0], list)
         assert len(images[0]) == 1
 
-    def test_get_images_from_0037(self):
+    def test_get_images_from_0037(self) -> None:
         # This PDF contains an unmasked, Flate-compressed RGB image.
 
         # step 1: read PDF
-        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0037.pdf")
+        d: typing.Optional[Document] = PDF.read(
+            where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0037.pdf"
+        )
+        assert d is not None
 
         # step 2: process
         images = Pipeline(
@@ -181,11 +201,14 @@ class TestGetImages(TestCase):
         assert isinstance(images[0], list)
         assert len(images[0]) == 1
 
-    def test_get_images_from_0063(self):
+    def test_get_images_from_0063(self) -> None:
 
         # This PDF paints six 2-bit Indexed RGB images with a color-key mask
         # and one grayscale JPEG.
-        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0063.pdf")
+        d: typing.Optional[Document] = PDF.read(
+            where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0063.pdf"
+        )
+        assert d is not None
 
         images = Pipeline(
             [
@@ -198,10 +221,13 @@ class TestGetImages(TestCase):
         assert isinstance(images[0], list)
         assert len(images[0]) == 7
 
-    def test_get_images_from_0073(self):
+    def test_get_images_from_0073(self) -> None:
 
         # This PDF contains one RGB JPEG wrapped in Flate compression.
-        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0073.pdf")
+        d: typing.Optional[Document] = PDF.read(
+            where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0073.pdf"
+        )
+        assert d is not None
 
         images = Pipeline(
             [
@@ -214,11 +240,14 @@ class TestGetImages(TestCase):
         assert isinstance(images[0], list)
         assert len(images[0]) == 1
 
-    def test_get_images_from_0107(self):
+    def test_get_images_from_0107(self) -> None:
         # This PDF contains a Flate-compressed Indexed RGB image.
 
         # step 1: read PDF
-        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0107.pdf")
+        d: typing.Optional[Document] = PDF.read(
+            where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0107.pdf"
+        )
+        assert d is not None
 
         # step 2: process
         images = Pipeline(
@@ -232,10 +261,13 @@ class TestGetImages(TestCase):
         assert isinstance(images[0], list)
         assert len(images[0]) == 1
 
-    def test_get_images_from_0116(self):
+    def test_get_images_from_0116(self) -> None:
 
         # This PDF contains 482 Flate-compressed ICCBased RGB strips and one JPEG.
-        d: Document = PDF.read(where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0116.pdf")
+        d: typing.Optional[Document] = PDF.read(
+            where_from=TestGetImages.FIRST_PAGE_PDF_DIR / "0116.pdf"
+        )
+        assert d is not None
 
         images = Pipeline(
             [

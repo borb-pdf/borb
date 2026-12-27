@@ -13,7 +13,7 @@ from tests.test_case import TestCase
 )
 class TestCodeSnippet(TestCase):
 
-    def test_code_snippet(self):
+    def test_code_snippet(self) -> None:
 
         d: Document = Document()
 

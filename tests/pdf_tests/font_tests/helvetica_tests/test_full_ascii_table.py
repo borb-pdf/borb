@@ -17,7 +17,7 @@ class TestFullASCIITable(TestCase):
 
     def __add_table_to_document(
         self, layout: PageLayout, characters: str, character_names: typing.List[str]
-    ):
+    ) -> None:
 
         # determine the number of rows
         nof_rows: int = math.ceil(len(characters) / 10) * 2
@@ -45,7 +45,7 @@ class TestFullASCIITable(TestCase):
         # add to layout
         layout.append_layout_element(t)
 
-    def test_full_ascii_table(self):
+    def test_full_ascii_table(self) -> None:
 
         doc: Document = Document()
 
@@ -228,7 +228,7 @@ class TestFullASCIITable(TestCase):
 
         # extended ascii characters
         tmp = "128Ç129ü130é131â132ä133à134å135ç136ê137ë138è139ï140î141ì142Ä143Å144É145æ146Æ147ô148ö149ò150û151ù152ÿ153Ö154Ü155ø156£157Ø158×159ƒ160á161í162ó163ú164ñ165Ñ166ª167º168¿169®170¬171½172¼173¡174«175»176░177▒178▓179│180┤181Á182Â183À184©185╣186║187╗188╝189¢190¥191┐192└193┴194┬195├196─197┼198ã199Ã200╚201╔202╩203╦204╠205═206╬207¤208ð209Ð210Ê211Ë212È213ı214Í215Î216Ï217┘218┌219█220▄221¦222Ì223▀224Ó225ß226Ô227Ò228õ229Õ230µ231þ232Þ233Ú234Û235Ù236ý237Ý238¯239´240≡241±242‗243¾244¶245§246÷247¸248°249¨250·251¹252³253²254■"
-        tmp = [c for i, c in enumerate(tmp) if i % 4 == 3]
+        extended_characters = [c for i, c in enumerate(tmp) if i % 4 == 3]
 
         # extended ascii characters
         layout.append_layout_element(

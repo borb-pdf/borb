@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestWeekView(TestCase):
 
-    def test_week_view(self):
+    def test_week_view(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

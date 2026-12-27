@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestProgressSquare(TestCase):
 
-    def test_progress_square_000(self):
+    def test_progress_square_000(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -33,7 +33,7 @@ class TestProgressSquare(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_000.pdf"
         )
 
-    def test_progress_square_010(self):
+    def test_progress_square_010(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -59,7 +59,7 @@ class TestProgressSquare(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_010.pdf"
         )
 
-    def test_progress_square_020(self):
+    def test_progress_square_020(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -85,7 +85,7 @@ class TestProgressSquare(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_020.pdf"
         )
 
-    def test_progress_square_030(self):
+    def test_progress_square_030(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -111,7 +111,7 @@ class TestProgressSquare(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_030.pdf"
         )
 
-    def test_progress_square_040(self):
+    def test_progress_square_040(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -137,7 +137,7 @@ class TestProgressSquare(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_040.pdf"
         )
 
-    def test_progress_square_050(self):
+    def test_progress_square_050(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -163,7 +163,7 @@ class TestProgressSquare(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_050.pdf"
         )
 
-    def test_progress_square_060(self):
+    def test_progress_square_060(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -189,7 +189,7 @@ class TestProgressSquare(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_060.pdf"
         )
 
-    def test_progress_square_070(self):
+    def test_progress_square_070(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -215,7 +215,7 @@ class TestProgressSquare(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_070.pdf"
         )
 
-    def test_progress_square_080(self):
+    def test_progress_square_080(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -241,7 +241,7 @@ class TestProgressSquare(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_080.pdf"
         )
 
-    def test_progress_square_090(self):
+    def test_progress_square_090(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -267,7 +267,7 @@ class TestProgressSquare(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_square_090.pdf"
         )
 
-    def test_progress_square_100(self):
+    def test_progress_square_100(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

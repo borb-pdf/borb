@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtIsoscelesTriangle(unittest.TestCase):
 
-    def test_line_art_isosceles_triangle(self):
+    def test_line_art_isosceles_triangle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

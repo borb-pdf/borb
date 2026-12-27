@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFlowchartSort(unittest.TestCase):
 
-    def test_line_art_flowchart_sort(self):
+    def test_line_art_flowchart_sort(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

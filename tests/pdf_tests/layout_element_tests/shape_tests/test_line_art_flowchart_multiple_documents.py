@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFlowchartMultipleDocuments(unittest.TestCase):
 
-    def test_line_art_flowchart_multiple_documents(self):
+    def test_line_art_flowchart_multiple_documents(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestSquigglyAnnotation(TestCase):
 
-    def test_squiggly_annotation(self):
+    def test_squiggly_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

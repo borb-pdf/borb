@@ -15,7 +15,7 @@ from tests.test_case import TestCase
 
 class TestTableOfContents(TestCase):
 
-    def test_table_of_contents_001(self):
+    def test_table_of_contents_001(self) -> None:
         d: Document = Document()
         # d.append_page(TableOfContents())
 
@@ -31,7 +31,7 @@ class TestTableOfContents(TestCase):
 
         TestCase.write(what=d, where_to="test_table_of_contents_001.pdf")
 
-    def test_table_of_contents_002(self):
+    def test_table_of_contents_002(self) -> None:
         d: Document = Document()
         d.append_page(TableOfContents())
 

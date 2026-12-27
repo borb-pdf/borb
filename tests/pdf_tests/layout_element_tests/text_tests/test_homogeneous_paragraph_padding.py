@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestHomogeneousParagraphPadding(TestCase):
 
-    def test_homogeneous_paragraph_padding_left(self):
+    def test_homogeneous_paragraph_padding_left(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

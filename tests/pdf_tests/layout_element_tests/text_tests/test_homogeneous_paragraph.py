@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestHomogeneousParagraph(TestCase):
 
-    def test_homogeneous_paragraph(self):
+    def test_homogeneous_paragraph(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -11,7 +11,7 @@ from tests.test_case import TestCase
 
 class TestColorLighter(TestCase):
 
-    def test_color_lighter(self):
+    def test_color_lighter(self) -> None:
 
         # create Document
         d: Document = Document()

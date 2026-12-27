@@ -4,7 +4,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFlowchartManualOperationSize(TestCase):
 
-    def test_line_art_flowchart_manual_operation_size(self):
+    def test_line_art_flowchart_manual_operation_size(self) -> None:
         w, h = LineArt.flowchart_manual_operation().get_size(
             available_space=(2**64, 2**64)
         )

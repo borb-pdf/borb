@@ -14,7 +14,7 @@ from tests.test_case import TestCase
 
 class TestRemoteGoToAnnotationBackground(TestCase):
 
-    def test_remote_go_to_annotation_background(self):
+    def test_remote_go_to_annotation_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

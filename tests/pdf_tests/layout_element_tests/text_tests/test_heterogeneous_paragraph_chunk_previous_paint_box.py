@@ -1,4 +1,5 @@
 from borb.pdf import Shape, X11Color
+from borb.pdf.layout_element.shape.shape import PolygonType
 from borb.pdf.document import Document
 from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
 from borb.pdf.layout_element.layout_element import LayoutElement
@@ -10,7 +11,7 @@ from tests.test_case import TestCase
 
 class TestHeterogeneousParagraphChunkPreviousPaintBox(TestCase):
 
-    def test_heterogeneous_paragraph_chunk_previous_paint_box_001(self):
+    def test_heterogeneous_paragraph_chunk_previous_paint_box_001(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -46,9 +47,18 @@ class TestHeterogeneousParagraphChunkPreviousPaintBox(TestCase):
 
         # paint a border around the marked chunk
         # thus proving the chunk's previous_paint_box has been set properly
-        x, y, w, h = marked_chunk.get_previous_paint_box()
+        paint_box = marked_chunk.get_previous_paint_box()
+        assert paint_box is not None
+        x, y, w, h = paint_box
+        coordinates: PolygonType = [
+            (x, y),
+            (x, y + h),
+            (x + w, y + h),
+            (x + w, y),
+            (x, y),
+        ]
         Shape(
-            coordinates=[(x, y), (x, y + h), (x + w, y + h), (x + w, y), (x, y)],
+            coordinates=coordinates,
             fill_color=None,
             stroke_color=X11Color.RED,
         ).paint(available_space=(x, y, w, h), page=p)

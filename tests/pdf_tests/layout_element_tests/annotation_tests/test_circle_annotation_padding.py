@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestCircleAnnotationPadding(TestCase):
 
-    def test_circle_annotation_padding_left(self):
+    def test_circle_annotation_padding_left(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -32,7 +32,7 @@ class TestCircleAnnotationPadding(TestCase):
 
         TestCase.write(what=d, where_to="test_circle_annotation_padding_left.pdf")
 
-    def test_circle_annotation_padding_top(self):
+    def test_circle_annotation_padding_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -57,7 +57,7 @@ class TestCircleAnnotationPadding(TestCase):
 
         TestCase.write(what=d, where_to="test_circle_annotation_padding_top.pdf")
 
-    def test_circle_annotation_padding_right(self):
+    def test_circle_annotation_padding_right(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -87,7 +87,7 @@ class TestCircleAnnotationPadding(TestCase):
 
         TestCase.write(what=d, where_to="test_circle_annotation_padding_right.pdf")
 
-    def test_circle_annotation_padding_bottom(self):
+    def test_circle_annotation_padding_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

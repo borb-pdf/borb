@@ -12,7 +12,7 @@ from tests.test_case import TestCase
 
 class TestDoNotRespectWhitespace(TestCase):
 
-    def test_do_not_respect_infix_whitespace(self):
+    def test_do_not_respect_infix_whitespace(self) -> None:
 
         doc: Document = Document()
 
@@ -53,7 +53,7 @@ class TestDoNotRespectWhitespace(TestCase):
         # store
         TestCase.write(what=doc, where_to="test_do_not_respect_infix_whitespace.pdf")
 
-    def test_do_not_respect_leading_whitespace(self):
+    def test_do_not_respect_leading_whitespace(self) -> None:
 
         doc: Document = Document()
 
@@ -90,7 +90,7 @@ class TestDoNotRespectWhitespace(TestCase):
         # store
         TestCase.write(what=doc, where_to="test_do_not_respect_leading_whitespace.pdf")
 
-    def test_do_not_respect_trailing_whitespace(self):
+    def test_do_not_respect_trailing_whitespace(self) -> None:
 
         doc: Document = Document()
 

@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestFreeTextAnnotationBackground(TestCase):
 
-    def test_free_text_annotation_background(self):
+    def test_free_text_annotation_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

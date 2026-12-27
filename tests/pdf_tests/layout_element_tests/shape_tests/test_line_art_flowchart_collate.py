@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFlowchartCollate(unittest.TestCase):
 
-    def test_line_art_flowchart_collate(self):
+    def test_line_art_flowchart_collate(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

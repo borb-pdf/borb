@@ -4,7 +4,7 @@ from tests.test_case import TestCase
 
 class TestChunkPadding(TestCase):
 
-    def test_chunk_padding_left_100(self):
+    def test_chunk_padding_left_100(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -25,7 +25,7 @@ class TestChunkPadding(TestCase):
 
         TestCase.write(what=d, where_to="test_chunk_padding_left_100.pdf")
 
-    def test_chunk_padding_left_200(self):
+    def test_chunk_padding_left_200(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -46,7 +46,7 @@ class TestChunkPadding(TestCase):
 
         TestCase.write(what=d, where_to="test_chunk_padding_left_200.pdf")
 
-    def test_chunk_padding_left_300(self):
+    def test_chunk_padding_left_300(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

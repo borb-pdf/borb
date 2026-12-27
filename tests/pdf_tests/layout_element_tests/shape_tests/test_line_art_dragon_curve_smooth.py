@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtDragonCurveSmooth(unittest.TestCase):
 
-    def test_line_art_dragon_curve_smooth(self):
+    def test_line_art_dragon_curve_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

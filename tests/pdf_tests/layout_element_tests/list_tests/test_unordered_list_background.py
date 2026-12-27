@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestUnorderedListBackground(TestCase):
 
-    def test_unordered_list_background(self):
+    def test_unordered_list_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

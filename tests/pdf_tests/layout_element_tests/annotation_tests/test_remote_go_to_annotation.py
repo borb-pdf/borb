@@ -13,7 +13,7 @@ from tests.test_case import TestCase
 
 class TestRemoteGoToAnnotation(TestCase):
 
-    def test_remote_go_to_annotation(self):
+    def test_remote_go_to_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

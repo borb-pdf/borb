@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtOctagonSmooth(unittest.TestCase):
 
-    def test_line_art_octagon_smooth(self):
+    def test_line_art_octagon_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

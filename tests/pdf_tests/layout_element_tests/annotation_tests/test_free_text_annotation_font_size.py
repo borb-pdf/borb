@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestFreeTextAnnotationFontSize(TestCase):
 
-    def test_free_text_annotation_font_size(self):
+    def test_free_text_annotation_font_size(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestHorizontalBulletList(TestCase):
 
-    def test_horizontal_bullets_list(self):
+    def test_horizontal_bullets_list(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

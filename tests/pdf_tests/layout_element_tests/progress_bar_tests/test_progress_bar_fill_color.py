@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestProgressBarFillColor(TestCase):
 
-    def test_progress_bar_fill_color(self):
+    def test_progress_bar_fill_color(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestPolyLineAnnotationBackground(TestCase):
 
-    def test_poly_line_annotation_background(self):
+    def test_poly_line_annotation_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

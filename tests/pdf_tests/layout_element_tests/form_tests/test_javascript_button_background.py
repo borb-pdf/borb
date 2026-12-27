@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestJavascriptButtonBackground(TestCase):
 
-    def test_javascript_button_background(self):
+    def test_javascript_button_background(self) -> None:
 
         d: Document = Document()
 

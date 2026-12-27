@@ -34,7 +34,7 @@ class TestLineChart(TestCase):
     # PUBLIC
     #
 
-    def test_line_chart(self):
+    def test_line_chart(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

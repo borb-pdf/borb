@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFivePointedStarSmooth(unittest.TestCase):
 
-    def test_line_art_five_pointed_star_smooth(self):
+    def test_line_art_five_pointed_star_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

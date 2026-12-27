@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestHomogeneousParagraphFontSize(TestCase):
 
-    def test_homogeneous_paragraph_font_size(self):
+    def test_homogeneous_paragraph_font_size(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestTextBoxValue(TestCase):
 
-    def test_text_box_value(self):
+    def test_text_box_value(self) -> None:
 
         d: Document = Document()
 

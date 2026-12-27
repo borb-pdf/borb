@@ -7,6 +7,8 @@ import importlib.util
 import io
 import pathlib
 import sys
+import types
+import typing
 import unittest
 from unittest.mock import patch
 
@@ -206,7 +208,9 @@ class TestReadEncrypted(TestCase):
         PDF.write(what=doc, where_to=plain)
         ordinary_import = builtins.__import__
 
-        def without_crypto(name, *args, **kwargs):
+        def without_crypto(
+            name: str, *args: typing.Any, **kwargs: typing.Any
+        ) -> types.ModuleType:
             if name.startswith("cryptography"):
                 raise ModuleNotFoundError(name="cryptography")
             return ordinary_import(name, *args, **kwargs)

@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestHeterogeneousParagraphBackground(TestCase):
 
-    def test_heterogeneous_paragraph_background(self):
+    def test_heterogeneous_paragraph_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

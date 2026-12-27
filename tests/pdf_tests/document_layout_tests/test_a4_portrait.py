@@ -8,7 +8,7 @@ from borb.pdf.lipsum.lipsum import Lipsum
 
 class TestA4Portrait(unittest.TestCase):
 
-    def test_a4_portrait(self):
+    def test_a4_portrait(self) -> None:
         (
             A4Portrait()
             # avatar

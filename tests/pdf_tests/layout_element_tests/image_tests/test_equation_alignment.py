@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestEquationAlignment(TestCase):
 
-    def test_equation_alignment_left_top(self):
+    def test_equation_alignment_left_top(self) -> None:
 
         d: Document = Document()
 
@@ -31,7 +31,7 @@ class TestEquationAlignment(TestCase):
 
         TestCase.write(what=d, where_to=f"test_equation_alignment_left_top.pdf")
 
-    def test_equation_alignment_left_middle(self):
+    def test_equation_alignment_left_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -54,7 +54,7 @@ class TestEquationAlignment(TestCase):
 
         TestCase.write(what=d, where_to=f"test_equation_alignment_left_middle.pdf")
 
-    def test_equation_alignment_left_bottom(self):
+    def test_equation_alignment_left_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -77,7 +77,7 @@ class TestEquationAlignment(TestCase):
 
         TestCase.write(what=d, where_to=f"test_equation_alignment_left_bottom.pdf")
 
-    def test_equation_alignment_middle_top(self):
+    def test_equation_alignment_middle_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -100,7 +100,7 @@ class TestEquationAlignment(TestCase):
 
         TestCase.write(what=d, where_to=f"test_equation_alignment_middle_top.pdf")
 
-    def test_equation_alignment_middle_middle(self):
+    def test_equation_alignment_middle_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -123,7 +123,7 @@ class TestEquationAlignment(TestCase):
 
         TestCase.write(what=d, where_to=f"test_equation_alignment_middle_middle.pdf")
 
-    def test_equation_alignment_middle_bottom(self):
+    def test_equation_alignment_middle_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -146,7 +146,7 @@ class TestEquationAlignment(TestCase):
 
         TestCase.write(what=d, where_to=f"test_equation_alignment_middle_bottom.pdf")
 
-    def test_equation_alignment_right_top(self):
+    def test_equation_alignment_right_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -169,7 +169,7 @@ class TestEquationAlignment(TestCase):
 
         TestCase.write(what=d, where_to=f"test_equation_alignment_right_top.pdf")
 
-    def test_equation_alignment_right_middle(self):
+    def test_equation_alignment_right_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -192,7 +192,7 @@ class TestEquationAlignment(TestCase):
 
         TestCase.write(what=d, where_to=f"test_equation_alignment_right_middle.pdf")
 
-    def test_equation_alignment_right_bottom(self):
+    def test_equation_alignment_right_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

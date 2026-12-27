@@ -12,7 +12,7 @@ from tests.test_case import TestCase
 
 class TestRGBColor(TestCase):
 
-    def test_rgb_color(self):
+    def test_rgb_color(self) -> None:
 
         # create Document
         d: Document = Document()
@@ -24,9 +24,9 @@ class TestRGBColor(TestCase):
         # create Color object(s)
         colors: typing.List[Color] = [
             RGBColor(
-                red=(i // 10) / 9 * 255,
-                green=(i % 10) / 9 * 255,
-                blue=0.33,
+                red=round((i // 10) / 9 * 255),
+                green=round((i % 10) / 9 * 255),
+                blue=0,
             )
             for i in range(0, 100)
         ]

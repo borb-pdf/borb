@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestFixedColumnWidthTableCellColumnSpan(TestCase):
 
-    def test_fixed_column_width_table_cell_column_span(self):
+    def test_fixed_column_width_table_cell_column_span(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

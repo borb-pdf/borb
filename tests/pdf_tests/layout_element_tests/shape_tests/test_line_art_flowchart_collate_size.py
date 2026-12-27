@@ -4,7 +4,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFlowchartCollateSize(TestCase):
 
-    def test_line_art_flowchart_collate(self):
+    def test_line_art_flowchart_collate(self) -> None:
         w, h = LineArt.flowchart_collate().get_size(available_space=(2**64, 2**64))
         assert 0 <= w <= 100
         assert 0 <= h <= 100

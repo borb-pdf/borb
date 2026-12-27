@@ -12,7 +12,7 @@ from tests.test_case import TestCase
 
 class TestHSVColor(TestCase):
 
-    def test_hsv_color(self):
+    def test_hsv_color(self) -> None:
 
         # create Document
         d: Document = Document()

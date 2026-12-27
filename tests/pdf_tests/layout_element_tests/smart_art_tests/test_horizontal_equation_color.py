@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestHorizontalEquationColor(TestCase):
 
-    def test_horizontal_equation_color_red(self):
+    def test_horizontal_equation_color_red(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -29,7 +29,7 @@ class TestHorizontalEquationColor(TestCase):
 
         TestCase.write(what=d, where_to="test_horizontal_equation_color_red.pdf")
 
-    def test_horizontal_equation_color_orange(self):
+    def test_horizontal_equation_color_orange(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -50,7 +50,7 @@ class TestHorizontalEquationColor(TestCase):
 
         TestCase.write(what=d, where_to="test_horizontal_equation_color_orange.pdf")
 
-    def test_horizontal_equation_color_yellow(self):
+    def test_horizontal_equation_color_yellow(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -71,7 +71,7 @@ class TestHorizontalEquationColor(TestCase):
 
         TestCase.write(what=d, where_to="test_horizontal_equation_color_yellow.pdf")
 
-    def test_horizontal_equation_color_green(self):
+    def test_horizontal_equation_color_green(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -92,7 +92,7 @@ class TestHorizontalEquationColor(TestCase):
 
         TestCase.write(what=d, where_to="test_horizontal_equation_color_green.pdf")
 
-    def test_horizontal_equation_color_blue(self):
+    def test_horizontal_equation_color_blue(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -113,7 +113,7 @@ class TestHorizontalEquationColor(TestCase):
 
         TestCase.write(what=d, where_to="test_horizontal_equation_color_blue.pdf")
 
-    def test_horizontal_equation_color_indigo(self):
+    def test_horizontal_equation_color_indigo(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -134,7 +134,7 @@ class TestHorizontalEquationColor(TestCase):
 
         TestCase.write(what=d, where_to="test_horizontal_equation_color_indigo.pdf")
 
-    def test_horizontal_equation_color_violet(self):
+    def test_horizontal_equation_color_violet(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

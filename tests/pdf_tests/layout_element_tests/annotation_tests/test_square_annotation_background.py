@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestSquareAnnotationBackground(TestCase):
 
-    def test_square_annotation_background(self):
+    def test_square_annotation_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

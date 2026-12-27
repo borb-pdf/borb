@@ -63,7 +63,7 @@ class TestRoundedBorders(TestCase):
         # return
         return d
 
-    def test_button_rounded_corners(self):
+    def test_button_rounded_corners(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             Button(
                 text="Lorem",
@@ -71,7 +71,7 @@ class TestRoundedBorders(TestCase):
         )
         TestCase.write(what=doc, where_to="test_button_rounded_corners.pdf")
 
-    def test_country_dropdown_list_rounded_borders(self):
+    def test_country_dropdown_list_rounded_borders(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             CountryDropDownList(
                 padding_top=5,
@@ -84,7 +84,7 @@ class TestRoundedBorders(TestCase):
             what=doc, where_to="test_country_dropdown_list_rounded_borders.pdf"
         )
 
-    def test_dropdown_list_rounded_borders(self):
+    def test_dropdown_list_rounded_borders(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             DropDownList(
                 options=["Lorem", "Ipsum", "Dolor", "Sit", "Amet"],
@@ -96,7 +96,7 @@ class TestRoundedBorders(TestCase):
         )
         TestCase.write(what=doc, where_to="test_dropdown_list_rounded_borders.pdf")
 
-    def test_gender_dropdown_list_rounded_borders(self):
+    def test_gender_dropdown_list_rounded_borders(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             GenderDropDownList(
                 padding_top=5,
@@ -109,7 +109,7 @@ class TestRoundedBorders(TestCase):
             what=doc, where_to="test_gender_dropdown_list_rounded_borders.pdf"
         )
 
-    def test_heterogeneous_paragraph_rounded_borders(self):
+    def test_heterogeneous_paragraph_rounded_borders(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             HeterogeneousParagraph(
                 chunks=[
@@ -131,7 +131,7 @@ class TestRoundedBorders(TestCase):
             what=doc, where_to="test_heterogeneous_paragraph_rounded_borders.pdf"
         )
 
-    def test_homogeneous_paragraph_rounded_borders(self):
+    def test_homogeneous_paragraph_rounded_borders(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             HomogeneousParagraph(
                 "Lorem ipsum dolor sit amet, consectetur adipiscing elit, "
@@ -146,7 +146,7 @@ class TestRoundedBorders(TestCase):
             what=doc, where_to="test_homogeneous_paragraph_rounded_borders.pdf"
         )
 
-    def test_image_rounded_corners(self):
+    def test_image_rounded_corners(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             Image(
                 bytes_path_pil_image_or_url="https://images.unsplash.com/photo-1614963366795-973eb8748ebb",
@@ -155,7 +155,7 @@ class TestRoundedBorders(TestCase):
         )
         TestCase.write(what=doc, where_to="test_image_rounded_corners.pdf")
 
-    def test_javascript_button_rounded_corners(self):
+    def test_javascript_button_rounded_corners(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             JavascriptButton(
                 text="Lorem",
@@ -164,7 +164,7 @@ class TestRoundedBorders(TestCase):
         )
         TestCase.write(what=doc, where_to="test_javascript_button_rounded_corners.pdf")
 
-    def test_ordered_list_rounded_corners(self):
+    def test_ordered_list_rounded_corners(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             OrderedList()
             .append_layout_element(Chunk(text="Lorem"))
@@ -173,7 +173,7 @@ class TestRoundedBorders(TestCase):
         )
         TestCase.write(what=doc, where_to="test_ordered_list_rounded_corners.pdf")
 
-    def test_paragraph_rounded_borders(self):
+    def test_paragraph_rounded_borders(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             Paragraph(
                 text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
@@ -181,19 +181,19 @@ class TestRoundedBorders(TestCase):
         )
         TestCase.write(what=doc, where_to="test_paragraph_rounded_borders.pdf")
 
-    def test_progress_bar_rounded_borders(self):
+    def test_progress_bar_rounded_borders(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             ProgressBar(value=65, max_value=100, size=(100, 15))
         )
         TestCase.write(what=doc, where_to="test_progress_bar_rounded_borders.pdf")
 
-    def test_progress_square_rounded_borders(self):
+    def test_progress_square_rounded_borders(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             ProgressSquare(value=65, max_value=100, width=100)
         )
         TestCase.write(what=doc, where_to="test_progress_square_rounded_borders.pdf")
 
-    def test_text_area_rounded_borders(self):
+    def test_text_area_rounded_borders(self) -> None:
         doc = TestRoundedBorders.__create_pdf_with_single_element(
             TextArea(
                 padding_top=5,

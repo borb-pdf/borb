@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtArrowUp(unittest.TestCase):
 
-    def test_line_art_arrow_up(self):
+    def test_line_art_arrow_up(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

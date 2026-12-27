@@ -5,7 +5,7 @@ from borb.pdf import A4PortraitResume
 
 class TestA4PortraitResume(unittest.TestCase):
 
-    def test_a4_portrait_resume(self):
+    def test_a4_portrait_resume(self) -> None:
         (
             A4PortraitResume()
             .set_name("Alex Johnson")

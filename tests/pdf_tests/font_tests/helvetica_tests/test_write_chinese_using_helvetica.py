@@ -4,7 +4,7 @@ from tests.test_case import TestCase
 
 class TestWriteChineseUsingHelvetica(TestCase):
 
-    def test_write_chinese_using_helvetica(self):
+    def test_write_chinese_using_helvetica(self) -> None:
 
         # new Document
         d: Document = Document()

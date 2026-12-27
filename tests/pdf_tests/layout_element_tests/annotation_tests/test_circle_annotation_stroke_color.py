@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestCircleAnnotationStrokeColor(TestCase):
 
-    def test_circle_annotation_stroke_color(self):
+    def test_circle_annotation_stroke_color(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

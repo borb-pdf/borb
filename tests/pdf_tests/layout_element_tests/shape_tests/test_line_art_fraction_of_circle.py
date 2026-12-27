@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFractionOfCircle(unittest.TestCase):
 
-    def test_line_art_fraction_of_circle_060(self):
+    def test_line_art_fraction_of_circle_060(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -27,7 +27,7 @@ class TestLineArtFractionOfCircle(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_fraction_of_circle_060.pdf")
 
-    def test_line_art_fraction_of_circle_090(self):
+    def test_line_art_fraction_of_circle_090(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -46,7 +46,7 @@ class TestLineArtFractionOfCircle(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_fraction_of_circle_090.pdf")
 
-    def test_line_art_fraction_of_circle_120(self):
+    def test_line_art_fraction_of_circle_120(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -65,7 +65,7 @@ class TestLineArtFractionOfCircle(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_fraction_of_circle_120.pdf")
 
-    def test_line_art_fraction_of_circle_150(self):
+    def test_line_art_fraction_of_circle_150(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -84,7 +84,7 @@ class TestLineArtFractionOfCircle(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_fraction_of_circle_150.pdf")
 
-    def test_line_art_fraction_of_circle_180(self):
+    def test_line_art_fraction_of_circle_180(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -103,7 +103,7 @@ class TestLineArtFractionOfCircle(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_fraction_of_circle_180.pdf")
 
-    def test_line_art_fraction_of_circle_210(self):
+    def test_line_art_fraction_of_circle_210(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -122,7 +122,7 @@ class TestLineArtFractionOfCircle(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_fraction_of_circle_210.pdf")
 
-    def test_line_art_fraction_of_circle_240(self):
+    def test_line_art_fraction_of_circle_240(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -141,7 +141,7 @@ class TestLineArtFractionOfCircle(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_fraction_of_circle_240.pdf")
 
-    def test_line_art_fraction_of_circle_270(self):
+    def test_line_art_fraction_of_circle_270(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -160,7 +160,7 @@ class TestLineArtFractionOfCircle(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_fraction_of_circle_270.pdf")
 
-    def test_line_art_fraction_of_circle_300(self):
+    def test_line_art_fraction_of_circle_300(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -179,7 +179,7 @@ class TestLineArtFractionOfCircle(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_fraction_of_circle_300.pdf")
 
-    def test_line_art_fraction_of_circle_330(self):
+    def test_line_art_fraction_of_circle_330(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -198,7 +198,7 @@ class TestLineArtFractionOfCircle(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_fraction_of_circle_330.pdf")
 
-    def test_line_art_fraction_of_circle_360(self):
+    def test_line_art_fraction_of_circle_360(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

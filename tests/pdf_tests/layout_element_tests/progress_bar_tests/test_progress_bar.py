@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestProgressBar(TestCase):
 
-    def test_progress_bar_000(self):
+    def test_progress_bar_000(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -27,7 +27,7 @@ class TestProgressBar(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_bar_000.pdf"
         )
 
-    def test_progress_bar_010(self):
+    def test_progress_bar_010(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -48,7 +48,7 @@ class TestProgressBar(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_bar_010.pdf"
         )
 
-    def test_progress_bar_020(self):
+    def test_progress_bar_020(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -69,7 +69,7 @@ class TestProgressBar(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_bar_020.pdf"
         )
 
-    def test_progress_bar_030(self):
+    def test_progress_bar_030(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -90,7 +90,7 @@ class TestProgressBar(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_bar_030.pdf"
         )
 
-    def test_progress_bar_040(self):
+    def test_progress_bar_040(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -111,7 +111,7 @@ class TestProgressBar(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_bar_040.pdf"
         )
 
-    def test_progress_bar_050(self):
+    def test_progress_bar_050(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -132,7 +132,7 @@ class TestProgressBar(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_bar_050.pdf"
         )
 
-    def test_progress_bar_060(self):
+    def test_progress_bar_060(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -153,7 +153,7 @@ class TestProgressBar(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_bar_060.pdf"
         )
 
-    def test_progress_bar_070(self):
+    def test_progress_bar_070(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -174,7 +174,7 @@ class TestProgressBar(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_bar_070.pdf"
         )
 
-    def test_progress_bar_080(self):
+    def test_progress_bar_080(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -195,7 +195,7 @@ class TestProgressBar(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_bar_080.pdf"
         )
 
-    def test_progress_bar_090(self):
+    def test_progress_bar_090(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -216,7 +216,7 @@ class TestProgressBar(TestCase):
             what=d, where_to=TestCase.get_assets_dir() / "test_progress_bar_090.pdf"
         )
 
-    def test_progress_bar_100(self):
+    def test_progress_bar_100(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

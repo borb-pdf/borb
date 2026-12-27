@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestHorizontalProcess(TestCase):
 
-    def test_horizontal_process(self):
+    def test_horizontal_process(self) -> None:
         d: Document = Document()
 
         p: Page = Page(

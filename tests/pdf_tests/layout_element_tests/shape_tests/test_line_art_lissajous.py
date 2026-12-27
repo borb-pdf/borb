@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtLissajous(TestCase):
 
-    def test_line_art_lissajous_001_001(self):
+    def test_line_art_lissajous_001_001(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -27,7 +27,7 @@ class TestLineArtLissajous(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_001_001.pdf")
 
-    def test_line_art_lissajous_001_002(self):
+    def test_line_art_lissajous_001_002(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -46,7 +46,7 @@ class TestLineArtLissajous(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_001_002.pdf")
 
-    def test_line_art_lissajous_001_003(self):
+    def test_line_art_lissajous_001_003(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -65,7 +65,7 @@ class TestLineArtLissajous(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_001_003.pdf")
 
-    def test_line_art_lissajous_002_001(self):
+    def test_line_art_lissajous_002_001(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -84,7 +84,7 @@ class TestLineArtLissajous(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_002_001.pdf")
 
-    def test_line_art_lissajous_002_002(self):
+    def test_line_art_lissajous_002_002(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -103,7 +103,7 @@ class TestLineArtLissajous(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_002_002.pdf")
 
-    def test_line_art_lissajous_002_003(self):
+    def test_line_art_lissajous_002_003(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -122,7 +122,7 @@ class TestLineArtLissajous(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_002_003.pdf")
 
-    def test_line_art_lissajous_003_001(self):
+    def test_line_art_lissajous_003_001(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -141,7 +141,7 @@ class TestLineArtLissajous(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_003_001.pdf")
 
-    def test_line_art_lissajous_003_002(self):
+    def test_line_art_lissajous_003_002(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -160,7 +160,7 @@ class TestLineArtLissajous(TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_lissajous_003_002.pdf")
 
-    def test_line_art_lissajous_003_003(self):
+    def test_line_art_lissajous_003_003(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

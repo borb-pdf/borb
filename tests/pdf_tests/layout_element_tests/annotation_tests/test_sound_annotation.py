@@ -11,7 +11,7 @@ from tests.test_case import TestCase
 @unittest.skipIf(True, "ffmpeg is not installed")
 class TestSoundAnnotation(TestCase):
 
-    def test_sound_annotation(self):
+    def test_sound_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

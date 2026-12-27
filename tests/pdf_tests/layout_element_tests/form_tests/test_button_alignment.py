@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestButtonAlignment(TestCase):
 
-    def test_button_left_top(self):
+    def test_button_left_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -30,7 +30,7 @@ class TestButtonAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_button_left_top.pdf")
 
-    def test_button_left_middle(self):
+    def test_button_left_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -53,7 +53,7 @@ class TestButtonAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_button_left_middle.pdf")
 
-    def test_button_left_bottom(self):
+    def test_button_left_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -76,7 +76,7 @@ class TestButtonAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_button_left_bottom.pdf")
 
-    def test_button_middle_top(self):
+    def test_button_middle_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -99,7 +99,7 @@ class TestButtonAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_button_middle_top.pdf")
 
-    def test_button_middle_middle(self):
+    def test_button_middle_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -122,7 +122,7 @@ class TestButtonAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_button_middle_middle.pdf")
 
-    def test_button_middle_bottom(self):
+    def test_button_middle_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -145,7 +145,7 @@ class TestButtonAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_button_middle_bottom.pdf")
 
-    def test_button_right_top(self):
+    def test_button_right_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -168,7 +168,7 @@ class TestButtonAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_button_right_top.pdf")
 
-    def test_button_right_middle(self):
+    def test_button_right_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -196,7 +196,7 @@ class TestButtonAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_button_right_middle.pdf")
 
-    def test_button_right_bottom(self):
+    def test_button_right_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

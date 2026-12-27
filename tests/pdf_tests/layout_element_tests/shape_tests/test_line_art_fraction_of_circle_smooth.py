@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFractionOfCircleSmooth(unittest.TestCase):
 
-    def test_line_art_fraction_of_circle_060_smooth(self):
+    def test_line_art_fraction_of_circle_060_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -29,7 +29,7 @@ class TestLineArtFractionOfCircleSmooth(unittest.TestCase):
             what=d, where_to="test_line_art_fraction_of_circle_060_smooth.pdf"
         )
 
-    def test_line_art_fraction_of_circle_090_smooth(self):
+    def test_line_art_fraction_of_circle_090_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -50,7 +50,7 @@ class TestLineArtFractionOfCircleSmooth(unittest.TestCase):
             what=d, where_to="test_line_art_fraction_of_circle_090_smooth.pdf"
         )
 
-    def test_line_art_fraction_of_circle_120_smooth(self):
+    def test_line_art_fraction_of_circle_120_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -71,7 +71,7 @@ class TestLineArtFractionOfCircleSmooth(unittest.TestCase):
             what=d, where_to="test_line_art_fraction_of_circle_120_smooth.pdf"
         )
 
-    def test_line_art_fraction_of_circle_150_smooth(self):
+    def test_line_art_fraction_of_circle_150_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -92,7 +92,7 @@ class TestLineArtFractionOfCircleSmooth(unittest.TestCase):
             what=d, where_to="test_line_art_fraction_of_circle_150_smooth.pdf"
         )
 
-    def test_line_art_fraction_of_circle_180_smooth(self):
+    def test_line_art_fraction_of_circle_180_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -113,7 +113,7 @@ class TestLineArtFractionOfCircleSmooth(unittest.TestCase):
             what=d, where_to="test_line_art_fraction_of_circle_180_smooth.pdf"
         )
 
-    def test_line_art_fraction_of_circle_210_smooth(self):
+    def test_line_art_fraction_of_circle_210_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -134,7 +134,7 @@ class TestLineArtFractionOfCircleSmooth(unittest.TestCase):
             what=d, where_to="test_line_art_fraction_of_circle_210_smooth.pdf"
         )
 
-    def test_line_art_fraction_of_circle_240_smooth(self):
+    def test_line_art_fraction_of_circle_240_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -155,7 +155,7 @@ class TestLineArtFractionOfCircleSmooth(unittest.TestCase):
             what=d, where_to="test_line_art_fraction_of_circle_240_smooth.pdf"
         )
 
-    def test_line_art_fraction_of_circle_270_smooth(self):
+    def test_line_art_fraction_of_circle_270_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -176,7 +176,7 @@ class TestLineArtFractionOfCircleSmooth(unittest.TestCase):
             what=d, where_to="test_line_art_fraction_of_circle_270_smooth.pdf"
         )
 
-    def test_line_art_fraction_of_circle_300_smooth(self):
+    def test_line_art_fraction_of_circle_300_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -197,7 +197,7 @@ class TestLineArtFractionOfCircleSmooth(unittest.TestCase):
             what=d, where_to="test_line_art_fraction_of_circle_300_smooth.pdf"
         )
 
-    def test_line_art_fraction_of_circle_330_smooth(self):
+    def test_line_art_fraction_of_circle_330_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -218,7 +218,7 @@ class TestLineArtFractionOfCircleSmooth(unittest.TestCase):
             what=d, where_to="test_line_art_fraction_of_circle_330_smooth.pdf"
         )
 
-    def test_line_art_fraction_of_circle_360_smooth(self):
+    def test_line_art_fraction_of_circle_360_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

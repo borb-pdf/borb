@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestStrikeOutAnnotationBackground(TestCase):
 
-    def test_strike_out_annotation_background(self):
+    def test_strike_out_annotation_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

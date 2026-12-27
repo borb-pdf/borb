@@ -12,7 +12,7 @@ from tests.test_case import TestCase
 
 class TestCMYKColor(TestCase):
 
-    def test_cmyk_color(self):
+    def test_cmyk_color(self) -> None:
 
         # create Document
         d: Document = Document()

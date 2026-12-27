@@ -1,3 +1,5 @@
+import typing
+
 from borb.pdf.document import Document
 from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
@@ -8,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestSymbol(TestCase):
 
-    def test_symbol(self):
+    def test_symbol(self) -> None:
 
         d: Document = Document()
 
@@ -16,7 +18,8 @@ class TestSymbol(TestCase):
         d.append_page(p)
 
         # font
-        font: Font = Standard14Fonts.get("Symbol")
+        font: typing.Optional[Font] = Standard14Fonts.get("Symbol")
+        assert font is not None
 
         # useful constant(s)
         x: int = p.get_size()[0] // 10

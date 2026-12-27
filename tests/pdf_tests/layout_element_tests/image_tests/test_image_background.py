@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestImageBackground(TestCase):
 
-    def test_image_background(self):
+    def test_image_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

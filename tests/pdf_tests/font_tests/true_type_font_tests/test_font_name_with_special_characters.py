@@ -1,4 +1,5 @@
 import os
+import typing
 import unittest
 
 from borb.pdf import Font, Page, Document, Chunk
@@ -32,7 +33,7 @@ class TestFontNameWithSpecialCharacters(TestCase):
     # PUBLIC
     #
 
-    def test_font_name_with_special_characters(self):
+    def test_font_name_with_special_characters(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -40,7 +41,10 @@ class TestFontNameWithSpecialCharacters(TestCase):
 
         # font
         TestFontNameWithSpecialCharacters.__require_google_fonts_api_key()
-        font: Font = GoogleTrueTypeFont.from_google_font_api(name="AR One Sans")
+        font: typing.Optional[Font] = GoogleTrueTypeFont.from_google_font_api(
+            name="AR One Sans"
+        )
+        assert font is not None
 
         # useful constant(s)
         x: int = p.get_size()[0] // 10

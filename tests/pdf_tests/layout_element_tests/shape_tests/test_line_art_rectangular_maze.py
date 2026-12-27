@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestLineArtRectangularMaze(unittest.TestCase):
 
-    def test_line_art_rectangular_maze(self):
+    def test_line_art_rectangular_maze(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

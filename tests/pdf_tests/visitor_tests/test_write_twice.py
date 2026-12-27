@@ -1,5 +1,6 @@
 import copy
 import random
+import typing
 
 from borb.pdf import (
     Document,
@@ -19,7 +20,7 @@ from tests.test_case import TestCase
 
 class TestWriteTwice(TestCase):
 
-    def test_write_twice_with_copy(self):
+    def test_write_twice_with_copy(self) -> None:
 
         d1: Document = Document()
 
@@ -35,7 +36,7 @@ class TestWriteTwice(TestCase):
         TestCase.write(what=d1, where_to="assets/test_write_twice_with_copy_a.pdf")
         TestCase.write(what=d2, where_to="assets/test_write_twice_with_copy_b.pdf")
 
-    def test_write_read_write_without_copy(self):
+    def test_write_read_write_without_copy(self) -> None:
 
         # write
         d1: Document = Document()
@@ -70,12 +71,17 @@ class TestWriteTwice(TestCase):
         TestCase.write(what=d1, where_to="test_write_read_write_without_copy_a.pdf")
 
         # read
-        d1 = TestCase.read(where_from="test_write_read_write_without_copy_a.pdf")
+        reopened: typing.Optional[Document] = TestCase.read(
+            where_from="test_write_read_write_without_copy_a.pdf"
+        )
+        assert reopened is not None
 
         # write
-        TestCase.write(what=d1, where_to="test_write_read_write_without_copy_b.pdf")
+        TestCase.write(
+            what=reopened, where_to="test_write_read_write_without_copy_b.pdf"
+        )
 
-    def test_write_twice_without_copy(self):
+    def test_write_twice_without_copy(self) -> None:
 
         d1: Document = Document()
 
@@ -89,7 +95,7 @@ class TestWriteTwice(TestCase):
         TestCase.write(what=d1, where_to="assets/test_write_twice_without_copy_a.pdf")
         TestCase.write(what=d1, where_to="assets/test_write_twice_without_copy_b.pdf")
 
-    def test_write_twice_without_copy_002(self):
+    def test_write_twice_without_copy_002(self) -> None:
         d1: Document = Document()
 
         p: Page = Page()
@@ -106,7 +112,7 @@ class TestWriteTwice(TestCase):
             what=d1, where_to="assets/test_write_twice_without_copy_002_b.pdf"
         )
 
-    def test_write_twice_without_copy_003(self):
+    def test_write_twice_without_copy_003(self) -> None:
         d1: Document = Document()
 
         p: Page = Page()
@@ -128,7 +134,7 @@ class TestWriteTwice(TestCase):
             what=d1, where_to="assets/test_write_twice_without_copy_003_b.pdf"
         )
 
-    def test_write_twice_without_copy_004(self):
+    def test_write_twice_without_copy_004(self) -> None:
         d1: Document = Document()
 
         p: Page = Page()
@@ -145,7 +151,7 @@ class TestWriteTwice(TestCase):
             what=d1, where_to="assets/test_write_twice_without_copy_004_b.pdf"
         )
 
-    def test_write_twice_without_copy_005(self):
+    def test_write_twice_without_copy_005(self) -> None:
         d1: Document = Document()
 
         p: Page = Page()

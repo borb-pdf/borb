@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestCheckBox(TestCase):
 
-    def test_check_box(self):
+    def test_check_box(self) -> None:
 
         d: Document = Document()
 

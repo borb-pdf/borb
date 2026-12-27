@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestRubberStampAnnotation(TestCase):
 
-    def test_rubber_stamp_annotation_approved(self):
+    def test_rubber_stamp_annotation_approved(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -30,7 +30,7 @@ class TestRubberStampAnnotation(TestCase):
 
         TestCase.write(what=d, where_to="test_rubber_stamp_annotation_approved.pdf")
 
-    def test_rubber_stamp_annotation_as_is(self):
+    def test_rubber_stamp_annotation_as_is(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -52,7 +52,7 @@ class TestRubberStampAnnotation(TestCase):
 
         TestCase.write(what=d, where_to="test_rubber_stamp_annotation_as_is.pdf")
 
-    def test_rubber_stamp_annotation_confidential(self):
+    def test_rubber_stamp_annotation_confidential(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -74,7 +74,7 @@ class TestRubberStampAnnotation(TestCase):
 
         TestCase.write(what=d, where_to="test_rubber_stamp_annotation_confidential.pdf")
 
-    def test_rubber_stamp_annotation_departmental(self):
+    def test_rubber_stamp_annotation_departmental(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -96,7 +96,7 @@ class TestRubberStampAnnotation(TestCase):
 
         TestCase.write(what=d, where_to="test_rubber_stamp_annotation_departmental.pdf")
 
-    def test_rubber_stamp_annotation_draft(self):
+    def test_rubber_stamp_annotation_draft(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -118,7 +118,7 @@ class TestRubberStampAnnotation(TestCase):
 
         TestCase.write(what=d, where_to="test_rubber_stamp_annotation_draft.pdf")
 
-    def test_rubber_stamp_annotation_experimental(self):
+    def test_rubber_stamp_annotation_experimental(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -140,7 +140,7 @@ class TestRubberStampAnnotation(TestCase):
 
         TestCase.write(what=d, where_to="test_rubber_stamp_annotation_experimental.pdf")
 
-    def test_rubber_stamp_annotation_expired(self):
+    def test_rubber_stamp_annotation_expired(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -162,7 +162,7 @@ class TestRubberStampAnnotation(TestCase):
 
         TestCase.write(what=d, where_to="test_rubber_stamp_annotation_expired.pdf")
 
-    def test_rubber_stamp_annotation_final(self):
+    def test_rubber_stamp_annotation_final(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -184,7 +184,7 @@ class TestRubberStampAnnotation(TestCase):
 
         TestCase.write(what=d, where_to="test_rubber_stamp_annotation_final.pdf")
 
-    def test_rubber_stamp_annotation_for_comment(self):
+    def test_rubber_stamp_annotation_for_comment(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -206,7 +206,7 @@ class TestRubberStampAnnotation(TestCase):
 
         TestCase.write(what=d, where_to="test_rubber_stamp_annotation_for_comment.pdf")
 
-    def test_rubber_stamp_annotation_for_public_release(self):
+    def test_rubber_stamp_annotation_for_public_release(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -231,7 +231,7 @@ class TestRubberStampAnnotation(TestCase):
             where_to="test_rubber_stamp_annotation_for_public_release.pdf",
         )
 
-    def test_rubber_stamp_annotation_not_approved(self):
+    def test_rubber_stamp_annotation_not_approved(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -253,7 +253,7 @@ class TestRubberStampAnnotation(TestCase):
 
         TestCase.write(what=d, where_to="test_rubber_stamp_annotation_not_approved.pdf")
 
-    def test_rubber_stamp_annotation_not_for_public_release(self):
+    def test_rubber_stamp_annotation_not_for_public_release(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -278,7 +278,7 @@ class TestRubberStampAnnotation(TestCase):
             where_to="test_rubber_stamp_annotation_not_for_public_release.pdf",
         )
 
-    def test_rubber_stamp_annotation_sold(self):
+    def test_rubber_stamp_annotation_sold(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -300,7 +300,7 @@ class TestRubberStampAnnotation(TestCase):
 
         TestCase.write(what=d, where_to="test_rubber_stamp_annotation_sold.pdf")
 
-    def test_rubber_stamp_annotation_top_secret(self):
+    def test_rubber_stamp_annotation_top_secret(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

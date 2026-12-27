@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestPolyLineAnnotationStrokeColor(TestCase):
 
-    def test_poly_line_annotation_stroke_color(self):
+    def test_poly_line_annotation_stroke_color(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

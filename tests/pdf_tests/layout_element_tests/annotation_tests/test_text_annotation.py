@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestTextAnnotation(TestCase):
 
-    def test_text_annotation(self):
+    def test_text_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

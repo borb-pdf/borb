@@ -4,7 +4,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFlowchartMultipleDocumentsSize(TestCase):
 
-    def test_line_art_flowchart_multiple_documents_size(self):
+    def test_line_art_flowchart_multiple_documents_size(self) -> None:
         w, h = LineArt.flowchart_multiple_documents().get_size(
             available_space=(2**64, 2**64)
         )

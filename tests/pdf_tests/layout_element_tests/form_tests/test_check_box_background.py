@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestCheckBoxBackground(TestCase):
 
-    def test_check_box_background(self):
+    def test_check_box_background(self) -> None:
 
         d: Document = Document()
 

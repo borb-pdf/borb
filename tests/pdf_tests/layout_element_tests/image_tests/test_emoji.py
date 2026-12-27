@@ -11,7 +11,7 @@ from tests.test_case import TestCase
 
 class TestEmoji(TestCase):
 
-    def test_single_emoji(self):
+    def test_single_emoji(self) -> None:
 
         # create Document
         d: Document = Document()
@@ -25,7 +25,7 @@ class TestEmoji(TestCase):
 
         TestCase.write(what=d, where_to="test_single_emoji.pdf")
 
-    def test_emoji(self):
+    def test_emoji(self) -> None:
 
         # create Document
         d: Document = Document()

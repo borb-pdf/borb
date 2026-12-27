@@ -12,7 +12,7 @@ from tests.test_case import TestCase
 
 class TestFarrowAndBallColor(TestCase):
 
-    def test_farrow_and_ball_color(self):
+    def test_farrow_and_ball_color(self) -> None:
 
         # create Document
         d: Document = Document()

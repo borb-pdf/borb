@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestCircleAnnotationBackground(TestCase):
 
-    def test_circle_annotation_background(self):
+    def test_circle_annotation_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestFontSubsetting(TestCase):
 
-    def test_subset_truetype_font(self):
+    def test_subset_truetype_font(self) -> None:
         font_path = pathlib.Path(__file__).with_name("BitcountGridDouble-Regular.ttf")
 
         # Document WITH subsetting
@@ -49,7 +49,7 @@ class TestFontSubsetting(TestCase):
             .st_size,
         )
 
-    def test_subset_standard_11_font(self):
+    def test_subset_standard_11_font(self) -> None:
         # Document WITH subsetting
         doc_01 = Document()
         page = Page()

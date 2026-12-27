@@ -44,7 +44,7 @@ class Shape(LayoutElement):
         dash_phase: int = 0,
         fill_color: typing.Optional[Color] = None,
         horizontal_alignment: LayoutElement.HorizontalAlignment = LayoutElement.HorizontalAlignment.LEFT,
-        line_width: int = 1,
+        line_width: float = 1,
         margin_bottom: int = 0,
         margin_left: int = 0,
         margin_right: int = 0,
@@ -122,7 +122,7 @@ class Shape(LayoutElement):
         )
         self.__stroke_color: typing.Optional[Color] = stroke_color
         self.__fill_color: typing.Optional[Color] = fill_color
-        self.__line_width: int = line_width
+        self.__line_width: float = line_width
         self.__dash_pattern: typing.List[int] = dash_pattern or []
         self.__dash_phase: int = dash_phase
 

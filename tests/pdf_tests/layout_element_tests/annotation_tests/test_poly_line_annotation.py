@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestPolyLineAnnotation(TestCase):
 
-    def test_poly_line_annotation(self):
+    def test_poly_line_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

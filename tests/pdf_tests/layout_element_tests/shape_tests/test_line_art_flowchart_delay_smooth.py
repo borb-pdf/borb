@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFlowchartDelaySmooth(unittest.TestCase):
 
-    def test_line_art_flowchart_delay_smooth(self):
+    def test_line_art_flowchart_delay_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestDayView(TestCase):
 
-    def test_day_view(self):
+    def test_day_view(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

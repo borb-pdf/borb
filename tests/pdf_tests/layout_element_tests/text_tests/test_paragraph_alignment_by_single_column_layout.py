@@ -12,7 +12,7 @@ from tests.test_case import TestCase
 
 class TestParagraphAlignmentBySingleColumnLayout(TestCase):
 
-    def test_paragraph_vertical_alignment_middle(self):
+    def test_paragraph_vertical_alignment_middle(self) -> None:
         # Create an empty Document
         d: Document = Document()
 
@@ -36,7 +36,7 @@ class TestParagraphAlignmentBySingleColumnLayout(TestCase):
         # Write the PDF
         TestCase.write(what=d, where_to="test_paragraph_vertical_alignment_middle.pdf")
 
-    def test_paragraph_horizontal_alignment_middle(self):
+    def test_paragraph_horizontal_alignment_middle(self) -> None:
         # Create an empty Document
         d: Document = Document()
 

@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestPyramid(TestCase):
 
-    def test_pyramid(self):
+    def test_pyramid(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

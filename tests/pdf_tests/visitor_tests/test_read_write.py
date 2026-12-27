@@ -1,4 +1,5 @@
 import random
+import typing
 
 from borb.pdf import (
     Document,
@@ -14,7 +15,7 @@ from tests.test_case import TestCase
 
 class TestReadWrite(TestCase):
 
-    def test_read_write(self):
+    def test_read_write(self) -> None:
 
         # STEP 1: create PDF
         random.seed(0)
@@ -30,10 +31,13 @@ class TestReadWrite(TestCase):
         TestCase.write(what=d, where_to="test_read_write.pdf")
 
         # STEP 2: read PDF
-        d = TestCase.read(where_from="test_read_write.pdf")
+        reopened: typing.Optional[Document] = TestCase.read(
+            where_from="test_read_write.pdf"
+        )
+        assert reopened is not None
 
         # STEP 3: add content to PDF
-        p = d.get_page(0)
+        p = reopened.get_page(0)
 
         # useful constant(s)
         x: int = p.get_size()[0] // 10
@@ -46,4 +50,4 @@ class TestReadWrite(TestCase):
         ).paint(available_space=(x, y, w, h - 15), page=p)
 
         # STEP 4: write PDF
-        TestCase.write(what=d, where_to="test_read_write_b.pdf")
+        TestCase.write(what=reopened, where_to="test_read_write_b.pdf")

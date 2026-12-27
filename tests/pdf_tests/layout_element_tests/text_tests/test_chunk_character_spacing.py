@@ -11,7 +11,7 @@ from tests.test_case import TestCase
 
 class TestChunkCharacterSpacing(TestCase):
 
-    def test_chunk_character_spacing_00(self):
+    def test_chunk_character_spacing_00(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -32,7 +32,7 @@ class TestChunkCharacterSpacing(TestCase):
 
         TestCase.write(what=d, where_to="test_chunk_character_spacing_00.pdf")
 
-    def test_chunk_character_spacing_01(self):
+    def test_chunk_character_spacing_01(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -51,7 +51,7 @@ class TestChunkCharacterSpacing(TestCase):
             )
         )
 
-    def test_chunk_character_spacing_02(self):
+    def test_chunk_character_spacing_02(self) -> None:
 
         d: Document = Document()
 
@@ -73,7 +73,7 @@ class TestChunkCharacterSpacing(TestCase):
 
         TestCase.write(what=d, where_to="test_chunk_character_spacing_02.pdf")
 
-    def test_chunk_character_spacing_03(self):
+    def test_chunk_character_spacing_03(self) -> None:
 
         d: Document = Document()
 
@@ -95,7 +95,7 @@ class TestChunkCharacterSpacing(TestCase):
 
         TestCase.write(what=d, where_to="test_chunk_character_spacing_03.pdf")
 
-    def test_chunk_character_spacing_04(self):
+    def test_chunk_character_spacing_04(self) -> None:
 
         d: Document = Document()
 
@@ -117,7 +117,7 @@ class TestChunkCharacterSpacing(TestCase):
 
         TestCase.write(what=d, where_to="test_chunk_character_spacing_04.pdf")
 
-    def test_chunk_character_spacing_05(self):
+    def test_chunk_character_spacing_05(self) -> None:
 
         d: Document = Document()
 
@@ -139,7 +139,7 @@ class TestChunkCharacterSpacing(TestCase):
 
         TestCase.write(what=d, where_to="test_chunk_character_spacing_05.pdf")
 
-    def test_chunk_character_spacing_06(self):
+    def test_chunk_character_spacing_06(self) -> None:
 
         d: Document = Document()
 
@@ -161,7 +161,7 @@ class TestChunkCharacterSpacing(TestCase):
 
         TestCase.write(what=d, where_to="test_chunk_character_spacing_06.pdf")
 
-    def test_chunk_character_spacing_07(self):
+    def test_chunk_character_spacing_07(self) -> None:
 
         d: Document = Document()
 
@@ -183,7 +183,7 @@ class TestChunkCharacterSpacing(TestCase):
 
         TestCase.write(what=d, where_to="test_chunk_character_spacing_07.pdf")
 
-    def test_chunk_character_spacing_08(self):
+    def test_chunk_character_spacing_08(self) -> None:
 
         d: Document = Document()
 
@@ -205,7 +205,7 @@ class TestChunkCharacterSpacing(TestCase):
 
         TestCase.write(what=d, where_to="test_chunk_character_spacing_08.pdf")
 
-    def test_chunk_character_spacing_09(self):
+    def test_chunk_character_spacing_09(self) -> None:
 
         d: Document = Document()
 

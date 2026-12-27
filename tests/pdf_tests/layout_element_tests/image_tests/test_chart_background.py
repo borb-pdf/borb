@@ -35,7 +35,7 @@ class TestChartBackground(TestCase):
     # PUBLIC
     #
 
-    def test_chart_background(self):
+    def test_chart_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

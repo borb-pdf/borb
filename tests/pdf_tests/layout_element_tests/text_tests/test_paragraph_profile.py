@@ -7,7 +7,7 @@ import cProfile
 
 class TestParagraphProfile(TestCase):
 
-    def test_paragraph_profile(self):
+    def test_paragraph_profile(self) -> None:
 
         random.seed(0)
         txt: str = Lipsum.generate_lorem_ipsum(500)

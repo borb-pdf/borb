@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import pathlib
 import typing
 
 from borb.pdf.color.x11_color import X11Color
@@ -1295,7 +1296,7 @@ class A4Portrait(DocumentLayout):
         return self
 
     def append_table_and_text(
-        self, tabular_data: typing.List[typing.List[str]], text: str, title: str
+        self, tabular_data: typing.List[typing.List[typing.Any]], text: str, title: str
     ) -> A4Portrait:
         """
         Add a table along with descriptive text to the A4 portrait document.
@@ -1412,7 +1413,7 @@ class A4Portrait(DocumentLayout):
         self.__add_title_and_text(l, text, title)
         return self
 
-    def save(self, path: str) -> A4Portrait:
+    def save(self, path: typing.Union[str, pathlib.Path]) -> A4Portrait:
         """Save the A4Portrait to a specified file path.
 
         This method writes the current A4Portrait document to the given file path.

@@ -1,4 +1,5 @@
 import os
+import typing
 import unittest
 
 from borb.pdf import Font, Page, Document, Chunk
@@ -32,7 +33,7 @@ class TestGoogleTrueTypeFont(TestCase):
     # PUBLIC
     #
 
-    def test_google_true_type_font_001(self):
+    def test_google_true_type_font_001(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -40,7 +41,10 @@ class TestGoogleTrueTypeFont(TestCase):
 
         # font
         TestGoogleTrueTypeFont.__require_google_fonts_api_key()
-        font: Font = GoogleTrueTypeFont.from_google_font_api(name="Acme")
+        font: typing.Optional[Font] = GoogleTrueTypeFont.from_google_font_api(
+            name="Acme"
+        )
+        assert font is not None
 
         # useful constant(s)
         x: int = p.get_size()[0] // 10
@@ -75,7 +79,7 @@ class TestGoogleTrueTypeFont(TestCase):
 
         TestCase.write(what=d, where_to="test_google_true_type_font_001.pdf")
 
-    def test_google_true_type_font_002(self):
+    def test_google_true_type_font_002(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -83,7 +87,10 @@ class TestGoogleTrueTypeFont(TestCase):
 
         # font
         TestGoogleTrueTypeFont.__require_google_fonts_api_key()
-        font: Font = GoogleTrueTypeFont.from_google_font_api(name="Birthstone Bounce")
+        font: typing.Optional[Font] = GoogleTrueTypeFont.from_google_font_api(
+            name="Birthstone Bounce"
+        )
+        assert font is not None
 
         # useful constant(s)
         x: int = p.get_size()[0] // 10
@@ -118,7 +125,7 @@ class TestGoogleTrueTypeFont(TestCase):
 
         TestCase.write(what=d, where_to="test_google_true_type_font_002.pdf")
 
-    def test_google_true_type_font_003(self):
+    def test_google_true_type_font_003(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -126,7 +133,10 @@ class TestGoogleTrueTypeFont(TestCase):
 
         # font
         TestGoogleTrueTypeFont.__require_google_fonts_api_key()
-        font: Font = GoogleTrueTypeFont.from_google_font_api(name="Climate Crisis")
+        font: typing.Optional[Font] = GoogleTrueTypeFont.from_google_font_api(
+            name="Climate Crisis"
+        )
+        assert font is not None
 
         # useful constant(s)
         x: int = p.get_size()[0] // 10
@@ -160,7 +170,7 @@ class TestGoogleTrueTypeFont(TestCase):
 
         TestCase.write(what=d, where_to="test_google_true_type_font_003.pdf")
 
-    def test_google_true_type_font_004(self):
+    def test_google_true_type_font_004(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -168,9 +178,10 @@ class TestGoogleTrueTypeFont(TestCase):
 
         # font
         TestGoogleTrueTypeFont.__require_google_fonts_api_key()
-        font: Font = GoogleTrueTypeFont.from_google_font_api(
+        font: typing.Optional[Font] = GoogleTrueTypeFont.from_google_font_api(
             name="Dawning of a New Day"
         )
+        assert font is not None
 
         # useful constant(s)
         x: int = p.get_size()[0] // 10
@@ -205,7 +216,7 @@ class TestGoogleTrueTypeFont(TestCase):
 
         TestCase.write(what=d, where_to="test_google_true_type_font_004.pdf")
 
-    def test_google_true_type_font_005(self):
+    def test_google_true_type_font_005(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -213,7 +224,10 @@ class TestGoogleTrueTypeFont(TestCase):
 
         # font
         TestGoogleTrueTypeFont.__require_google_fonts_api_key()
-        font: Font = GoogleTrueTypeFont.from_google_font_api(name="EB Garamond")
+        font: typing.Optional[Font] = GoogleTrueTypeFont.from_google_font_api(
+            name="EB Garamond"
+        )
+        assert font is not None
 
         # useful constant(s)
         x: int = p.get_size()[0] // 10
@@ -248,7 +262,7 @@ class TestGoogleTrueTypeFont(TestCase):
 
         TestCase.write(what=d, where_to="test_google_true_type_font_005.pdf")
 
-    def test_google_true_type_font_006(self):
+    def test_google_true_type_font_006(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -256,7 +270,10 @@ class TestGoogleTrueTypeFont(TestCase):
 
         # font
         TestGoogleTrueTypeFont.__require_google_fonts_api_key()
-        font: Font = GoogleTrueTypeFont.from_google_font_api(name="Sansation")
+        font: typing.Optional[Font] = GoogleTrueTypeFont.from_google_font_api(
+            name="Sansation"
+        )
+        assert font is not None
 
         # useful constant(s)
         x: int = p.get_size()[0] // 10

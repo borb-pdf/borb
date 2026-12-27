@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestSquareAnnotationFillColor(TestCase):
 
-    def test_square_annotation_fill_color(self):
+    def test_square_annotation_fill_color(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

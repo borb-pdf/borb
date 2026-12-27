@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestBlockList(TestCase):
 
-    def test_block_list(self):
+    def test_block_list(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -13,7 +13,7 @@ from tests.test_case import TestCase
 )
 class TestCodeSnippetFontSize(TestCase):
 
-    def test_code_snippet_font_size(self):
+    def test_code_snippet_font_size(self) -> None:
 
         d: Document = Document()
 

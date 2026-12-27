@@ -17,7 +17,7 @@ from tests.test_case import TestCase
 
 class TestSingleColumnLayout(TestCase):
 
-    def test_single_column_layout_of_paragraphs(self):
+    def test_single_column_layout_of_paragraphs(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -42,7 +42,7 @@ class TestSingleColumnLayout(TestCase):
 
         TestCase.write(what=d, where_to="test_single_column_layout_of_paragraphs.pdf")
 
-    def test_single_column_layout_of_images(self):
+    def test_single_column_layout_of_images(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -70,7 +70,7 @@ class TestSingleColumnLayout(TestCase):
 
         TestCase.write(what=d, where_to="test_single_column_layout_of_images.pdf")
 
-    def test_single_column_layout_of_tables(self):
+    def test_single_column_layout_of_tables(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -101,7 +101,7 @@ class TestSingleColumnLayout(TestCase):
 
         TestCase.write(what=d, where_to="test_single_column_layout_of_tables.pdf")
 
-    def test_single_column_layout_of_lists(self):
+    def test_single_column_layout_of_lists(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -129,7 +129,7 @@ class TestSingleColumnLayout(TestCase):
 
         TestCase.write(what=d, where_to="test_single_column_layout_of_lists.pdf")
 
-    def test_single_column_layout_of_shapes(self):
+    def test_single_column_layout_of_shapes(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

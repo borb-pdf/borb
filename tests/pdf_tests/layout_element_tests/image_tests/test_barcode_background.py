@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestBarcodeBackground(TestCase):
 
-    def test_barcode_code_39_background(self):
+    def test_barcode_code_39_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -35,7 +35,7 @@ class TestBarcodeBackground(TestCase):
 
         TestCase.write(what=d, where_to="test_barcode_code_39_background.pdf")
 
-    def test_barcode_code_128_background(self):
+    def test_barcode_code_128_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -63,7 +63,7 @@ class TestBarcodeBackground(TestCase):
 
         TestCase.write(what=d, where_to="test_barcode_code_128_background.pdf")
 
-    def test_barcode_ean_8_background(self):
+    def test_barcode_ean_8_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -91,7 +91,7 @@ class TestBarcodeBackground(TestCase):
 
         TestCase.write(what=d, where_to="test_barcode_ean_8_background.pdf")
 
-    def test_barcode_ean_13_background(self):
+    def test_barcode_ean_13_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -119,7 +119,7 @@ class TestBarcodeBackground(TestCase):
 
         TestCase.write(what=d, where_to="test_barcode_ean_13_background.pdf")
 
-    def test_barcode_ean_14_background(self):
+    def test_barcode_ean_14_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -147,7 +147,7 @@ class TestBarcodeBackground(TestCase):
 
         TestCase.write(what=d, where_to="test_barcode_ean_14_background.pdf")
 
-    def test_barcode_issn_background(self):
+    def test_barcode_issn_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -175,7 +175,7 @@ class TestBarcodeBackground(TestCase):
 
         TestCase.write(what=d, where_to="test_barcode_issn_background.pdf")
 
-    def test_barcode_jan_background(self):
+    def test_barcode_jan_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -208,7 +208,7 @@ class TestBarcodeBackground(TestCase):
 
         TestCase.write(what=d, where_to="test_barcode_jan_background.pdf")
 
-    def test_barcode_pzn_background(self):
+    def test_barcode_pzn_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -236,7 +236,7 @@ class TestBarcodeBackground(TestCase):
 
         TestCase.write(what=d, where_to="test_barcode_pzn_background.pdf")
 
-    def test_barcode_upca_background(self):
+    def test_barcode_upca_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -1,4 +1,5 @@
 import random
+import typing
 
 from borb.pdf import (
     Document,
@@ -18,7 +19,7 @@ from tests.test_case import TestCase
 
 class TestGetColor(TestCase):
 
-    def test_get_color(self):
+    def test_get_color(self) -> None:
 
         # step 1: build PDF
         random.seed(0)
@@ -43,7 +44,8 @@ class TestGetColor(TestCase):
         TestCase.write(what=d, where_to="test_get_color.pdf")
 
         # step 2: read PDF
-        d: Document = TestCase.read("test_get_color.pdf")
+        reopened: typing.Optional[Document] = TestCase.read("test_get_color.pdf")
+        assert reopened is not None
 
         # step 3: process
         colors = Pipeline(
@@ -51,7 +53,7 @@ class TestGetColor(TestCase):
                 Source(),
                 GetColors(),
             ]
-        ).process(d)
+        ).process(reopened)
 
         # step 4: check some stuff
         assert 0 in colors

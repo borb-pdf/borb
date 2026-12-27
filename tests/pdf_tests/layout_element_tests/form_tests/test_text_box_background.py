@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestTextBoxBackground(TestCase):
 
-    def test_text_box_background(self):
+    def test_text_box_background(self) -> None:
 
         d: Document = Document()
 

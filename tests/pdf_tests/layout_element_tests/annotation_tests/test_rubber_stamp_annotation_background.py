@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestRubberStampAnnotationBackground(TestCase):
 
-    def test_rubber_stamp_annotation_background(self):
+    def test_rubber_stamp_annotation_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

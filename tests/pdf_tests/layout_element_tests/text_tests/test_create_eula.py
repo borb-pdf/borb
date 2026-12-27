@@ -1,3 +1,4 @@
+from borb.pdf.layout_element.shape.shape import PolygonType
 from borb.pdf import (
     Document,
     Page,
@@ -15,7 +16,7 @@ from tests.test_case import TestCase
 
 class TestCreateEULA(TestCase):
 
-    def test_create_eula(self):
+    def test_create_eula(self) -> None:
 
         eula: Document = Document()
 
@@ -121,8 +122,15 @@ class TestCreateEULA(TestCase):
         for i in range(0, eula.get_number_of_pages()):
             s = w // 10
 
+            coordinates: PolygonType = [
+                (w - s, 0),
+                (w - s, s),
+                (w, s),
+                (w, 0),
+                (w - s, 0),
+            ]
             Shape(
-                coordinates=[(w - s, 0), (w - s, s), (w, s), (w, 0), (w - s, 0)],
+                coordinates=coordinates,
                 fill_color=X11Color.YELLOW_MUNSELL,
                 stroke_color=None,
             ).paint(available_space=(w - s, 0, s, s), page=eula.get_page(i))

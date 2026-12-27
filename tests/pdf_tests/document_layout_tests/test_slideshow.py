@@ -8,7 +8,7 @@ from borb.pdf.lipsum.lipsum import Lipsum
 
 class TestSlideshow(unittest.TestCase):
 
-    def test_slideshow(self):
+    def test_slideshow(self) -> None:
         (
             Slideshow()
             .append_title(subtitle="Dolor Sit Amet", title="Lorem Ipsum")

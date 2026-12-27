@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestQRCode(TestCase):
 
-    def test_qr_code_micro(self):
+    def test_qr_code_micro(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -29,7 +29,7 @@ class TestQRCode(TestCase):
 
         TestCase.write(what=d, where_to="test_qr_code_micro.pdf")
 
-    def test_qr_code_regular(self):
+    def test_qr_code_regular(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

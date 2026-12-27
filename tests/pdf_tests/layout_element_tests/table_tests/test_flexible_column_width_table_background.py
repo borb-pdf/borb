@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestFlexibleColumnWidthTableBackground(TestCase):
 
-    def test_flexible_column_width_table_background(self):
+    def test_flexible_column_width_table_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

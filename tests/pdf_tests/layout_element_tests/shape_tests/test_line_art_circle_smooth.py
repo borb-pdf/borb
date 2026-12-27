@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtCircleSmooth(unittest.TestCase):
 
-    def test_line_art_circle_smooth(self):
+    def test_line_art_circle_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

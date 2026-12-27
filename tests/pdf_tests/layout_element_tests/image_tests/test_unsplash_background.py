@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestUnsplashBackground(TestCase):
 
-    def test_unsplash_background(self):
+    def test_unsplash_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -11,7 +11,7 @@ from tests.test_case import TestCase
 
 class TestMapOfTheUnitedStatesOfAmerica(unittest.TestCase):
 
-    def test_map_of_the_united_states_of_america(self):
+    def test_map_of_the_united_states_of_america(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

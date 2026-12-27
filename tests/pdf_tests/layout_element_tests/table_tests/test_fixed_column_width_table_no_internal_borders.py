@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestFixedColumnWidthTableNoInternalBorders(TestCase):
 
-    def test_fixed_column_width_table_no_internal_borders(self):
+    def test_fixed_column_width_table_no_internal_borders(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

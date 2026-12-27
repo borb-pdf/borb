@@ -1,5 +1,6 @@
 import pathlib
 import random
+import typing
 
 from borb.pdf import (
     Document,
@@ -19,7 +20,7 @@ from tests.test_case import TestCase
 
 class TestGetDocumentAsGraphML(TestCase):
 
-    def test_get_document_as_graphml(self):
+    def test_get_document_as_graphml(self) -> None:
 
         # step 1: build PDF
         d: Document = Document()
@@ -51,7 +52,10 @@ class TestGetDocumentAsGraphML(TestCase):
         TestCase.write(what=d, where_to="test_get_document_as_graphml.pdf")
 
         # step 2: read PDF
-        d: Document = TestCase.read("test_get_document_as_graphml.pdf")
+        reopened: typing.Optional[Document] = TestCase.read(
+            "test_get_document_as_graphml.pdf"
+        )
+        assert reopened is not None
 
         # step 3: process
         graphml_output: pathlib.Path = (
@@ -62,4 +66,4 @@ class TestGetDocumentAsGraphML(TestCase):
                 Source(),
                 GetDocumentAsGraphML(where_to=graphml_output),
             ]
-        ).process(d)
+        ).process(reopened)

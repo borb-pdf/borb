@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestHorizontalEquationFontSize(TestCase):
 
-    def test_horizontal_equation_font_size_small(self):
+    def test_horizontal_equation_font_size_small(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -28,7 +28,7 @@ class TestHorizontalEquationFontSize(TestCase):
 
         TestCase.write(what=d, where_to="test_horizontal_equation_font_size_small.pdf")
 
-    def test_horizontal_equation_font_size_regular(self):
+    def test_horizontal_equation_font_size_regular(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -50,7 +50,7 @@ class TestHorizontalEquationFontSize(TestCase):
             what=d, where_to="test_horizontal_equation_font_size_regular.pdf"
         )
 
-    def test_horizontal_equation_font_size_large(self):
+    def test_horizontal_equation_font_size_large(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

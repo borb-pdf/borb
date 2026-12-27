@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestFreeTextAnnotation(TestCase):
 
-    def test_free_text_annotation(self):
+    def test_free_text_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtTrapezoid(unittest.TestCase):
 
-    def test_line_art_trapezoid(self):
+    def test_line_art_trapezoid(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

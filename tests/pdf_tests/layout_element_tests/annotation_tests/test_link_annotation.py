@@ -13,7 +13,7 @@ from tests.test_case import TestCase
 
 class TestLinkAnnotation(TestCase):
 
-    def test_link_annotation(self):
+    def test_link_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

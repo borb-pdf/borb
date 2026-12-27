@@ -1,4 +1,5 @@
 import random
+import typing
 
 from borb.pdf import (
     Document,
@@ -18,7 +19,7 @@ from tests.test_case import TestCase
 
 class TestRegex(TestCase):
 
-    def test_regex(self):
+    def test_regex(self) -> None:
 
         # step 1: build PDF
         d: Document = Document()
@@ -44,7 +45,8 @@ class TestRegex(TestCase):
         TestCase.write(what=d, where_to="test_regex.pdf")
 
         # step 2: read PDF
-        d: Document = TestCase.read("test_regex.pdf")
+        reopened: typing.Optional[Document] = TestCase.read("test_regex.pdf")
+        assert reopened is not None
 
         # step 3: process
         rectangles = Pipeline(
@@ -52,7 +54,7 @@ class TestRegex(TestCase):
                 Source(),
                 Regex(pattern="[qQ]uam"),
             ]
-        ).process(d)
+        ).process(reopened)
 
         # assert
         assert len(rectangles) == 1
@@ -61,8 +63,8 @@ class TestRegex(TestCase):
         for i, m in enumerate(rectangles[0]):
             for x, y, w, h in m.rectangles:
                 SquareAnnotation(stroke_color=X11Color.RED, size=(w, h)).paint(
-                    available_space=(x, y, w, h), page=d.get_page(0)
+                    available_space=(x, y, w, h), page=reopened.get_page(0)
                 )
 
         # store
-        TestCase.write(what=d, where_to="test_regex_marked.pdf")
+        TestCase.write(what=reopened, where_to="test_regex_marked.pdf")

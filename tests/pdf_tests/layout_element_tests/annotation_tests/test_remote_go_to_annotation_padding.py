@@ -15,7 +15,7 @@ from tests.test_case import TestCase
 
 class TestRemoteGoToAnnotationPadding(TestCase):
 
-    def test_remote_go_to_annotation_padding_left(self):
+    def test_remote_go_to_annotation_padding_left(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -57,7 +57,7 @@ class TestRemoteGoToAnnotationPadding(TestCase):
 
         TestCase.write(what=d, where_to="test_remote_go_to_annotation_padding_left.pdf")
 
-    def test_remote_go_to_annotation_padding_top(self):
+    def test_remote_go_to_annotation_padding_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -99,7 +99,7 @@ class TestRemoteGoToAnnotationPadding(TestCase):
 
         TestCase.write(what=d, where_to="test_remote_go_to_annotation_padding_top.pdf")
 
-    def test_remote_go_to_annotation_padding_right(self):
+    def test_remote_go_to_annotation_padding_right(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -143,7 +143,7 @@ class TestRemoteGoToAnnotationPadding(TestCase):
             what=d, where_to="test_remote_go_to_annotation_padding_right.pdf"
         )
 
-    def test_remote_go_to_annotation_padding_bottom(self):
+    def test_remote_go_to_annotation_padding_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestHighlightAnnotation(TestCase):
 
-    def test_highlight_annotation(self):
+    def test_highlight_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

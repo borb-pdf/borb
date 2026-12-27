@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestEquationBackground(TestCase):
 
-    def test_equation_background(self):
+    def test_equation_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

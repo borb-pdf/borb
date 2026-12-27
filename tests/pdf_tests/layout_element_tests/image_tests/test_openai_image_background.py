@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 class TestOpenAIImageBackground(TestCase):
 
     @unittest.skipIf(True, "Takes credits to execute")
-    def test_openai_image_background(self):
+    def test_openai_image_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

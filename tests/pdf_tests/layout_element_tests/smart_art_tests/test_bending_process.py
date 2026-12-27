@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestBendingProcess(TestCase):
 
-    def test_bending_process(self):
+    def test_bending_process(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

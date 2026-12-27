@@ -82,7 +82,7 @@ class TestSmoke(TestCase):
     # PUBLIC
     #
 
-    def test_smoke(self):
+    def test_smoke(self) -> None:
 
         d: Document = Document()
 

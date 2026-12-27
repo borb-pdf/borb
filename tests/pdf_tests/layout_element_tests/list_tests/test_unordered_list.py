@@ -12,13 +12,13 @@ from tests.test_case import TestCase
 
 class TestUnorderedList(TestCase):
 
-    def test_unordered_list_of_annotations(self):
+    def test_unordered_list_of_annotations(self) -> None:
         pass
 
-    def test_unordered_list_of_forms(self):
+    def test_unordered_list_of_forms(self) -> None:
         pass
 
-    def test_unordered_list_of_images(self):
+    def test_unordered_list_of_images(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -61,7 +61,7 @@ class TestUnorderedList(TestCase):
 
         TestCase.write(what=d, where_to="test_unordered_list_of_images.pdf")
 
-    def test_unordered_list_of_lists(self):
+    def test_unordered_list_of_lists(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -105,7 +105,7 @@ class TestUnorderedList(TestCase):
 
         TestCase.write(what=d, where_to="test_unordered_list_of_lists.pdf")
 
-    def test_unordered_list_of_shapes(self):
+    def test_unordered_list_of_shapes(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -145,7 +145,7 @@ class TestUnorderedList(TestCase):
 
         TestCase.write(what=d, where_to="test_unordered_list_of_shapes.pdf")
 
-    def test_unordered_list_of_text(self):
+    def test_unordered_list_of_text(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

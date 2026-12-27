@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestVerticalPictureList(TestCase):
 
-    def test_vertical_picture_list(self):
+    def test_vertical_picture_list(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

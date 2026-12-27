@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestImage(TestCase):
 
-    def test_image_001(self):
+    def test_image_001(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -28,7 +28,7 @@ class TestImage(TestCase):
 
         TestCase.write(what=d, where_to="test_image_001.pdf")
 
-    def test_image_002(self):
+    def test_image_002(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

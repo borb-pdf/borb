@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestFixedColumnWidthTableCellBackground(TestCase):
 
-    def test_fixed_column_width_table_cell_background(self):
+    def test_fixed_column_width_table_cell_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

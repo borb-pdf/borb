@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestLineArtBlob(unittest.TestCase):
 
-    def test_line_art_blob(self):
+    def test_line_art_blob(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

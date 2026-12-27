@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestQRCodeBackground(TestCase):
 
-    def test_qr_code_micro_background(self):
+    def test_qr_code_micro_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -35,7 +35,7 @@ class TestQRCodeBackground(TestCase):
 
         TestCase.write(what=d, where_to="test_qr_code_micro_background.pdf")
 
-    def test_qr_code_regular_background(self):
+    def test_qr_code_regular_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestParagraph(TestCase):
 
-    def test_paragraph(self):
+    def test_paragraph(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

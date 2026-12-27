@@ -5,7 +5,7 @@ import zlib
 
 from borb.pdf import Document, Event, Page, Pipeline, Sink, Source, X11Color
 from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
-from borb.pdf.primitives import name, stream
+from borb.pdf.primitives import PDFType, name, stream
 from borb.pdf.toolkit.sink.get_images import GetImages
 from borb.pdf.toolkit.source.event.end_page_event import EndPageEvent
 from borb.pdf.toolkit.source.event.image_event import ImageEvent
@@ -110,7 +110,10 @@ class TestFormXObject(TestCase):
 
     def test_repeated_form_and_existing_operator(self) -> None:
         class RecordingOperator(OperatorTj):
-            def apply(self, operands, page, source):
+            def apply(
+                self, operands: typing.List[PDFType], page: Page, source: Source
+            ) -> None:
+                assert isinstance(operands[0], str)
                 observed.append(operands[0])
                 super().apply(operands=operands, page=page, source=source)
 

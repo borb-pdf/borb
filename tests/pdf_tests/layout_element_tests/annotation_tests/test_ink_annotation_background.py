@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestInkAnnotationBackground(TestCase):
 
-    def test_ink_annotation_background(self):
+    def test_ink_annotation_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

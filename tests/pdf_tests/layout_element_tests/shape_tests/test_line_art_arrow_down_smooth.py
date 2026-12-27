@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtArrowDownSmooth(unittest.TestCase):
 
-    def test_line_art_arrow_down_smooth(self):
+    def test_line_art_arrow_down_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

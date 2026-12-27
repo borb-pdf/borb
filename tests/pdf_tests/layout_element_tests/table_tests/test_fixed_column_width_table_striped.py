@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestFixedColumnWidthTableStriped(TestCase):
 
-    def test_fixed_column_width_table_striped(self):
+    def test_fixed_column_width_table_striped(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

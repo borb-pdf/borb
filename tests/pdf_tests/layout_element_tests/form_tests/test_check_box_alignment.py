@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestCheckBoxAlignment(TestCase):
 
-    def test_check_box_left_top(self):
+    def test_check_box_left_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -29,7 +29,7 @@ class TestCheckBoxAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_check_box_left_top.pdf")
 
-    def test_check_box_left_middle(self):
+    def test_check_box_left_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -51,7 +51,7 @@ class TestCheckBoxAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_check_box_left_middle.pdf")
 
-    def test_check_box_left_bottom(self):
+    def test_check_box_left_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -73,7 +73,7 @@ class TestCheckBoxAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_check_box_left_bottom.pdf")
 
-    def test_check_box_middle_top(self):
+    def test_check_box_middle_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -95,7 +95,7 @@ class TestCheckBoxAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_check_box_middle_top.pdf")
 
-    def test_check_box_middle_middle(self):
+    def test_check_box_middle_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -117,7 +117,7 @@ class TestCheckBoxAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_check_box_middle_middle.pdf")
 
-    def test_check_box_middle_bottom(self):
+    def test_check_box_middle_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -139,7 +139,7 @@ class TestCheckBoxAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_check_box_middle_bottom.pdf")
 
-    def test_check_box_right_top(self):
+    def test_check_box_right_top(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -161,7 +161,7 @@ class TestCheckBoxAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_check_box_right_top.pdf")
 
-    def test_check_box_right_middle(self):
+    def test_check_box_right_middle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -188,7 +188,7 @@ class TestCheckBoxAlignment(TestCase):
 
         TestCase.write(what=d, where_to="test_check_box_right_middle.pdf")
 
-    def test_check_box_right_bottom(self):
+    def test_check_box_right_bottom(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

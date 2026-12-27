@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFlowchartOnPageReferenceSmooth(unittest.TestCase):
 
-    def test_line_art_flowchart_on_page_reference_smooth(self):
+    def test_line_art_flowchart_on_page_reference_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

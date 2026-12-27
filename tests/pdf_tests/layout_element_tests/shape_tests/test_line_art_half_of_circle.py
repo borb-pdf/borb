@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtHalfOfCircle(unittest.TestCase):
 
-    def test_line_art_half_of_circle(self):
+    def test_line_art_half_of_circle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

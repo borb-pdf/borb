@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestHeterogeneousParagraph(TestCase):
 
-    def test_heterogeneous_paragraph(self):
+    def test_heterogeneous_paragraph(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

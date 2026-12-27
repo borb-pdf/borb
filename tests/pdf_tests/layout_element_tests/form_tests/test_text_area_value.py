@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestTextAreaValue(TestCase):
 
-    def test_text_area_value(self):
+    def test_text_area_value(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

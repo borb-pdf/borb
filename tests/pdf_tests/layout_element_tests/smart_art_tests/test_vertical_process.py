@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestVerticalProcess(TestCase):
 
-    def test_vertical_process(self):
+    def test_vertical_process(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

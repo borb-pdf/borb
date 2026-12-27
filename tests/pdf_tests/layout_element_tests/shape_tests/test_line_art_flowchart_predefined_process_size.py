@@ -4,7 +4,7 @@ from tests.test_case import TestCase
 
 class TestLineArtFlowchartPredefinedProcessSize(TestCase):
 
-    def test_line_art_flowchart_predefined_process_size(self):
+    def test_line_art_flowchart_predefined_process_size(self) -> None:
         w, h = LineArt.flowchart_predefined_process().get_size(
             available_space=(2**64, 2**64)
         )

@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtSquare(unittest.TestCase):
 
-    def test_line_art_square(self):
+    def test_line_art_square(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

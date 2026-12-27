@@ -14,7 +14,7 @@ from tests.test_case import TestCase
 
 class TestLayersOfAbstraction(TestCase):
 
-    def test_build_pdf_using_low_level_api(self):
+    def test_build_pdf_using_low_level_api(self) -> None:
 
         # create a new Document
         document: Document = Document()
@@ -69,7 +69,7 @@ class TestLayersOfAbstraction(TestCase):
         # write
         TestCase.write(what=document, where_to="test_build_pdf_using_low_level_api.pdf")
 
-    def test_build_pdf_using_layout_element_paint(self):
+    def test_build_pdf_using_layout_element_paint(self) -> None:
         document: Document = Document()
 
         # add new Page
@@ -89,7 +89,7 @@ class TestLayersOfAbstraction(TestCase):
             where_to="test_build_pdf_using_layout_element_paint.pdf",
         )
 
-    def test_build_pdf_using_page_layout(self):
+    def test_build_pdf_using_page_layout(self) -> None:
         document: Document = Document()
 
         # add new Page
@@ -107,7 +107,7 @@ class TestLayersOfAbstraction(TestCase):
         # write
         TestCase.write(what=document, where_to="test_build_pdf_using_page_layout.pdf")
 
-    def test_build_pdf_using_template(self):
+    def test_build_pdf_using_template(self) -> None:
         A4Portrait().append_single_column_of_text("Hello World!").save(
             self.get_assets_dir() / "test_build_pdf_using_template.pdf"
         )

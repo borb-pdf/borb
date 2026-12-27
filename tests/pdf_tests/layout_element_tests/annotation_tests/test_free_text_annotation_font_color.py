@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestFreeTextAnnotationFontColor(TestCase):
 
-    def test_free_text_annotation_font_color(self):
+    def test_free_text_annotation_font_color(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

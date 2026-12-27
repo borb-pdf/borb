@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtRightAngledTriangle(unittest.TestCase):
 
-    def test_line_art_right_angled_triangle(self):
+    def test_line_art_right_angled_triangle(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

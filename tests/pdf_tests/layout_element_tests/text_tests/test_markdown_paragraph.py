@@ -5,7 +5,7 @@ from tests.test_case import TestCase
 
 class TestMarkdownParagraph(TestCase):
 
-    def test_markdown_paragraph(self):
+    def test_markdown_paragraph(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -31,7 +31,7 @@ class TestMarkdownParagraph(TestCase):
 
         TestCase.write(what=d, where_to="test_markdown_paragraph.pdf")
 
-    def test_markdown_paragraph_eliminates_space(self):
+    def test_markdown_paragraph_eliminates_space(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -57,7 +57,7 @@ class TestMarkdownParagraph(TestCase):
 
         TestCase.write(what=d, where_to="test_markdown_paragraph_eliminates_space.pdf")
 
-    def test_markdown_paragraph_respects_escaped_chars(self):
+    def test_markdown_paragraph_respects_escaped_chars(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

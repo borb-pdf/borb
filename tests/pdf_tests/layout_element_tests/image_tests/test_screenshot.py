@@ -4,7 +4,7 @@ from tests.test_case import TestCase
 
 class TestScreenshot(TestCase):
 
-    def test_screenshot(self):
+    def test_screenshot(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

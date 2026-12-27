@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestBordersOfDifferentWidths(TestCase):
 
-    def test_borders_of_different_widths_no_background(self):
+    def test_borders_of_different_widths_no_background(self) -> None:
 
         d: Document = Document()
 
@@ -36,7 +36,7 @@ class TestBordersOfDifferentWidths(TestCase):
             what=d, where_to="test_borders_of_different_widths_no_background.pdf"
         )
 
-    def test_borders_of_different_widths_with_background(self):
+    def test_borders_of_different_widths_with_background(self) -> None:
 
         d: Document = Document()
 

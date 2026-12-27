@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestHomogeneousParagraphFont(TestCase):
 
-    def test_homogeneous_paragraph_font(self):
+    def test_homogeneous_paragraph_font(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

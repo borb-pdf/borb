@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestInkAnnotation(TestCase):
 
-    def test_ink_annotation(self):
+    def test_ink_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -24,7 +24,7 @@ class TestConformance(TestCase):
     #
 
     @staticmethod
-    def __build_pdf_document(conformance: Conformance, output_path: str):
+    def __build_pdf_document(conformance: Conformance, output_path: str) -> None:
         d: Document = Document(
             conformance=conformance, on_non_conformance_print_warning=True
         )
@@ -88,12 +88,12 @@ class TestConformance(TestCase):
     # PUBLIC
     #
 
-    def test_pdf_a_1_a(self):
+    def test_pdf_a_1_a(self) -> None:
         TestConformance.__build_pdf_document(
             conformance=Conformance.PDF_A_1A, output_path="test_pdf_a_1_a.pdf"
         )
 
-    def test_pdf_a_1_b(self):
+    def test_pdf_a_1_b(self) -> None:
         TestConformance.__build_pdf_document(
             conformance=Conformance.PDF_A_1B, output_path="test_pdf_a_1_b.pdf"
         )

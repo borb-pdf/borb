@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestCircularProcess(TestCase):
 
-    def test_circular_process(self):
+    def test_circular_process(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

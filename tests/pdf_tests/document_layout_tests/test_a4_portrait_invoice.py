@@ -6,7 +6,7 @@ from borb.pdf.document_layout.a4_portrait_invoice import A4PortraitInvoice
 
 class TestA4PortraitInvoice(unittest.TestCase):
 
-    def test_a4_portrait_invoice(self):
+    def test_a4_portrait_invoice(self) -> None:
 
         (
             (

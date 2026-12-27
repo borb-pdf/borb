@@ -86,7 +86,7 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
     #
 
     @staticmethod
-    def __get_stack_size(size=2):
+    def __get_stack_size(size: int = 2) -> int:
         """Return the current Python call stack depth for diagnostics."""
         import sys
 

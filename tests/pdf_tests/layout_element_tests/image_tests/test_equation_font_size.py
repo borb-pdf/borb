@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestEquationFontSize(TestCase):
 
-    def test_equation_font_size_small(self):
+    def test_equation_font_size_small(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -27,7 +27,7 @@ class TestEquationFontSize(TestCase):
 
         TestCase.write(what=d, where_to="test_equation_font_size_small.pdf")
 
-    def test_equation_font_size_medium(self):
+    def test_equation_font_size_medium(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -48,7 +48,7 @@ class TestEquationFontSize(TestCase):
 
         TestCase.write(what=d, where_to="test_equation_font_size_medium.pdf")
 
-    def test_equation_font_size_large(self):
+    def test_equation_font_size_large(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

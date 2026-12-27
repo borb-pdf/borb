@@ -1,3 +1,5 @@
+import typing
+
 from borb.pdf.document import Document
 from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
@@ -8,14 +10,15 @@ from tests.test_case import TestCase
 
 class TestHelveticaBoldItalic(TestCase):
 
-    def test_helvetica_bold_italic(self):
+    def test_helvetica_bold_italic(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
         d.append_page(p)
 
         # font
-        font: Font = Standard14Fonts.get("Helvetica Bold Italic")
+        font: typing.Optional[Font] = Standard14Fonts.get("Helvetica Bold Italic")
+        assert font is not None
         # useful constant(s)
         x: int = p.get_size()[0] // 10
         y: int = p.get_size()[1] // 10

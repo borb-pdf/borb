@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestFreeTextAnnotationTextAlignment(TestCase):
 
-    def test_free_text_annotation_text_alignment_left(self):
+    def test_free_text_annotation_text_alignment_left(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -41,7 +41,7 @@ class TestFreeTextAnnotationTextAlignment(TestCase):
             what=d, where_to="test_free_text_annotation_text_alignment_left.pdf"
         )
 
-    def test_free_text_annotation_text_alignment_centered(self):
+    def test_free_text_annotation_text_alignment_centered(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -73,7 +73,7 @@ class TestFreeTextAnnotationTextAlignment(TestCase):
             where_to="test_free_text_annotation_text_alignment_centered.pdf",
         )
 
-    def test_free_text_annotation_text_alignment_right(self):
+    def test_free_text_annotation_text_alignment_right(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

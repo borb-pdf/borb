@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestVerticalEquation(TestCase):
 
-    def test_vertical_equation_3_items(self):
+    def test_vertical_equation_3_items(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -27,7 +27,7 @@ class TestVerticalEquation(TestCase):
 
         TestCase.write(what=d, where_to="test_vertical_equation_3_items.pdf")
 
-    def test_vertical_equation_4_items(self):
+    def test_vertical_equation_4_items(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

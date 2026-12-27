@@ -43,7 +43,7 @@ class MapOfAsia(Map):
         dash_phase: int = 0,
         fill_color: typing.Optional[Color] = None,
         horizontal_alignment: LayoutElement.HorizontalAlignment = LayoutElement.HorizontalAlignment.LEFT,
-        line_width: int = 1,
+        line_width: float = 1,
         margin_bottom: int = 0,
         margin_left: int = 0,
         margin_right: int = 0,

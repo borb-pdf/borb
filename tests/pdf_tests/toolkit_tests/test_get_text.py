@@ -1,4 +1,5 @@
 import random
+import typing
 
 from borb.pdf import (
     Document,
@@ -19,7 +20,7 @@ from tests.test_case import TestCase
 
 class TestGetText(TestCase):
 
-    def test_get_text(self):
+    def test_get_text(self) -> None:
 
         # step 1: build PDF
         d: Document = Document()
@@ -50,7 +51,8 @@ class TestGetText(TestCase):
         TestCase.write(what=d, where_to="test_get_text.pdf")
 
         # step 2: read PDF
-        d: Document = TestCase.read("test_get_text.pdf")
+        reopened: typing.Optional[Document] = TestCase.read("test_get_text.pdf")
+        assert reopened is not None
 
         # step 3: process
         text = Pipeline(
@@ -59,14 +61,14 @@ class TestGetText(TestCase):
                 ByFontColor(font_color=X11Color.BLACK),
                 GetText(),
             ]
-        ).process(d)
+        ).process(reopened)
 
         # step 4: check some stuff
         assert 0 in text
         assert len(text[0]) > 0
         assert len(text[0]) < 2000
 
-    def test_get_text_from_small_document(self):
+    def test_get_text_from_small_document(self) -> None:
 
         # create PDF
         d: Document = Document()
@@ -77,7 +79,10 @@ class TestGetText(TestCase):
         TestCase.write(what=d, where_to="test_get_text_from_small_document.pdf")
 
         # read
-        d = TestCase.read("test_get_text_from_small_document.pdf")
+        reopened: typing.Optional[Document] = TestCase.read(
+            "test_get_text_from_small_document.pdf"
+        )
+        assert reopened is not None
 
         # get text
-        Pipeline([Source(), GetText()]).process(d)
+        Pipeline([Source(), GetText()]).process(reopened)

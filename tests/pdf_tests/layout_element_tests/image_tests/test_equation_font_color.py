@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestEquationFontColor(TestCase):
 
-    def test_equation_font_color(self):
+    def test_equation_font_color(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

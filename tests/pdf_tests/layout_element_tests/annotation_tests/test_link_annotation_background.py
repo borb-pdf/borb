@@ -14,7 +14,7 @@ from tests.test_case import TestCase
 
 class TestLinkAnnotationBackground(TestCase):
 
-    def test_link_annotation_background(self):
+    def test_link_annotation_background(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtNGonSmooth(unittest.TestCase):
 
-    def test_line_art_n_gon_003_smooth(self):
+    def test_line_art_n_gon_003_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -27,7 +27,7 @@ class TestLineArtNGonSmooth(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_gon_003_smooth.pdf")
 
-    def test_line_art_n_gon_004_smooth(self):
+    def test_line_art_n_gon_004_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -46,7 +46,7 @@ class TestLineArtNGonSmooth(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_gon_004_smooth.pdf")
 
-    def test_line_art_n_gon_005_smooth(self):
+    def test_line_art_n_gon_005_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -65,7 +65,7 @@ class TestLineArtNGonSmooth(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_gon_005_smooth.pdf")
 
-    def test_line_art_n_gon_006_smooth(self):
+    def test_line_art_n_gon_006_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -84,7 +84,7 @@ class TestLineArtNGonSmooth(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_gon_006_smooth.pdf")
 
-    def test_line_art_n_gon_007_smooth(self):
+    def test_line_art_n_gon_007_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -103,7 +103,7 @@ class TestLineArtNGonSmooth(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_gon_007_smooth.pdf")
 
-    def test_line_art_n_gon_008_smooth(self):
+    def test_line_art_n_gon_008_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -122,7 +122,7 @@ class TestLineArtNGonSmooth(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_gon_008_smooth.pdf")
 
-    def test_line_art_n_gon_009_smooth(self):
+    def test_line_art_n_gon_009_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -141,7 +141,7 @@ class TestLineArtNGonSmooth(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_gon_009_smooth.pdf")
 
-    def test_line_art_n_gon_010_smooth(self):
+    def test_line_art_n_gon_010_smooth(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

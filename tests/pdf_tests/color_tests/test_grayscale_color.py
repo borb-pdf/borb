@@ -12,7 +12,7 @@ from tests.test_case import TestCase
 
 class TestGrayscaleColor(TestCase):
 
-    def test_grayscale_color(self):
+    def test_grayscale_color(self) -> None:
 
         # create Document
         d: Document = Document()

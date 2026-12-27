@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestPolygonAnnotation(TestCase):
 
-    def test_polygon_annotation(self):
+    def test_polygon_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

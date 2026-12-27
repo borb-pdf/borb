@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestGenderDropDownListValue(TestCase):
 
-    def test_gender_drop_down_list_value(self):
+    def test_gender_drop_down_list_value(self) -> None:
 
         d: Document = Document()
 

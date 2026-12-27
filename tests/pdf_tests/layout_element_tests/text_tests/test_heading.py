@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestHeading(TestCase):
 
-    def test_heading(self):
+    def test_heading(self) -> None:
 
         d: Document = Document()
 

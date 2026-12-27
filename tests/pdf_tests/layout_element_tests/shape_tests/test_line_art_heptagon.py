@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtHeptagon(unittest.TestCase):
 
-    def test_line_art_heptagon(self):
+    def test_line_art_heptagon(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

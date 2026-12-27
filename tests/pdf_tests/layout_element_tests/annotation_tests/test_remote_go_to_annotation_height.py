@@ -4,7 +4,7 @@ from tests.test_case import TestCase
 
 class TestRemoteGoToAnnotationHeight(TestCase):
 
-    def test_remote_go_to_annotation_height_12(self):
+    def test_remote_go_to_annotation_height_12(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

@@ -1,3 +1,5 @@
+import typing
+
 from borb.pdf import (
     Document,
     Page,
@@ -16,14 +18,15 @@ from tests.test_case import TestCase
 
 class TestHelveticaAddedOnlyOnce(TestCase):
 
-    def test_helvetica_added_only_once(self):
+    def test_helvetica_added_only_once(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
         d.append_page(p)
 
         # font
-        font: Font = Standard14Fonts.get("Helvetica")
+        font: typing.Optional[Font] = Standard14Fonts.get("Helvetica")
+        assert font is not None
 
         # add Paragraph(s)
         layout: PageLayout = SingleColumnLayout(p)

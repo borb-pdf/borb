@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestMapOfTheWorld(unittest.TestCase):
 
-    def test_map_of_the_world(self):
+    def test_map_of_the_world(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

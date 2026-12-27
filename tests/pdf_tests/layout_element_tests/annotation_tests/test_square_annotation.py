@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestSquareAnnotation(TestCase):
 
-    def test_square_annotation(self):
+    def test_square_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

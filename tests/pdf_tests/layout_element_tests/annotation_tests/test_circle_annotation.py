@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestCircleAnnotation(TestCase):
 
-    def test_circle_annotation(self):
+    def test_circle_annotation(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

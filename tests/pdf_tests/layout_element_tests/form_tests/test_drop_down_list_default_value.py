@@ -6,7 +6,7 @@ from tests.test_case import TestCase
 
 class TestDropDownListDefaultValue(TestCase):
 
-    def test_drop_down_list_default_value(self):
+    def test_drop_down_list_default_value(self) -> None:
 
         d: Document = Document()
 

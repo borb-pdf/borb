@@ -10,7 +10,7 @@ from tests.test_case import TestCase
 
 class TestFlexibleColumnWidthTableSomeBorders(TestCase):
 
-    def test_flexible_column_width_table_some_borders(self):
+    def test_flexible_column_width_table_some_borders(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

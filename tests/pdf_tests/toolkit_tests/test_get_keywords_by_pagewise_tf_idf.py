@@ -22,7 +22,7 @@ from tests.test_case import TestCase
 
 class TestGetKeywordsByPagewiseTFIDF(unittest.TestCase):
 
-    def test_get_keywords_by_pagewise_tf_idf(self):
+    def test_get_keywords_by_pagewise_tf_idf(self) -> None:
 
         # step 1: build PDF
         d: Document = Document()
@@ -46,12 +46,15 @@ class TestGetKeywordsByPagewiseTFIDF(unittest.TestCase):
         TestCase.write(what=d, where_to="test_get_keywords_by_pagewise_tf_idf.pdf")
 
         # step 2: read PDF
-        d: Document = TestCase.read("test_get_keywords_by_pagewise_tf_idf.pdf")
+        reopened: typing.Optional[Document] = TestCase.read(
+            "test_get_keywords_by_pagewise_tf_idf.pdf"
+        )
+        assert reopened is not None
 
         # step 3: process
         keywords: typing.List[MatchType] = Pipeline(
             [Source(), GetKeywordsByPagewiseTFIDF()]
-        ).process(d)
+        ).process(reopened)
 
         # step 4: check some stuff
         print(keywords)

@@ -9,7 +9,7 @@ from tests.test_case import TestCase
 
 class TestCircularLayoutElementGroup(TestCase):
 
-    def test_circular_layout_element_group(self):
+    def test_circular_layout_element_group(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

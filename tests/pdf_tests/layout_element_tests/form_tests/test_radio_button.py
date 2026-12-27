@@ -12,7 +12,7 @@ from tests.test_case import TestCase
 
 class TestRadioButton(TestCase):
 
-    def test_radio_button(self):
+    def test_radio_button(self) -> None:
 
         d: Document = Document()
 

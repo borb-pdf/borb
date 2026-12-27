@@ -6,7 +6,7 @@ from borb.pdf.lipsum.lipsum import Lipsum
 
 class TestLipsumLength(unittest.TestCase):
 
-    def test_lipsum_agatha_christie_length(self):
+    def test_lipsum_agatha_christie_length(self) -> None:
         for n in [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]:
             l: typing.List[int] = []
             for _ in range(0, 100):
@@ -16,7 +16,7 @@ class TestLipsumLength(unittest.TestCase):
             )
             assert nof_good_sentences / len(l) >= 0.80
 
-    def test_lipsum_arthur_conan_doyle_length(self):
+    def test_lipsum_arthur_conan_doyle_length(self) -> None:
         for n in [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]:
             l: typing.List[int] = []
             for _ in range(0, 100):
@@ -26,7 +26,7 @@ class TestLipsumLength(unittest.TestCase):
             )
             assert nof_good_sentences / len(l) >= 0.80
 
-    def test_lipsum_jane_austen_length(self):
+    def test_lipsum_jane_austen_length(self) -> None:
         for n in [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]:
             l: typing.List[int] = []
             for _ in range(0, 100):
@@ -36,7 +36,7 @@ class TestLipsumLength(unittest.TestCase):
             )
             assert nof_good_sentences / len(l) >= 0.80
 
-    def test_lipsum_lorem_ipsum_length(self):
+    def test_lipsum_lorem_ipsum_length(self) -> None:
         for n in [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]:
             l: typing.List[int] = []
             for _ in range(0, 100):
@@ -46,7 +46,7 @@ class TestLipsumLength(unittest.TestCase):
             )
             assert nof_good_sentences / len(l) >= 0.80
 
-    def test_lipsum_mary_shelley_length(self):
+    def test_lipsum_mary_shelley_length(self) -> None:
         for n in [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]:
             l: typing.List[int] = []
             for _ in range(0, 100):

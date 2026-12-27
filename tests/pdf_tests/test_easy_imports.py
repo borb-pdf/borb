@@ -13,7 +13,7 @@ from tests.test_case import TestCase
 
 class TestEasyImports(TestCase):
 
-    def test_easy_imports(self):
+    def test_easy_imports(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

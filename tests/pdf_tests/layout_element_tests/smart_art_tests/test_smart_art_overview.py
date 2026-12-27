@@ -11,7 +11,7 @@ from tests.test_case import TestCase
 
 class TestSmartArtOverview(TestCase):
 
-    def test_smart_art_overview(self):
+    def test_smart_art_overview(self) -> None:
 
         doc: Document = Document()
 

@@ -12,7 +12,7 @@ from tests.test_case import TestCase
 
 class TestPantoneColor(TestCase):
 
-    def test_pantone_color(self):
+    def test_pantone_color(self) -> None:
 
         # create Document
         d: Document = Document()

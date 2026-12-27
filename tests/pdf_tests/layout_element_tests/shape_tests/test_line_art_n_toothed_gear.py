@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestLineArtNToothedGear(unittest.TestCase):
 
-    def test_line_art_n_toothed_gear_003(self):
+    def test_line_art_n_toothed_gear_003(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -27,7 +27,7 @@ class TestLineArtNToothedGear(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_toothed_gear_003.pdf")
 
-    def test_line_art_n_toothed_gear_004(self):
+    def test_line_art_n_toothed_gear_004(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -46,7 +46,7 @@ class TestLineArtNToothedGear(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_toothed_gear_004.pdf")
 
-    def test_line_art_n_toothed_gear_005(self):
+    def test_line_art_n_toothed_gear_005(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -65,7 +65,7 @@ class TestLineArtNToothedGear(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_toothed_gear_005.pdf")
 
-    def test_line_art_n_toothed_gear_006(self):
+    def test_line_art_n_toothed_gear_006(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -84,7 +84,7 @@ class TestLineArtNToothedGear(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_toothed_gear_006.pdf")
 
-    def test_line_art_n_toothed_gear_007(self):
+    def test_line_art_n_toothed_gear_007(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -103,7 +103,7 @@ class TestLineArtNToothedGear(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_toothed_gear_007.pdf")
 
-    def test_line_art_n_toothed_gear_008(self):
+    def test_line_art_n_toothed_gear_008(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -122,7 +122,7 @@ class TestLineArtNToothedGear(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_toothed_gear_008.pdf")
 
-    def test_line_art_n_toothed_gear_009(self):
+    def test_line_art_n_toothed_gear_009(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -141,7 +141,7 @@ class TestLineArtNToothedGear(unittest.TestCase):
 
         TestCase.write(what=d, where_to="test_line_art_n_toothed_gear_009.pdf")
 
-    def test_line_art_n_toothed_gear_010(self):
+    def test_line_art_n_toothed_gear_010(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

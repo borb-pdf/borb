@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestOpposingIdeas(TestCase):
 
-    def test_opposing_ideas(self):
+    def test_opposing_ideas(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

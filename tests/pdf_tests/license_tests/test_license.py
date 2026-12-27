@@ -12,7 +12,7 @@ class TestLicense(unittest.TestCase):
         "/home/joris-schellekens/Code/borb-license-key/borb-license-key-private-001.pem"
     )
 
-    def test_create_license(self):
+    def test_create_license(self) -> None:
         License.create_license(
             add_ons=[],
             company="borb EZ",
@@ -25,7 +25,7 @@ class TestLicense(unittest.TestCase):
         )
         pathlib.Path("license.json").unlink()
 
-    def test_register_license(self):
+    def test_register_license(self) -> None:
         License.create_license(
             add_ons=[],
             company="borb EZ",
@@ -39,7 +39,7 @@ class TestLicense(unittest.TestCase):
         assert License.register("license.json")
         pathlib.Path("license.json").unlink()
 
-    def test_get_license_information(self):
+    def test_get_license_information(self) -> None:
         License.create_license(
             add_ons=[],
             company="borb EZ",

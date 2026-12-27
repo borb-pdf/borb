@@ -16,7 +16,7 @@ from tests.test_case import TestCase
 
 class TestWatermark(TestCase):
 
-    def test_watermark(self):
+    def test_watermark(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

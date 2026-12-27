@@ -7,7 +7,7 @@ from tests.test_case import TestCase
 
 class TestAvatar(TestCase):
 
-    def test_avatar(self):
+    def test_avatar(self) -> None:
         d: Document = Document()
 
         p: Page = Page()

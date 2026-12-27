@@ -11,7 +11,7 @@ from tests.test_case import TestCase
 
 class TestX11Color(TestCase):
 
-    def test_x11_color(self):
+    def test_x11_color(self) -> None:
 
         # create Document
         d: Document = Document()
