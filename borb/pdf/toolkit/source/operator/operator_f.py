@@ -2,15 +2,19 @@
 # -*- coding: utf-8 -*-
 """Handle the 'f' PDF operator."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType
 from borb.pdf.toolkit.source.operator.operator import Operator
-from borb.pdf.toolkit.source.operator.source import (
-    Source,
-    PointType,
-)
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.page import Page
+    from borb.pdf.primitives import PDFType
+    from borb.pdf.toolkit.source.operator.source import (
+        Source,
+        PointType,
+    )
 
 
 class Operatorf(Operator):

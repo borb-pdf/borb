@@ -2,11 +2,15 @@
 # -*- coding: utf-8 -*-
 """Dispatch PDF writes and own the output buffer."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType, reference
-from borb.pdf.visitor.node_visitor import NodeVisitor
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType, reference
+    from borb.pdf.visitor.node_visitor import NodeVisitor
 
 
 class DocumentLevelFacadeVisitor(WriteNewVisitor):
@@ -98,7 +102,7 @@ class DocumentLevelFacadeVisitor(WriteNewVisitor):
     # PRIVATE
     #
 
-    def _append_bytes(self, b: bytes) -> "DocumentLevelFacadeVisitor":
+    def _append_bytes(self, b: bytes) -> DocumentLevelFacadeVisitor:
         """Append bytes to the serialized document output."""
         self.__destination += b
         return self

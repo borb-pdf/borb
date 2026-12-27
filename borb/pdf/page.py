@@ -2,9 +2,14 @@
 # -*- coding: utf-8 -*-
 """Represent PDF pages and their dictionary entries."""
 
+from __future__ import annotations
+
 import typing
 
 from borb.pdf.primitives import stream, name
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.document import Document
 
 
 class Page(dict):
@@ -28,7 +33,7 @@ class Page(dict):
         self["Resources"] = {}
         self["Rotate"] = 0
         self["Type"] = name("Page")
-        self.__document: typing.Optional["Document"] = None  # type: ignore[name-defined]
+        self.__document: typing.Optional[Document] = None
 
     #
     # PRIVATE
@@ -38,7 +43,7 @@ class Page(dict):
     # PUBLIC
     #
 
-    def get_document(self) -> typing.Optional["Document"]:  # type: ignore[name-defined]
+    def get_document(self) -> typing.Optional[Document]:
         """Return the linked document, or None if no document has been linked."""
         return self.__document
 
@@ -50,14 +55,14 @@ class Page(dict):
         """
         return int(self["MediaBox"][2]), int(self["MediaBox"][3])
 
-    def rotate_left(self) -> "Page":
+    def rotate_left(self) -> Page:
         """Subtract 90 degrees from the page rotation and return this page."""
         self["Rotate"] = (self.get("Rotate", 0) + 270) % 360
         if self["Rotate"] == 0:
             self.pop("Rotate")
         return self
 
-    def rotate_right(self) -> "Page":
+    def rotate_right(self) -> Page:
         """Add 90 degrees to the page rotation and return this page."""
         self["Rotate"] = (self.get("Rotate", 0) + 90) % 360
         if self["Rotate"] == 0:

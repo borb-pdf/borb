@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Bar whose filled width represents progress toward a maximum."""
 
+from __future__ import annotations
+
 import functools
 import typing
 
-from borb.pdf.color.color import Color
-from borb.pdf.color.rgb_color import RGBColor
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.layout_element import LayoutElement
-from borb.pdf.page import Page
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.color.rgb_color import RGBColor
+    from borb.pdf.page import Page
 
 
 class ProgressBar(LayoutElement):

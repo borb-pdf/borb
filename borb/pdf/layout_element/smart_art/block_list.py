@@ -2,10 +2,11 @@
 # -*- coding: utf-8 -*-
 """Diagram that displays list items as blocks."""
 
+from __future__ import annotations
+
 import math
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.space.space import Space
@@ -14,6 +15,9 @@ from borb.pdf.layout_element.table.flexible_column_width_table import (
 )
 from borb.pdf.layout_element.table.table import Table
 from borb.pdf.layout_element.text.paragraph import Paragraph
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class BasicBlockList:

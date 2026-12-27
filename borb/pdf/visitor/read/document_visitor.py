@@ -2,11 +2,15 @@
 # -*- coding: utf-8 -*-
 """Build a Document from source bytes and a parsed trailer."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType
 from borb.pdf.visitor.read.pdf_bytes import PDFBytes
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class DocumentVisitor(ReadVisitor):

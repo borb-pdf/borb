@@ -2,13 +2,18 @@
 # -*- coding: utf-8 -*-
 """Parse indirect references without resolving their targets."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType, reference
-from borb.pdf.visitor.read.read_visitor import ReadVisitor
+from borb.pdf.primitives import reference
 from borb.pdf.visitor.read.reference.generic_reference_visitor import (
     GenericReferenceVisitor,
 )
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
+    from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 
 class NoOpReferenceVisitor(GenericReferenceVisitor):

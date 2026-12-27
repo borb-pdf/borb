@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Inspect character usage by font on a PDF page."""
 
+from __future__ import annotations
+
 import typing
 
 from borb.pdf.font.subsetting.font_usage_pipe import FontUsagePipe
-from borb.pdf.page import Page
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.page import Page
 
 
 class FontUsage:

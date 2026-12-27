@@ -2,13 +2,17 @@
 # -*- coding: utf-8 -*-
 """Layout of text labels presented as tags."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
-from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.text.chunk import Chunk
 from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousParagraph
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class Tags:

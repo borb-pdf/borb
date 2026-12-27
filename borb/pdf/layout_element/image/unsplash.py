@@ -5,11 +5,15 @@
 Set the UNSPLASH_API_KEY environment variable before constructing the image.
 """
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.layout_element.image.image import Image
 from borb.pdf.layout_element.layout_element import LayoutElement
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class Unsplash(Image):

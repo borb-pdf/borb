@@ -2,10 +2,11 @@
 # -*- coding: utf-8 -*-
 """Weekly calendar with seven day columns and half-hour slots."""
 
+from __future__ import annotations
+
 import datetime
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.hex_color import HexColor
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.calendar.calendar_view import CalendarView
@@ -17,7 +18,10 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 from borb.pdf.layout_element.text.self_truncating_heterogeneous_paragraph import (
     SelfTruncatingHeterogeneousParagraph,
 )
-from borb.pdf.page import Page
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.page import Page
 
 
 class WeekView(CalendarView):
@@ -533,7 +537,7 @@ class WeekView(CalendarView):
         color: Color = X11Color.SLATE_GRAY,
         description: str = "",
         title: str = "",
-    ) -> "WeekView":
+    ) -> WeekView:
         """Add an event to the week calendar.
 
         Events are assigned to half-hour slots. Use start and end times within

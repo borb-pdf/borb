@@ -2,13 +2,17 @@
 # -*- coding: utf-8 -*-
 """Table with column widths determined from content and available space."""
 
+from __future__ import annotations
+
 import functools
 import math
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.table.fixed_column_width_table import FixedColumnWidthTable
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class FlexibleColumnWidthTable(FixedColumnWidthTable):

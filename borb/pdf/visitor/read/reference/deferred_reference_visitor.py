@@ -2,10 +2,15 @@
 # -*- coding: utf-8 -*-
 """Replace indirect references with their targets under a document trailer."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType, reference
+from borb.pdf.primitives import reference
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class DeferredReferenceVisitor(ReadVisitor):

@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Share a write facade's output buffer and reference lookup."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType
 from borb.pdf.visitor.node_visitor import NodeVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class WriteNewVisitor(NodeVisitor):
@@ -34,7 +38,7 @@ class WriteNewVisitor(NodeVisitor):
 
     def _append_bytes_or_str(
         self, bytes_or_str: typing.Union[bytes, str]
-    ) -> "WriteNewVisitor":
+    ) -> WriteNewVisitor:
         """Append raw bytes or a Latin-1 encoded string to the output."""
         # IF the root is None
         # THEN return
@@ -65,7 +69,7 @@ class WriteNewVisitor(NodeVisitor):
         # return
         return self
 
-    def _append_newline_to_output_stream(self) -> "WriteNewVisitor":
+    def _append_newline_to_output_stream(self) -> WriteNewVisitor:
         """Append a newline when the existing output requires one."""
         # IF the root is None
         # THEN return
@@ -95,7 +99,7 @@ class WriteNewVisitor(NodeVisitor):
         root._append_bytes(b"\n")
         return self
 
-    def _append_space_to_output_stream(self) -> "WriteNewVisitor":
+    def _append_space_to_output_stream(self) -> WriteNewVisitor:
         """Append a space when the existing output requires one."""
         # IF the root is None
         # THEN return

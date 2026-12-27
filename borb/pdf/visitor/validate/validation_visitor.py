@@ -2,13 +2,18 @@
 # -*- coding: utf-8 -*-
 """Run applicable PDF conformance checks and report violations."""
 
+from __future__ import annotations
+
 import typing
 
 from borb.pdf import Document
-from borb.pdf.primitives import PDFType, reference
+from borb.pdf.primitives import reference
 from borb.pdf.visitor.node_visitor import NodeVisitor
-from borb.pdf.visitor.validate.conformance_check import ConformanceCheck
 from borb.pdf.visitor.validate.conformance_checks import ConformanceChecks
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
+    from borb.pdf.visitor.validate.conformance_check import ConformanceCheck
 
 
 class ValidationVisitor(NodeVisitor):

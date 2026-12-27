@@ -2,12 +2,16 @@
 # -*- coding: utf-8 -*-
 """Line annotation for a PDF page."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.annotation.annotation import Annotation
 from borb.pdf.layout_element.layout_element import LayoutElement
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class LineAnnotation(Annotation):

@@ -2,16 +2,21 @@
 # -*- coding: utf-8 -*-
 """Handle the 'BI' PDF operator and its inline image data."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType, name, stream
+from borb.pdf.primitives import name, stream
 from borb.pdf.toolkit.source.operator.operator import Operator
 from borb.pdf.toolkit.source.operator.operator_ID import OperatorID
-from borb.pdf.toolkit.source.operator.source import Source
 from borb.pdf.visitor.read.facade.content_stream_level_facade_visitor import (
     ContentStreamLevelFacadeVisitor,
 )
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.page import Page
+    from borb.pdf.primitives import PDFType
+    from borb.pdf.toolkit.source.operator.source import Source
 
 
 class OperatorBI(Operator):

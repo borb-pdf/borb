@@ -2,21 +2,26 @@
 # -*- coding: utf-8 -*-
 """Interpret PDF page content streams and emit processing events."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.document import Document
-from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
 from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType, name, stream
+from borb.pdf.primitives import name, stream
 from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.pipe import Pipe
 from borb.pdf.visitor.read.compression.decode_stream import decode_stream
 from borb.pdf.visitor.read.facade.content_stream_level_facade_visitor import (
     ContentStreamLevelFacadeVisitor,
 )
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.font.font import Font
+    from borb.pdf.primitives import PDFType
 
 PointType: typing.TypeAlias = typing.Tuple[float, float]  # x, y
 LineType: typing.TypeAlias = typing.Tuple[PointType, PointType]  # from_point, to_point

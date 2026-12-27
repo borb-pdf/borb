@@ -2,7 +2,13 @@
 # -*- coding: utf-8 -*-
 """Base type for arranging layout elements on a PDF page."""
 
-from borb.pdf.layout_element.layout_element import LayoutElement
+from __future__ import annotations
+
+
+import typing
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class PageLayout:
@@ -20,7 +26,7 @@ class PageLayout:
     # PUBLIC
     #
 
-    def append_layout_element(self, layout_element: LayoutElement) -> "PageLayout":
+    def append_layout_element(self, layout_element: LayoutElement) -> PageLayout:
         """Return this layout without placing the element.
 
         Subclasses override this method to position and paint elements.

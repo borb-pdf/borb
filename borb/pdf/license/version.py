@@ -2,6 +2,8 @@
 # -*- coding: utf-8 -*-
 """Parse and compare numeric borb version triples."""
 
+from __future__ import annotations
+
 
 class Version:
     """Store and compare the major, minor, and patch components of a version."""
@@ -86,7 +88,7 @@ class Version:
     #
 
     @staticmethod
-    def get_current_version() -> "Version":
+    def get_current_version() -> Version:
         """Return the installed borb version, or the built-in fallback."""
         # Python 3.8+
         try:

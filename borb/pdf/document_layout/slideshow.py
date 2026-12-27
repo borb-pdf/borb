@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 """Build PDF slideshows with themed page templates."""
 
-import pathlib
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.document import Document
 from borb.pdf.document_layout.document_layout import DocumentLayout
@@ -33,6 +33,10 @@ from borb.pdf.layout_element.text.code_snippet import CodeSnippet
 from borb.pdf.layout_element.text.paragraph import Paragraph
 from borb.pdf.page import Page
 from borb.pdf.visitor.pdf import PDF
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    import pathlib
 
 
 class Slideshow(DocumentLayout):
@@ -185,7 +189,7 @@ class Slideshow(DocumentLayout):
         shirt_logo_type: Avatar.ShirtLogoType = Avatar.ShirtLogoType.BEAR,
         skin_color_type: Avatar.SkinColorType = Avatar.SkinColorType.LIGHT,
         top_of_head_type: Avatar.TopOfHeadType = Avatar.TopOfHeadType.SHORT_HAIR_SIDES,
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """
         Add a customizable cartoon avatar to the slideshow.
 
@@ -262,7 +266,7 @@ class Slideshow(DocumentLayout):
         shirt_logo_type: Avatar.ShirtLogoType = Avatar.ShirtLogoType.BEAR,
         skin_color_type: Avatar.SkinColorType = Avatar.SkinColorType.LIGHT,
         top_of_head_type: Avatar.TopOfHeadType = Avatar.TopOfHeadType.SHORT_HAIR_SIDES,
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """
         Add a customizable avatar and accompanying text to the slideshow.
 
@@ -326,7 +330,7 @@ class Slideshow(DocumentLayout):
         xs: typing.List[float],
         ys: typing.List[str],
         y_label: typing.Optional[str] = None,
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a bar chart to the PDF document.
 
         The `add_barchart` method inserts a bar chart into the document,
@@ -379,7 +383,7 @@ class Slideshow(DocumentLayout):
         xs: typing.List[float],
         ys: typing.List[str],
         y_label: typing.Optional[str] = None,
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a bar chart, accompanying text, and a title to the PDF document.
 
         The `add_barchart_and_text` method creates a slide that includes a bar chart, descriptive text, and a title.
@@ -428,7 +432,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def append_big_number(self, big_number: str) -> "Slideshow":
+    def append_big_number(self, big_number: str) -> Slideshow:
         """Add a slide containing a prominently displayed big number.
 
         This method creates a new slide with a single large number centered on it.
@@ -473,7 +477,7 @@ class Slideshow(DocumentLayout):
 
     def append_big_number_and_text(
         self, big_number: str, text: str, title: str
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a large number, accompanying text, and a title to the PDF document.
 
         The `add_big_number_and_text` method creates a slide that prominently displays a large number,
@@ -518,7 +522,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def append_blank(self) -> "Slideshow":
+    def append_blank(self) -> Slideshow:
         """
         Add a purposefully blank slide to the slideshow.
 
@@ -553,7 +557,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def append_code_snippet(self, code: str) -> "Slideshow":
+    def append_code_snippet(self, code: str) -> Slideshow:
         """Add a slide with a code snippet to the PDF document.
 
         The `add_code_snippet` method creates a slide that displays a snippet of code.
@@ -597,7 +601,7 @@ class Slideshow(DocumentLayout):
 
     def append_code_snippet_and_text(
         self, code: str, text: str, title: str
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a code snippet, accompanying text, and a title to the PDF document.
 
         The `add_code_snippet_and_text` method creates a slide that features
@@ -641,7 +645,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def append_image(self, url_or_path: typing.Union[str, pathlib.Path]) -> "Slideshow":
+    def append_image(self, url_or_path: typing.Union[str, pathlib.Path]) -> Slideshow:
         """Add an image to the slideshow.
 
         This method allows users to include an image in the current slide.
@@ -673,7 +677,7 @@ class Slideshow(DocumentLayout):
         path_or_url: typing.Union[pathlib.Path, str],
         text: str,
         title: str,
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide that includes an image along with a title and descriptive text.
 
         This method creates a new slide featuring the specified image, which can be
@@ -715,7 +719,7 @@ class Slideshow(DocumentLayout):
         ys: typing.List[typing.List[float]],
         x_label: typing.Optional[str] = None,
         y_label: typing.Optional[str] = None,
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a line chart to the PDF document.
 
         The `add_linechart` method inserts a line chart into the document using the provided data series and labels.
@@ -773,7 +777,7 @@ class Slideshow(DocumentLayout):
         ys: typing.List[typing.List[float]],
         x_label: typing.Optional[str] = None,
         y_label: typing.Optional[str] = None,
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a line chart, accompanying text, and a title to the PDF document.
 
         The `add_line_chart_and_text` method creates a slide that includes a line chart with multiple data series,
@@ -829,7 +833,7 @@ class Slideshow(DocumentLayout):
 
     def append_map_of_europe(
         self, marked_countries: typing.List[str] = []
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a map of Europe to the PDF document, with optional highlighted countries.
 
         The `add_map_of_europe` method creates a slide featuring a map of Europe.
@@ -869,7 +873,7 @@ class Slideshow(DocumentLayout):
 
     def append_map_of_europe_and_text(
         self, text: str, title: str, marked_countries: typing.List[str] = []
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a map of Europe, accompanying text, and a title to the PDF document.
 
         The `add_map_of_europe_and_text` method creates a slide that features a map of Europe,
@@ -914,7 +918,7 @@ class Slideshow(DocumentLayout):
 
     def append_map_of_the_contiguous_united_states(
         self, marked_states: typing.List[str] = []
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a map of the contiguous United States to the PDF document, with optional highlighted states.
 
         The `add_map_of_the_contiguous_united_states` method creates a slide
@@ -955,7 +959,7 @@ class Slideshow(DocumentLayout):
 
     def append_map_of_the_contiguous_united_states_and_text(
         self, text: str, title: str, marked_states: typing.List[str] = []
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a map of the contiguous United States, accompanying text, and a title to the PDF document.
 
         The `add_map_of_the_contiguous_united_states_and_text` method creates a slide
@@ -1001,7 +1005,7 @@ class Slideshow(DocumentLayout):
 
     def append_map_of_the_united_states(
         self, marked_states: typing.List[str] = []
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a map of the United States to the PDF document, with optional highlighted states.
 
         The `add_map_of_the_united_states` method creates a slide featuring a map of the United States.
@@ -1041,7 +1045,7 @@ class Slideshow(DocumentLayout):
 
     def append_map_of_the_united_states_and_text(
         self, text: str, title: str, marked_states: typing.List[str] = []
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a map of the United States, accompanying text, and a title to the PDF document.
 
         The `add_map_of_the_united_states_and_text` method creates a slide that features a map of the United States,
@@ -1086,7 +1090,7 @@ class Slideshow(DocumentLayout):
 
     def append_map_of_the_world(
         self, marked_countries: typing.List[str] = []
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a world map to the PDF document, with optional highlighted countries.
 
         The `add_map_of_the_world` method creates a slide featuring a world map.
@@ -1126,7 +1130,7 @@ class Slideshow(DocumentLayout):
 
     def append_map_of_the_world_and_text(
         self, text: str, title: str, marked_countries: typing.List[str] = []
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a world map, accompanying text, and a title to the PDF document.
 
         The `add_map_of_the_world_and_text` method creates a slide that features a world map,
@@ -1170,7 +1174,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def append_ordered_list(self, list_data: typing.List[str]) -> "Slideshow":
+    def append_ordered_list(self, list_data: typing.List[str]) -> Slideshow:
         """Add a slide containing an ordered list based on the provided list data.
 
         This method creates a new slide that presents a sequence of items in a
@@ -1221,7 +1225,7 @@ class Slideshow(DocumentLayout):
 
     def append_ordered_list_and_text(
         self, list_data: typing.List[str], text: str, title: str
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with an ordered list, accompanying text, and a title to the PDF document.
 
         The `add_ordered_list_and_text` method creates a slide that includes an ordered list (numbered list)
@@ -1277,7 +1281,7 @@ class Slideshow(DocumentLayout):
         xs: typing.List[float],
         ys: typing.List[str],
         y_label: typing.Optional[str] = None,
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a pie chart to the PDF document.
 
         The `add_pie_chart` method allows users to easily incorporate a pie chart into the PDF.
@@ -1330,7 +1334,7 @@ class Slideshow(DocumentLayout):
         xs: typing.List[float],
         ys: typing.List[str],
         y_label: typing.Optional[str] = None,
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a pie chart, accompanying text, and a title to the PDF document.
 
         The `add_pie_chart_and_text` method creates a slide featuring a pie chart along with a block of descriptive text.
@@ -1379,7 +1383,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def append_qr_code(self, url: str) -> "Slideshow":
+    def append_qr_code(self, url: str) -> Slideshow:
         """Add a slide containing a QR code linked to a specified URL.
 
         This method generates a QR code that encodes the provided URL and places it
@@ -1410,7 +1414,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def append_qr_code_and_text(self, text: str, title: str, url: str) -> "Slideshow":
+    def append_qr_code_and_text(self, text: str, title: str, url: str) -> Slideshow:
         """Add a slide containing a QR code alongside descriptive text and a title.
 
         This method creates a new slide that features a QR code generated from the
@@ -1445,7 +1449,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def append_quote(self, author: str, quote: str) -> "Slideshow":
+    def append_quote(self, author: str, quote: str) -> Slideshow:
         """Add a slide containing a quote attributed to a specified author.
 
         This method creates a new slide that features the provided quote prominently,
@@ -1509,7 +1513,7 @@ class Slideshow(DocumentLayout):
 
     def append_quote_and_text(
         self, author: str, quote: str, text: str, title: str
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a quote, the author's name, accompanying text, and a title to the PDF document.
 
         The `add_quote_and_text` method creates a slide that features a prominently displayed quote, the author's name,
@@ -1574,7 +1578,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def append_section_title(self, subtitle: str, title: str) -> "Slideshow":
+    def append_section_title(self, subtitle: str, title: str) -> Slideshow:
         """Add a section title and subtitle to the PDF document.
 
         The `add_section_title` method inserts a title and an optional subtitle
@@ -1611,7 +1615,7 @@ class Slideshow(DocumentLayout):
         self,
         text: str,
         title: str,
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a single column of text and a title to the PDF document.
 
         The `add_single_column_of_text` method creates a slide that features a title
@@ -1657,7 +1661,7 @@ class Slideshow(DocumentLayout):
 
     def append_table(
         self, tabular_data: typing.List[typing.List[typing.Any]]
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide containing a table based on the provided tabular data.
 
         This method creates a new slide that presents data in a structured table format.
@@ -1702,7 +1706,7 @@ class Slideshow(DocumentLayout):
 
     def append_table_and_text(
         self, tabular_data: typing.List[typing.List[str]], text: str, title: str
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with a table, accompanying text, and a title to the PDF document.
 
         The `add_table_and_text` method creates a slide that displays a table of data along with
@@ -1747,7 +1751,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def append_title(self, subtitle: str, title: str) -> "Slideshow":
+    def append_title(self, subtitle: str, title: str) -> Slideshow:
         """Add a title and subtitle to the PDF document.
 
         The `add_title` method allows the user to insert a title and
@@ -1820,7 +1824,7 @@ class Slideshow(DocumentLayout):
         text_left: str,
         text_right: str,
         title: str,
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with two columns of text and a title to the PDF document.
 
         The `add_two_columns_of_text` method creates a slide that displays text in two columns,
@@ -1898,7 +1902,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def append_unordered_list(self, list_data: typing.List[str]) -> "Slideshow":
+    def append_unordered_list(self, list_data: typing.List[str]) -> Slideshow:
         """Add a slide containing an unordered list based on the provided list data.
 
         This method creates a new slide that presents a collection of items in a
@@ -1950,7 +1954,7 @@ class Slideshow(DocumentLayout):
 
     def append_unordered_list_and_text(
         self, list_data: typing.List[str], text: str, title: str
-    ) -> "Slideshow":
+    ) -> Slideshow:
         """Add a slide with an unordered list, accompanying text, and a title to the PDF document.
 
         The `add_unordered_list_and_text` method creates a slide that includes an unordered list
@@ -2001,7 +2005,7 @@ class Slideshow(DocumentLayout):
         )
         return self
 
-    def save(self, path: str) -> "Slideshow":
+    def save(self, path: str) -> Slideshow:
         """Save the slideshow to a specified file path.
 
         This method writes the current slideshow document to the given file path.

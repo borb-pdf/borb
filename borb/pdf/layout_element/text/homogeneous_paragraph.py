@@ -2,15 +2,19 @@
 # -*- coding: utf-8 -*-
 """Paragraph with uniform text styling."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
-from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.text.chunk import Chunk
 from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousParagraph
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.font.font import Font
 
 
 class HomogeneousParagraph(HeterogeneousParagraph):
@@ -140,7 +144,7 @@ class HomogeneousParagraph(HeterogeneousParagraph):
     # PUBLIC
     #
 
-    def get_font(self) -> "Font":
+    def get_font(self) -> Font:
         """
         Return the font used for the paragraph.
 

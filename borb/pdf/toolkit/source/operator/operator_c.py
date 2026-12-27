@@ -5,17 +5,21 @@
 The operands specify two control points and an endpoint.
 """
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType
 from borb.pdf.toolkit.source.operator.operator import Operator
-from borb.pdf.toolkit.source.operator.source import (
-    Source,
-    ShapeType,
-    LineType,
-    PointType,
-)
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.page import Page
+    from borb.pdf.primitives import PDFType
+    from borb.pdf.toolkit.source.operator.source import (
+        Source,
+        ShapeType,
+        LineType,
+        PointType,
+    )
 
 
 class Operatorc(Operator):

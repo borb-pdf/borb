@@ -2,11 +2,15 @@
 # -*- coding: utf-8 -*-
 """Add XMP metadata when the requested conformance requires it."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.conformance import Conformance
 from borb.pdf.primitives import stream, name
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.conformance import Conformance
 
 
 class InjectXMPMetadataVisitor(WriteNewVisitor):

@@ -2,11 +2,11 @@
 # -*- coding: utf-8 -*-
 """Build an invoice in A4 portrait format."""
 
+from __future__ import annotations
+
 import datetime
-import pathlib
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.document import Document
 from borb.pdf.document_layout.document_layout import DocumentLayout
@@ -19,9 +19,14 @@ from borb.pdf.layout_element.text.chunk import Chunk
 from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousParagraph
 from borb.pdf.layout_element.text.paragraph import Paragraph
 from borb.pdf.page import Page
-from borb.pdf.page_layout.page_layout import PageLayout
 from borb.pdf.page_layout.single_column_layout import SingleColumnLayout
 from borb.pdf.visitor.pdf import PDF
+
+if typing.TYPE_CHECKING:
+    from PIL.Image import Image as PILImage  # type: ignore[import-not-found]
+    from borb.pdf.color.color import Color
+    from borb.pdf.page_layout.page_layout import PageLayout
+    import pathlib
 
 
 class A4PortraitInvoice(DocumentLayout):
@@ -51,7 +56,7 @@ class A4PortraitInvoice(DocumentLayout):
         self.__due_date: typing.Optional[datetime.datetime] = None  # type: ignore[annotation-unchecked]
         self.__items: typing.List[typing.Tuple[float, str, int, float]] = []  # type: ignore[annotation-unchecked]
         self.__logo: typing.Optional[  # type: ignore[annotation-unchecked]
-            typing.Union[bytes, pathlib.Path, "PIL.Image.Image", str]
+            typing.Union[bytes, pathlib.Path, PILImage, str]
         ] = None
         self.__invoice_nr: typing.Optional[str] = None  # type: ignore[annotation-unchecked]
         self.__ship_to_address_lines: typing.Optional[typing.List[str]] = None  # type: ignore[annotation-unchecked]
@@ -122,7 +127,9 @@ class A4PortraitInvoice(DocumentLayout):
         layout: PageLayout = SingleColumnLayout(page)
         layout.append_layout_element(
             Image(
-                bytes_path_pil_image_or_url=self.__logo,
+                bytes_path_pil_image_or_url=typing.cast(
+                    "typing.Union[bytes, pathlib.Path, PILImage, str]", self.__logo
+                ),
                 size=(64, 64),
                 horizontal_alignment=LayoutElement.HorizontalAlignment.LEFT,
                 vertical_alignment=LayoutElement.VerticalAlignment.TOP,
@@ -344,7 +351,7 @@ class A4PortraitInvoice(DocumentLayout):
         description: str,
         quantity: int,
         unit_price: float,
-    ) -> "A4PortraitInvoice":
+    ) -> A4PortraitInvoice:
         """Append an item to the invoice.
 
         This method allows the user to add a line item to the invoice, which includes the item's total amount,
@@ -359,7 +366,7 @@ class A4PortraitInvoice(DocumentLayout):
         self.__items += [(amount, description, quantity, unit_price)]
         return self
 
-    def save(self, path: str) -> "A4PortraitInvoice":
+    def save(self, path: str) -> A4PortraitInvoice:
         """Save the invoice to a specified file path.
 
         This method writes the current invoice document to the given file path.
@@ -381,7 +388,7 @@ class A4PortraitInvoice(DocumentLayout):
         address_line_3: str,
         address_line_4: str,
         address_line_5: str,
-    ) -> "A4PortraitInvoice":
+    ) -> A4PortraitInvoice:
         """Set the user's company address for the invoice.
 
         This method allows the user to specify the company address that will be displayed
@@ -410,7 +417,7 @@ class A4PortraitInvoice(DocumentLayout):
         address_line_3: str,
         address_line_4: str,
         address_line_5: str,
-    ) -> "A4PortraitInvoice":
+    ) -> A4PortraitInvoice:
         """Set the 'Bill To' address for the invoice.
 
         This method allows the user to specify the billing address that will be displayed on the invoice,
@@ -435,7 +442,7 @@ class A4PortraitInvoice(DocumentLayout):
 
     def set_currency_abbreviation(
         self, currency_abbreviation: str
-    ) -> "A4PortraitInvoice":
+    ) -> A4PortraitInvoice:
         """Set the currency abbreviation for the invoice.
 
         This method allows the user to specify the currency abbreviation that will be displayed on the invoice.
@@ -448,7 +455,7 @@ class A4PortraitInvoice(DocumentLayout):
         self.__currency_abbreviation = currency_abbreviation
         return self
 
-    def set_date(self, date: datetime.datetime) -> "A4PortraitInvoice":
+    def set_date(self, date: datetime.datetime) -> A4PortraitInvoice:
         """Set the date for the invoice.
 
         This method allows the user to specify the date that will be displayed on the invoice.
@@ -460,7 +467,7 @@ class A4PortraitInvoice(DocumentLayout):
         self.__date = date
         return self
 
-    def set_discounts(self, discounts: float) -> "A4PortraitInvoice":
+    def set_discounts(self, discounts: float) -> A4PortraitInvoice:
         """Set the discount amount for the invoice.
 
         This method allows the user to specify the total discount to be applied to the invoice.
@@ -472,7 +479,7 @@ class A4PortraitInvoice(DocumentLayout):
         self.__discounts = discounts
         return self
 
-    def set_due_date(self, due_date: datetime.datetime) -> "A4PortraitInvoice":
+    def set_due_date(self, due_date: datetime.datetime) -> A4PortraitInvoice:
         """Set the due date for the invoice.
 
         This method allows the user to specify the due date that will be displayed on the invoice.
@@ -484,7 +491,7 @@ class A4PortraitInvoice(DocumentLayout):
         self.__due_date = due_date
         return self
 
-    def set_invoice_nr(self, invoice_nr: str) -> "A4PortraitInvoice":
+    def set_invoice_nr(self, invoice_nr: str) -> A4PortraitInvoice:
         """Set the invoice number.
 
         This method allows the user to specify a unique invoice number that will be displayed on the invoice.
@@ -498,10 +505,8 @@ class A4PortraitInvoice(DocumentLayout):
 
     def set_logo(
         self,
-        bytes_path_pil_image_or_url: typing.Union[  # type: ignore[name-defined]
-            bytes, pathlib.Path, "PIL.Image.Image", str  # type: ignore[name-defined]
-        ],
-    ) -> "A4PortraitInvoice":
+        bytes_path_pil_image_or_url: typing.Union[bytes, pathlib.Path, PILImage, str],
+    ) -> A4PortraitInvoice:
         """
         Set the logo for the invoice.
 
@@ -525,7 +530,7 @@ class A4PortraitInvoice(DocumentLayout):
         address_line_3: str,
         address_line_4: str,
         address_line_5: str,
-    ) -> "A4PortraitInvoice":
+    ) -> A4PortraitInvoice:
         """Set the 'Ship To' address for the invoice.
 
         This method allows the user to specify the shipping address that will be displayed on the invoice,
@@ -548,7 +553,7 @@ class A4PortraitInvoice(DocumentLayout):
         ]
         return self
 
-    def set_subtotal(self, subtotal: float) -> "A4PortraitInvoice":
+    def set_subtotal(self, subtotal: float) -> A4PortraitInvoice:
         """Set the subtotal amount for the invoice.
 
         This method allows the user to specify the subtotal for the invoice,
@@ -561,7 +566,7 @@ class A4PortraitInvoice(DocumentLayout):
         self.__subtotal = subtotal
         return self
 
-    def set_taxes(self, taxes: float) -> "A4PortraitInvoice":
+    def set_taxes(self, taxes: float) -> A4PortraitInvoice:
         """Set the tax amount for the invoice.
 
         This method allows the user to specify the total tax to be applied to the invoice.
@@ -574,9 +579,7 @@ class A4PortraitInvoice(DocumentLayout):
         self.__taxes = taxes
         return self
 
-    def set_terms_and_conditions(
-        self, terms_and_conditions: str
-    ) -> "A4PortraitInvoice":
+    def set_terms_and_conditions(self, terms_and_conditions: str) -> A4PortraitInvoice:
         """Set the terms and conditions for the invoice.
 
         This method allows the user to specify the terms and conditions that will be displayed on the invoice.
@@ -589,7 +592,7 @@ class A4PortraitInvoice(DocumentLayout):
         self.__terms_and_conditions = terms_and_conditions
         return self
 
-    def set_total(self, total: float) -> "A4PortraitInvoice":
+    def set_total(self, total: float) -> A4PortraitInvoice:
         """Set the total amount for the invoice.
 
         This method allows the user to specify the total amount for the invoice, which includes the subtotal,

@@ -2,11 +2,11 @@
 # -*- coding: utf-8 -*-
 """Arrange elements in columns, advancing to the next page when needed."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.document import Document
 from borb.pdf.layout_element.image.image import Image
-from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.list.list import List
 from borb.pdf.layout_element.shape.shape import Shape
 from borb.pdf.layout_element.table.table import Table
@@ -14,6 +14,10 @@ from borb.pdf.layout_element.text.chunk import Chunk
 from borb.pdf.layout_element.text.paragraph import Paragraph
 from borb.pdf.page import Page
 from borb.pdf.page_layout.page_layout import PageLayout
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.document import Document
+    from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class MultiColumnLayout(PageLayout):
@@ -106,9 +110,7 @@ class MultiColumnLayout(PageLayout):
     # PUBLIC
     #
 
-    def append_layout_element(
-        self, layout_element: LayoutElement
-    ) -> "MultiColumnLayout":
+    def append_layout_element(self, layout_element: LayoutElement) -> MultiColumnLayout:
         """Place an element, moving to the next column or page if needed.
 
         The element must fit in an empty column. Return this layout for chaining.
@@ -188,7 +190,7 @@ class MultiColumnLayout(PageLayout):
         # THEN something went wrong
         assert False
 
-    def next_column(self) -> "MultiColumnLayout":
+    def next_column(self) -> MultiColumnLayout:
         """Advance one column, adding a page if needed, and return this layout."""
         self.__previous_element_column += 1
         # IF we ran out of columns
@@ -201,7 +203,7 @@ class MultiColumnLayout(PageLayout):
         self.__previous_element_margin_bottom = 0
         return self
 
-    def next_page(self) -> "MultiColumnLayout":
+    def next_page(self) -> MultiColumnLayout:
         """Append a page of the same size and return this layout.
 
         The current page must belong to a document. Placement resumes at the

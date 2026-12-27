@@ -2,11 +2,15 @@
 # -*- coding: utf-8 -*-
 """Add MarkInfo when the requested conformance requires tagged PDF."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.conformance import Conformance
 from borb.pdf.primitives import name
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.conformance import Conformance
 
 
 class InjectMarkInfoVisitor(WriteNewVisitor):

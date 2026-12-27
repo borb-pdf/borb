@@ -2,10 +2,15 @@
 # -*- coding: utf-8 -*-
 """Read PDF dictionaries and convert recognized object types."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType, name
+from borb.pdf.primitives import name
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class DictVisitor(ReadVisitor):
@@ -24,7 +29,7 @@ class DictVisitor(ReadVisitor):
     #
 
     @staticmethod
-    def __convert_to_font_courier(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_courier(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -43,7 +48,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_courier_bold(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_courier_bold(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -62,7 +67,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_courier_bold_italic(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_courier_bold_italic(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -81,7 +86,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_courier_italic(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_courier_italic(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -100,7 +105,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_helvetica(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_helvetica(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -119,7 +124,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_helvetica_bold(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_helvetica_bold(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -138,7 +143,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_helvetica_bold_italic(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_helvetica_bold_italic(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -157,7 +162,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_helvetica_italic(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_helvetica_italic(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -176,7 +181,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_symbol(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_symbol(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -195,7 +200,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_times(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_times(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -214,7 +219,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_times_bold(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_times_bold(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -233,7 +238,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_times_bold_italic(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_times_bold_italic(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -252,7 +257,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_times_italic(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_times_italic(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -271,7 +276,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_font_zapfdingbats(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_font_zapfdingbats(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -290,7 +295,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_page(d: dict) -> "Page":  # type: ignore[name-defined]
+    def __convert_to_page(d: dict) -> dict:
         if isinstance(d, dict) and "Type" in d and d["Type"] == "Page":
             from borb.pdf.page import Page
 
@@ -301,7 +306,7 @@ class DictVisitor(ReadVisitor):
         return d
 
     @staticmethod
-    def __convert_to_true_type_font(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_true_type_font(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if isinstance(d, Font):
@@ -320,7 +325,7 @@ class DictVisitor(ReadVisitor):
         return retval
 
     @staticmethod
-    def __convert_to_type_0_font(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_type_0_font(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if (
@@ -340,7 +345,7 @@ class DictVisitor(ReadVisitor):
         return d
 
     @staticmethod
-    def __convert_to_type_1_font(d: dict) -> "Font":  # type: ignore[name-defined]
+    def __convert_to_type_1_font(d: dict) -> dict:
         from borb.pdf.font.font import Font
 
         if (
@@ -379,7 +384,7 @@ class DictVisitor(ReadVisitor):
         retval.update(d)
         return retval
 
-    def __convert_to_unicode_to_cmap_in_font(self, f: "Font") -> "Font":  # type: ignore[name-defined]
+    def __convert_to_unicode_to_cmap_in_font(self, f: dict) -> dict:
         """Replace a raw ToUnicode stream with its parsed CMap object when possible."""
         from borb.pdf.font.cmap import CMap
         from borb.pdf.font.font import Font
@@ -428,7 +433,7 @@ class DictVisitor(ReadVisitor):
         if self.get_bytes()[node : node + 2] != DictVisitor.__DICT_OPEN_BRACKETS:
             return None
 
-        retval: typing.Dict[typing.Union[name, str], "PDFType"] = {}
+        retval: typing.Dict[typing.Union[name, str], PDFType] = {}
         i: int = node + 2
         expect_key: bool = True
         previous_key: typing.Optional[name] = None

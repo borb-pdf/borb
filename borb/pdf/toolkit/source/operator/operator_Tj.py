@@ -6,18 +6,23 @@ The string contains character codes interpreted through the active font.
 Horizontal glyph advances are calculated in text space before transformation.
 """
 
+from __future__ import annotations
+
 import typing
 
 from borb.pdf.font.composite_font.composite_font import CompositeFont
-from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.simple_font import SimpleFont
 from borb.pdf.font.simple_font.type_3_font import Type3Font
-from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType, hexstr
+from borb.pdf.primitives import hexstr
 from borb.pdf.toolkit.source.operator.operator import Operator
-from borb.pdf.toolkit.source.operator.source import (
-    Source,
-)
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.font.font import Font
+    from borb.pdf.page import Page
+    from borb.pdf.primitives import PDFType
+    from borb.pdf.toolkit.source.operator.source import (
+        Source,
+    )
 
 
 class OperatorTj(Operator):

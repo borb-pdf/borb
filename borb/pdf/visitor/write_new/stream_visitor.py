@@ -2,10 +2,15 @@
 # -*- coding: utf-8 -*-
 """Write a PDF stream dictionary and its bytes to the output buffer."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType, stream
+from borb.pdf.primitives import stream
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class StreamVisitor(WriteNewVisitor):

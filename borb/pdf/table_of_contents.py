@@ -2,20 +2,24 @@
 # -*- coding: utf-8 -*-
 """Lay out a table of contents on a PDF page."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.hex_color import HexColor
-from borb.pdf.document import Document
-from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.table.fixed_column_width_table import FixedColumnWidthTable
 from borb.pdf.layout_element.table.table import Table
 from borb.pdf.layout_element.text.paragraph import Paragraph
 from borb.pdf.page import Page
-from borb.pdf.page_layout.page_layout import PageLayout
 from borb.pdf.page_layout.single_column_layout import SingleColumnLayout
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.document import Document
+    from borb.pdf.font.font import Font
+    from borb.pdf.page_layout.page_layout import PageLayout
 
 
 class TableOfContents(Page):
@@ -60,7 +64,7 @@ class TableOfContents(Page):
 
     def __append_entry(
         self, outline_level: int, page_number: int, text: str
-    ) -> "TableOfContents":
+    ) -> TableOfContents:
 
         # append entry
         self.__entries += [(outline_level, page_number, text)]

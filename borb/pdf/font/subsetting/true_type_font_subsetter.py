@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Subset an embedded TrueType font without renumbering its glyphs."""
 
+from __future__ import annotations
+
 import copy
 import io
 import typing
 import zlib
 
-from borb.pdf.font.font import Font
 from borb.pdf.primitives import name, stream
 from borb.pdf.visitor.read.compression.decode_stream import decode_stream
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.font.font import Font
 
 
 class TrueTypeFontSubsetter:

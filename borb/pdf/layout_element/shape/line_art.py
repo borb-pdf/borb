@@ -8,12 +8,16 @@ and other geometric figures. These shape objects are suitable for use in various
 or graphic applications and can be further customized or manipulated.
 """
 
+from __future__ import annotations
+
 import math
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.shape.shape import Shape
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class LineArt:

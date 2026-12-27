@@ -2,11 +2,15 @@
 # -*- coding: utf-8 -*-
 """List of layout elements with alphabetic labels."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.list.ordered_list import OrderedList
 from borb.pdf.layout_element.text.chunk import Chunk
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class ABCOrderedList(OrderedList):
@@ -42,7 +46,7 @@ class ABCOrderedList(OrderedList):
     # PUBLIC
     #
 
-    def append_layout_element(self, layout_element: LayoutElement) -> "ABCOrderedList":
+    def append_layout_element(self, layout_element: LayoutElement) -> ABCOrderedList:
         """Append an item with an alphabetic index.
 
         :param layout_element: Element to append.

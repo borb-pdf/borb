@@ -2,18 +2,22 @@
 # -*- coding: utf-8 -*-
 """Styled run of text measured and drawn as a single line."""
 
+from __future__ import annotations
+
 import functools
 import typing
 
-from borb.pdf.color.color import Color
-from borb.pdf.color.rgb_color import RGBColor
 from borb.pdf.color.x11_color import X11Color
-from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.helvetica.helvetica import Helvetica
 from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
 from borb.pdf.layout_element.layout_element import LayoutElement
-from borb.pdf.page import Page
 from borb.pdf.primitives import name
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.color.rgb_color import RGBColor
+    from borb.pdf.font.font import Font
+    from borb.pdf.page import Page
 
 
 class Chunk(LayoutElement):
@@ -236,7 +240,7 @@ class Chunk(LayoutElement):
         """
         return self.__character_spacing
 
-    def get_font(self) -> "Font":
+    def get_font(self) -> Font:
         """
         Return the font used for the text chunk.
 

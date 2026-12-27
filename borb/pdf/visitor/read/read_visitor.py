@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Provide shared context and dispatch for PDF read visitors."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType
 from borb.pdf.visitor.node_visitor import NodeVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class ReadVisitor(NodeVisitor):
@@ -15,13 +19,13 @@ class ReadVisitor(NodeVisitor):
     # CONSTRUCTOR
     #
 
-    def __init__(self, root: typing.Optional["ReadVisitor"] = None) -> None:
+    def __init__(self, root: typing.Optional[ReadVisitor] = None) -> None:
         """Initialize the visitor with an optional parent.
 
         :param root: The immediate parent visitor, if any.
         """
         super().__init__()
-        self.__parent: typing.Optional["ReadVisitor"] = root
+        self.__parent: typing.Optional[ReadVisitor] = root
 
     #
     # PRIVATE

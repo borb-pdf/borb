@@ -2,10 +2,15 @@
 # -*- coding: utf-8 -*-
 """Read slash-prefixed PDF names."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType, name
+from borb.pdf.primitives import name
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class NameVisitor(ReadVisitor):

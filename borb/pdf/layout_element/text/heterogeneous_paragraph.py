@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Paragraph composed of chunks that can have different styles."""
 
+from __future__ import annotations
+
 import functools
 import math
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.text.chunk import Chunk
-from borb.pdf.page import Page
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.page import Page
 
 
 class HeterogeneousParagraph(LayoutElement):

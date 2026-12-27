@@ -2,10 +2,13 @@
 # -*- coding: utf-8 -*-
 """Load TrueType fonts through the Google Fonts API."""
 
+from __future__ import annotations
+
 import pathlib
 import typing
 
-from borb.pdf.font.font import Font
+if typing.TYPE_CHECKING:
+    from borb.pdf.font.font import Font
 
 
 class GoogleTrueTypeFont:

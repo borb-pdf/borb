@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Paragraph constructed from Markdown-like inline formatting."""
 
+from __future__ import annotations
+
 import collections
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.text.chunk import Chunk
 from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousParagraph
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 MarkdownChunkType = collections.namedtuple(
     "MarkdownChunkType", ["text", "bold", "highlight", "italic"]

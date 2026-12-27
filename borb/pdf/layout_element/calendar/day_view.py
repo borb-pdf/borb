@@ -2,11 +2,12 @@
 # -*- coding: utf-8 -*-
 """Day calendar with a time grid and separate lanes for overlapping events."""
 
+from __future__ import annotations
+
 import collections
 import datetime
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.hex_color import HexColor
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.layout_element import LayoutElement
@@ -16,7 +17,10 @@ from borb.pdf.layout_element.text.paragraph import Paragraph
 from borb.pdf.layout_element.text.self_truncating_heterogeneous_paragraph import (
     SelfTruncatingHeterogeneousParagraph,
 )
-from borb.pdf.page import Page
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.page import Page
 
 DayViewEventType = collections.namedtuple(
     "DayViewEventType", ["color", "description", "from_hour", "title", "until_hour"]
@@ -407,7 +411,7 @@ class DayView(LayoutElement):
         color: Color = X11Color.SLATE_GRAY,
         description: str = "",
         title: str = "",
-    ) -> "DayView":
+    ) -> DayView:
         """Add an event to the day calendar.
 
         Events are assigned to half-hour slots. Use start and end times within

@@ -2,14 +2,19 @@
 # -*- coding: utf-8 -*-
 """Write the PDF object graph to a GraphML file."""
 
+from __future__ import annotations
+
 import collections
 import pathlib
 import typing
 
 from borb.pdf.document import Document
-from borb.pdf.primitives import PDFType, stream, name
-from borb.pdf.toolkit.event import Event
+from borb.pdf.primitives import stream, name
 from borb.pdf.toolkit.sink.sink import Sink
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
+    from borb.pdf.toolkit.event import Event
 
 GraphNodeType = collections.namedtuple(
     "GraphNodeType", ["children", "color", "graph_id", "memory_id", "shape", "text"]

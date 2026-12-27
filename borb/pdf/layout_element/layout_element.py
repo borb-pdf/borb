@@ -2,15 +2,18 @@
 # -*- coding: utf-8 -*-
 """Base type and shared drawing helpers for PDF layout elements."""
 
+from __future__ import annotations
+
 import enum
 import math
 import typing
 
-from borb.pdf.color.color import Color
-from borb.pdf.color.rgb_color import RGBColor
-from borb.pdf.conformance import Conformance
-from borb.pdf.document import Document
-from borb.pdf.page import Page
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.color.rgb_color import RGBColor
+    from borb.pdf.conformance import Conformance
+    from borb.pdf.document import Document
+    from borb.pdf.page import Page
 
 
 class LayoutElement:
@@ -319,7 +322,7 @@ class LayoutElement:
         LayoutElement._append_to_content_stream(page=page, bytes_or_string=f"EMC\n")
 
     def _paint_background_and_borders(
-        self, page: "Page", rectangle: typing.Tuple[int, int, int, int]
+        self, page: Page, rectangle: typing.Tuple[int, int, int, int]
     ) -> None:
         x: int = rectangle[0]
         y: int = rectangle[1]

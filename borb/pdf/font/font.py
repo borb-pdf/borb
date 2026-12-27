@@ -2,9 +2,14 @@
 # -*- coding: utf-8 -*-
 """Represent fonts stored as PDF dictionaries."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import name, PDFType
+from borb.pdf.primitives import name
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class Font(dict):

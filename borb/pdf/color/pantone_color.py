@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Define named colors in the PantoneColor palette."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.hex_color import HexColor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class PantoneColor:

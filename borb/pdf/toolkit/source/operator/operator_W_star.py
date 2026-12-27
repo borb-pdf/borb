@@ -5,14 +5,18 @@
 In PDF, the clipping update takes effect when the path ends.
 """
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType
 from borb.pdf.toolkit.source.operator.operator import Operator
-from borb.pdf.toolkit.source.operator.source import (
-    Source,
-)
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.page import Page
+    from borb.pdf.primitives import PDFType
+    from borb.pdf.toolkit.source.operator.source import (
+        Source,
+    )
 
 
 class OperatorWStar(Operator):

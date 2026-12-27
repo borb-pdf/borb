@@ -2,11 +2,14 @@
 # -*- coding: utf-8 -*-
 """Run PDF pages through a sequence of event-processing components."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.document import Document
-from borb.pdf.page import Page
-from borb.pdf.toolkit.pipe import Pipe
+if typing.TYPE_CHECKING:
+    from borb.pdf.document import Document
+    from borb.pdf.page import Page
+    from borb.pdf.toolkit.pipe import Pipe
 
 
 class Pipeline:

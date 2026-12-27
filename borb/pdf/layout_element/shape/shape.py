@@ -2,15 +2,19 @@
 # -*- coding: utf-8 -*-
 """Drawable element defined by one or more paths."""
 
+from __future__ import annotations
+
 import functools
 import math
 import typing
 
-from borb.pdf.color.color import Color
-from borb.pdf.color.rgb_color import RGBColor
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.layout_element import LayoutElement
-from borb.pdf.page import Page
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.color.rgb_color import RGBColor
+    from borb.pdf.page import Page
 
 PolygonType: typing.TypeAlias = typing.List[typing.Tuple[float, float]]
 
@@ -249,7 +253,7 @@ class Shape(LayoutElement):
                 + self.get_padding_bottom(),
             )
 
-    def mirror_horizontally(self) -> "Shape":
+    def mirror_horizontally(self) -> Shape:
         """Return a new shape reflected across the horizontal axis."""
         # fmt: off
         return Shape(
@@ -274,7 +278,7 @@ class Shape(LayoutElement):
         )
         # fmt: on
 
-    def mirror_vertically(self) -> "Shape":
+    def mirror_vertically(self) -> Shape:
         """Return a new shape reflected across the vertical axis."""
         # fmt: off
         return Shape(
@@ -439,7 +443,7 @@ class Shape(LayoutElement):
         # EMC
         Shape._end_marked_content(page=page)  # type: ignore[attr-defined]
 
-    def rotate(self, angle_in_degrees: float) -> "Shape":
+    def rotate(self, angle_in_degrees: float) -> Shape:
         """
         Rotate the Shape clockwise by the specified angle in degrees.
 
@@ -474,7 +478,7 @@ class Shape(LayoutElement):
         )
         # fmt: on
 
-    def scale_by_factor(self, x_factor: float = 1, y_factor: float = 1) -> "Shape":
+    def scale_by_factor(self, x_factor: float = 1, y_factor: float = 1) -> Shape:
         """
         Scale this Shape by the given factors along the x and y axes.
 
@@ -510,7 +514,7 @@ class Shape(LayoutElement):
         )
         # fmt: on
 
-    def scale_to_fit(self, size: typing.Tuple[int, int]) -> "Shape":
+    def scale_to_fit(self, size: typing.Tuple[int, int]) -> Shape:
         """
         Scale this Shape proportionally to fit within the given (width, height) dimensions.
 
@@ -559,7 +563,7 @@ class Shape(LayoutElement):
         # apply
         return self.scale_by_factor(x_factor=ratio, y_factor=ratio)
 
-    def smooth(self) -> "Shape":
+    def smooth(self) -> Shape:
         """
         Apply Chaikin's algorithm to smooth the polygons within this Shape.
 

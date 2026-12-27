@@ -2,11 +2,16 @@
 # -*- coding: utf-8 -*-
 """Build and attach the cross-reference entries needed to write a document."""
 
+from __future__ import annotations
+
 import typing
 
 from borb.pdf.document import Document
-from borb.pdf.primitives import PDFType, reference, name
+from borb.pdf.primitives import reference, name
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class BuildXRefVisitor(WriteNewVisitor):

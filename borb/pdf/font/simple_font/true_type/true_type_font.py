@@ -2,15 +2,21 @@
 # -*- coding: utf-8 -*-
 """Load TrueType fonts for PDF embedding."""
 
+from __future__ import annotations
+
 import pathlib
 import typing
 
 from borb.pdf import CompositeFont
 from borb.pdf.font.adobe_glyph_list import AdobeGlyphList
 from borb.pdf.font.composite_font.cid_type_0_font import CIDType0Font
-from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.simple_font import SimpleFont
-from borb.pdf.primitives import name, stream, PDFType
+from borb.pdf.primitives import name, stream
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.font.font import Font
+    from borb.pdf.primitives import PDFType
+    from fontTools.ttLib import TTFont  # type: ignore[import-not-found,import-untyped]
 
 
 class TrueTypeFont(SimpleFont):
@@ -26,7 +32,7 @@ class TrueTypeFont(SimpleFont):
 
     @staticmethod
     def __get_cmap_for_type_0_font(
-        ttf_font_file: "fontTools.ttLib.ttFont.TTFont",  # type: ignore[name-defined]
+        ttf_font_file: TTFont,
     ) -> stream:
         """Build a ToUnicode CMap from TrueType glyph names."""
         # fmt: off
@@ -92,7 +98,7 @@ class TrueTypeFont(SimpleFont):
         return CMap(to_unicode_stream)
 
     @staticmethod
-    def __get_font_descriptor(ttf_font_file: "fontTools.ttLib.ttFont.TTFont") -> dict:  # type: ignore[name-defined]
+    def __get_font_descriptor(ttf_font_file: TTFont) -> dict:
         """Build the PDF font descriptor from the TrueType font metrics."""
         # determine FontBBox, CapHeight
         try:
@@ -162,7 +168,7 @@ class TrueTypeFont(SimpleFont):
         return font_file_stream
 
     @staticmethod
-    def __get_font_name(ttf_font_file: "fontTools.ttLib.ttFont.TTFont") -> str:  # type: ignore[name-defined]
+    def __get_font_name(ttf_font_file: TTFont) -> str:
 
         # derive the font_name
         font_name: str = next(
@@ -198,7 +204,7 @@ class TrueTypeFont(SimpleFont):
         return font_name_without_special_chars
 
     @staticmethod
-    def __true_type_from_file(where_from: pathlib.Path) -> "Font":
+    def __true_type_from_file(where_from: pathlib.Path) -> Font:
         """Build a simple TrueType font from the supplied font file."""
         # get the bytes
         font_file_bytes: bytes = b""
@@ -276,7 +282,7 @@ class TrueTypeFont(SimpleFont):
         return true_type_font
 
     @staticmethod
-    def __type_0_font_from_file(where_from: pathlib.Path) -> "Font":
+    def __type_0_font_from_file(where_from: pathlib.Path) -> Font:
         """Build an Identity-encoded composite font from a TrueType file."""
         # get the bytes
         font_file_bytes: bytes = b""
@@ -361,7 +367,7 @@ class TrueTypeFont(SimpleFont):
     #
 
     @staticmethod
-    def from_file(where_from: typing.Union[str, pathlib.Path]) -> "Font":
+    def from_file(where_from: typing.Union[str, pathlib.Path]) -> Font:
         """Load an existing .ttf file and build the corresponding PDF font.
 
         :param where_from: Local file path to the TrueType font.

@@ -2,15 +2,19 @@
 # -*- coding: utf-8 -*-
 """Heading elements that populate the document outline."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
-from borb.pdf.font.font import Font
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.text.paragraph import Paragraph
-from borb.pdf.page import Page
 from borb.pdf.table_of_contents import TableOfContents
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.font.font import Font
+    from borb.pdf.page import Page
 
 
 class Heading(Paragraph):

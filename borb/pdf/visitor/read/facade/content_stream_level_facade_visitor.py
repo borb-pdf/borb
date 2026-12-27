@@ -3,11 +3,15 @@
 
 """Read PDF operands from a decoded content stream."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType
 from borb.pdf.visitor.read.facade.facade_visitor import FacadeVisitor
-from borb.pdf.visitor.read.read_visitor import ReadVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
+    from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 
 class ContentStreamLevelFacadeVisitor(FacadeVisitor):

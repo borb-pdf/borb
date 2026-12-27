@@ -9,6 +9,8 @@ This class allows for customization of table appearance, such as font size,
 padding, alignment, and the designation of headers.
 """
 
+from __future__ import annotations
+
 import typing
 
 from borb.pdf.color.x11_color import X11Color
@@ -57,7 +59,7 @@ class TableUtil:
         padding_right: int = 0,
         padding_top: int = 0,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
-    ) -> "Table":
+    ) -> Table:
         """Create a `Table` instance from 2D tabular data.
 
         The `from_2d_data` method is a static method that generates a table from a 2D list of data,

@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Write a referenced object in obj/endobj form."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import reference, PDFType
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import reference, PDFType
 
 
 class ReferencedObjectVisitor(WriteNewVisitor):

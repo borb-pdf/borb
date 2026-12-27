@@ -2,12 +2,18 @@
 # -*- coding: utf-8 -*-
 """Define image events and their placement metadata."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType, name, stream
+from borb.pdf.primitives import stream
 from borb.pdf.toolkit.event import Event
 from borb.pdf.visitor.read.image_decoder.decode_image_stream import decode_image_stream
+
+if typing.TYPE_CHECKING:
+    from PIL.Image import Image as PILImage  # type: ignore[import-not-found]
+    from borb.pdf.page import Page
+    from borb.pdf.primitives import PDFType, name
 
 
 class ImageEvent(Event):
@@ -91,7 +97,7 @@ class ImageEvent(Event):
         """Return the stored image payload without decoding it."""
         return self.__image
 
-    def get_image_as_pil_image(self) -> typing.Any:
+    def get_image_as_pil_image(self) -> PILImage:
         """Decode the stored payload into a new Pillow RGBA image.
 
         A standalone stencil is returned as black pixels with its coverage

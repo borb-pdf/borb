@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Provide common helpers for cross-reference and trailer readers."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class XRefVisitor(ReadVisitor):

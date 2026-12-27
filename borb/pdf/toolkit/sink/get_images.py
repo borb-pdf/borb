@@ -2,12 +2,16 @@
 # -*- coding: utf-8 -*-
 """Collect image events and decode them with Pillow."""
 
+from __future__ import annotations
+
 import io
 import typing
 
-from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.sink.sink import Sink
 from borb.pdf.toolkit.source.event.image_event import ImageEvent
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.toolkit.event import Event
 
 
 class GetImages(Sink):

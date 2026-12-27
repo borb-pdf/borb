@@ -2,15 +2,20 @@
 # -*- coding: utf-8 -*-
 """Image containing a barcode."""
 
+from __future__ import annotations
+
 import enum
 import math
 import typing
 
-from borb.pdf.color.color import Color
-from borb.pdf.color.rgb_color import RGBColor
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.image.image import Image
 from borb.pdf.layout_element.layout_element import LayoutElement
+
+if typing.TYPE_CHECKING:
+    from PIL.Image import Image as PILImage  # type: ignore[import-not-found]
+    from borb.pdf.color.color import Color
+    from borb.pdf.color.rgb_color import RGBColor
 
 
 class Barcode(Image):
@@ -152,7 +157,7 @@ class Barcode(Image):
         size: typing.Tuple[int, int],
         background_color: Color = X11Color.WHITE,
         stroke_color: Color = X11Color.BLACK,
-    ) -> "PIL.Image.Image":  # type: ignore[name-defined]
+    ) -> PILImage:
         """Generate the barcode image for the specified data."""
         # determine raw modules using barcode library
         modules: typing.List[bool] = []

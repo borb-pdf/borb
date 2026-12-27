@@ -2,8 +2,14 @@
 # -*- coding: utf-8 -*-
 """Define the event emitted after the pipeline processes a page."""
 
-from borb.pdf.page import Page
+from __future__ import annotations
+
 from borb.pdf.toolkit.event import Event
+
+import typing
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.page import Page
 
 
 class EndPageEvent(Event):

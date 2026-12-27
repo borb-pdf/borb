@@ -2,13 +2,17 @@
 # -*- coding: utf-8 -*-
 """Draw bounding boxes around selected text events."""
 
+from __future__ import annotations
+
 import typing
 
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.shape.shape import Shape
-from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.sink.sink import Sink
 from borb.pdf.toolkit.source.event.text_event import TextEvent
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.toolkit.event import Event
 
 
 class DrawBoundingBoxes(Sink):

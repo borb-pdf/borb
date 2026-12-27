@@ -2,12 +2,17 @@
 # -*- coding: utf-8 -*-
 """Base type for PDF form fields."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.font.font import Font
 from borb.pdf.layout_element.layout_element import LayoutElement
-from borb.pdf.page import Page
-from borb.pdf.primitives import name, PDFType
+from borb.pdf.primitives import name
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.font.font import Font
+    from borb.pdf.page import Page
+    from borb.pdf.primitives import PDFType
 
 
 class FormField(LayoutElement):

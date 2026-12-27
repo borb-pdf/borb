@@ -2,10 +2,15 @@
 # -*- coding: utf-8 -*-
 """Read hexadecimal string tokens without decoding their payloads."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType, hexstr
+from borb.pdf.primitives import hexstr
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class HexStrVisitor(ReadVisitor):

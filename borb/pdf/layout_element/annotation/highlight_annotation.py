@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Highlight annotation with page-relative quadrilateral coordinates."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.annotation.annotation import Annotation
 from borb.pdf.layout_element.layout_element import LayoutElement
-from borb.pdf.page import Page
 from borb.pdf.primitives import name
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.page import Page
 
 
 class HighlightAnnotation(Annotation):

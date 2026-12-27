@@ -2,7 +2,14 @@
 # -*- coding: utf-8 -*-
 """Represent RGB colors and convert them to other formats."""
 
+from __future__ import annotations
+
 from borb.pdf.color.color import Color
+
+import typing
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.hsv_color import HSVColor
 
 
 class RGBColor(Color):
@@ -80,7 +87,7 @@ class RGBColor(Color):
         """
         return f"#{self.__red:02X}{self.__green:02X}{self.__blue:02X}"
 
-    def to_hsv_color(self) -> "HSVColor":  # type: ignore[name-defined]
+    def to_hsv_color(self) -> HSVColor:
         """
         Convert the RGB color to an HSV color.
 
@@ -121,6 +128,6 @@ class RGBColor(Color):
 
         return HSVColor(hue=h, saturation=s, value=v)
 
-    def to_rgb_color(self) -> "RGBColor":
+    def to_rgb_color(self) -> RGBColor:
         """Return this color unchanged."""
         return self

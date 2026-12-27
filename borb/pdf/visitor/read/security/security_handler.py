@@ -2,9 +2,12 @@
 # -*- coding: utf-8 -*-
 """Select a PDF security handler and apply the document's crypt filters."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import stream
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import stream
 
 
 class SecurityHandler:
@@ -160,7 +163,7 @@ class SecurityHandler:
     @staticmethod
     def get_security_handler(
         encryption: dict, file_ids: typing.Any, password: typing.Union[str, bytes]
-    ) -> "SecurityHandler":
+    ) -> SecurityHandler:
         """Return the authenticated handler selected by the encryption dictionary."""
         if encryption.get("Filter") != "Standard":
             raise NotImplementedError("Unsupported PDF security handler.")

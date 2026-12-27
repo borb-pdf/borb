@@ -2,10 +2,15 @@
 # -*- coding: utf-8 -*-
 """Read PDF date strings."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType, datestr
+from borb.pdf.primitives import datestr
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class DateStrVisitor(ReadVisitor):

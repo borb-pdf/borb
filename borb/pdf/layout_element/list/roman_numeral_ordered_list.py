@@ -2,9 +2,15 @@
 # -*- coding: utf-8 -*-
 """List of layout elements with Roman numeral labels."""
 
-from borb.pdf.layout_element.layout_element import LayoutElement
+from __future__ import annotations
+
 from borb.pdf.layout_element.list.ordered_list import OrderedList
 from borb.pdf.layout_element.text.chunk import Chunk
+
+import typing
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class RomanNumeralOrderedList(OrderedList):
@@ -45,7 +51,7 @@ class RomanNumeralOrderedList(OrderedList):
 
     def append_layout_element(
         self, layout_element: LayoutElement
-    ) -> "RomanNumeralOrderedList":
+    ) -> RomanNumeralOrderedList:
         """Append an item with a Roman numeral index.
 
         :param layout_element: Element to append.

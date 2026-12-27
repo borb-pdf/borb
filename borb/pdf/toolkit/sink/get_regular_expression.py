@@ -2,13 +2,18 @@
 # -*- coding: utf-8 -*-
 """Find regular-expression matches in reconstructed page text."""
 
+from __future__ import annotations
+
 import collections
 import typing
 
 from borb.pdf.page_size import PageSize
-from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.sink.sink import Sink
 from borb.pdf.toolkit.source.event.text_event import TextEvent
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.toolkit.event import Event
+    import re
 
 MatchType = collections.namedtuple(
     "MatchType", ["bounding_boxes", "font_color", "font_size", "font", "re_match"]
@@ -22,7 +27,7 @@ class GetRegularExpression(Sink):
     # CONSTRUCTOR
     #
 
-    def __init__(self, pattern: typing.Union[str, "re.Pattern"]):  # type: ignore[name-defined]
+    def __init__(self, pattern: typing.Union[str, re.Pattern]):
         """Set the pattern used to find matches.
 
         :param pattern: The regular expression pattern used for text extraction. Can

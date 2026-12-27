@@ -5,11 +5,11 @@
 from __future__ import annotations
 
 import typing
-from borb.pdf.primitives import stream
 from borb.pdf.visitor.read.image_decoder.image_color_space import ImageColorSpace
 
 if typing.TYPE_CHECKING:
     from PIL.Image import Image as PILImage  # type: ignore[import-not-found]
+    from borb.pdf.primitives import stream
 
 
 class RepairedJPXImageDecoder:

@@ -2,10 +2,10 @@
 # -*- coding: utf-8 -*-
 """Build an A4 portrait PDF with styled content blocks."""
 
-import pathlib
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.document import Document
 from borb.pdf.document_layout.document_layout import DocumentLayout
@@ -17,7 +17,6 @@ from borb.pdf.layout_element.image.qr_code import QRCode
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.list.ordered_list import OrderedList
 from borb.pdf.layout_element.list.unordered_list import UnorderedList
-from borb.pdf.layout_element.shape.map import Map
 from borb.pdf.layout_element.shape.map_of_europe import MapOfEurope
 from borb.pdf.layout_element.shape.map_of_the_contiguous_united_states_of_america import (
     MapOfTheContiguousUnitedStatesOfAmerica,
@@ -34,9 +33,14 @@ from borb.pdf.layout_element.text.code_snippet import CodeSnippet
 from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousParagraph
 from borb.pdf.layout_element.text.paragraph import Paragraph
 from borb.pdf.page import Page
-from borb.pdf.page_layout.page_layout import PageLayout
 from borb.pdf.page_layout.single_column_layout import SingleColumnLayout
 from borb.pdf.visitor.pdf import PDF
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.layout_element.shape.map import Map
+    from borb.pdf.page_layout.page_layout import PageLayout
+    import pathlib
 
 
 class A4Portrait(DocumentLayout):
@@ -151,7 +155,7 @@ class A4Portrait(DocumentLayout):
         shirt_logo_type: Avatar.ShirtLogoType = Avatar.ShirtLogoType.BEAR,
         skin_color_type: Avatar.SkinColorType = Avatar.SkinColorType.LIGHT,
         top_of_head_type: Avatar.TopOfHeadType = Avatar.TopOfHeadType.SHORT_HAIR_SIDES,
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a customizable avatar to the document.
 
@@ -214,7 +218,7 @@ class A4Portrait(DocumentLayout):
         shirt_logo_type: Avatar.ShirtLogoType = Avatar.ShirtLogoType.BEAR,
         skin_color_type: Avatar.SkinColorType = Avatar.SkinColorType.LIGHT,
         top_of_head_type: Avatar.TopOfHeadType = Avatar.TopOfHeadType.SHORT_HAIR_SIDES,
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a customizable avatar to the document alongside a title and descriptive text.
 
@@ -271,7 +275,7 @@ class A4Portrait(DocumentLayout):
         xs: typing.List[float],
         ys: typing.List[str],
         y_label: typing.Optional[str] = None,
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a bar chart to the A4 portrait document.
 
@@ -318,7 +322,7 @@ class A4Portrait(DocumentLayout):
         xs: typing.List[float],
         ys: typing.List[str],
         y_label: typing.Optional[str] = None,
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """Add a bar chart along with descriptive text to the A4 portrait document.
 
         This method inserts a bar chart into the document, using the provided data for the x and y axes.
@@ -363,7 +367,7 @@ class A4Portrait(DocumentLayout):
         self.__add_title_and_text(chart, text, title)
         return self
 
-    def append_big_number(self, big_number: str) -> "A4Portrait":
+    def append_big_number(self, big_number: str) -> A4Portrait:
         """
         Add a prominently displayed big number to the document.
 
@@ -398,7 +402,7 @@ class A4Portrait(DocumentLayout):
 
     def append_big_number_and_text(
         self, big_number: str, text: str, title: str
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a big number with accompanying text and title to the document.
 
@@ -437,7 +441,7 @@ class A4Portrait(DocumentLayout):
         self.__add_title_and_text("Number", text, title)
         return self
 
-    def append_blank(self) -> "A4Portrait":
+    def append_blank(self) -> A4Portrait:
         """
         Add a blank page to the A4 portrait document.
 
@@ -459,7 +463,7 @@ class A4Portrait(DocumentLayout):
         self.__layout.next_page()
         return self
 
-    def append_code_snippet(self, code: str) -> "A4Portrait":
+    def append_code_snippet(self, code: str) -> A4Portrait:
         """
         Add a code snippet to the A4 portrait document.
 
@@ -491,7 +495,7 @@ class A4Portrait(DocumentLayout):
 
     def append_code_snippet_and_text(
         self, code: str, text: str, title: str
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a code snippet along with descriptive text to the A4 portrait document.
 
@@ -526,9 +530,7 @@ class A4Portrait(DocumentLayout):
         self.__add_title_and_text(max_code_snippet, text, title)
         return self
 
-    def append_image(
-        self, url_or_path: typing.Union[str, pathlib.Path]
-    ) -> "A4Portrait":
+    def append_image(self, url_or_path: typing.Union[str, pathlib.Path]) -> A4Portrait:
         """
         Add an image to the A4 portrait document.
 
@@ -554,7 +556,7 @@ class A4Portrait(DocumentLayout):
         path_or_url: typing.Union[pathlib.Path, str],
         text: str,
         title: str,
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add an image along with descriptive text to the A4 portrait document.
 
@@ -588,7 +590,7 @@ class A4Portrait(DocumentLayout):
         ys: typing.List[typing.List[float]],
         x_label: typing.Optional[str] = None,
         y_label: typing.Optional[str] = None,
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a line chart to the A4 portrait document.
 
@@ -641,7 +643,7 @@ class A4Portrait(DocumentLayout):
         ys: typing.List[typing.List[float]],
         x_label: typing.Optional[str] = None,
         y_label: typing.Optional[str] = None,
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a line chart along with descriptive text to the A4 portrait document.
 
@@ -694,7 +696,7 @@ class A4Portrait(DocumentLayout):
 
     def append_map_of_europe(
         self, marked_countries: typing.List[str] = []
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """Add a map of Europe.
 
         :param marked_countries: Names of countries to highlight.
@@ -720,7 +722,7 @@ class A4Portrait(DocumentLayout):
 
     def append_map_of_europe_and_text(
         self, text: str, title: str, marked_countries: typing.List[str] = []
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """Add a map of Europe, a title, and accompanying text.
 
         :param marked_countries: Names of countries to highlight.
@@ -751,7 +753,7 @@ class A4Portrait(DocumentLayout):
 
     def append_map_of_the_contiguous_united_states(
         self, marked_states: typing.List[str] = []
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """Add a map of the contiguous United States.
 
         :param marked_states: Names of states to highlight.
@@ -777,7 +779,7 @@ class A4Portrait(DocumentLayout):
 
     def append_map_of_the_contiguous_united_states_and_text(
         self, text: str, title: str, marked_states: typing.List[str] = []
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """Add a map of the contiguous United States, a title, and accompanying text.
 
         :param marked_states: Names of states to highlight.
@@ -808,7 +810,7 @@ class A4Portrait(DocumentLayout):
 
     def append_map_of_the_united_states(
         self, marked_states: typing.List[str] = []
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """Add a map of the United States.
 
         :param marked_states: Names of states to highlight.
@@ -834,7 +836,7 @@ class A4Portrait(DocumentLayout):
 
     def append_map_of_the_united_states_and_text(
         self, text: str, title: str, marked_states: typing.List[str] = []
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """Add a map of the United States, a title, and accompanying text.
 
         :param marked_states: Names of states to highlight.
@@ -865,7 +867,7 @@ class A4Portrait(DocumentLayout):
 
     def append_map_of_the_world(
         self, marked_countries: typing.List[str] = []
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """Add a map of the world.
 
         :param marked_countries: Names of countries to highlight.
@@ -891,7 +893,7 @@ class A4Portrait(DocumentLayout):
 
     def append_map_of_the_world_and_text(
         self, text: str, title: str, marked_countries: typing.List[str] = []
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """Add a map of the world, a title, and accompanying text.
 
         :param marked_countries: Names of countries to highlight.
@@ -920,7 +922,7 @@ class A4Portrait(DocumentLayout):
         self.__add_title_and_text(map, text, title)
         return self
 
-    def append_ordered_list(self, list_data: typing.List[str]) -> "A4Portrait":
+    def append_ordered_list(self, list_data: typing.List[str]) -> A4Portrait:
         """
         Add an ordered list to the A4 portrait document.
 
@@ -938,7 +940,7 @@ class A4Portrait(DocumentLayout):
 
     def append_ordered_list_and_text(
         self, list_data: typing.List[str], text: str, title: str
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add an ordered list and descriptive text to the A4 portrait document.
 
@@ -965,7 +967,7 @@ class A4Portrait(DocumentLayout):
         xs: typing.List[float],
         ys: typing.List[str],
         y_label: typing.Optional[str] = None,
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a pie chart to the A4 portrait document.
 
@@ -1012,7 +1014,7 @@ class A4Portrait(DocumentLayout):
         xs: typing.List[float],
         ys: typing.List[str],
         y_label: typing.Optional[str] = None,
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a pie chart along with descriptive text to the A4 portrait document.
 
@@ -1058,7 +1060,7 @@ class A4Portrait(DocumentLayout):
         self.__add_title_and_text(chart, text, title)
         return self
 
-    def append_qr_code(self, url: str) -> "A4Portrait":
+    def append_qr_code(self, url: str) -> A4Portrait:
         """
         Add a QR code to the A4 portrait document.
 
@@ -1079,7 +1081,7 @@ class A4Portrait(DocumentLayout):
         self.__update_counter(qr_code)
         return self
 
-    def append_qr_code_and_text(self, text: str, title: str, url: str) -> "A4Portrait":
+    def append_qr_code_and_text(self, text: str, title: str, url: str) -> A4Portrait:
         """
         Add a QR code and descriptive text to the A4 portrait document.
 
@@ -1106,7 +1108,7 @@ class A4Portrait(DocumentLayout):
         self.__add_title_and_text(qr_code, text, title)
         return self
 
-    def append_quote(self, author: str, quote: str) -> "A4Portrait":
+    def append_quote(self, author: str, quote: str) -> A4Portrait:
         """
         Add a quote to the A4 portrait document.
 
@@ -1162,7 +1164,7 @@ class A4Portrait(DocumentLayout):
 
     def append_quote_and_text(
         self, author: str, quote: str, text: str, title: str
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a quote along with descriptive text to the A4 portrait document.
 
@@ -1222,7 +1224,7 @@ class A4Portrait(DocumentLayout):
         self.__add_title_and_text("Quote", text, title)
         return self
 
-    def append_section_title(self, title: str) -> "A4Portrait":
+    def append_section_title(self, title: str) -> A4Portrait:
         """
         Add a section title to the document, styled prominently to differentiate from regular text.
 
@@ -1242,7 +1244,7 @@ class A4Portrait(DocumentLayout):
         )
         return self
 
-    def append_single_column_of_text(self, text: str) -> "A4Portrait":
+    def append_single_column_of_text(self, text: str) -> A4Portrait:
         """
         Add a single column of text to the A4 portrait document.
 
@@ -1258,7 +1260,7 @@ class A4Portrait(DocumentLayout):
 
     def append_table(
         self, tabular_data: typing.List[typing.List[typing.Any]]
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a table to the A4 portrait document.
 
@@ -1294,7 +1296,7 @@ class A4Portrait(DocumentLayout):
 
     def append_table_and_text(
         self, tabular_data: typing.List[typing.List[str]], text: str, title: str
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add a table along with descriptive text to the A4 portrait document.
 
@@ -1333,9 +1335,7 @@ class A4Portrait(DocumentLayout):
         self.__add_title_and_text(max_table, text, title)
         return self
 
-    def append_two_columns_of_text(
-        self, text_left: str, text_right: str
-    ) -> "A4Portrait":
+    def append_two_columns_of_text(self, text_left: str, text_right: str) -> A4Portrait:
         """
         Add two columns of text to the A4 portrait document.
 
@@ -1372,7 +1372,7 @@ class A4Portrait(DocumentLayout):
         )
         return self
 
-    def append_unordered_list(self, list_data: typing.List[str]) -> "A4Portrait":
+    def append_unordered_list(self, list_data: typing.List[str]) -> A4Portrait:
         """
         Add an unordered list to the A4 portrait document.
 
@@ -1390,7 +1390,7 @@ class A4Portrait(DocumentLayout):
 
     def append_unordered_list_and_text(
         self, list_data: typing.List[str], text: str, title: str
-    ) -> "A4Portrait":
+    ) -> A4Portrait:
         """
         Add an unordered list along with descriptive text to the A4 portrait document.
 
@@ -1412,7 +1412,7 @@ class A4Portrait(DocumentLayout):
         self.__add_title_and_text(l, text, title)
         return self
 
-    def save(self, path: str) -> "A4Portrait":
+    def save(self, path: str) -> A4Portrait:
         """Save the A4Portrait to a specified file path.
 
         This method writes the current A4Portrait document to the given file path.

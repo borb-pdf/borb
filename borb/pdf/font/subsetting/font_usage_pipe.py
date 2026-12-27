@@ -2,12 +2,16 @@
 # -*- coding: utf-8 -*-
 """Collect characters and glyph IDs used by fonts in a page content stream."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.font.font import Font
 from borb.pdf.font.subsetting.wrapped_operator_Tj import WrappedOperatorTj
 from borb.pdf.primitives import hexstr
 from borb.pdf.toolkit.source.operator.source import Source
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.font.font import Font
 
 
 class FontUsagePipe(Source):

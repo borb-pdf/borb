@@ -9,15 +9,19 @@ displaying alerts. This class allows for a more interactive user experience with
 PDF documents.
 """
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
-from borb.pdf.document import Document
 from borb.pdf.layout_element.form.button import Button
 from borb.pdf.layout_element.layout_element import LayoutElement
-from borb.pdf.page import Page
 from borb.pdf.primitives import stream, name
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.document import Document
+    from borb.pdf.page import Page
 
 
 class JavascriptButton(Button):

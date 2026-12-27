@@ -2,6 +2,8 @@
 # -*- coding: utf-8 -*-
 """Define primitive values used by the PDF object model."""
 
+from __future__ import annotations
+
 import datetime
 import typing
 
@@ -98,7 +100,7 @@ class reference:
         index_in_parent_stream: typing.Optional[int] = None,
         is_in_use: bool = True,
         parent_stream_object_nr: typing.Optional[int] = None,
-        referenced_object: typing.Optional["PDFType"] = None,
+        referenced_object: typing.Optional[PDFType] = None,
     ):
         """Initialize a reference with any known lookup information.
 
@@ -118,7 +120,7 @@ class reference:
         self.__generation_nr: int = generation_nr
         self.__byte_offset: typing.Optional[int] = byte_offset
         self.__id: typing.Optional[int] = id
-        self.__referenced_object: typing.Optional["PDFType"] = referenced_object
+        self.__referenced_object: typing.Optional[PDFType] = referenced_object
         self.__is_in_use: bool = is_in_use
         self.__index_in_parent_stream: typing.Optional[int] = index_in_parent_stream
         self.__parent_stream_object_nr: typing.Optional[int] = parent_stream_object_nr
@@ -161,7 +163,7 @@ class reference:
         """Return the containing object stream number, or None."""
         return self.__parent_stream_object_nr
 
-    def get_referenced_object(self) -> typing.Optional["PDFType"]:
+    def get_referenced_object(self) -> typing.Optional[PDFType]:
         """Return the stored resolved object, or None."""
         return self.__referenced_object
 

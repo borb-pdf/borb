@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Filter events by odd zero-based page index."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.pipe import Pipe
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.toolkit.event import Event
 
 
 class OddPages(Pipe):

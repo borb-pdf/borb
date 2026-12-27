@@ -2,8 +2,12 @@
 # -*- coding: utf-8 -*-
 """Evaluate sampled and calculator tint functions."""
 
+from __future__ import annotations
+
 import typing
-from borb.pdf.primitives import stream
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import stream
 
 
 class ImageTintFunction:

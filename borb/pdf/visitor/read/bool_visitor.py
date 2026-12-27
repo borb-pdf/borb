@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Read the PDF Boolean keywords true and false."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class BoolVisitor(ReadVisitor):

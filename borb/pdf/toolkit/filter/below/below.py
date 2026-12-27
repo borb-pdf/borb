@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Filter events by a maximum y-coordinate."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.pipe import Pipe
 from borb.pdf.toolkit.source.event.image_event import ImageEvent
 from borb.pdf.toolkit.source.event.shape_fill_event import ShapeFillEvent
 from borb.pdf.toolkit.source.event.shape_stroke_event import ShapeStrokeEvent
 from borb.pdf.toolkit.source.event.text_event import TextEvent
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.toolkit.event import Event
 
 
 class Below(Pipe):

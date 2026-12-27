@@ -2,10 +2,16 @@
 # -*- coding: utf-8 -*-
 """Measure text using a composite font's descendant font."""
 
+from __future__ import annotations
+
 from borb.pdf.font.adobe_glyph_list import AdobeGlyphList
 from borb.pdf.font.cmap import CMap
-from borb.pdf.font.composite_font.cid_type_0_font import CIDType0Font
 from borb.pdf.font.font import Font
+
+import typing
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.font.composite_font.cid_type_0_font import CIDType0Font
 
 
 class CompositeFont(Font):

@@ -2,14 +2,19 @@
 # -*- coding: utf-8 -*-
 """Dispatch reads for complete PDF documents."""
 
+from __future__ import annotations
+
 import logging
 import re
 import typing
 
-from borb.pdf.primitives import PDFType, reference, stream
-from borb.pdf.visitor.read.read_visitor import ReadVisitor
+from borb.pdf.primitives import reference
 from borb.pdf.visitor.read.security.security_handler import SecurityHandler
 from borb.pdf.visitor.read.facade.facade_visitor import FacadeVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType, stream
+    from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 
 class DocumentLevelFacadeVisitor(FacadeVisitor):
@@ -98,7 +103,7 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
 
     def append_to_xref(
         self, refs: typing.List[reference]
-    ) -> "DocumentLevelFacadeVisitor":
+    ) -> DocumentLevelFacadeVisitor:
         """Append cross-reference entries in the order supplied and return this visitor."""
         self.__xref.extend(refs)
         return self
@@ -202,7 +207,7 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
 
     def mark_reference_as_being_resolved(
         self, ref: reference
-    ) -> "DocumentLevelFacadeVisitor":
+    ) -> DocumentLevelFacadeVisitor:
         """Mark this exact reference instance as being resolved and return this visitor."""
         self.__references_being_resolved.add(id(ref))
         return self

@@ -2,13 +2,17 @@
 # -*- coding: utf-8 -*-
 """Paragraph of styled chunks that selects a truncation point when measured."""
 
+from __future__ import annotations
+
 import functools
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.text.chunk import Chunk
 from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousParagraph
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class SelfTruncatingHeterogeneousParagraph(HeterogeneousParagraph):

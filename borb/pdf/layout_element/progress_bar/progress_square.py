@@ -2,12 +2,16 @@
 # -*- coding: utf-8 -*-
 """Square whose filled width represents progress toward a maximum."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.progress_bar.progress_bar import ProgressBar
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class ProgressSquare(ProgressBar):

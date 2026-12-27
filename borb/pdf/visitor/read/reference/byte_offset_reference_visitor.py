@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Resolve indirect references to file offsets."""
 
+from __future__ import annotations
+
 import logging
 import typing
 
-from borb.pdf.primitives import PDFType, reference
-from borb.pdf.visitor.read.read_visitor import ReadVisitor
 from borb.pdf.visitor.read.reference.generic_reference_visitor import (
     GenericReferenceVisitor,
 )
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType, reference
+    from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 
 class ByteOffsetReferenceVisitor(GenericReferenceVisitor):

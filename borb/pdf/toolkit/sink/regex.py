@@ -2,13 +2,17 @@
 # -*- coding: utf-8 -*-
 """Find regular-expression matches and their page rectangles."""
 
+from __future__ import annotations
+
 import re
 import typing
 
-from borb.pdf.toolkit.event import Event
 from borb.pdf.page_size import PageSize
 from borb.pdf.toolkit.sink.sink import Sink
 from borb.pdf.toolkit.source.event.text_event import TextEvent
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.toolkit.event import Event
 
 # define a Rectangle
 RectangleType = typing.Tuple[float, float, float, float]

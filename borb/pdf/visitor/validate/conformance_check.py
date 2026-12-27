@@ -6,9 +6,12 @@ This class encapsulates all necessary metadata and logic required to verify whet
 a given object conforms to a specific requirement in the PDF standard.
 """
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.conformance import Conformance
+if typing.TYPE_CHECKING:
+    from borb.pdf.conformance import Conformance
 
 
 class ConformanceCheck:

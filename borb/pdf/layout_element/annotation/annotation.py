@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Base element for positioning PDF annotations."""
 
+from __future__ import annotations
+
 import functools
 import typing
 
-from borb.pdf.color.color import Color
-from borb.pdf.color.rgb_color import RGBColor
 from borb.pdf.layout_element.layout_element import LayoutElement
-from borb.pdf.page import Page
 from borb.pdf.primitives import name
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.color.rgb_color import RGBColor
+    from borb.pdf.page import Page
 
 
 class Annotation(LayoutElement, dict):

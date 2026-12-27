@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 """Build a résumé in A4 portrait format."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.document import Document
 from borb.pdf.document_layout.document_layout import DocumentLayout
@@ -15,12 +16,15 @@ from borb.pdf.layout_element.smart_art.tags import Tags
 from borb.pdf.layout_element.table.flexible_column_width_table import (
     FlexibleColumnWidthTable,
 )
-from borb.pdf.layout_element.table.table import Table
 from borb.pdf.layout_element.text.paragraph import Paragraph
 from borb.pdf.page import Page
-from borb.pdf.page_layout.page_layout import PageLayout
 from borb.pdf.page_layout.single_column_layout import SingleColumnLayout
 from borb.pdf.visitor.pdf import PDF
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.layout_element.table.table import Table
+    from borb.pdf.page_layout.page_layout import PageLayout
 
 
 class A4PortraitResume(DocumentLayout):
@@ -81,7 +85,7 @@ class A4PortraitResume(DocumentLayout):
         # short info
         # fmt: off
         short_info_table: Table = FlexibleColumnWidthTable(number_of_columns=1, number_of_rows=7)
-        short_info_table.append_layout_element(Image(self.__profile_picture, size=(120, 120)))
+        short_info_table.append_layout_element(Image(typing.cast(str, self.__profile_picture), size=(120, 120)))
         short_info_table.append_layout_element(self.__left_side_header("HONORS & AWARDS"))
         short_info_table.append_layout_element(self.__left_side_list(self.__honors_and_awards))
         short_info_table.append_layout_element(self.__left_side_header("LANGUAGES"))
@@ -207,7 +211,7 @@ class A4PortraitResume(DocumentLayout):
     # PUBLIC
     #
 
-    def append_honors_or_award(self, honor_or_award: str) -> "A4PortraitResume":
+    def append_honors_or_award(self, honor_or_award: str) -> A4PortraitResume:
         """
         Add an honor or award to the résumé.
 
@@ -222,7 +226,7 @@ class A4PortraitResume(DocumentLayout):
 
     def append_language_and_proficiency(
         self, language: str, proficiency_on_a_scale_of_1_to_5: int
-    ) -> "A4PortraitResume":
+    ) -> A4PortraitResume:
         """
         Add a language and its proficiency level to the résumé.
 
@@ -240,7 +244,7 @@ class A4PortraitResume(DocumentLayout):
         ]
         return self
 
-    def append_skill(self, skill: str) -> "A4PortraitResume":
+    def append_skill(self, skill: str) -> A4PortraitResume:
         """
         Add a skill to the résumé.
 
@@ -259,7 +263,7 @@ class A4PortraitResume(DocumentLayout):
         from_date: str,
         tags: typing.List[str],
         to_date: str,
-    ) -> "A4PortraitResume":
+    ) -> A4PortraitResume:
         """
         Add a work experience entry to the résumé.
 
@@ -277,7 +281,7 @@ class A4PortraitResume(DocumentLayout):
         self.__work_experience += [(company, from_date, to_date, description, tags)]
         return self
 
-    def save(self, path: str) -> "A4PortraitResume":
+    def save(self, path: str) -> A4PortraitResume:
         """Save the résumé to a specified file path.
 
         This method writes the current résumé document to the given file path.
@@ -292,7 +296,7 @@ class A4PortraitResume(DocumentLayout):
         PDF.write(what=self.__document, where_to=path)
         return self
 
-    def set_about_me(self, about_me: str) -> "A4PortraitResume":
+    def set_about_me(self, about_me: str) -> A4PortraitResume:
         """
         Set the candidate's 'About Me' section on the CV.
 
@@ -304,7 +308,7 @@ class A4PortraitResume(DocumentLayout):
         self.__about_me = about_me
         return self
 
-    def set_email(self, email: str) -> "A4PortraitResume":
+    def set_email(self, email: str) -> A4PortraitResume:
         """
         Set the candidate's email address on the CV.
 
@@ -316,7 +320,7 @@ class A4PortraitResume(DocumentLayout):
         self.__email = email
         return self
 
-    def set_linkedin(self, linkedin_url: str) -> "A4PortraitResume":
+    def set_linkedin(self, linkedin_url: str) -> A4PortraitResume:
         """
         Set the candidate's LinkedIn profile URL on the CV.
 
@@ -329,7 +333,7 @@ class A4PortraitResume(DocumentLayout):
         self.__linkedin = linkedin_url
         return self
 
-    def set_location(self, location: str) -> "A4PortraitResume":
+    def set_location(self, location: str) -> A4PortraitResume:
         """
         Set the candidate's location on the CV.
 
@@ -342,7 +346,7 @@ class A4PortraitResume(DocumentLayout):
         self.__location = location
         return self
 
-    def set_name(self, name: str) -> "A4PortraitResume":
+    def set_name(self, name: str) -> A4PortraitResume:
         """
         Set the candidate's name on the CV.
 
@@ -355,7 +359,7 @@ class A4PortraitResume(DocumentLayout):
         self.__name = name
         return self
 
-    def set_phone_nr(self, phone_nr: str) -> "A4PortraitResume":
+    def set_phone_nr(self, phone_nr: str) -> A4PortraitResume:
         """
         Set the phone number on the CV.
 
@@ -368,7 +372,7 @@ class A4PortraitResume(DocumentLayout):
         self.__phone_nr = phone_nr
         return self
 
-    def set_picture(self, picture_url: str) -> "A4PortraitResume":
+    def set_picture(self, picture_url: str) -> A4PortraitResume:
         """
         Set the profile picture for the résumé.
 
@@ -380,7 +384,7 @@ class A4PortraitResume(DocumentLayout):
         self.__profile_picture = picture_url
         return self
 
-    def set_twitter(self, twitter: str) -> "A4PortraitResume":
+    def set_twitter(self, twitter: str) -> A4PortraitResume:
         """
         Set the Twitter handle on the CV.
 

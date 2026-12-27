@@ -2,13 +2,17 @@
 # -*- coding: utf-8 -*-
 """Grid of layout elements with support for row and column spans."""
 
+from __future__ import annotations
+
 import functools
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.layout_element import LayoutElement
-from borb.pdf.page import Page
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.page import Page
 
 
 class Table(LayoutElement):
@@ -319,7 +323,7 @@ class Table(LayoutElement):
     # PUBLIC
     #
 
-    def append_layout_element(self, layout_element: LayoutElement) -> "Table":
+    def append_layout_element(self, layout_element: LayoutElement) -> Table:
         """Add a LayoutElement to the table.
 
         This method appends a specified LayoutElement (such as a TableCell, Row, or other
@@ -372,7 +376,7 @@ class Table(LayoutElement):
             if row in [r for r, _ in v]
         ]
 
-    def no_borders(self) -> "Table":
+    def no_borders(self) -> Table:
         """Remove all borders from the table.
 
         This method sets the border styles of the table and its cells to
@@ -389,7 +393,7 @@ class Table(LayoutElement):
             e._LayoutElement__border_color = None  # type: ignore[attr-defined]
         return self
 
-    def no_external_borders(self) -> "Table":
+    def no_external_borders(self) -> Table:
         """
         Disable the drawing of external borders for the table.
 
@@ -410,7 +414,7 @@ class Table(LayoutElement):
                 e._LayoutElement__border_width_left = 0  # type: ignore[attr-defined]
         return self
 
-    def no_internal_borders(self) -> "Table":
+    def no_internal_borders(self) -> Table:
         """
         Disable the drawing of internal borders for the table.
 
@@ -450,7 +454,7 @@ class Table(LayoutElement):
         padding_left: int,
         padding_right: int,
         padding_top: int,
-    ) -> "Table":
+    ) -> Table:
         """Set the padding for all cells in the table.
 
         This method applies the specified padding values to all cells in the table,
@@ -474,7 +478,7 @@ class Table(LayoutElement):
         self,
         even_row_color: typing.Optional[Color] = X11Color.LIGHT_GRAY,
         odd_row_color: typing.Optional[Color] = None,
-    ) -> "Table":
+    ) -> Table:
         """Apply a striped color pattern to the rows of the table.
 
         This method sets the background colors for even and odd rows in the

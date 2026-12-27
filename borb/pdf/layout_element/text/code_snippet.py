@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 """Preformatted code block rendered as a table."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.hex_color import HexColor
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
@@ -16,7 +17,10 @@ from borb.pdf.layout_element.table.flexible_column_width_table import (
 from borb.pdf.layout_element.table.table import Table
 from borb.pdf.layout_element.text.chunk import Chunk
 from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousParagraph
-from borb.pdf.page import Page
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.page import Page
 
 
 class CodeSnippet(LayoutElement):

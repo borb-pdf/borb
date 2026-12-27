@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Filter text events by approximate font color."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
-from borb.pdf.color.rgb_color import RGBColor
 from borb.pdf.color.x11_color import X11Color
-from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.pipe import Pipe
 from borb.pdf.toolkit.source.event.text_event import TextEvent
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.color.rgb_color import RGBColor
+    from borb.pdf.toolkit.event import Event
 
 
 class ByFontColor(Pipe):

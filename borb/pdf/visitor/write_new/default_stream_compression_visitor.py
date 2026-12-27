@@ -2,12 +2,16 @@
 # -*- coding: utf-8 -*-
 """Apply Flate compression to eligible streams."""
 
+from __future__ import annotations
+
 import typing
 
 from borb.pdf import Document
 from borb.pdf.primitives import stream, name, reference
-from borb.pdf.visitor.node_visitor import NodeVisitor
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.visitor.node_visitor import NodeVisitor
 
 
 class DefaultStreamCompressionVisitor(WriteNewVisitor):

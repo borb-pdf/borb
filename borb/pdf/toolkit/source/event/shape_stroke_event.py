@@ -2,10 +2,16 @@
 # -*- coding: utf-8 -*-
 """Define events for stroked paths in page content."""
 
-from borb.pdf.color.color import Color
-from borb.pdf.page import Page
+from __future__ import annotations
+
 from borb.pdf.toolkit.event import Event
-from borb.pdf.toolkit.source.operator.source import ShapeType
+
+import typing
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.page import Page
+    from borb.pdf.toolkit.source.operator.source import ShapeType
 
 
 class ShapeStrokeEvent(Event):

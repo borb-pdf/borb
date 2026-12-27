@@ -2,12 +2,16 @@
 # -*- coding: utf-8 -*-
 """Drawable map of Europe."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.shape.map import Map
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class MapOfEurope(Map):

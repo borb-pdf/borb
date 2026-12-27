@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Base type for a list of layout elements."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.layout_element.layout_element import LayoutElement
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class List(LayoutElement):
@@ -103,7 +107,7 @@ class List(LayoutElement):
     # PUBLIC
     #
 
-    def append_layout_element(self, layout_element: LayoutElement) -> "List":
+    def append_layout_element(self, layout_element: LayoutElement) -> List:
         """Append an item to the list.
 
         :param layout_element: Element to append.

@@ -2,12 +2,16 @@
 # -*- coding: utf-8 -*-
 """Define events for text in page content."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
-from borb.pdf.font.font import Font
-from borb.pdf.page import Page
 from borb.pdf.toolkit.event import Event
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.font.font import Font
+    from borb.pdf.page import Page
 
 
 class TextEvent(Event):

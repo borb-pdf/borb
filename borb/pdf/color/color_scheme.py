@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Generate related colors with HSV adjustments and RGB mixes."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.hsv_color import HSVColor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class ColorScheme:

@@ -2,16 +2,20 @@
 # -*- coding: utf-8 -*-
 """Handle the 'ID' PDF operator."""
 
+from __future__ import annotations
+
 import base64
 import typing
 import zlib
 
-from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType, stream
 from borb.pdf.toolkit.source.operator.operator import Operator
-from borb.pdf.toolkit.source.operator.source import (
-    Source,
-)
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.page import Page
+    from borb.pdf.primitives import PDFType, stream
+    from borb.pdf.toolkit.source.operator.source import (
+        Source,
+    )
 
 
 class OperatorID(Operator):

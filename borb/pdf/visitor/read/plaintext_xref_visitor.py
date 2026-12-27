@@ -2,12 +2,17 @@
 # -*- coding: utf-8 -*-
 """Read entries from plain-text PDF cross-reference tables."""
 
+from __future__ import annotations
+
 import logging
 import typing
 
-from borb.pdf.primitives import PDFType, reference
+from borb.pdf.primitives import reference
 from borb.pdf.visitor.read.pdf_bytes import PDFBytes
 from borb.pdf.visitor.read.xref_visitor import XRefVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class PlaintextXRefVisitor(XRefVisitor):

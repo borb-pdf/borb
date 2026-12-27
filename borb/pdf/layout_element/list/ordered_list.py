@@ -2,17 +2,21 @@
 # -*- coding: utf-8 -*-
 """List of layout elements with numeric labels."""
 
+from __future__ import annotations
+
 import functools
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.list.list import List
 from borb.pdf.layout_element.text.chunk import Chunk
 from borb.pdf.layout_element.text.homogeneous_paragraph import HomogeneousParagraph
 from borb.pdf.layout_element.text.paragraph import Paragraph
-from borb.pdf.page import Page
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.page import Page
 
 
 class OrderedList(List):
@@ -110,7 +114,7 @@ class OrderedList(List):
     # PUBLIC
     #
 
-    def append_layout_element(self, layout_element: LayoutElement) -> "List":
+    def append_layout_element(self, layout_element: LayoutElement) -> List:
         """Append an item with a sequential numeric index.
 
         :param layout_element: Element to append.

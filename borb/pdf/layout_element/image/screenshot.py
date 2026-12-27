@@ -5,12 +5,17 @@
 A failed desktop capture returns a blank image if Pillow is installed.
 """
 
+from __future__ import annotations
+
 import logging
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.layout_element.image.image import Image
 from borb.pdf.layout_element.layout_element import LayoutElement
+
+if typing.TYPE_CHECKING:
+    from PIL.Image import Image as PILImage  # type: ignore[import-not-found]
+    from borb.pdf.color.color import Color
 
 
 class Screenshot(Image):
@@ -129,7 +134,7 @@ class Screenshot(Image):
         include_layered_windows: bool = False,
         all_screens: bool = False,
         xdisplay: typing.Optional[str] = None,
-    ) -> "PIL.Image.Image":  # type: ignore[name-defined]
+    ) -> PILImage:
         """Capture a screenshot using the available image capture mechanism."""
         try:
             from PIL import ImageGrab  # type: ignore[import-untyped, import-not-found]

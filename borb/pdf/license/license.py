@@ -2,9 +2,14 @@
 # -*- coding: utf-8 -*-
 """Create and register software licenses."""
 
+from __future__ import annotations
+
 import datetime
 import pathlib
 import typing
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.license.version import Version
 
 
 class License:
@@ -23,7 +28,7 @@ TQIDAQAB
     __ADD_ONS: typing.List[str] = []
     __COMPANY: typing.Optional[str] = None
     __NAME: typing.Optional[str] = None
-    __MAX_VERSION: typing.Optional["Version"] = None
+    __MAX_VERSION: typing.Optional[Version] = None
     __MIN_DATE: typing.Optional[datetime.datetime] = None
     __MAX_DATE: typing.Optional[datetime.datetime] = None
 
@@ -45,7 +50,7 @@ TQIDAQAB
             return None
 
     @staticmethod
-    def __parse_version_str(s: typing.Optional[str]) -> typing.Optional["Version"]:
+    def __parse_version_str(s: typing.Optional[str]) -> typing.Optional[Version]:
         if s is None:
             return None
         try:
@@ -65,7 +70,7 @@ TQIDAQAB
         company: str,
         license_path: typing.Union[str, pathlib.Path],
         max_date: datetime.datetime,
-        max_version: "Version",
+        max_version: Version,
         min_date: datetime.datetime,
         name: str,
         private_key_path: typing.Union[str, pathlib.Path],
@@ -177,7 +182,7 @@ TQIDAQAB
         return License.__MAX_DATE
 
     @staticmethod
-    def get_max_version() -> typing.Optional["Version"]:
+    def get_max_version() -> typing.Optional[Version]:
         """Return the (max) version of the software that the license is valid for.
 
         :return: The version object, or None if the license is not registered.

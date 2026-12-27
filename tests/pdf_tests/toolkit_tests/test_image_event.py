@@ -251,7 +251,9 @@ class TestImageEvent(TestCase):
         )
         with self._get_event(source).get_image_as_pil_image() as image:
             for index, expected in enumerate(((255, 0, 0, 255), (0, 255, 0, 255))):
-                for actual, value in zip(image.getpixel((index, 0)), expected):
+                pixel = image.getpixel((index, 0))
+                assert isinstance(pixel, tuple)
+                for actual, value in zip(pixel, expected):
                     self.assertLessEqual(abs(actual - value), 2)
 
     def test_cal_rgb_ascii85_jpeg(self) -> None:
@@ -272,7 +274,9 @@ class TestImageEvent(TestCase):
             }
         )
         with self._get_event(source).get_image_as_pil_image() as image:
-            r, g, b, a = image.getpixel((0, 0))
+            pixel = image.getpixel((0, 0))
+            assert isinstance(pixel, tuple)
+            r, g, b, a = pixel
             self.assertGreaterEqual(r, 250)
             self.assertLessEqual(g, 5)
             self.assertLessEqual(b, 5)
@@ -331,7 +335,9 @@ class TestImageEvent(TestCase):
         with self._get_event(source).get_image_as_pil_image() as image:
             self.assertEqual(
                 [
-                    image.getpixel((x, y))[3]
+                    typing.cast(
+                        typing.Tuple[int, int, int, int], image.getpixel((x, y))
+                    )[3]
                     for y in range(image.height)
                     for x in range(image.width)
                 ],
@@ -341,7 +347,9 @@ class TestImageEvent(TestCase):
         with self._get_event(source).get_image_as_pil_image() as image:
             self.assertEqual(
                 [
-                    image.getpixel((x, y))[3]
+                    typing.cast(
+                        typing.Tuple[int, int, int, int], image.getpixel((x, y))
+                    )[3]
                     for y in range(image.height)
                     for x in range(image.width)
                 ],

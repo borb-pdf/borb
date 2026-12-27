@@ -7,7 +7,6 @@ from __future__ import annotations
 import typing
 import zlib
 
-from borb.pdf.primitives import stream
 from borb.pdf.visitor.read.image_decoder.standalone_image_decoder import (
     StandaloneImageDecoder,
 )
@@ -65,6 +64,7 @@ from borb.pdf.visitor.read.image_decoder.jpeg_image_decoder import JPEGImageDeco
 
 if typing.TYPE_CHECKING:
     from PIL.Image import Image as PILImage  # type: ignore[import-not-found]
+    from borb.pdf.primitives import stream
 
 
 # The first 500 eligible corpus PDFs were used to measure decoder frequency.

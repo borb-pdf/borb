@@ -2,13 +2,17 @@
 # -*- coding: utf-8 -*-
 """Link annotation that opens a URI."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.layout_element.annotation.annotation import Annotation
 from borb.pdf.layout_element.layout_element import LayoutElement
-from borb.pdf.page import Page
 from borb.pdf.primitives import name
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.page import Page
 
 
 class RemoteGoToAnnotation(Annotation):

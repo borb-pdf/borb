@@ -2,12 +2,16 @@
 # -*- coding: utf-8 -*-
 """Image element backed by an OpenAI image-generation request."""
 
+from __future__ import annotations
+
 import base64
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.layout_element.image.image import Image
 from borb.pdf.layout_element.layout_element import LayoutElement
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class OpenAIImage(Image):

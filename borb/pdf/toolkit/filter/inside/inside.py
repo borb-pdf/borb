@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Filter positioned events against page bounds."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.pipe import Pipe
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.toolkit.event import Event
 
 
 class Inside(Pipe):

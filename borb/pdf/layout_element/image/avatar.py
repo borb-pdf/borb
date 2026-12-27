@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Avatar image generated from configurable features."""
 
+from __future__ import annotations
+
 import enum
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.hex_color import HexColor
-from borb.pdf.color.rgb_color import RGBColor
 from borb.pdf.layout_element.image.image import Image
 from borb.pdf.layout_element.layout_element import LayoutElement
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.color.rgb_color import RGBColor
 
 
 class Avatar(Image):

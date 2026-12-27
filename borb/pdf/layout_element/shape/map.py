@@ -2,16 +2,20 @@
 # -*- coding: utf-8 -*-
 """Drawable map constructed from GeoJSON geometry."""
 
+from __future__ import annotations
+
 import functools
 import math
 import typing
 
-from borb.pdf.color.color import Color
-from borb.pdf.color.rgb_color import RGBColor
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.shape.shape import Shape
-from borb.pdf.page import Page
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.color.rgb_color import RGBColor
+    from borb.pdf.page import Page
 
 PolygonType: typing.TypeAlias = typing.List[typing.Tuple[float, float]]
 PolygonsType: typing.TypeAlias = typing.List[PolygonType]
@@ -355,7 +359,7 @@ class Map(Shape):
         # restore graphics state
         LayoutElement._append_to_content_stream(page=page, bytes_or_string="Q\n")
 
-    def rotate(self, angle_in_degrees: float) -> "Map":
+    def rotate(self, angle_in_degrees: float) -> Map:
         """
         Rotate the Shape clockwise by the specified angle in degrees.
 
@@ -381,7 +385,7 @@ class Map(Shape):
         # return
         return out
 
-    def scale_by_factor(self, x_factor: float = 1, y_factor: float = 1) -> "Shape":
+    def scale_by_factor(self, x_factor: float = 1, y_factor: float = 1) -> Shape:
         """
         Scale this Shape by the given factors along the x and y axes.
 
@@ -408,7 +412,7 @@ class Map(Shape):
         # return
         return out
 
-    def scale_to_fit(self, size: typing.Tuple[int, int]) -> "Shape":
+    def scale_to_fit(self, size: typing.Tuple[int, int]) -> Shape:
         """
         Scale this Shape proportionally to fit within the given (width, height) dimensions.
 
@@ -446,7 +450,7 @@ class Map(Shape):
         # apply
         return self.scale_by_factor(x_factor=ratio, y_factor=ratio)
 
-    def set_fill_color(self, fill_color: Color, name: str) -> "Map":
+    def set_fill_color(self, fill_color: Color, name: str) -> Map:
         """Set the fill color for a specific region on the map.
 
         This method allows you to specify a region by its name and assign a fill color to it.
@@ -462,7 +466,7 @@ class Map(Shape):
         self.__name_to_fill_color[name] = fill_color
         return self
 
-    def set_stroke_color(self, name: str, stroke_color: Color) -> "Map":
+    def set_stroke_color(self, name: str, stroke_color: Color) -> Map:
         """Set the stroke (border) color for a specific region on the map.
 
         This method allows you to specify a region by its name and assign a stroke color to its border.
@@ -478,7 +482,7 @@ class Map(Shape):
         self.__name_to_stroke_color[name] = stroke_color
         return self
 
-    def smooth(self) -> "Shape":
+    def smooth(self) -> Shape:
         """
         Apply Chaikin's algorithm to smooth the polygons within this Shape.
 

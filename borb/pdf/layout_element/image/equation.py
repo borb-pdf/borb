@@ -2,15 +2,19 @@
 # -*- coding: utf-8 -*-
 """Render mathematical expressions as high-resolution images with Matplotlib."""
 
+from __future__ import annotations
+
 import io
 import math
 import typing
 
-from borb.pdf.color.color import Color
-from borb.pdf.color.rgb_color import RGBColor
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.image.image import Image
 from borb.pdf.layout_element.layout_element import LayoutElement
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.color.rgb_color import RGBColor
 
 
 class Equation(Image):

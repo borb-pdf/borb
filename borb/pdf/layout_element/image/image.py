@@ -2,14 +2,19 @@
 # -*- coding: utf-8 -*-
 """Image element for embedding a picture on a PDF page."""
 
+from __future__ import annotations
+
 import io
 import pathlib
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.layout_element.layout_element import LayoutElement
-from borb.pdf.page import Page
 from borb.pdf.primitives import name, stream
+
+if typing.TYPE_CHECKING:
+    from PIL.Image import Image as PILImage  # type: ignore[import-not-found]
+    from borb.pdf.color.color import Color
+    from borb.pdf.page import Page
 
 
 class Image(LayoutElement):
@@ -21,9 +26,7 @@ class Image(LayoutElement):
 
     def __init__(
         self,
-        bytes_path_pil_image_or_url: typing.Union[  # type: ignore[name-defined]
-            bytes, pathlib.Path, "PIL.Image.Image", str  # type: ignore[name-defined]
-        ],
+        bytes_path_pil_image_or_url: typing.Union[bytes, pathlib.Path, PILImage, str],
         background_color: typing.Optional[Color] = None,
         border_color: typing.Optional[Color] = None,
         border_dash_pattern: typing.Optional[typing.List[int]] = None,
@@ -109,7 +112,7 @@ class Image(LayoutElement):
             vertical_alignment=vertical_alignment,
         )
         self.__image_source = bytes_path_pil_image_or_url
-        self.__image: typing.Optional["PIL.Image.Image"] = None  # type: ignore[name-defined]
+        self.__image: typing.Optional[PILImage] = None
         self.__size: typing.Optional[typing.Tuple[int, int]] = size
 
     #
@@ -174,8 +177,12 @@ class Image(LayoutElement):
             self.__image = self.__image.convert("RGBA")
 
             # get pixel level information and build byte-array
+            pixels = typing.cast(
+                typing.Iterable[typing.Tuple[int, int, int, int]],
+                self.__image.getdata(),
+            )
             s0: typing.List[typing.Tuple[int, int, int]] = [
-                (pixel[0], pixel[1], pixel[2]) for pixel in self.__image.getdata()
+                (pixel[0], pixel[1], pixel[2]) for pixel in pixels
             ]
 
             # flatten
@@ -199,7 +206,11 @@ class Image(LayoutElement):
 
         # get raw <alpha> bytes
         assert self.__image is not None
-        smask_bytes: bytes = bytes([a for r, g, b, a in self.__image.getdata()])
+        pixels = typing.cast(
+            typing.Iterable[typing.Tuple[int, int, int, int]],
+            self.__image.getdata(),
+        )
+        smask_bytes: bytes = bytes([a for r, g, b, a in pixels])
 
         # compression
         import zlib

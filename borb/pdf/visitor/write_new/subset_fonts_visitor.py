@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Subset embedded TrueType fonts during PDF writing."""
 
+from __future__ import annotations
+
 import typing
 
 from borb.pdf.font.font import Font
 from borb.pdf.font.subsetting.font_usage import FontUsage
 from borb.pdf.font.subsetting.true_type_font_subsetter import TrueTypeFontSubsetter
 from borb.pdf.primitives import reference, stream
-from borb.pdf.visitor.node_visitor import NodeVisitor
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.visitor.node_visitor import NodeVisitor
 
 
 class SubsetFontsVisitor(WriteNewVisitor):

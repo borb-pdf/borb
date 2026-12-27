@@ -1,3 +1,4 @@
+import ast
 import collections
 import pathlib
 import re
@@ -36,9 +37,13 @@ class CheckSomethingTemplate:
     #
 
     @staticmethod
-    def __strip_comment(line: str) -> str:
-        # Remove inline comments, but keep code
-        return line.split("#", 1)[0].strip() + "\n"
+    def __is_type_checking_guard(node: ast.expr) -> bool:
+        return (isinstance(node, ast.Name) and node.id == "TYPE_CHECKING") or (
+            isinstance(node, ast.Attribute)
+            and isinstance(node.value, ast.Name)
+            and node.value.id == "typing"
+            and node.attr == "TYPE_CHECKING"
+        )
 
     #
     # PUBLIC
@@ -91,90 +96,108 @@ class CheckSomethingTemplate:
 
     def perform_check_on_file(self, file: pathlib.Path) -> None:
         self.__number_of_files_checked += 1
-        lines: typing.List[typing.Tuple[int, str]] = []
         try:
-            with open(file, "r") as fh:
-                lines = [(i, x) for i, x in enumerate(fh.readlines())]
-        except:
-            return
-
-        # gather all imports
-        imports = [
-            (i, CheckSomethingTemplate.__strip_comment(x))
-            for i, x in lines
-            if x.lstrip().startswith("from ") and "import" in x
-        ]
-        imports += [
-            (i, CheckSomethingTemplate.__strip_comment(x))
-            for i, x in lines
-            if x.lstrip().startswith("import ")
-        ]
-
-        # remove self-imports
-        imports = [(i, x) for i, x in imports if not x.startswith("from borb.")]
-
-        # remove KNOWN_EXCEPTIONS
-        imports = [
-            (i, x)
-            for i, x in imports
-            if x
-            not in [
-                "import base64\n",
-                "import black\n",
-                "import collections\n",
-                "import copy\n",
-                "import datetime\n",
-                "import enum\n",
-                "import functools\n",
-                "import hashlib\n",
-                "import io\n",
-                "import itertools\n",
-                "import json\n",
-                "import logging\n",
-                "import math\n",
-                "import os\n",
-                "import pathlib\n",
-                "import random\n",
-                "import re\n",
-                "import requests\n",
-                "import setuptools\n",
-                "import sys\n",
-                "import threading\n",
-                "import typing\n",
-                "import zlib\n",
-            ]
-        ]
-
-        # Image decoding needs Pillow and binary format packing. These imports
-        # are permitted only in the image decoder package; Pillow remains optional.
-        if file.parent.name == "image_decoder":
-            imports = [
-                (i, x)
-                for i, x in imports
-                if x
-                not in [
-                    "from __future__ import annotations\n",
-                    "from bisect import bisect_right\n",
-                    "import operator\n",
-                    "from io import BytesIO\n",
-                    "from struct import pack\n",
-                    "from struct import unpack_from\n",
-                    "from PIL import Image\n",
-                    "from PIL import ImageCms\n",
-                    "from PIL import UnidentifiedImageError\n",
-                    "from PIL.Image import Image as PILImage\n",
-                ]
-            ]
-
-        for i, x in imports:
-            self.__warnings += [
+            syntax = ast.parse(file.read_text(encoding="utf-8"), filename=str(file))
+        except (OSError, SyntaxError, UnicodeError) as error:
+            self.__warnings.append(
                 WarningType(
                     file=file,
                     function=None,
-                    line_number=i,
-                    text=f"Forbidden import {x}",
+                    line_number=getattr(error, "lineno", None),
+                    text=f"Unable to check file: {error}",
                 )
-            ]
+            )
+            return
+
+        # Each import is identified by its module, name and alias.
+        # An empty module denotes a plain import.
+        allowed_imports: typing.Set[typing.Tuple[str, str, typing.Optional[str]]] = {
+            ("", name, None)
+            for name in (
+                "base64",
+                "black",
+                "collections",
+                "copy",
+                "datetime",
+                "enum",
+                "functools",
+                "hashlib",
+                "io",
+                "itertools",
+                "json",
+                "logging",
+                "math",
+                "os",
+                "pathlib",
+                "random",
+                "re",
+                "requests",
+                "setuptools",
+                "sys",
+                "threading",
+                "typing",
+                "zlib",
+            )
+        }
+        allowed_imports.add(("__future__", "annotations", None))
+
+        # Optional dependencies are allowed only for static type checking.
+        type_checking_imports = {
+            ("PIL.Image", "Image", "PILImage"),
+            ("fontTools.ttLib", "TTFont", None),
+            ("types", "ModuleType", None),
+        }
+        type_checking_nodes = {
+            child
+            for node in syntax.body
+            if isinstance(node, ast.If)
+            and CheckSomethingTemplate.__is_type_checking_guard(node.test)
+            for child in node.body
+            if isinstance(child, (ast.Import, ast.ImportFrom))
+        }
+
+        # Image decoding has a small, separate set of permitted imports.
+        if file.parent.name == "image_decoder":
+            allowed_imports.update(
+                {
+                    ("bisect", "bisect_right", None),
+                    ("", "operator", None),
+                    ("io", "BytesIO", None),
+                    ("struct", "pack", None),
+                    ("struct", "unpack_from", None),
+                    ("PIL", "Image", None),
+                    ("PIL", "ImageCms", None),
+                    ("PIL", "UnidentifiedImageError", None),
+                }
+            )
+
+        # Examine every import, including imports inside functions and classes.
+        for node in ast.walk(syntax):
+            if not isinstance(node, (ast.Import, ast.ImportFrom)):
+                continue
+
+            module = ""
+            if isinstance(node, ast.ImportFrom):
+                module = "." * node.level + (node.module or "")
+                if module.startswith("borb."):
+                    continue
+
+            permitted = allowed_imports
+            if node in type_checking_nodes:
+                permitted = allowed_imports | type_checking_imports
+            if all(
+                (module, alias.name, alias.asname) in permitted for alias in node.names
+            ):
+                continue
+
+            self.__warnings.append(
+                WarningType(
+                    file=file,
+                    function=None,
+                    line_number=node.lineno,
+                    text=f"Forbidden import {ast.unparse(node)}",
+                )
+            )
 
 
 if __name__ == "__main__":

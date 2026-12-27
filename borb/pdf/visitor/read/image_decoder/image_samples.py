@@ -2,7 +2,13 @@
 # -*- coding: utf-8 -*-
 """Unpack and normalize PDF image samples."""
 
-from borb.pdf.primitives import stream
+from __future__ import annotations
+
+
+import typing
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import stream
 
 
 class ImageSamples:

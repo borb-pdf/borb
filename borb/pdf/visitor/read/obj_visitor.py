@@ -2,9 +2,11 @@
 # -*- coding: utf-8 -*-
 """Read indirect PDF objects and streams."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import PDFType, stream
+from borb.pdf.primitives import stream
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 if typing.TYPE_CHECKING:
@@ -12,6 +14,7 @@ if typing.TYPE_CHECKING:
         DocumentLevelFacadeVisitor,
     )
     from borb.pdf.visitor.read.security.security_handler import SecurityHandler
+    from borb.pdf.primitives import PDFType
 
 
 class ObjVisitor(ReadVisitor):
@@ -26,7 +29,7 @@ class ObjVisitor(ReadVisitor):
     #
 
     def __visit_object_body(
-        self, offset: int, facade: "DocumentLevelFacadeVisitor"
+        self, offset: int, facade: DocumentLevelFacadeVisitor
     ) -> typing.Optional[typing.Tuple[PDFType, int]]:
         """Read the object value and any following stream using the active object context."""
         # The dictionary and stream are read with the same object numbers.
@@ -220,7 +223,7 @@ class ObjVisitor(ReadVisitor):
 
         facade = self.get_root()
         assert isinstance(facade, DocumentLevelFacadeVisitor)
-        handler: typing.Optional["SecurityHandler"] = (
+        handler: typing.Optional[SecurityHandler] = (
             facade._DocumentLevelFacadeVisitor__security_handler  # type: ignore[attr-defined]
         )
         # Plain PDFs do not need an encryption context.

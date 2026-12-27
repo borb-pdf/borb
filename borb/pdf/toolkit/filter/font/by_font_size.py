@@ -2,11 +2,15 @@
 # -*- coding: utf-8 -*-
 """Filter text events by a font-size range."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.pipe import Pipe
 from borb.pdf.toolkit.source.event.text_event import TextEvent
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.toolkit.event import Event
 
 
 class ByFontSize(Pipe):

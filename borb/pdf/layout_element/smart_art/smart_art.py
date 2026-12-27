@@ -10,11 +10,11 @@ sequences, steps, or categorized information. This class allows you to combine t
 and aesthetically pleasing visuals in your documents.
 """
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.x11_color import X11Color
-from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.smart_art.bending_process import BendingProcess
 from borb.pdf.layout_element.smart_art.block_list import BasicBlockList
 from borb.pdf.layout_element.smart_art.circular_process import CircularProcess
@@ -43,6 +43,10 @@ from borb.pdf.layout_element.smart_art.vertical_bullet_list import VerticalBulle
 from borb.pdf.layout_element.smart_art.vertical_equation import VerticalEquation
 from borb.pdf.layout_element.smart_art.vertical_picture_list import VerticalPictureList
 from borb.pdf.layout_element.smart_art.vertical_process import VerticalProcess
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.layout_element.layout_element import LayoutElement
 
 
 class SmartArt:

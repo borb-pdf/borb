@@ -2,11 +2,16 @@
 # -*- coding: utf-8 -*-
 """Recover cross-reference entries by scanning indirect-object headers."""
 
+from __future__ import annotations
+
 import re
 import typing
 
-from borb.pdf.primitives import PDFType, reference
+from borb.pdf.primitives import reference
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
 
 
 class RebuiltXREFVisitor(ReadVisitor):

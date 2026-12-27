@@ -2,12 +2,17 @@
 # -*- coding: utf-8 -*-
 """Chart image generated from a Matplotlib figure."""
 
+from __future__ import annotations
+
 import io
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.layout_element.image.image import Image
 from borb.pdf.layout_element.layout_element import LayoutElement
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from types import ModuleType
 
 
 class Chart(Image):
@@ -19,7 +24,7 @@ class Chart(Image):
 
     def __init__(
         self,
-        matplotlib_plt: "matplotlib.pyplot",  # type: ignore[name-defined]
+        matplotlib_plt: ModuleType,
         background_color: typing.Optional[Color] = None,
         border_color: typing.Optional[Color] = None,
         border_dash_pattern: typing.Optional[typing.List[int]] = None,
@@ -101,11 +106,11 @@ class Chart(Image):
     #
 
     @staticmethod
-    def __get_image(matplotlib_plt: "matplotlib.pyplot") -> bytes:  # type: ignore[name-defined]
+    def __get_image(matplotlib_plt: ModuleType) -> bytes:
 
         # try setting the dpi
         try:
-            matplotlib_plt.dpi = max(600, matplotlib_plt.dpi)
+            matplotlib_plt.dpi = max(600, matplotlib_plt.dpi)  # type: ignore[attr-defined]
         except:
             pass
 

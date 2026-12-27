@@ -2,13 +2,17 @@
 # -*- coding: utf-8 -*-
 """Group of layout elements positioned around a circle."""
 
+from __future__ import annotations
+
 import math
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.meta.layout_element_group import LayoutElementGroup
 from borb.pdf.layout_element.text.paragraph import Paragraph
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
 
 
 class CircularLayoutElementGroup(LayoutElementGroup):

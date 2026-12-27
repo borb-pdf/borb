@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 """Look up the standard PDF font families and variants."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.courier.courier import Courier
 from borb.pdf.font.simple_font.courier.courier_bold import CourierBold
 from borb.pdf.font.simple_font.courier.courier_bold_italic import CourierBoldItalic
@@ -21,6 +22,9 @@ from borb.pdf.font.simple_font.times.times_bold import TimesBold
 from borb.pdf.font.simple_font.times.times_bold_italic import TimesBoldItalic
 from borb.pdf.font.simple_font.times.times_italic import TimesItalic
 from borb.pdf.font.simple_font.zapfdingbats.zapfdingbats import ZapfDingbats
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.font.font import Font
 
 
 class Standard14Fonts:

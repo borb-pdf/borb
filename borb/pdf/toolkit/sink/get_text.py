@@ -2,12 +2,16 @@
 # -*- coding: utf-8 -*-
 """Reconstruct each page’s text from positioned events."""
 
+from __future__ import annotations
+
 import typing
 
 from borb.pdf.page_size import PageSize
-from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.sink.sink import Sink
 from borb.pdf.toolkit.source.event.text_event import TextEvent
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.toolkit.event import Event
 
 
 class GetText(Sink):

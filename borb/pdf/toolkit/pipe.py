@@ -2,9 +2,12 @@
 # -*- coding: utf-8 -*-
 """Define the base component of an event pipeline."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.toolkit.event import Event
+if typing.TYPE_CHECKING:
+    from borb.pdf.toolkit.event import Event
 
 
 class Pipe:
@@ -26,7 +29,7 @@ class Pipe:
     # PUBLIC
     #
 
-    def get_next(self) -> typing.Optional["Pipe"]:
+    def get_next(self) -> typing.Optional[Pipe]:
         """Return the downstream pipe, or None if no pipe is configured."""
         return self.__next
 
@@ -37,7 +40,7 @@ class Pipe:
         """
         pass
 
-    def set_next(self, pipe: "Pipe") -> "Pipe":
+    def set_next(self, pipe: Pipe) -> Pipe:
         """Set the downstream pipe and return this pipe."""
         self.__next = pipe
         return self

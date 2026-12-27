@@ -2,13 +2,18 @@
 # -*- coding: utf-8 -*-
 """Observe text operands before the standard Tj operator decodes them."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.font.font import Font
-from borb.pdf.page import Page
-from borb.pdf.primitives import PDFType, name
+from borb.pdf.primitives import name
 from borb.pdf.toolkit.source.operator.operator_Tj import OperatorTj
-from borb.pdf.toolkit.source.operator.source import Source
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.font.font import Font
+    from borb.pdf.page import Page
+    from borb.pdf.primitives import PDFType
+    from borb.pdf.toolkit.source.operator.source import Source
 
 
 class WrappedOperatorTj(OperatorTj):

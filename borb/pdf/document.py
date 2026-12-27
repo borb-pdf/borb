@@ -2,12 +2,17 @@
 # -*- coding: utf-8 -*-
 """Manage PDF documents, page trees, and metadata."""
 
+from __future__ import annotations
+
 import datetime
 import typing
 
-from borb.pdf.conformance import Conformance
 from borb.pdf.page import Page
-from borb.pdf.primitives import name, hexstr, PDFType, datestr
+from borb.pdf.primitives import name, hexstr, datestr
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.conformance import Conformance
+    from borb.pdf.primitives import PDFType
 
 
 class Document(dict):
@@ -111,7 +116,7 @@ class Document(dict):
     # PUBLIC
     #
 
-    def append_document(self, other: "Document") -> "Document":
+    def append_document(self, other: Document) -> Document:
         """Append the other document's pages without copying them.
 
         :param other: The document that supplies the pages.
@@ -127,7 +132,7 @@ class Document(dict):
         # return
         return self
 
-    def append_page(self, page: Page) -> "Document":
+    def append_page(self, page: Page) -> Document:
         """Append a page and link it to this document.
 
         :param page: The page to append.
@@ -242,7 +247,7 @@ class Document(dict):
         """Return the title from the document information dictionary, or None."""
         return self.get("Trailer", {}).get("Info", {}).get("Title", None)
 
-    def insert_page(self, page: Page, index: int = -1) -> "Document":
+    def insert_page(self, page: Page, index: int = -1) -> Document:
         """Insert a page at the given position in the page tree.
 
         :param page: The page to insert.
@@ -295,7 +300,7 @@ class Document(dict):
         # return
         return self
 
-    def pop_page(self, index: int) -> "Document":
+    def pop_page(self, index: int) -> Document:
         """Remove a page from the page tree and return this document.
 
         :param index: A zero-based index, or -1 for the last page.

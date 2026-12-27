@@ -2,10 +2,13 @@
 # -*- coding: utf-8 -*-
 """Define the base event type for PDF content processing."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.document import Document
-from borb.pdf.page import Page
+if typing.TYPE_CHECKING:
+    from borb.pdf.document import Document
+    from borb.pdf.page import Page
 
 
 class Event:

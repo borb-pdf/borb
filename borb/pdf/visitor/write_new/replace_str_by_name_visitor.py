@@ -2,12 +2,17 @@
 # -*- coding: utf-8 -*-
 """Convert selected string values in cross-referenced objects to PDF names."""
 
+from __future__ import annotations
+
 import typing
 
 from borb.pdf.document import Document
-from borb.pdf.primitives import PDFType, name
-from borb.pdf.visitor.node_visitor import NodeVisitor
+from borb.pdf.primitives import name
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import PDFType
+    from borb.pdf.visitor.node_visitor import NodeVisitor
 
 
 class ReplaceStrByNameVisitor(WriteNewVisitor):

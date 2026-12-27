@@ -2,14 +2,18 @@
 # -*- coding: utf-8 -*-
 """Add a structure tree root when the conformance requires tagged PDF."""
 
+from __future__ import annotations
+
 import re
 import typing
 
-from borb.pdf.conformance import Conformance
-from borb.pdf.page import Page
 from borb.pdf.primitives import name, stream
 from borb.pdf.visitor.read.compression.decode_stream import decode_stream
 from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.conformance import Conformance
+    from borb.pdf.page import Page
 
 
 class InjectStructTreeRootVisitor(WriteNewVisitor):

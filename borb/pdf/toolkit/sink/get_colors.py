@@ -2,16 +2,20 @@
 # -*- coding: utf-8 -*-
 """Estimate text and shape colors by page."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.color.color import Color
 from borb.pdf.color.hsv_color import HSVColor
-from borb.pdf.color.rgb_color import RGBColor
-from borb.pdf.toolkit.event import Event
 from borb.pdf.toolkit.sink.sink import Sink
 from borb.pdf.toolkit.source.event.shape_fill_event import ShapeFillEvent
 from borb.pdf.toolkit.source.event.shape_stroke_event import ShapeStrokeEvent
 from borb.pdf.toolkit.source.event.text_event import TextEvent
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.color.color import Color
+    from borb.pdf.color.rgb_color import RGBColor
+    from borb.pdf.toolkit.event import Event
 
 
 class GetColors(Sink):

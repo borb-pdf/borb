@@ -2,9 +2,14 @@
 # -*- coding: utf-8 -*-
 """Read character-to-Unicode mappings from PDF CMap streams."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.primitives import stream, name
+from borb.pdf.primitives import stream
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.primitives import name
 
 
 class CMap(stream):

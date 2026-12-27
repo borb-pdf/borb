@@ -2,10 +2,14 @@
 # -*- coding: utf-8 -*-
 """Arrange elements in one column per page."""
 
+from __future__ import annotations
+
 import typing
 
-from borb.pdf.page import Page
 from borb.pdf.page_layout.multi_column_layout import MultiColumnLayout
+
+if typing.TYPE_CHECKING:
+    from borb.pdf.page import Page
 
 
 class SingleColumnLayout(MultiColumnLayout):
