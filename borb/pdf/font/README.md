@@ -13,6 +13,7 @@ PDF specification. A `CompositeFont` uses a descendant font for its metrics;
 classDiagram
     Font <|-- SimpleFont
     SimpleFont <|-- Type1Font
+    SimpleFont <|-- Type3Font
     Type1Font <|-- StandardType1Font
     SimpleFont <|-- TrueTypeFont
     Font <|-- CompositeFont
@@ -37,6 +38,24 @@ maps a character code to Unicode:
 `Font.get_character_code()` performs the reverse lookup and returns `-1` for
 unmapped text. Character codes, Unicode text, and glyph IDs are not
 interchangeable.
+
+## Type 3 font dictionaries
+
+[`Type3Font`](simple_font/type_3_font.py) preserves the font dictionary and
+uses its encoding or ToUnicode CMap for text extraction. Its glyph descriptions
+are PDF content streams in `/CharProcs`; `get_glyph_stream(character_code)`
+returns the corresponding stream without executing it.
+
+Type 3 widths are defined in glyph space. `get_glyph_width(character_code)`
+uses the horizontal component of `/FontMatrix` to normalize each advance to
+the same thousandths-of-an-em convention used by the text operators.
+The PDF specification defines a horizontal advance even for rotated glyphs
+(see [PDF Reference, Type 3 font dictionaries](https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/pdfreference1.6.pdf#page=413)).
+
+This supports reading and positioning text without painting the glyph
+content. Arbitrary glyph names without a Unicode mapping remain unmapped.
+The toolkit does not yet execute CharProcs; images or vector graphics painted
+inside those streams are not emitted as separate events.
 
 ## Use and subset fonts
 

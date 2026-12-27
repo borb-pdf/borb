@@ -8,6 +8,7 @@ from borb.pdf.font.cmap import CMap
 from borb.pdf.font.composite_font.cid_type_0_font import CIDType0Font
 from borb.pdf.font.composite_font.composite_font import CompositeFont
 from borb.pdf.font.font import Font
+from borb.pdf.font.simple_font.type_3_font import Type3Font
 from borb.pdf.primitives import name
 from borb.pdf.toolkit.source.event.text_event import TextEvent
 
@@ -160,3 +161,23 @@ class TestTextPositions(unittest.TestCase):
         self.assertAlmostEqual(positions[1][0], 106.67)
         self.assertAlmostEqual(events[0].get_width(), 13.34)
         self.assertAlmostEqual(events[0].get_height(), 20)
+
+    def test_type_3_font_advances(self) -> None:
+        """Use Type 3 font-space widths and only the horizontal matrix component."""
+        font = Type3Font()
+        font.update(
+            {
+                "FontMatrix": [0.002, 0.001, 0, 0.003, 0, 0],
+                "FirstChar": 65,
+                "LastChar": 66,
+                "Widths": [400, 500],
+                "Encoding": {"Differences": [65, name("A"), name("B")]},
+            }
+        )
+        events = self.__get_events(
+            b"BT /F1 10 Tf 50 Tz 2 Tc 1 0 0 1 100 200 Tm (AB) Tj (A) Tj ET", font
+        )
+        self.assertEqual(events[0].get_text(), "AB")
+        self.assertEqual(events[0].get_glyph_positions(), [(100, 200), (105, 200)])
+        self.assertEqual(events[1].get_glyph_positions(), [(111, 200)])
+        self.assertAlmostEqual(events[0].get_width(), 10)

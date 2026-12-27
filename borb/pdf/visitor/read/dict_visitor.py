@@ -359,6 +359,26 @@ class DictVisitor(ReadVisitor):
             return retval
         return d
 
+    @staticmethod
+    def __convert_to_type_3_font(d: dict) -> dict:
+        """Preserve a Type 3 font dictionary as a simple font."""
+        from borb.pdf.font.font import Font
+
+        if not isinstance(d, dict):
+            return d
+        if isinstance(d, Font):
+            return d
+        if d.get("Type") != "Font":
+            return d
+        if d.get("Subtype") != "Type3":
+            return d
+
+        from borb.pdf.font.simple_font.type_3_font import Type3Font
+
+        retval = Type3Font()
+        retval.update(d)
+        return retval
+
     def __convert_to_unicode_to_cmap_in_font(self, f: "Font") -> "Font":  # type: ignore[name-defined]
         """Replace a raw ToUnicode stream with its parsed CMap object when possible."""
         from borb.pdf.font.cmap import CMap
@@ -458,6 +478,9 @@ class DictVisitor(ReadVisitor):
                 previous_value, i = previous_value_and_i
                 retval[previous_key] = previous_value
                 expect_key = True
+
+        # Type 3 fonts must be classified before matching standard font names.
+        retval = DictVisitor.__convert_to_type_3_font(retval)
 
         # /font/courier
         retval = DictVisitor.__convert_to_font_courier(retval)

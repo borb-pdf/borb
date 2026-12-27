@@ -68,6 +68,7 @@ from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
 from borb.pdf.font.simple_font.true_type.google_true_type_font import GoogleTrueTypeFont
 from borb.pdf.font.simple_font.true_type.true_type_font import TrueTypeFont
 from borb.pdf.font.simple_font.type_1_font import Type1Font
+from borb.pdf.font.simple_font.type_3_font import Type3Font
 from borb.pdf.layout_element.annotation.annotation import Annotation
 from borb.pdf.layout_element.annotation.circle_annotation import CircleAnnotation
 from borb.pdf.layout_element.annotation.free_text_annotation import FreeTextAnnotation

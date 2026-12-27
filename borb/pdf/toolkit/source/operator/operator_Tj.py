@@ -11,6 +11,7 @@ import typing
 from borb.pdf.font.composite_font.composite_font import CompositeFont
 from borb.pdf.font.font import Font
 from borb.pdf.font.simple_font.simple_font import SimpleFont
+from borb.pdf.font.simple_font.type_3_font import Type3Font
 from borb.pdf.page import Page
 from borb.pdf.primitives import PDFType, hexstr
 from borb.pdf.toolkit.source.operator.operator import Operator
@@ -48,6 +49,10 @@ class OperatorTj(Operator):
     @staticmethod
     def __get_glyph_width(font: Font, code: int) -> float:
         """Return the width of an encoded glyph in thousandths of an em."""
+        # Type 3 widths need the font matrix before the ordinary text scaling.
+        if isinstance(font, Type3Font):
+            return font.get_glyph_width(character_code=code)
+
         if isinstance(font, SimpleFont):
             widths = font.get("Widths") or []
             index = code - font.get("FirstChar", 0)
