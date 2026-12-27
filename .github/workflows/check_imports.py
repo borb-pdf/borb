@@ -145,6 +145,27 @@ class CheckSomethingTemplate:
             ]
         ]
 
+        # Image decoding needs Pillow and binary format packing. These imports
+        # are permitted only in the image decoder package; Pillow remains optional.
+        if file.parent.name == "image_decoder":
+            imports = [
+                (i, x)
+                for i, x in imports
+                if x
+                not in [
+                    "from __future__ import annotations\n",
+                    "from bisect import bisect_right\n",
+                    "import operator\n",
+                    "from io import BytesIO\n",
+                    "from struct import pack\n",
+                    "from struct import unpack_from\n",
+                    "from PIL import Image\n",
+                    "from PIL import ImageCms\n",
+                    "from PIL import UnidentifiedImageError\n",
+                    "from PIL.Image import Image as PILImage\n",
+                ]
+            ]
+
         for i, x in imports:
             self.__warnings += [
                 WarningType(
@@ -171,7 +192,6 @@ if __name__ == "__main__":
             "get_images.py",
             "google_true_type_font.py",
             "image.py",
-            "image_event.py",
             "legacy_security_handler.py",
             "license.py",
             "openai_image.py",
