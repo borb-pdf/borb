@@ -8,7 +8,7 @@ import datetime
 import typing
 
 from borb.pdf.page import Page
-from borb.pdf.primitives import name, hexstr, datestr
+from borb.pdf.primitives import name, hexstr, datestr, stream
 
 if typing.TYPE_CHECKING:
     from borb.pdf.conformance import Conformance
@@ -43,6 +43,38 @@ class Document(dict):
     #
     # PRIVATE
     #
+
+    def __get_file_specifications(self) -> typing.Dict[str, dict]:
+        # Read all leaves of the EmbeddedFiles name tree.
+        retval: typing.Dict[str, dict] = {}
+        todo = [
+            self.get("Trailer", {})
+            .get("Root", {})
+            .get("Names", {})
+            .get("EmbeddedFiles", {})
+        ]
+        seen: typing.Set[int] = set()
+        while todo:
+            node = todo.pop()
+            if not isinstance(node, dict) or id(node) in seen:
+                raise ValueError("Invalid embedded file name tree node.")
+            seen.add(id(node))
+            kids = node.get("Kids", [])
+            pairs = node.get("Names", [])
+            if (
+                not isinstance(kids, list)
+                or not isinstance(pairs, list)
+                or len(pairs) % 2
+            ):
+                raise ValueError("Invalid embedded file name tree node.")
+            todo.extend(kids)
+            for key, specification in zip(pairs[::2], pairs[1::2]):
+                if type(key) is not str or not isinstance(specification, dict):
+                    raise ValueError("Invalid embedded file name tree entry.")
+                if key in retval:
+                    raise ValueError(f"Duplicate embedded file name: {key!r}.")
+                retval[key] = specification
+        return retval
 
     @staticmethod
     def __get_now_as_date_str() -> str:
@@ -132,6 +164,47 @@ class Document(dict):
         # return
         return self
 
+    def append_file(self, key: str, payload: bytes) -> Document:
+        """Attach a named file and return this document.
+
+        :param key: The filename and unique attachment name.
+        :param payload: The exact bytes of the file.
+        :raises ValueError: If the name is empty or already present.
+        """
+        if not key:
+            raise ValueError("An embedded file must have a name.")
+        key = str(key)
+        self.__setup_document_skeleton()
+        specifications = self.__get_file_specifications()
+        if key in specifications:
+            raise ValueError(f"Duplicate embedded file name: {key!r}.")
+
+        embedded_file = stream(
+            {
+                name("Type"): name("EmbeddedFile"),
+                name("DecodedBytes"): bytes(payload),
+                name("Params"): {name("Size"): len(payload)},
+            }
+        )
+        specifications[key] = {
+            name("Type"): name("Filespec"),
+            name("F"): key,
+            name("UF"): key,
+            name("EF"): {name("F"): embedded_file, name("UF"): embedded_file},
+        }
+
+        # Store a flat name tree. The write visitor encodes and sorts its keys.
+        pairs: typing.List[PDFType] = []
+        for filename, specification in specifications.items():
+            pairs.extend([filename, specification])
+        self["Trailer"]["Root"].setdefault(name("Names"), {})[name("EmbeddedFiles")] = {
+            name("Names"): pairs
+        }
+
+        # Rebuild the cross-reference table to include the new objects.
+        self["XRef"] = []
+        return self
+
     def append_page(self, page: Page) -> Document:
         """Append a page and link it to this document.
 
@@ -179,6 +252,22 @@ class Document(dict):
             )
         except:
             return None
+
+    def get_files(self) -> typing.Dict[str, bytes]:
+        """Return the document-level attachments by name, with their exact bytes."""
+        from borb.pdf.visitor.read.compression.decode_stream import decode_stream
+
+        retval: typing.Dict[str, bytes] = {}
+        for key, specification in self.__get_file_specifications().items():
+            embedded_files = specification.get("EF", {})
+            if not isinstance(embedded_files, dict):
+                continue
+            for field in ("UF", "F", "DOS", "Mac", "Unix"):
+                embedded_file = embedded_files.get(field)
+                if isinstance(embedded_file, stream):
+                    retval[key] = bytes(decode_stream(embedded_file)["DecodedBytes"])
+                    break
+        return retval
 
     def get_keywords(self) -> typing.Optional[str]:
         """Return the keywords string from the document information dictionary, or None."""

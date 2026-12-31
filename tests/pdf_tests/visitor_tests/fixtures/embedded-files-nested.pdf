@@ -1,0 +1,176 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+/Names 8 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+>>
+/MediaBox [ 0.0 0.0 200 200 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 3
+>>
+stream
+q Q
+endstream
+endobj
+6 0 obj
+<<
+/Type /EmbeddedFile
+/Length 3
+>>
+stream
+one
+endstream
+endobj
+7 0 obj
+<<
+/F (shared\056txt)
+/EF <<
+/F 6 0 R
+>>
+/UF (shared\056txt)
+>>
+endobj
+8 0 obj
+<<
+/EmbeddedFiles 9 0 R
+>>
+endobj
+9 0 obj
+<<
+/Kids [ 16 0 R 17 0 R 18 0 R 19 0 R ]
+>>
+endobj
+10 0 obj
+<<
+/Type /EmbeddedFile
+/Length 3
+>>
+stream
+two
+endstream
+endobj
+11 0 obj
+<<
+/F (shared\056txt)
+/EF <<
+/F 10 0 R
+>>
+/UF (shared\056txt)
+>>
+endobj
+12 0 obj
+<<
+/Type /EmbeddedFile
+/Length 4
+>>
+stream
+euro
+endstream
+endobj
+13 0 obj
+<<
+/F (shared\056txt)
+/EF <<
+/F 12 0 R
+>>
+/UF (shared\056txt)
+>>
+endobj
+14 0 obj
+<<
+/Type /EmbeddedFile
+/Length 4
+>>
+stream
+NBSP
+endstream
+endobj
+15 0 obj
+<<
+/F (shared\056txt)
+/EF <<
+/F 14 0 R
+>>
+/UF (shared\056txt)
+>>
+endobj
+16 0 obj
+<<
+/Names [ (01\056txt) 7 0 R ]
+/Limits [ (01\056txt) (01\056txt) ]
+>>
+endobj
+17 0 obj
+<<
+/Names [ (02\056txt) 11 0 R ]
+/Limits [ (02\056txt) (02\056txt) ]
+>>
+endobj
+18 0 obj
+<<
+/Names [ (\376\377\000\240\000\056\000t\000x\000t) 15 0 R ]
+/Limits [ (\376\377\000\240\000\056\000t\000x\000t) (\376\377\000\240\000\056\000t\000x\000t) ]
+>>
+endobj
+19 0 obj
+<<
+/Names [ (\351uro\240\056txt) 13 0 R ]
+/Limits [ (\351uro\240\056txt) (\351uro\240\056txt) ]
+>>
+endobj
+xref
+0 20
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000113 00000 n 
+0000000175 00000 n 
+0000000285 00000 n 
+0000000337 00000 n 
+0000000409 00000 n 
+0000000488 00000 n 
+0000000530 00000 n 
+0000000589 00000 n 
+0000000662 00000 n 
+0000000743 00000 n 
+0000000817 00000 n 
+0000000898 00000 n 
+0000000972 00000 n 
+0000001053 00000 n 
+0000001140 00000 n 
+0000001228 00000 n 
+0000001406 00000 n 
+trailer
+<<
+/Size 20
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+1521
+%%EOF

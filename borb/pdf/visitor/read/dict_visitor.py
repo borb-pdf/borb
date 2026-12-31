@@ -418,7 +418,9 @@ class DictVisitor(ReadVisitor):
         return f
 
     @staticmethod
-    def __reinterpret_text_string(value: PDFType) -> PDFType:
+    def __reinterpret_text_string(
+        value: PDFType, preserve_legacy_writer: bool = True
+    ) -> PDFType:
         from borb.pdf.font.common_font_encondings import CommonFontEncodings
         from borb.pdf.primitives import hexstr, reference
 
@@ -452,12 +454,15 @@ class DictVisitor(ReadVisitor):
                 text = data[2:].decode("utf-16-le")
             elif data.startswith(b"\xef\xbb\xbf"):
                 text = data[3:].decode("utf-8")
-            elif b"\x00" not in data:
+            elif not preserve_legacy_writer or b"\x00" not in data:
                 text = "".join(mapping[b] for b in data)
             else:
                 return original
         except (KeyError, UnicodeDecodeError):
-            return original
+            return original if preserve_legacy_writer else hexstr(data.hex())
+
+        if not preserve_legacy_writer:
+            return text
 
         # IF the current Latin-1 writer would change the meaning of this text
         # THEN preserve its original representation until the writer is fixed
@@ -473,6 +478,55 @@ class DictVisitor(ReadVisitor):
         if any(mapping.get(b) != c for b, c in zip(legacy, text)):
             return original
         return text
+
+    @staticmethod
+    def _reinterpret_embedded_file_names(tree: PDFType) -> None:
+        """Decode attachment names after their name-tree references are resolved."""
+        # Only the EmbeddedFiles tree supplies this context. Its other entries,
+        # including the embedded stream bytes and the legacy /F, remain untouched.
+        todo: typing.List[typing.Any] = [tree]
+        seen: typing.Set[int] = set()
+
+        def resolve(value: typing.Any) -> typing.Any:
+            if isinstance(value, reference):
+                return value.get_referenced_object()
+            return value
+
+        while todo:
+            node = resolve(todo.pop())
+            if not isinstance(node, dict) or id(node) in seen:
+                continue
+            seen.add(id(node))
+            kids = resolve(node.get("Kids"))
+            if isinstance(kids, list):
+                todo.extend(kids)
+
+            # IF the node is a leaf of the EmbeddedFiles name tree
+            # THEN interpret the alternating names, not the file bytes
+            pairs = resolve(node.get("Names"))
+            if isinstance(pairs, list):
+                for i in range(0, len(pairs) - 1, 2):
+                    pairs[i] = DictVisitor.__reinterpret_text_string(
+                        pairs[i], preserve_legacy_writer=False
+                    )
+
+            # IF the node has name-tree limits
+            # THEN the two limits are also text strings
+            limits = resolve(node.get("Limits"))
+            if isinstance(limits, list):
+                for i, value in enumerate(limits):
+                    limits[i] = DictVisitor.__reinterpret_text_string(
+                        value, preserve_legacy_writer=False
+                    )
+
+    @staticmethod
+    def _reinterpret_embedded_file_specification(specification: dict) -> None:
+        """Decode the text fields of a file specification with an embedded file."""
+        for key in ("UF", "Desc"):
+            if key in specification:
+                specification[key] = DictVisitor.__reinterpret_text_string(
+                    specification[key], preserve_legacy_writer=False
+                )
 
     #
     # PUBLIC
@@ -543,8 +597,6 @@ class DictVisitor(ReadVisitor):
 
         # IF the dictionary is a trailer with an /Info dictionary
         # THEN the following keys of /Info must be re-interpreted
-        # IF the dictionary is a trailer with an /Info dictionary
-        # THEN the following keys of /Info must be re-interpreted
         info = retval.get("Info")
         if "Root" in retval and "Size" in retval and isinstance(info, dict):
             for key in (
@@ -567,7 +619,7 @@ class DictVisitor(ReadVisitor):
 
         # IF the dictionary is a file specification dictionary
         # THEN the following keys must be re-interpreted
-        if retval.get("Type") == "Filespec":
+        if retval.get("Type") == "Filespec" and "EF" not in retval:
             for key in ("UF", "Desc"):
                 if key in retval:
                     retval[key] = DictVisitor.__reinterpret_text_string(retval[key])

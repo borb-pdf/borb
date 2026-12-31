@@ -42,6 +42,7 @@ class DeferredReferenceVisitor(ReadVisitor):
         Return the input document, or the unchanged input for other node types.
         """
         from borb.pdf.document import Document
+        from borb.pdf.visitor.read.dict_visitor import DictVisitor
 
         if not isinstance(node, Document):
             return node
@@ -61,9 +62,17 @@ class DeferredReferenceVisitor(ReadVisitor):
 
             # handle parent link for dictionaries
             if isinstance(m, dict):
+                # IF this is a file specification with an embedded file
+                # THEN interpret the Unicode filename and description
+                if isinstance(m.get("EF"), (dict, reference)):
+                    DictVisitor._reinterpret_embedded_file_specification(m)
                 for k, v in m.items():
                     if isinstance(v, reference):
                         m[k] = v.get_referenced_object()  # type: ignore[assignment]
+                    # IF the name tree contains embedded files
+                    # THEN interpret its names as text once the targets are known
+                    if k == "EmbeddedFiles" and isinstance(m[k], dict):
+                        DictVisitor._reinterpret_embedded_file_names(m[k])
                     if isinstance(m[k], dict) or isinstance(m[k], list):
                         if id(m[k]) not in done_ids:
                             stk += [m[k]]
