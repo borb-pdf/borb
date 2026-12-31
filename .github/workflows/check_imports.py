@@ -171,6 +171,15 @@ class CheckSomethingTemplate:
                 }
             )
 
+        # Mermaid uses optional local rendering dependencies.
+        if file.name == "mermaid.py" and file.parent.name == "image":
+            allowed_imports.update(
+                {
+                    ("", "mermaidx", None),
+                    ("", "PIL.Image", None),
+                }
+            )
+
         # Examine every import, including imports inside functions and classes.
         for node in ast.walk(syntax):
             if not isinstance(node, (ast.Import, ast.ImportFrom)):

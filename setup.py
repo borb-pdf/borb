@@ -33,6 +33,10 @@ extras_require = {
         "requests",  # downloading images from urls
         "segno",  # qr codes
     ],
+    "mermaid": [
+        "mermaidx>=0.11.4,<0.12",  # Mermaid diagrams
+        "Pillow",  # embed the rendered images
+    ],
     "text": [
         "fonttools",  # truetype fonts
         "requests",  # downloading fonts

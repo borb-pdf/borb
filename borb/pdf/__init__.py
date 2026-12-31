@@ -108,6 +108,7 @@ from borb.pdf.layout_element.image.chart import Chart
 from borb.pdf.layout_element.image.emoji import Emoji
 from borb.pdf.layout_element.image.equation import Equation
 from borb.pdf.layout_element.image.image import Image
+from borb.pdf.layout_element.image.mermaid import Mermaid
 from borb.pdf.layout_element.image.openai_image import OpenAIImage
 from borb.pdf.layout_element.image.qr_code import QRCode
 from borb.pdf.layout_element.image.screenshot import Screenshot
