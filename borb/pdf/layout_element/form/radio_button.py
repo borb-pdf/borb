@@ -324,4 +324,4 @@ class RadioButton(FormField):
         group["Kids"].append(widget)
         page.setdefault(name("Annots"), []).append(widget)
         self._paint_background_and_borders(page=page, rectangle=(x, y, width, height))
-        self._LayoutElement__previous_paint_box = (x, y, width, height)
+        self._set_previous_paint_box((x, y, width, height))

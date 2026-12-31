@@ -272,7 +272,7 @@ class CheckBox(FormField):
         super()._paint_background_and_borders(
             page=page, rectangle=(background_x, background_y, w, h)
         )
-        self._LayoutElement__previous_paint_box = (background_x, background_y, w, h)
+        self._set_previous_paint_box((background_x, background_y, w, h))
 
         # calculate content x,y, width, height
         content_x: int = background_x + self.get_padding_left()

@@ -13,6 +13,7 @@ from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousPa
 
 if typing.TYPE_CHECKING:
     from borb.pdf.color.color import Color
+    from borb.pdf.layout_element.image.image import Image
 
 
 class SelfTruncatingHeterogeneousParagraph(HeterogeneousParagraph):
@@ -124,57 +125,30 @@ class SelfTruncatingHeterogeneousParagraph(HeterogeneousParagraph):
         self.__max_width: typing.Optional[int] = max_width
         self.__max_height: typing.Optional[int] = max_height
         self.__truncation_chunk: Chunk = truncation_chunk or Chunk("...")
-        self.__truncation_index: int = len(self._HeterogeneousParagraph__chunks)  # type: ignore[attr-defined]
+        self.__truncation_index: int = len(self._get_chunks())
 
     #
     # PRIVATE
     #
 
-    def __get_lines(  # type: ignore[override]
+    def _get_lines(
         self,
         available_space: typing.Tuple[int, int],
         preserve_whitespaces: bool = False,
-    ) -> typing.List[typing.List[Chunk]]:
-
-        current_line_width: int = 0
-        lines: typing.List[typing.List[Chunk]] = [[]]
+    ) -> typing.List[typing.List[typing.Union[Chunk, Image]]]:
+        """Lay out the currently selected prefix without caching truncation state."""
+        chunks = self._get_chunks()
 
         # IF we have truncated the text
         # THEN append the truncation chunk
-        chunks_to_render = self._HeterogeneousParagraph__chunks  # type: ignore[attr-defined]
-        if self.__truncation_index != len(self._HeterogeneousParagraph__chunks) - 1:  # type: ignore[attr-defined]
-            chunks_to_render = self._HeterogeneousParagraph__chunks[  # type: ignore[attr-defined]
-                : self.__truncation_index
-            ] + [self.__truncation_chunk]
+        if self.__truncation_index != len(chunks) - 1:
+            chunks = [*chunks[: self.__truncation_index], self.__truncation_chunk]
 
-        # convert these chunks to lines
-        for c in chunks_to_render:
-            w, h = c.get_size(available_space=available_space)
-
-            # IF the chunk fits on the line
-            # THEN append the chunk to the line
-            # THEN update the current_line_width
-            if current_line_width + w <= available_space[0]:
-                current_line_width += w
-                lines[-1] += [c]
-                continue
-
-            # start a new line
-            lines += [[c]]
-            current_line_width = w
-
-        # remove leading/trailing spaces
-        if not preserve_whitespaces:
-            for i in range(0, len(lines)):
-                # remove leading space
-                while len(lines[i]) > 0 and lines[i][0].get_text().isspace():
-                    lines[i].pop(0)
-                # remove trailing space
-                while len(lines[i]) > 0 and lines[i][-1].get_text().isspace():
-                    lines[i].pop(-1)
-
-        # return
-        return lines
+        return self._get_lines_from_chunks(
+            available_space=available_space,
+            chunks=chunks,
+            preserve_whitespaces=preserve_whitespaces,
+        )
 
     #
     # PUBLIC
@@ -189,14 +163,11 @@ class SelfTruncatingHeterogeneousParagraph(HeterogeneousParagraph):
         :param available_space: Available (width, height) in points.
         :return: Element (width, height) in points.
         """
-        # monkey-patching
-        self._HeterogeneousParagraph__get_lines = self.__get_lines
-
         # uncached super method
         uncached_super_get_size = super().get_size.__wrapped__
 
         # perform binary search
-        chunks = self._HeterogeneousParagraph__chunks  # type: ignore[attr-defined]
+        chunks = self._get_chunks()
         n = len(chunks)
         low, high = 0, n
         best_fit = 0  # full text fits by default
@@ -231,7 +202,6 @@ class SelfTruncatingHeterogeneousParagraph(HeterogeneousParagraph):
                 high = mid  # try shorter version
 
         # calculate the width and height
-        # the super call to get_size will use the modified get_lines
-        # which should work perfectly
+        # the super call to get_size uses the overridden _get_lines
         self.__truncation_index = best_fit
         return super().get_size(available_space=available_space)

@@ -249,7 +249,7 @@ class WeekView(CalendarView):
         self._paint_background_and_borders(
             page=page, rectangle=(background_x, background_y, w, h)
         )
-        self._LayoutElement__previous_paint_box = (background_x, background_y, w, h)
+        self._set_previous_paint_box((background_x, background_y, w, h))
 
         # calculate the width of the hour label(s)
         hour_label_width: int = max(

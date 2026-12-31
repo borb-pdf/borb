@@ -196,7 +196,7 @@ class Sparkline(LayoutElement):
             y += available_space[3] - h
 
         super()._paint_background_and_borders(page=page, rectangle=(x, y, w, h))
-        self._LayoutElement__previous_paint_box = (x, y, w, h)
+        self._set_previous_paint_box((x, y, w, h))
 
         # Build the chart path inside the padded box.
         points = self.__get_points(

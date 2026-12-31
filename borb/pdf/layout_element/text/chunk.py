@@ -363,7 +363,7 @@ class Chunk(LayoutElement):
         super()._paint_background_and_borders(
             page=page, rectangle=(background_x, background_y, w, h)
         )
-        self._LayoutElement__previous_paint_box = (background_x, background_y, w, h)
+        self._set_previous_paint_box((background_x, background_y, w, h))
 
         # leading newline (if needed)
         Chunk._append_newline_to_content_stream(page)

@@ -208,7 +208,7 @@ class FixedColumnWidthTable(Table):
         self._paint_background_and_borders(
             page=page, rectangle=(background_x, background_y, w, h)
         )
-        self._LayoutElement__previous_paint_box = (background_x, background_y, w, h)
+        self._set_previous_paint_box((background_x, background_y, w, h))
 
         # calculate column_widths
         # fmt: off

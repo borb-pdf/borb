@@ -300,9 +300,10 @@ class Button(FormField):
 
         # set location
         # fmt: off
-        self._LayoutElement__previous_paint_box = chunk.get_previous_paint_box()
-        assert self._LayoutElement__previous_paint_box is not None
-        x, y, w, h = self._LayoutElement__previous_paint_box
+        previous_paint_box = chunk.get_previous_paint_box()
+        self._set_previous_paint_box(previous_paint_box)
+        assert previous_paint_box is not None
+        x, y, w, h = previous_paint_box
         if self.__widget_dictionary is not None:
             self.__widget_dictionary["AP"]["N"]["BBox"][2] = w  # type: ignore[call-overload, index]
             self.__widget_dictionary["AP"]["N"]["BBox"][3] = h  # type: ignore[call-overload, index]

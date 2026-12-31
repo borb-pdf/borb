@@ -203,15 +203,17 @@ class Table(LayoutElement):
             assert previous_paint_box is not None
             # fmt: on
 
-            self._LayoutElement__previous_paint_box = (
-                previous_paint_box[0] - self.get_padding_left(),
-                previous_paint_box[1] - self.get_padding_bottom(),
-                previous_paint_box[2]
-                + self.get_padding_left()
-                + self.get_padding_right(),
-                previous_paint_box[3]
-                + self.get_padding_top()
-                + self.get_padding_bottom(),
+            self._set_previous_paint_box(
+                (
+                    previous_paint_box[0] - self.get_padding_left(),
+                    previous_paint_box[1] - self.get_padding_bottom(),
+                    previous_paint_box[2]
+                    + self.get_padding_left()
+                    + self.get_padding_right(),
+                    previous_paint_box[3]
+                    + self.get_padding_top()
+                    + self.get_padding_bottom(),
+                )
             )
 
     #

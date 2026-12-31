@@ -125,4 +125,4 @@ class Space(LayoutElement):
         elif self.get_vertical_alignment() == LayoutElement.VerticalAlignment.TOP:
             background_y = available_space[1] + (available_space[3] - h)
 
-        self._LayoutElement__previous_paint_box = (background_x, background_y, w, h)
+        self._set_previous_paint_box((background_x, background_y, w, h))

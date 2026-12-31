@@ -463,6 +463,12 @@ class LayoutElement:
         LayoutElement._append_to_content_stream(page=page, bytes_or_string="Q\n")
         return
 
+    def _set_previous_paint_box(
+        self, previous_paint_box: typing.Optional[typing.Tuple[int, int, int, int]]
+    ) -> None:
+        """Record the most recent (x, y, width, height), or clear it with None."""
+        self.__previous_paint_box = previous_paint_box
+
     #
     # PUBLIC
     #

@@ -402,6 +402,4 @@ class CodeSnippet(LayoutElement):
         :param page: Page to update.
         """
         self.__inner_table.paint(available_space=available_space, page=page)
-        self._LayoutElement__previous_paint_box = (
-            self.__inner_table.get_previous_paint_box()
-        )
+        self._set_previous_paint_box(self.__inner_table.get_previous_paint_box())

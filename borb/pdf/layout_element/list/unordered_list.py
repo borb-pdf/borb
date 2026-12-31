@@ -288,7 +288,7 @@ class UnorderedList(List):
         super()._paint_background_and_borders(
             page=page, rectangle=(background_x, background_y, w, h)
         )
-        self._LayoutElement__previous_paint_box = (background_x, background_y, w, h)
+        self._set_previous_paint_box((background_x, background_y, w, h))
 
         # loop over items, painting each in turn
         bottom_y: int = background_y + self.get_padding_bottom()

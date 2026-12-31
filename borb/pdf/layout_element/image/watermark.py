@@ -188,4 +188,4 @@ class Watermark(LayoutElement):
         )
 
         # hack
-        self._LayoutElement__previous_paint_box = (0, 0, 0, 0)
+        self._set_previous_paint_box((0, 0, 0, 0))

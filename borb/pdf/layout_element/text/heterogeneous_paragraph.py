@@ -155,40 +155,10 @@ class HeterogeneousParagraph(LayoutElement):
         available_space: typing.Tuple[int, int],
         preserve_whitespaces: bool = False,
     ) -> typing.List[typing.List[typing.Union[Chunk, Image]]]:
-
-        current_line_width: int = 0
-        lines: typing.List[typing.List[typing.Union[Chunk, Image]]] = [[]]
-        for c in self.__chunks:
-            w, h = c.get_size(available_space=available_space)
-
-            # IF the chunk fits on the line
-            # THEN append the chunk to the line
-            # THEN update the current_line_width
-            if current_line_width + w <= available_space[0]:
-                current_line_width += w
-                lines[-1] += [c]
-                continue
-
-            # start a new line
-            lines += [[c]]
-            current_line_width = w
-
-        # remove leading/trailing spaces
-        if not preserve_whitespaces:
-            for i in range(0, len(lines)):
-                # remove leading space
-                while len(lines[i]) > 0 and HeterogeneousParagraph.__is_whitespace(
-                    lines[i][0]
-                ):
-                    lines[i].pop(0)
-                # remove trailing space
-                while len(lines[i]) > 0 and HeterogeneousParagraph.__is_whitespace(
-                    lines[i][-1]
-                ):
-                    lines[i].pop(-1)
-
-        # return
-        return lines
+        """Cache the line layout of the unmodified paragraph."""
+        return self._get_lines_from_chunks(
+            available_space, self.__chunks, preserve_whitespaces
+        )
 
     @staticmethod
     def __is_whitespace(element: typing.Union[Chunk, Image]) -> bool:
@@ -299,6 +269,51 @@ class HeterogeneousParagraph(LayoutElement):
                 xs = xs[:-1]
         return xs
 
+    def _get_chunks(self) -> typing.Sequence[typing.Union[Chunk, Image]]:
+        """Return the split text and image fragments used for line layout."""
+        return self.__chunks
+
+    def _get_lines(
+        self,
+        available_space: typing.Tuple[int, int],
+        preserve_whitespaces: bool = False,
+    ) -> typing.List[typing.List[typing.Union[Chunk, Image]]]:
+        """Lay out this paragraph's fragments."""
+        return self.__get_lines(available_space, preserve_whitespaces)
+
+    def _get_lines_from_chunks(
+        self,
+        available_space: typing.Tuple[int, int],
+        chunks: typing.Sequence[typing.Union[Chunk, Image]],
+        preserve_whitespaces: bool = False,
+    ) -> typing.List[typing.List[typing.Union[Chunk, Image]]]:
+        """Lay out the supplied fragments without caching."""
+        current_line_width: int = 0
+        lines: typing.List[typing.List[typing.Union[Chunk, Image]]] = [[]]
+        for c in chunks:
+            w, h = c.get_size(available_space=available_space)
+
+            # IF the chunk fits on the line
+            # THEN append the chunk to the line
+            # THEN update the current_line_width
+            if current_line_width + w <= available_space[0]:
+                current_line_width += w
+                lines[-1] += [c]
+                continue
+
+            # start a new line
+            lines += [[c]]
+            current_line_width = w
+
+        # remove leading/trailing spaces
+        if not preserve_whitespaces:
+            for line in lines:
+                while line and HeterogeneousParagraph.__is_whitespace(line[0]):
+                    line.pop(0)
+                while line and HeterogeneousParagraph.__is_whitespace(line[-1]):
+                    line.pop()
+        return lines
+
     #
     # PUBLIC
     #
@@ -313,7 +328,7 @@ class HeterogeneousParagraph(LayoutElement):
         :return: Element (width, height) in points.
         """
         # figure out how to lay out the Chunk(s)
-        lines: typing.List[typing.List[typing.Union[Chunk, Image]]] = self.__get_lines(
+        lines: typing.List[typing.List[typing.Union[Chunk, Image]]] = self._get_lines(
             available_space=(
                 available_space[0] - self.get_padding_left() - self.get_padding_right(),
                 available_space[1] - self.get_padding_top() - self.get_padding_bottom(),
@@ -390,10 +405,10 @@ class HeterogeneousParagraph(LayoutElement):
         super()._paint_background_and_borders(
             page=page, rectangle=(background_x, background_y, w, h)
         )
-        self._LayoutElement__previous_paint_box = (background_x, background_y, w, h)
+        self._set_previous_paint_box((background_x, background_y, w, h))
 
         # start drawing chunks
-        lines: typing.List[typing.List[typing.Union[Chunk, Image]]] = self.__get_lines(
+        lines: typing.List[typing.List[typing.Union[Chunk, Image]]] = self._get_lines(
             available_space=(
                 available_space[2] - self.get_padding_left() - self.get_padding_right(),
                 available_space[3] - self.get_padding_top() - self.get_padding_bottom(),
@@ -485,9 +500,11 @@ class HeterogeneousParagraph(LayoutElement):
                     ),
                 )
         for k1, v1 in min_max_x_y.items():
-            k1._LayoutElement__previous_paint_box = (
-                v1[0],
-                v1[1],
-                v1[2] - v1[0],
-                v1[3] - v1[1],
+            k1._set_previous_paint_box(
+                (
+                    v1[0],
+                    v1[1],
+                    v1[2] - v1[0],
+                    v1[3] - v1[1],
+                )
             )

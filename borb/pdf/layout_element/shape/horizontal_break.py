@@ -228,11 +228,13 @@ class HorizontalBreak(LayoutElement):
         # fmt: on
 
         # set box
-        self._LayoutElement__previous_paint_box = (
-            0,
-            background_y,
-            available_space[2],
-            h,
+        self._set_previous_paint_box(
+            (
+                0,
+                background_y,
+                available_space[2],
+                h,
+            )
         )
 
         # restore graphics state
