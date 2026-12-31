@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Paragraph composed of chunks that can have different styles."""
+"""Paragraph composed of styled text chunks and inline images."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import functools
 import math
 import typing
 
+from borb.pdf.layout_element.image.image import Image
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.text.chunk import Chunk
 
@@ -17,7 +18,7 @@ if typing.TYPE_CHECKING:
 
 
 class HeterogeneousParagraph(LayoutElement):
-    """Paragraph composed of chunks that can have different styles."""
+    """Paragraph composed of styled text chunks and inline images."""
 
     #
     # CONSTRUCTOR
@@ -25,7 +26,7 @@ class HeterogeneousParagraph(LayoutElement):
 
     def __init__(
         self,
-        chunks: typing.List[Chunk],
+        chunks: typing.Sequence[typing.Union[Chunk, Image]],
         background_color: typing.Optional[Color] = None,
         border_color: typing.Optional[Color] = None,
         border_dash_pattern: typing.Optional[typing.List[int]] = None,
@@ -53,15 +54,16 @@ class HeterogeneousParagraph(LayoutElement):
         text_alignment: LayoutElement.TextAlignment = LayoutElement.TextAlignment.LEFT,
         vertical_alignment: LayoutElement.VerticalAlignment = LayoutElement.VerticalAlignment.TOP,
     ):
-        """Initialize a HeterogeneousParagraph object composed of multiple Chunk objects.
+        """Initialize a heterogeneous paragraph with styled text and inline images.
 
         The `HeterogeneousParagraph` class allows the creation of a paragraph
         that consists of various `Chunk` objects, each potentially having different
         properties such as color, font, and background color. This facilitates the
         inclusion of richly formatted text within a single paragraph element.
 
-        :param chunks: A list of `Chunk` objects representing individual pieces of text
-                                        that may have varying styles and attributes.
+        :param chunks: Styled text chunks and inline images (including Emoji constants).
+            An image is scaled to the preceding chunk's font size, the first following
+            chunk's size if it precedes the text, or 12 points for an image-only paragraph.
         :param background_color: Optional background color for the paragraph. Defaults to None.
         :param fixed_leading: Optional fixed leading (line spacing) for the paragraph. If provided, it will override multiplied leading.
         :param multiplied_leading: The factor by which to multiply the font size to calculate line spacing. Default is 1.2.
@@ -116,9 +118,22 @@ class HeterogeneousParagraph(LayoutElement):
         self.__multiplied_leading: typing.Optional[float] = multiplied_leading
         self.__preserve_whitespaces: bool = preserve_whitespaces
         self.__text_alignment: LayoutElement.TextAlignment = text_alignment
-        self.__split_chunk_to_original_chunk: typing.Dict[Chunk, Chunk] = {}
-        self.__chunks: typing.List[Chunk] = []
+        self.__split_chunk_to_original_chunk: typing.Dict[LayoutElement, Chunk] = {}
+        self.__chunks: typing.List[typing.Union[Chunk, Image]] = []
+
+        # Initial emojis use the first text font size, or the default chunk size.
+        font_size = next(
+            (ch.get_font_size() for ch in chunks if isinstance(ch, Chunk)), 12
+        )
         for i, ch in enumerate(chunks):
+            if isinstance(ch, Image):
+                self.__chunks.append(
+                    HeterogeneousParagraph.__scale_image_for_font_size(ch, font_size)
+                )
+                continue
+
+            font_size = ch.get_font_size()
+            previous_chunk = chunks[i - 1] if i > 0 else None
             words: typing.List[str] = HeterogeneousParagraph.__split_str(
                 ch.get_text(), preserve_whitespaces=self.__preserve_whitespaces
             )
@@ -147,7 +162,10 @@ class HeterogeneousParagraph(LayoutElement):
             if (
                 i != 0
                 and ch.get_text().startswith(" ")
-                and (not chunks[i - 1].get_text().endswith(" "))
+                and not (
+                    isinstance(previous_chunk, Chunk)
+                    and previous_chunk.get_text().endswith(" ")
+                )
                 and (not preserve_whitespaces)
             ):
                 words[0] = " " + words[0]
@@ -196,10 +214,10 @@ class HeterogeneousParagraph(LayoutElement):
         self,
         available_space: typing.Tuple[int, int],
         preserve_whitespaces: bool = False,
-    ) -> typing.List[typing.List[Chunk]]:
+    ) -> typing.List[typing.List[typing.Union[Chunk, Image]]]:
 
         current_line_width: int = 0
-        lines: typing.List[typing.List[Chunk]] = [[]]
+        lines: typing.List[typing.List[typing.Union[Chunk, Image]]] = [[]]
         for c in self.__chunks:
             w, h = c.get_size(available_space=available_space)
 
@@ -219,14 +237,36 @@ class HeterogeneousParagraph(LayoutElement):
         if not preserve_whitespaces:
             for i in range(0, len(lines)):
                 # remove leading space
-                while len(lines[i]) > 0 and lines[i][0].get_text().isspace():
+                while len(lines[i]) > 0 and HeterogeneousParagraph.__is_whitespace(
+                    lines[i][0]
+                ):
                     lines[i].pop(0)
                 # remove trailing space
-                while len(lines[i]) > 0 and lines[i][-1].get_text().isspace():
+                while len(lines[i]) > 0 and HeterogeneousParagraph.__is_whitespace(
+                    lines[i][-1]
+                ):
                     lines[i].pop(-1)
 
         # return
         return lines
+
+    @staticmethod
+    def __is_whitespace(element: typing.Union[Chunk, Image]) -> bool:
+        return isinstance(element, Chunk) and element.get_text().isspace()
+
+    @staticmethod
+    def __scale_image_for_font_size(i: Image, height: int) -> Image:
+        """Return a separate image element scaled to a height in points."""
+        import copy
+
+        # In particular, the built-in Emoji constants are shared Image objects.
+        # Do not change their size or paint box when creating an inline image.
+        result = copy.copy(i)
+        result._Image__get_image()
+        assert result._Image__size is not None
+        width = max(1, round(result._Image__size[0] * height / result._Image__size[1]))
+        result._Image__size = (width, height)
+        return result
 
     @staticmethod
     def __split_str(s: str, preserve_whitespaces: bool = False) -> typing.List[str]:
@@ -261,7 +301,7 @@ class HeterogeneousParagraph(LayoutElement):
         :return: Element (width, height) in points.
         """
         # figure out how to lay out the Chunk(s)
-        lines: typing.List[typing.List[Chunk]] = self.__get_lines(
+        lines: typing.List[typing.List[typing.Union[Chunk, Image]]] = self.__get_lines(
             available_space=(
                 available_space[0] - self.get_padding_left() - self.get_padding_right(),
                 available_space[1] - self.get_padding_top() - self.get_padding_bottom(),
@@ -341,7 +381,7 @@ class HeterogeneousParagraph(LayoutElement):
         self._LayoutElement__previous_paint_box = (background_x, background_y, w, h)
 
         # start drawing chunks
-        lines: typing.List[typing.List[Chunk]] = self.__get_lines(
+        lines: typing.List[typing.List[typing.Union[Chunk, Image]]] = self.__get_lines(
             available_space=(
                 available_space[2] - self.get_padding_left() - self.get_padding_right(),
                 available_space[3] - self.get_padding_top() - self.get_padding_bottom(),
