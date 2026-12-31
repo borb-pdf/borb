@@ -11,6 +11,7 @@ import typing
 from borb.pdf.layout_element.image.image import Image
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.text.chunk import Chunk
+from borb.pdf.layout_element.text.chunk_with_url import ChunkWithURL
 
 if typing.TYPE_CHECKING:
     from borb.pdf.color.color import Color
@@ -134,76 +135,15 @@ class HeterogeneousParagraph(LayoutElement):
 
             font_size = ch.get_font_size()
             previous_chunk = chunks[i - 1] if i > 0 else None
-            words: typing.List[str] = HeterogeneousParagraph.__split_str(
-                ch.get_text(), preserve_whitespaces=self.__preserve_whitespaces
-            )
-
-            # IF there are no words
-            # THEN skip
-            if len(words) == 0:
-                continue
-
-            # IF the chunk is NOT the last chunk
-            #   AND ends with whitespace
-            #   AND we don't need to preserve the original whitespace
-            # THEN force the chunk to end with a whitespace
-            if (
-                i != len(chunks) - 1
-                and ch.get_text().endswith(" ")
-                and (not preserve_whitespaces)
-            ):
-                words[-1] += " "
-
-            # IF the chunk is NOT the first chunk
-            #   AND starts with whitespace
-            #   AND the previous chunk does not end with a whitespace
-            #   AND we don't need to preserve the original whitespaces
-            # THEN force the chunk to start with a whitespace
-            if (
-                i != 0
-                and ch.get_text().startswith(" ")
-                and not (
-                    isinstance(previous_chunk, Chunk)
-                    and previous_chunk.get_text().endswith(" ")
+            if isinstance(ch, ChunkWithURL):
+                fragments = self.__split_chunk_with_url(
+                    ch, previous_chunk, i == len(chunks) - 1
                 )
-                and (not preserve_whitespaces)
-            ):
-                words[0] = " " + words[0]
-
-            for w in words:
-                # IF the chunk is empty
-                # THEN continue
-                if w == "":
-                    continue
-                # append a separate chunk for the word
-                self.__chunks += [
-                    Chunk(
-                        w,
-                        background_color=ch.get_background_color(),
-                        border_color=ch.get_border_color(),
-                        border_dash_pattern=ch.get_border_dash_pattern(),
-                        border_dash_phase=ch.get_border_dash_phase(),
-                        border_width_top=ch.get_border_width_top(),
-                        border_width_right=ch.get_border_width_right(),
-                        border_width_bottom=ch.get_border_width_bottom(),
-                        border_width_left=ch.get_border_width_left(),
-                        font=ch.get_font(),
-                        font_color=ch.get_font_color(),
-                        font_size=ch.get_font_size(),
-                        horizontal_alignment=ch.get_horizontal_alignment(),
-                        margin_bottom=ch.get_margin_bottom(),
-                        margin_left=ch.get_margin_left(),
-                        margin_right=ch.get_margin_right(),
-                        margin_top=ch.get_margin_top(),
-                        padding_bottom=ch.get_padding_bottom(),
-                        padding_left=ch.get_padding_left(),
-                        padding_right=ch.get_padding_right(),
-                        padding_top=ch.get_padding_top(),
-                        vertical_alignment=ch.get_vertical_alignment(),
-                        character_spacing=ch.get_character_spacing(),
-                    )
-                ]
-                self.__split_chunk_to_original_chunk[self.__chunks[-1]] = ch
+            else:
+                fragments = self.__split_chunk(ch, previous_chunk, i == len(chunks) - 1)
+            self.__chunks.extend(fragments)
+            for fragment in fragments:
+                self.__split_chunk_to_original_chunk[fragment] = ch
 
     #
     # PRIVATE
@@ -266,6 +206,79 @@ class HeterogeneousParagraph(LayoutElement):
         width = max(1, round(w * height / h))
         result._Image__size = (width, height)  # type: ignore[attr-defined]
         return result
+
+    def __split_chunk(
+        self,
+        ch: Chunk,
+        previous_chunk: typing.Optional[typing.Union[Chunk, Image]],
+        is_last_chunk: bool,
+        chunk_constructor: typing.Callable[..., Chunk] = Chunk,
+    ) -> typing.List[Chunk]:
+        words = HeterogeneousParagraph.__split_str(
+            ch.get_text(), preserve_whitespaces=self.__preserve_whitespaces
+        )
+        if not words:
+            return []
+        if not self.__preserve_whitespaces:
+            # Keep the spaces separating adjacent chunks.
+            if not is_last_chunk and ch.get_text().endswith(" "):
+                words[-1] += " "
+            if (
+                previous_chunk is not None
+                and ch.get_text().startswith(" ")
+                and not (
+                    isinstance(previous_chunk, Chunk)
+                    and previous_chunk.get_text().endswith(" ")
+                )
+            ):
+                words[0] = " " + words[0]
+        return [
+            chunk_constructor(
+                text=word,
+                background_color=ch.get_background_color(),
+                border_color=ch.get_border_color(),
+                border_dash_pattern=ch.get_border_dash_pattern(),
+                border_dash_phase=ch.get_border_dash_phase(),
+                border_radius_bottom_left=ch._LayoutElement__border_radius_bottom_left,  # type: ignore[attr-defined]
+                border_radius_bottom_right=ch._LayoutElement__border_radius_bottom_right,  # type: ignore[attr-defined]
+                border_radius_top_left=ch._LayoutElement__border_radius_top_left,  # type: ignore[attr-defined]
+                border_radius_top_right=ch._LayoutElement__border_radius_top_right,  # type: ignore[attr-defined]
+                border_width_bottom=ch.get_border_width_bottom(),
+                border_width_left=ch.get_border_width_left(),
+                border_width_right=ch.get_border_width_right(),
+                border_width_top=ch.get_border_width_top(),
+                character_spacing=ch.get_character_spacing(),
+                font=ch.get_font(),
+                font_color=ch.get_font_color(),
+                font_size=ch.get_font_size(),
+                horizontal_alignment=ch.get_horizontal_alignment(),
+                margin_bottom=ch.get_margin_bottom(),
+                margin_left=ch.get_margin_left(),
+                margin_right=ch.get_margin_right(),
+                margin_top=ch.get_margin_top(),
+                padding_bottom=ch.get_padding_bottom(),
+                padding_left=ch.get_padding_left(),
+                padding_right=ch.get_padding_right(),
+                padding_top=ch.get_padding_top(),
+                vertical_alignment=ch.get_vertical_alignment(),
+                word_spacing=ch.get_word_spacing(),
+            )
+            for word in words
+            if word != ""
+        ]
+
+    def __split_chunk_with_url(
+        self,
+        ch: ChunkWithURL,
+        previous_chunk: typing.Optional[typing.Union[Chunk, Image]],
+        is_last_chunk: bool,
+    ) -> typing.List[Chunk]:
+        return self.__split_chunk(
+            ch,
+            previous_chunk,
+            is_last_chunk,
+            chunk_constructor=functools.partial(ChunkWithURL, url=ch.get_url()),
+        )
 
     @staticmethod
     def __split_str(s: str, preserve_whitespaces: bool = False) -> typing.List[str]:

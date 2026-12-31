@@ -143,6 +143,7 @@ from borb.pdf.layout_element.table.flexible_column_width_table import FlexibleCo
 from borb.pdf.layout_element.table.table import Table
 from borb.pdf.layout_element.table.table_util import TableUtil
 from borb.pdf.layout_element.text.chunk import Chunk
+from borb.pdf.layout_element.text.chunk_with_url import ChunkWithURL
 from borb.pdf.layout_element.text.code_snippet import CodeSnippet
 from borb.pdf.layout_element.text.heading import Heading
 from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousParagraph
