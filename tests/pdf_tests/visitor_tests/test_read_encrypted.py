@@ -170,8 +170,8 @@ class TestReadEncrypted(TestCase):
                     assert doc is not None
                     self.assertEqual(doc.get_number_of_pages(), 1)
                     title = doc.get_title()
-                    assert isinstance(title, hexstr)
-                    self.assertEqual(title.to_bytes(), b"Protected title")
+                    self.assertIs(type(title), str)
+                    self.assertEqual(title, "Protected title")
                     self.assertEqual(
                         decode_stream(doc.get_page(0)["Contents"])["DecodedBytes"],
                         b"q 0 0 1 rg 20 20 40 40 re f Q\n",

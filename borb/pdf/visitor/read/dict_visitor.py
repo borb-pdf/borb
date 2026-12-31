@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import typing
 
-from borb.pdf.primitives import name
+from borb.pdf.primitives import name, reference
 from borb.pdf.visitor.read.read_visitor import ReadVisitor
 
 if typing.TYPE_CHECKING:
@@ -417,6 +417,63 @@ class DictVisitor(ReadVisitor):
         f["ToUnicode"] = cmap
         return f
 
+    @staticmethod
+    def __reinterpret_text_string(value: PDFType) -> PDFType:
+        from borb.pdf.font.common_font_encondings import CommonFontEncodings
+        from borb.pdf.primitives import hexstr, reference
+
+        # IF the value is an indirect object that has already been resolved
+        # THEN use its value
+        original = value
+        resolved: typing.Optional[PDFType] = value
+        if isinstance(value, reference):
+            resolved = value.get_referenced_object()
+
+        # IF the value is a string
+        # THEN recover the bytes of that string
+        if isinstance(resolved, hexstr):
+            data = resolved.to_bytes()
+        elif type(resolved) is str:
+            try:
+                data = resolved.encode("latin-1")
+            except UnicodeEncodeError:
+                return original
+        else:
+            return original
+
+        # IF the bytes indicate a Unicode encoding
+        # THEN interpret the bytes using that encoding
+        # ELSE use PDFDocEncoding
+        mapping = CommonFontEncodings.PDF_DOC_ENCODING_CHARACTER_CODE_TO_UNICODE
+        try:
+            if data.startswith(b"\xfe\xff"):
+                text = data[2:].decode("utf-16-be")
+            elif data.startswith(b"\xff\xfe"):
+                text = data[2:].decode("utf-16-le")
+            elif data.startswith(b"\xef\xbb\xbf"):
+                text = data[3:].decode("utf-8")
+            elif b"\x00" not in data:
+                text = "".join(mapping[b] for b in data)
+            else:
+                return original
+        except (KeyError, UnicodeDecodeError):
+            return original
+
+        # IF the current Latin-1 writer would change the meaning of this text
+        # THEN preserve its original representation until the writer is fixed
+        try:
+            legacy = text.encode("latin-1")
+        except UnicodeEncodeError:
+            return text
+        if (
+            legacy.startswith((b"\xfe\xff", b"\xff\xfe", b"\xef\xbb\xbf"))
+            or b"\x00" in legacy
+        ):
+            return original
+        if any(mapping.get(b) != c for b, c in zip(legacy, text)):
+            return original
+        return text
+
     #
     # PUBLIC
     #
@@ -483,6 +540,91 @@ class DictVisitor(ReadVisitor):
                 previous_value, i = previous_value_and_i
                 retval[previous_key] = previous_value
                 expect_key = True
+
+        # IF the dictionary is a trailer with an /Info dictionary
+        # THEN the following keys of /Info must be re-interpreted
+        if (
+            "Root" in retval
+            and "Size" in retval
+            and isinstance(retval.get("Info"), dict)
+        ):
+            for key in (
+                "Title",
+                "Author",
+                "Subject",
+                "Keywords",
+                "Creator",
+                "Producer",
+            ):
+                if key in retval["Info"]:
+                    retval["Info"][key] = DictVisitor.__reinterpret_text_string(
+                        retval["Info"][key]
+                    )
+
+        # IF the dictionary is an annotation dictionary
+        # THEN the following keys must be re-interpreted
+        if retval.get("Type") == "Annot":
+            for key in ("Contents", "T", "Subj", "NM"):
+                if key in retval:
+                    retval[key] = DictVisitor.__reinterpret_text_string(retval[key])
+
+        # IF the dictionary is a file specification dictionary
+        # THEN the following keys must be re-interpreted
+        if retval.get("Type") == "Filespec":
+            for key in ("UF", "Desc"):
+                if key in retval:
+                    retval[key] = DictVisitor.__reinterpret_text_string(retval[key])
+
+        # IF the dictionary is a structure element dictionary
+        # THEN the following keys must be re-interpreted
+        if retval.get("Type") == "StructElem" or (
+            "Type" not in retval
+            and isinstance(retval.get("S"), name)
+            and isinstance(retval.get("P"), (dict, reference))
+            and "K" in retval
+        ):
+            for key in ("Alt", "ActualText", "T", "Lang"):
+                if key in retval:
+                    retval[key] = DictVisitor.__reinterpret_text_string(retval[key])
+
+        # IF the dictionary is an outline item dictionary
+        # THEN the following keys must be re-interpreted
+        if (
+            "Type" not in retval
+            and "Title" in retval
+            and isinstance(retval.get("Parent"), (dict, reference))
+            and any(
+                key in retval for key in ("Dest", "A", "First", "Last", "Next", "Prev")
+            )
+        ):
+            retval["Title"] = DictVisitor.__reinterpret_text_string(retval["Title"])
+
+        # IF the dictionary is an optional content group dictionary
+        # THEN the following keys must be re-interpreted
+        if retval.get("Type") == "OCG" and "Name" in retval:
+            retval["Name"] = DictVisitor.__reinterpret_text_string(retval["Name"])
+
+        # IF the dictionary is a form field dictionary
+        # THEN the following keys must be re-interpreted
+        if (
+            retval.get("FT") in ("Btn", "Tx", "Ch", "Sig")
+            or retval.get("Subtype") == "Widget"
+            or ("Type" not in retval and "T" in retval and "Kids" in retval)
+        ):
+            for key in ("T", "TU", "TM"):
+                if key in retval:
+                    retval[key] = DictVisitor.__reinterpret_text_string(retval[key])
+
+        # IF the dictionary is a widget annotation
+        # THEN the following keys of /MK must be re-interpreted
+        if retval.get("Subtype") == "Widget":
+            mk = retval.get("MK")
+            if isinstance(mk, reference):
+                mk = mk.get_referenced_object()
+            if isinstance(mk, dict):
+                for key in ("CA", "RC", "AC"):
+                    if key in mk:
+                        mk[key] = DictVisitor.__reinterpret_text_string(mk[key])
 
         # Type 3 fonts must be classified before matching standard font names.
         retval = DictVisitor.__convert_to_type_3_font(retval)
