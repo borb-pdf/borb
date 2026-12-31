@@ -259,13 +259,12 @@ class HeterogeneousParagraph(LayoutElement):
         """Return a separate image element scaled to a height in points."""
         import copy
 
-        # In particular, the built-in Emoji constants are shared Image objects.
-        # Do not change their size or paint box when creating an inline image.
         result = copy.copy(i)
-        result._Image__get_image()
-        assert result._Image__size is not None
-        width = max(1, round(result._Image__size[0] * height / result._Image__size[1]))
-        result._Image__size = (width, height)
+        w, h = result.get_size((2**64, 2**64))
+        w -= result.get_padding_left() + result.get_padding_right()
+        h -= result.get_padding_top() + result.get_padding_bottom()
+        width = max(1, round(w * height / h))
+        result._Image__size = (width, height)  # type: ignore[attr-defined]
         return result
 
     @staticmethod
