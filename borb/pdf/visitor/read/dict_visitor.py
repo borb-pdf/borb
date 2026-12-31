@@ -543,11 +543,10 @@ class DictVisitor(ReadVisitor):
 
         # IF the dictionary is a trailer with an /Info dictionary
         # THEN the following keys of /Info must be re-interpreted
-        if (
-            "Root" in retval
-            and "Size" in retval
-            and isinstance(retval.get("Info"), dict)
-        ):
+        # IF the dictionary is a trailer with an /Info dictionary
+        # THEN the following keys of /Info must be re-interpreted
+        info = retval.get("Info")
+        if "Root" in retval and "Size" in retval and isinstance(info, dict):
             for key in (
                 "Title",
                 "Author",
@@ -556,10 +555,8 @@ class DictVisitor(ReadVisitor):
                 "Creator",
                 "Producer",
             ):
-                if key in retval["Info"]:
-                    retval["Info"][key] = DictVisitor.__reinterpret_text_string(
-                        retval["Info"][key]
-                    )
+                if key in info:
+                    info[key] = DictVisitor.__reinterpret_text_string(info[key])
 
         # IF the dictionary is an annotation dictionary
         # THEN the following keys must be re-interpreted
