@@ -13,17 +13,21 @@ from borb.pdf.layout_element.table.fixed_column_width_table import FixedColumnWi
 from borb.pdf.layout_element.table.table import Table
 from borb.pdf.layout_element.text.paragraph import Paragraph
 from borb.pdf.page import Page
-from borb.pdf.page_layout.single_column_layout import SingleColumnLayout
+from borb.pdf.primitives import name, reference
 
 if typing.TYPE_CHECKING:
     from borb.pdf.color.color import Color
     from borb.pdf.document import Document
     from borb.pdf.font.font import Font
-    from borb.pdf.page_layout.page_layout import PageLayout
+
+
+_Entry = typing.Tuple[int, Page, str]
+_Row = typing.Tuple[Table, int, typing.Optional[Page]]
+_PagePath = typing.Tuple[Page, typing.List[dict]]
 
 
 class TableOfContents(Page):
-    """Render collected headings and page numbers on a dedicated page."""
+    """Render collected headings, page numbers and links on one or more pages."""
 
     #
     # CONSTRUCTOR
@@ -40,284 +44,331 @@ class TableOfContents(Page):
         """Initialize a table-of-contents page and its text style.
 
         :param height_in_points: The page height in points.
-        :param table_of_contents_font_color: The text color, or None for the default.
+        :param table_of_contents_font_color: The title color, or None for the default.
         :param table_of_contents_font: The font, or None for Helvetica.
-        :param table_of_contents_font_size: The font size in points.
+        :param table_of_contents_font_size: The title font size in points.
         :param table_of_contents_title: The title shown above the entries.
         :param width_in_points: The page width in points.
         """
         # fmt: off
         super().__init__(height_in_points, width_in_points)
-        self.__end_page_index: typing.Optional[int] = None
-        self.__entries: typing.List[typing.Tuple[int, int, str]] = []
-        self.__persistent_document: typing.Optional[Document] = None
-        self.__start_page_index: typing.Optional[int] = None
+        self.__pages: typing.List[Page] = [self]
+        self.__rendered_signature: typing.Optional[tuple] = None
         self.__table_of_contents_font_color: Color = table_of_contents_font_color or HexColor("2F5496")
-        self.__table_of_contents_font: Font = table_of_contents_font or Standard14Fonts.get("Helvetica") # type: ignore[assignment]
+        font = table_of_contents_font or Standard14Fonts.get("Helvetica")
+        assert font is not None
+        self.__table_of_contents_font: Font = font
         self.__table_of_contents_font_size: int = table_of_contents_font_size
         self.__table_of_contents_title: str = table_of_contents_title
         # fmt: on
+
+        # A document without headings still has a visible contents title.
+        width, height = self.get_size()
+        margin_x, margin_y = int(width * 0.1), int(height * 0.1)
+        available_space = (width - 2 * margin_x, height - 2 * margin_y)
+        title = self.__create_title_row()
+        title_height = title.get_size(available_space)[1]
+        if title_height > available_space[1]:
+            raise ValueError("The table of contents title does not fit on the page.")
+        title.paint(
+            (
+                margin_x,
+                height - margin_y - title_height,
+                available_space[0],
+                title_height,
+            ),
+            self,
+        )
 
     #
     # PRIVATE
     #
 
-    def __append_entry(
-        self, outline_level: int, page_number: int, text: str
-    ) -> TableOfContents:
-
-        # append entry
-        self.__entries += [(outline_level, page_number, text)]
-
-        # store a reference to the Document
-        if self.__persistent_document is None:
-            self.__persistent_document = self.get_document()
-
-        # calculate new page range
-        from borb.pdf import Table
-
-        W, H = self.get_size()
-        entries_per_page: typing.List[Table] = []
-
-        number_as_list = [1]
-        for i in range(0, len(self.__entries)):
-
-            if len(entries_per_page) == 0:
-                entries_per_page += [
-                    self.__create_initial_table(
-                        include_title=True,
-                        level=self.__entries[i][0],
-                        number=number_as_list,
-                        page_nr=self.__entries[i][1],
-                        text=self.__entries[i][2],
-                    )
-                ]
-                continue
-
-            existing_table = entries_per_page[-1]
-
-            # update numbers_as_list
-            if self.__entries[i][0] == self.__entries[i - 1][0]:
-                number_as_list[-1] += 1
-            elif self.__entries[i][0] > self.__entries[i - 1][0]:
-                number_as_list += [1]
-            elif self.__entries[i][0] < self.__entries[i - 1][0]:
-                number_as_list = number_as_list[:-1]
-                number_as_list[-1] += 1
-
-            # add the new data
-            existing_table = self.__update_table(
-                level=self.__entries[i][0],
-                number=number_as_list,
-                page_nr=self.__entries[i][1],
-                table=existing_table,
-                text=self.__entries[i][2],
-            )
-
-            # IF the table is now too big to fit on a page
-            # THEN undo
-            if existing_table.get_size((W, H))[1] > H * 0.8:
-
-                # UNDO
-                existing_table = self.__undo_update_table(existing_table)
-
-                # create a new Table
-                entries_per_page += [
-                    self.__create_initial_table(
-                        include_title=False,
-                        level=self.__entries[i][0],
-                        number=number_as_list,
-                        page_nr=self.__entries[i][1],
-                        text=self.__entries[i][2],
-                    )
-                ]
-
-        # determine how many pages we now need
-        new_nof_pages_needed: int = len(entries_per_page)
-
-        # initial setup of self.__start_page_index and self.__end_page_index
-        assert self.__persistent_document is not None
-        if self.__start_page_index is None:
-            self.__start_page_index = min(
-                [
-                    x
-                    for x, y in [
-                        (i, self.__persistent_document.get_page(i))
-                        for i in range(
-                            0, self.__persistent_document.get_number_of_pages()
-                        )
-                    ]
-                    if isinstance(y, TableOfContents)
-                ]
-            )
-            self.__end_page_index = self.__start_page_index + new_nof_pages_needed - 1
-
-        # remove old page(s)
-        assert self.__end_page_index is not None
-        assert self.__start_page_index is not None
-        old_nof_pages_needed: int = self.__end_page_index - self.__start_page_index + 1
-        for i in range(0, old_nof_pages_needed):
-            self.__persistent_document.pop_page(self.__start_page_index)
-
-        # previously we (the TOC) took up old_nof_pages_needed
-        # we now to take up new_nof_pages_needed
-        # shift everything, if needed
-        if new_nof_pages_needed > old_nof_pages_needed:
-            self.__end_page_index = self.__start_page_index + new_nof_pages_needed - 1
-            self.__shift_outlines(
-                document=self.__persistent_document,
-                delta=new_nof_pages_needed - old_nof_pages_needed,
-            )
-
-        # perform rendering
-        for i in range(0, new_nof_pages_needed):
-
-            # create Page
-            toc_page: Page = TableOfContents()
-            toc_page.__start_page_index = self.__start_page_index  # type: ignore[attr-defined]
-            toc_page.__end_page_index = self.__end_page_index  # type: ignore[attr-defined]
-            toc_page.__entries = self.__entries  # type: ignore[attr-defined]
-            toc_page.__persistent_document = self.__persistent_document  # type: ignore[attr-defined]
-
-            # set PageLayout
-            layout_for_toc_page: PageLayout = SingleColumnLayout(toc_page)
-
-            # append Table
-            layout_for_toc_page.append_layout_element(entries_per_page[0])
-            entries_per_page = entries_per_page[1:]
-
-            # insert Page
-            self.__persistent_document.insert_page(
-                page=toc_page, index=self.__start_page_index + i
-            )
-
-        # return
-        return self
-
-    def __create_initial_table(
-        self,
-        include_title: bool,
-        level: int,
-        number: typing.List[int],
-        page_nr: int,
-        text: str,
+    def __create_entry_row(
+        self, number: str, level: int, page_number: int, text: str
     ) -> Table:
-        t: typing.Optional[Table] = None
-        if include_title:
-            t = FixedColumnWidthTable(
-                number_of_rows=2, number_of_columns=3, column_widths=[10, 80, 10]
-            )
-            t.append_layout_element(
-                Table.TableCell(
-                    Paragraph(
-                        text=self.__table_of_contents_title,
-                        padding_bottom=20,
-                        font_size=self.__table_of_contents_font_size,
-                        font_color=self.__table_of_contents_font_color,
-                    ),
-                    column_span=3,
-                    row_span=1,
-                )
-            )
-        else:
-            t = FixedColumnWidthTable(
-                number_of_rows=1, number_of_columns=3, column_widths=[10, 80, 10]
-            )
-
-        # convert (list of) number(s) to legible text
-        number_as_str: str = ".".join([str(x) for x in number])
-
-        # append new data
-        t.append_layout_element(Paragraph(f"{number_as_str}"))
-        t.append_layout_element(
-            Paragraph(
-                text,
-                padding_left=int(12 * 0.250 * 3 * level),
-            )
+        table = FixedColumnWidthTable(
+            number_of_rows=1, number_of_columns=3, column_widths=[10, 80, 10]
         )
-        t.append_layout_element(
-            Paragraph(
-                f"{page_nr}",
-                text_alignment=LayoutElement.TextAlignment.RIGHT,
-                horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
-            )
+        table.append_layout_element(
+            Paragraph(number, font=self.__table_of_contents_font)
         )
-
-        # set global properties
-        t.no_borders()
-        t.set_padding_on_all_cells(
-            padding_bottom=3, padding_left=3, padding_right=3, padding_top=3
-        )
-        # return
-        return t
-
-    def __shift_outlines(self, document: Document, delta: int) -> None:
-        if delta == 0:
-            return
-        # TODO
-        pass
-
-    def __undo_update_table(self, table: Table) -> Table:
-
-        # decrease number of rows
-        table._Table__number_of_rows -= 1  # type: ignore[attr-defined]
-
-        # find elements to be removed
-        to_remove = table._Table__inner_layout_elements[-3:]  # type: ignore[attr-defined]
-
-        # remove the elements
-        table._Table__inner_layout_elements = table._Table__inner_layout_elements[:-3]  # type: ignore[attr-defined]
-
-        # remove the mapping
-        for e in to_remove:
-            table._Table__inner_layout_element_to_table_coordinates.remove(e)  # type: ignore[attr-defined]
-
-        # return
-        return table
-
-    def __update_table(
-        self,
-        level: int,
-        number: typing.List[int],
-        page_nr: int,
-        table: Table,
-        text: str,
-    ) -> Table:
-
-        # dangerous
-        # fmt: off
-        table._Table__number_of_rows += 1                                                                           # type: ignore[attr-defined]
-        table._Table__available_table_coordinates += [(table._Table__number_of_rows - 1, i) for i in range(0, 3)]   # type: ignore[attr-defined]
-        # fmt: on
-
-        # convert (list of) number(s) to legible text
-        number_as_str: str = ".".join([str(x) for x in number])
-
-        # append new data
-        table.append_layout_element(Paragraph(f"{number_as_str}"))
         table.append_layout_element(
             Paragraph(
                 text,
-                padding_left=int(12 * 0.250 * 3 * level),
+                font=self.__table_of_contents_font,
+                padding_left=9 * level,
             )
         )
         table.append_layout_element(
             Paragraph(
-                f"{page_nr}",
+                str(page_number),
+                font=self.__table_of_contents_font,
                 text_alignment=LayoutElement.TextAlignment.RIGHT,
                 horizontal_alignment=LayoutElement.HorizontalAlignment.RIGHT,
             )
         )
-
-        # set global properties
         table.no_borders()
-        table.set_padding_on_all_cells(
-            padding_bottom=3, padding_left=3, padding_right=3, padding_top=3
-        )
-
-        # return
+        table.set_padding_on_all_cells(3, 3, 3, 3)
         return table
+
+    def __create_title_row(self) -> Table:
+        table = FixedColumnWidthTable(
+            number_of_rows=1, number_of_columns=3, column_widths=[10, 80, 10]
+        )
+        table.append_layout_element(
+            Table.TableCell(
+                Paragraph(
+                    text=self.__table_of_contents_title,
+                    padding_bottom=20,
+                    font=self.__table_of_contents_font,
+                    font_size=self.__table_of_contents_font_size,
+                    font_color=self.__table_of_contents_font_color,
+                ),
+                column_span=3,
+                row_span=1,
+            )
+        )
+        table.no_borders()
+        table.set_padding_on_all_cells(3, 3, 3, 3)
+        return table
+
+    @staticmethod
+    def __get_entries(
+        document: Document, pages: typing.List[Page]
+    ) -> typing.List[_Entry]:
+        # The outline is the source of truth, including headings painted
+        # before the table of contents was inserted.
+        root = document.get("Trailer", {}).get("Root", {}).get("Outlines", {})
+        if isinstance(root, reference):
+            root = root.get_referenced_object()
+        if not isinstance(root, dict):
+            return []
+        todo = [(0, root.get("First"))]
+        seen: typing.Set[int] = set()
+        entries: typing.List[_Entry] = []
+        while todo:
+            level, outline = todo.pop()
+            if isinstance(outline, reference):
+                outline = outline.get_referenced_object()
+            if not isinstance(outline, dict) or id(outline) in seen:
+                continue
+            seen.add(id(outline))
+            todo.append((level, outline.get("Next")))
+            todo.append((level + 1, outline.get("First")))
+            destination = outline.get("Dest")
+            if isinstance(destination, reference):
+                destination = destination.get_referenced_object()
+            if not isinstance(destination, list) or not destination:
+                continue
+            target = destination[0]
+            if isinstance(target, reference):
+                target = target.get_referenced_object()
+            # Older borb documents used zero-based integer destinations.
+            if isinstance(target, int) and 0 <= target < len(pages):
+                target = pages[target]
+            title = outline.get("Title")
+            if isinstance(target, Page) and isinstance(title, str):
+                entries.append((level, target, title))
+        return entries
+
+    @staticmethod
+    def __get_page_paths(document: Document) -> typing.List[_PagePath]:
+        """Collect pages and their page-tree ancestors in document order."""
+        todo: typing.List[typing.Tuple[typing.Any, typing.List[dict]]] = [
+            (document["Trailer"]["Root"]["Pages"], [])
+        ]
+        pages: typing.List[_PagePath] = []
+        while todo:
+            node, ancestors = todo.pop()
+            if isinstance(node, Page):
+                pages.append((node, ancestors))
+            elif isinstance(node, dict):
+                todo.extend(
+                    (child, ancestors + [node])
+                    for child in reversed(node.get("Kids", []))
+                )
+        return pages
+
+    def __paginate(
+        self,
+        available_space: typing.Tuple[int, int],
+        entries: typing.List[_Entry],
+        page_numbers: typing.Dict[int, int],
+        number_of_pages_before_toc: int,
+        number_of_toc_pages: int,
+    ) -> typing.List[typing.List[_Row]]:
+        title = self.__create_title_row()
+        title_height = title.get_size(available_space)[1]
+        height = available_space[1]
+        if title_height > height:
+            raise ValueError("The table of contents title does not fit on the page.")
+
+        pages: typing.List[typing.List[_Row]] = [[(title, title_height, None)]]
+        used_height = title_height
+        numbers: typing.List[typing.Tuple[int, int]] = []
+        for outline_level, target, text in entries:
+            page_number = page_numbers.get(id(target))
+            if page_number is None:
+                continue
+            if page_number > number_of_pages_before_toc:
+                page_number += number_of_toc_pages
+
+            # A skipped level uses the nearest preceding parent. Going back
+            # several levels resets every intervening counter.
+            number = 1
+            while numbers and numbers[-1][0] >= outline_level:
+                number = numbers.pop()[1] + 1
+            numbers.append((outline_level, number))
+            table = self.__create_entry_row(
+                number=".".join(str(n) for _, n in numbers),
+                level=len(numbers) - 1,
+                page_number=page_number,
+                text=text,
+            )
+            row_height = table.get_size(available_space)[1]
+            if row_height > height:
+                raise ValueError("A table of contents entry does not fit on the page.")
+            if used_height + row_height > height:
+                pages.append([])
+                used_height = 0
+            pages[-1].append((table, row_height, target))
+            used_height += row_height
+
+        return pages
+
+    def __replace_continuations(
+        self,
+        document: Document,
+        page_paths: typing.List[_PagePath],
+        continuations: typing.List[Page],
+    ) -> None:
+        # Page dictionaries can be equal in value, so locate and replace
+        # generated pages by identity and maintain the page-tree counts.
+        old_ids = {id(page) for page in self.__pages[1:]}
+        for page, ancestors in page_paths:
+            if id(page) not in old_ids:
+                continue
+            parent = ancestors[-1]
+            parent["Kids"] = [child for child in parent["Kids"] if child is not page]
+            for ancestor in ancestors:
+                ancestor["Count"] -= 1
+
+        ancestors = next(path for page, path in page_paths if page is self)
+        parent = ancestors[-1]
+        index = next(i for i, page in enumerate(parent["Kids"]) if page is self)
+        parent["Kids"][index + 1 : index + 1] = continuations
+        for ancestor in ancestors:
+            ancestor["Count"] += len(continuations)
+        for page in [self] + continuations:
+            page[name("Parent")] = parent
+            page._Page__document = document  # type: ignore[attr-defined]
+        self.__pages = [self] + continuations
 
     #
     # PUBLIC
     #
+
+    def refresh(self, document: typing.Optional[Document] = None) -> None:
+        """Rebuild the contents from the document's current outline and page order.
+
+        Headings refresh the contents automatically. Call this after inserting
+        the contents late, or after subsequently inserting or removing pages.
+
+        :param document: The document containing this page, or None to use its linked document.
+        """
+        document = document if document is not None else self.get_document()
+        if document is None:
+            raise ValueError(
+                "Append the table of contents to a document before refreshing it."
+            )
+
+        page_paths = TableOfContents.__get_page_paths(document)
+        pages = [page for page, _ in page_paths]
+        if not any(page is self for page in pages):
+            raise ValueError("The table of contents is not in this document.")
+        start_index = next(i for i, page in enumerate(pages) if page is self)
+        old_page_ids = {id(page) for page in self.__pages}
+        number_of_pages_before_toc = sum(
+            id(page) not in old_page_ids for page in pages[:start_index]
+        )
+        page_numbers = {
+            id(page): i
+            for i, page in enumerate(
+                (page for page in pages if id(page) not in old_page_ids), start=1
+            )
+        }
+
+        entries = TableOfContents.__get_entries(document, pages)
+        signature = (
+            id(document),
+            start_index,
+            tuple(page_numbers),
+            tuple((level, id(target), text) for level, target, text in entries),
+            self.get_size(),
+        )
+        if signature == self.__rendered_signature and all(
+            i < len(pages) and pages[i] is page
+            for i, page in enumerate(self.__pages, start=start_index)
+        ):
+            return
+
+        # Measure using the same margins as SingleColumnLayout, not the full
+        # media box. Resolve page numbers against the final TOC page count.
+        width, height = self.get_size()
+        margin_x, margin_y = int(width * 0.1), int(height * 0.1)
+        available_space = (width - 2 * margin_x, height - 2 * margin_y)
+        number_of_toc_pages = 1
+        tried_counts: typing.Set[int] = set()
+        while number_of_toc_pages not in tried_counts:
+            tried_counts.add(number_of_toc_pages)
+            rows = self.__paginate(
+                available_space,
+                entries,
+                page_numbers,
+                number_of_pages_before_toc,
+                number_of_toc_pages,
+            )
+            if len(rows) == number_of_toc_pages:
+                break
+            number_of_toc_pages = len(rows)
+        else:
+            raise ValueError("The table of contents page count did not stabilize.")
+
+        # Render the measured rows without touching Table's private internals.
+        rendered_pages: typing.List[Page] = []
+        for page_rows in rows:
+            rendered = Page(height_in_points=height, width_in_points=width)
+            y = height - margin_y
+            for table, row_height, target in page_rows:
+                y -= row_height
+                table.paint((margin_x, y, available_space[0], row_height), rendered)
+                if target is not None:
+                    rendered.setdefault("Annots", []).append(
+                        {
+                            name("Type"): name("Annot"),
+                            name("Subtype"): name("Link"),
+                            name("Rect"): [
+                                margin_x,
+                                y,
+                                margin_x + available_space[0],
+                                y + row_height,
+                            ],
+                            name("Border"): [0, 0, 0],
+                            name("Dest"): [target, name("Fit")],
+                        }
+                    )
+            rendered_pages.append(rendered)
+
+        # Keep the original placeholder's identity and replace only its
+        # generated continuation pages.
+        self.__replace_continuations(document, page_paths, rendered_pages[1:])
+        for key in ("Contents", "Resources", "ProcSet", "Annots"):
+            self.pop(key, None)
+            if key in rendered_pages[0]:
+                self[key] = rendered_pages[0][key]
+
+        self.__rendered_signature = signature
+        # Rendering creates new objects. A previous write may have cached an
+        # outdated cross-reference table.
+        document["XRef"] = []

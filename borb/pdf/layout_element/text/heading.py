@@ -23,6 +23,14 @@ class Heading(Paragraph):
     #
     # CONSTRUCTOR
     #
+
+    class __Outline(dict):
+        """Keep the original heading level alongside the PDF dictionary."""
+
+        def __init__(self, level: int, entries: typing.Dict) -> None:
+            super().__init__(entries)
+            self._level = level
+
     def __init__(
         self,
         text: str,
@@ -143,15 +151,6 @@ class Heading(Paragraph):
     #
 
     @staticmethod
-    def __get_children_of_outlines_dictionary(x):
-        if "First" not in x:
-            return []
-        y = [x["First"]]
-        while "Next" in y[-1]:
-            y += [y[-1]["Next"]]
-        return y
-
-    @staticmethod
     def __get_font_color_for_outline_level(
         outline_level: int = 0,
     ):
@@ -233,17 +232,6 @@ class Heading(Paragraph):
         doc: typing.Optional[Document] = page.get_document()
         assert doc is not None
 
-        # get page number
-        page_nr = next(
-            iter(
-                [
-                    i
-                    for i in range(0, doc.get_number_of_pages())
-                    if doc.get_page(i) == page
-                ]
-            )
-        )
-
         # IF outlines dictionary does not exist (yet)
         # THEN create it
         from borb.pdf.primitives import name
@@ -258,85 +246,50 @@ class Heading(Paragraph):
                 name("Count"): 0,
             }
 
-        # create the outlines dictionary
-        new_outlines_dictionary: typing.Dict[name, typing.Any] = {
-            name("Dest"): [page_nr, name("Fit")],
-            name("Title"): self.__text,
-        }
+        # Use the actual Page object so the writer produces an indirect page
+        # reference. Inserting a contents page cannot invalidate the destination.
+        new_outline = Heading.__Outline(
+            self.__outline_level,
+            {
+                name("Dest"): [page, name("Fit")],
+                name("Title"): self.__text,
+            },
+        )
+        outlines = doc["Trailer"]["Root"]["Outlines"]
 
-        # IF the outlines dictionary is empty
-        # THEN add this outline as the only entry
-        outlines_dictionary = doc["Trailer"]["Root"]["Outlines"]
-        if "First" not in outlines_dictionary or "Last" not in outlines_dictionary:
-            outlines_dictionary[name("First")] = new_outlines_dictionary
-            outlines_dictionary[name("Last")] = new_outlines_dictionary
-            outlines_dictionary[name("Count")] = 1
-            new_outlines_dictionary[name("Parent")] = outlines_dictionary
-
-            # update TOC(s)
-            tocs = [
-                x
-                for x in [doc.get_page(i) for i in range(0, doc.get_number_of_pages())]
-                if isinstance(x, TableOfContents)
-            ]
-            if len(tocs) > 0:
-                tocs[0]._TableOfContents__append_entry(  # type: ignore[attr-defined]
-                    self.__outline_level, page_nr, self.__text
-                )
-
-            # return
-            return
-
-        # IF there are multiple entries
-        # THEN we need to determine the correct parent
-
-        # now we walk over the entire outlines dictionary tree
-        done: typing.List[typing.Tuple[int, typing.Dict]] = []
-        todo: typing.List[typing.Tuple[int, typing.Dict]] = [(-1, outlines_dictionary)]
-        while len(todo) > 0:
-            x: typing.Tuple[int, typing.Dict] = todo[0]
-            todo.pop(0)
-            done += [x]
-            for y in Heading.__get_children_of_outlines_dictionary(x[1]):
-                todo += [(x[0] + 1, y)]
-
-        # find the parent outlines dictionary level
-        # fmt: off
-        parent_outlines_dictionary_level = max([x[0] for x in done if x[0] < self.__outline_level])
-        # fmt: on
-
-        # find the last parent outlines dictionary to match that level
-        # fmt: off
-        parent_outlines_dictionary = [x[1] for x in done if x[0] == parent_outlines_dictionary_level][-1]
-        # fmt: on
-
-        # update /Parent
-        new_outlines_dictionary[name("Parent")] = parent_outlines_dictionary
-
-        # update /Next /Last
-        if "Last" in parent_outlines_dictionary:
-            sibling_outlines_dictionary = parent_outlines_dictionary["Last"]
-            sibling_outlines_dictionary[name("Next")] = new_outlines_dictionary
-            parent_outlines_dictionary["Last"] = new_outlines_dictionary
-        else:
-            parent_outlines_dictionary[name("First")] = new_outlines_dictionary
-            parent_outlines_dictionary[name("Last")] = new_outlines_dictionary
-
-        # update /Count
-        outlines_dictionary_to_update = parent_outlines_dictionary
-        while outlines_dictionary_to_update:
-            # fmt: off
-            outlines_dictionary_to_update[name("Count")] = outlines_dictionary_to_update.get(name("Count"), 0) + 1
-            outlines_dictionary_to_update = outlines_dictionary_to_update.get(name("Parent"), None)     # type: ignore[assignment]
-            # fmt: on
-
-        # update TOC(s)
-        tocs = [
-            x
-            for x in [doc.get_page(i) for i in range(0, doc.get_number_of_pages())]
-            if isinstance(x, TableOfContents)
-        ]
-        if len(tocs) > 0:
-            tocs[0]._TableOfContents__append_entry(  # type: ignore[attr-defined]
-                self.__outline_level, page_nr, self.__text
+        # Follow the latest branch, not older sections elsewhere in the tree.
+        # Remember the requested levels because a document may skip a level.
+        parent = outlines
+        level = -1
+        while "Last" in parent:
+            child = parent["Last"]
+            child_level = (
+                child._level if isinstance(child, Heading.__Outline) else level + 1
             )
+            if child_level >= self.__outline_level:
+                break
+            parent = child
+            level = child_level
+
+        new_outline[name("Parent")] = parent
+        if "Last" in parent:
+            previous = parent["Last"]
+            previous[name("Next")] = new_outline
+            new_outline[name("Prev")] = previous
+        else:
+            parent[name("First")] = new_outline
+        parent[name("Last")] = new_outline
+
+        while parent is not None:
+            parent[name("Count")] = parent.get("Count", 0) + 1
+            parent = parent.get("Parent")
+
+        # New outline entries invalidate a cross-reference table from an earlier write.
+        doc["XRef"] = []
+
+        # The first contents page collects headings as they are painted.
+        for i in range(doc.get_number_of_pages()):
+            toc = doc.get_page(i)
+            if isinstance(toc, TableOfContents):
+                toc.refresh(doc)
+                break
