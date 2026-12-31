@@ -17,7 +17,7 @@ class TestTableOfContents(TestCase):
 
     def test_table_of_contents_001(self) -> None:
         d: Document = Document()
-        # d.append_page(TableOfContents())
+        d.append_page(TableOfContents())
 
         p: Page = Page()
         d.append_page(p)
