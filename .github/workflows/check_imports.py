@@ -180,6 +180,20 @@ class CheckSomethingTemplate:
                 }
             )
 
+        # Digital signatures use the optional cryptography package.
+        if (
+            file.name == "digital_signature_visitor.py"
+            and file.parent.name == "write_new"
+        ):
+            allowed_imports.update(
+                {
+                    ("cryptography.hazmat.primitives", "hashes", None),
+                    ("cryptography.hazmat.primitives", "serialization", None),
+                    ("cryptography.hazmat.primitives.serialization", "pkcs12", None),
+                    ("cryptography.hazmat.primitives.serialization", "pkcs7", None),
+                }
+            )
+
         # Examine every import, including imports inside functions and classes.
         for node in ast.walk(syntax):
             if not isinstance(node, (ast.Import, ast.ImportFrom)):

@@ -82,6 +82,10 @@ class PDF:
         what: Document,
         where_to: typing.Union[pathlib.Path, str, typing.BinaryIO],
         subset_fonts: bool = False,
+        *,
+        field_name: str = "Signature",
+        password: typing.Optional[bytes] = None,
+        pkcs12_data: typing.Optional[bytes] = None,
     ) -> None:
         """Serialize a document and write the resulting PDF bytes.
 
@@ -90,7 +94,16 @@ class PDF:
 
         :param what: Document to serialize.
         :param where_to: File path or io.BytesIO buffer.
-        :raises NotImplementedError: If the document was read from encrypted input.
+        :param subset_fonts: Whether to subset fonts while serializing.
+        :param pkcs12_data: Optional PKCS#12 container with a signing key and certificate.
+        :param password: Password of the PKCS#12 container, or None.
+        :param field_name: Name of the invisible signature field.
+        :raises NotImplementedError: If the document was read from encrypted input,
+            or if signing an already-signed PDF.
+        :raises ImportError: If signing requires the missing cryptography extra.
+
+        A signed write requires an unsigned document and a file path or empty
+        io.BytesIO. It does not perform incremental updates.
         """
         # Do not silently drop password protection when saving.
         if what._was_read_encrypted:
@@ -103,9 +116,29 @@ class PDF:
             DocumentLevelFacadeVisitor,
         )
 
-        rv: DocumentLevelFacadeVisitor = DocumentLevelFacadeVisitor(
-            subset_fonts=subset_fonts
-        )
+        from borb.pdf.visitor.write_new.write_new_visitor import WriteNewVisitor
+
+        rv: WriteNewVisitor = DocumentLevelFacadeVisitor(subset_fonts=subset_fonts)
+
+        # IF signing credentials are supplied
+        # THEN wrap the existing visitor traversal with the signing visitor
+        if pkcs12_data is not None:
+            from borb.pdf.visitor.write_new.digital_signature_visitor import (
+                DigitalSignatureVisitor,
+            )
+
+            if not isinstance(where_to, (str, pathlib.Path, io.BytesIO)):
+                raise ValueError("Signing requires a file path or an empty io.BytesIO.")
+            if isinstance(where_to, io.BytesIO) and (
+                where_to.tell() != 0 or len(where_to.getbuffer()) != 0
+            ):
+                raise ValueError("Signing requires an empty io.BytesIO.")
+            rv = DigitalSignatureVisitor(
+                pkcs12_data=pkcs12_data,
+                root=rv,
+                field_name=field_name,
+                password=password,
+            )
 
         # convert everything to bytes using visitor design pattern
         rv.visit(node=what)
