@@ -24,7 +24,7 @@ class IndexedRGBSoftMaskImageDecoder:
     #
 
     @staticmethod
-    def __get_pixel_dimensions(*, source: stream) -> tuple[int, int] | None:
+    def __get_pixel_dimensions(source: stream) -> tuple[int, int] | None:
         """Return positive pixel dimensions within Pillow's pixel limit."""
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -43,7 +43,7 @@ class IndexedRGBSoftMaskImageDecoder:
         return width, height
 
     @staticmethod
-    def __inflate_limited(*, max_bytes: int, payload: bytes | bytearray) -> bytes:
+    def __inflate_limited(max_bytes: int, payload: bytes | bytearray) -> bytes:
         """Inflate a complete zlib stream, with a cap on decoded bytes."""
         import zlib
 
@@ -60,7 +60,7 @@ class IndexedRGBSoftMaskImageDecoder:
 
     @staticmethod
     def __read_indexed_palette(
-        *, allow_other_filters: bool = False, expected_bytes: int, lookup: object
+        expected_bytes: int, lookup: object, allow_other_filters: bool = False
     ) -> bytes | None:
         """Read a palette from a stream, binary string, or hex string."""
         if isinstance(lookup, stream):
@@ -90,11 +90,10 @@ class IndexedRGBSoftMaskImageDecoder:
 
     @staticmethod
     def __read_raw_or_flate(
-        *,
-        exact_bytes: int | None = None,
         max_bytes: int,
         payload: object,
         source: stream,
+        exact_bytes: int | None = None,
     ) -> bytes | None:
         """Read an unfiltered or single-Flate stream without a predictor."""
         if not isinstance(payload, (bytes, bytearray)):
@@ -184,7 +183,7 @@ class IndexedRGBSoftMaskImageDecoder:
             return None
 
         def read_plane(
-            *, payload: object, size: tuple[int, int], source: stream
+            payload: object, size: tuple[int, int], source: stream
         ) -> bytes | None:
             # Each plane must be an image XObject.
             if source.get("Subtype") != "Image":

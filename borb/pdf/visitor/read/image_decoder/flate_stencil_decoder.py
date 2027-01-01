@@ -24,7 +24,7 @@ class FlateStencilDecoder:
     #
 
     @staticmethod
-    def __get_pixel_dimensions(*, source: stream) -> tuple[int, int] | None:
+    def __get_pixel_dimensions(source: stream) -> tuple[int, int] | None:
         """Return positive pixel dimensions within Pillow's pixel limit."""
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -43,7 +43,7 @@ class FlateStencilDecoder:
         return width, height
 
     @staticmethod
-    def __get_stencil_alpha(*, source: stream, payload: object) -> typing.Any:
+    def __get_stencil_alpha(payload: object, source: stream) -> typing.Any:
         """Decode a packed one-bit stencil into an alpha mask."""
         from PIL import Image  # type: ignore[import-not-found]
 

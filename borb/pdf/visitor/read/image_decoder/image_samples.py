@@ -23,7 +23,7 @@ class ImageSamples:
     #
 
     @staticmethod
-    def __inflate_limited(*, max_bytes: int, payload: bytes | bytearray) -> bytes:
+    def __inflate_limited(max_bytes: int, payload: bytes | bytearray) -> bytes:
         """Inflate a complete zlib stream, with a cap on decoded bytes."""
         import zlib
 
@@ -39,7 +39,7 @@ class ImageSamples:
         return data
 
     @staticmethod
-    def __read_ascii85_payload(*, payload: object) -> bytes:
+    def __read_ascii85_payload(payload: object) -> bytes:
         """Remove an ASCII85 wrapper from a PDF stream."""
         from borb.pdf.visitor.read.compression.ascii85_decode import ASCII85Decode
 
@@ -61,14 +61,13 @@ class ImageSamples:
 
     @staticmethod
     def get_samples(
-        *,
-        allow_trailing_eol: bool = False,
         bits: int,
         channels: int,
         height: int,
         payload: object,
         source: stream,
         width: int,
+        allow_trailing_eol: bool = False,
     ) -> bytes:
         """Read byte-aligned rows and unpack image samples up to 16 bits."""
         if not isinstance(payload, (bytes, bytearray)):
@@ -201,7 +200,7 @@ class ImageSamples:
 
     @staticmethod
     def get_scaled_samples(
-        *, bits: int, channels: int, data: bytes, decode: object
+        bits: int, channels: int, data: bytes, decode: object
     ) -> bytes:
         """Apply component Decode ranges and normalize samples to eight bits."""
         if decode is None:

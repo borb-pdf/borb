@@ -1,0 +1,20 @@
+name: Check Keyword-Only Separators
+
+on: [push]
+
+jobs:
+  check_keyword_only_separators:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+
+      - name: Check for standalone keyword-only separators
+        run: |
+          python ./.github/workflows/check_keyword_only_separators.py .

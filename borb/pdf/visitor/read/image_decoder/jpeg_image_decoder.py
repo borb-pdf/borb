@@ -27,7 +27,7 @@ class JPEGImageDecoder:
 
     @staticmethod
     def __get_alpha(
-        *, channels: int, data: bytes, size: tuple[int, int], source: stream
+        channels: int, data: bytes, size: tuple[int, int], source: stream
     ) -> typing.Any:
         """Decode an explicit stencil or a grayscale soft mask."""
         from io import BytesIO
@@ -168,7 +168,7 @@ class JPEGImageDecoder:
 
     @staticmethod
     def __get_decoding_payload(
-        *, payload: bytes, transform: int, add_adobe_marker: bool
+        add_adobe_marker: bool, payload: bytes, transform: int
     ) -> bytes:
         """Supply the PDF color transform to libjpeg without changing its samples."""
         # Adobe APP14 is a metadata segment. Its last byte denotes the color
@@ -216,7 +216,7 @@ class JPEGImageDecoder:
         raise ValueError("Missing JPEG scan.")
 
     @staticmethod
-    def __get_pixel_dimensions(*, source: stream) -> tuple[int, int] | None:
+    def __get_pixel_dimensions(source: stream) -> tuple[int, int] | None:
         """Return positive pixel dimensions within Pillow's pixel limit."""
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -235,7 +235,7 @@ class JPEGImageDecoder:
         return width, height
 
     @staticmethod
-    def __get_stencil_alpha(*, source: stream, payload: object) -> typing.Any:
+    def __get_stencil_alpha(payload: object, source: stream) -> typing.Any:
         """Decode a packed one-bit stencil into an alpha mask."""
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -281,7 +281,7 @@ class JPEGImageDecoder:
 
     @staticmethod
     def __get_unmatted_samples(
-        *, alpha: PILImage, channels: int, data: bytes, matte: object
+        alpha: PILImage, channels: int, data: bytes, matte: object
     ) -> bytes:
         """Undo soft-mask preblending in the original PDF color space."""
         if not isinstance(matte, list) or len(matte) != channels:
@@ -307,7 +307,7 @@ class JPEGImageDecoder:
         return bytes(result)
 
     @staticmethod
-    def __inflate_limited(*, max_bytes: int, payload: bytes | bytearray) -> bytes:
+    def __inflate_limited(max_bytes: int, payload: bytes | bytearray) -> bytes:
         """Inflate a complete zlib stream, with a cap on decoded bytes."""
         import zlib
 
@@ -324,7 +324,7 @@ class JPEGImageDecoder:
 
     @staticmethod
     def __read_soft_mask_samples(
-        *, bits: int, size: tuple[int, int], source: stream
+        bits: int, size: tuple[int, int], source: stream
     ) -> bytes:
         """Read a grayscale mask, honoring its declared sample dimensions."""
         payload = source.get("Bytes")

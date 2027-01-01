@@ -25,7 +25,7 @@ class DocumentLevelFacadeVisitor(FacadeVisitor):
     #
 
     def __init__(
-        self, *, password: typing.Optional[typing.Union[str, bytes]] = None
+        self, password: typing.Optional[typing.Union[str, bytes]] = None
     ) -> None:
         """Register the document read visitors and initialize parsing state."""
         super().__init__(root=None)

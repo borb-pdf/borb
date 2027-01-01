@@ -23,7 +23,7 @@ class FlateImageDecoder:
     #
 
     @staticmethod
-    def __get_pixel_dimensions(*, source: stream) -> tuple[int, int] | None:
+    def __get_pixel_dimensions(source: stream) -> tuple[int, int] | None:
         """Return positive pixel dimensions within Pillow's pixel limit."""
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -43,7 +43,7 @@ class FlateImageDecoder:
 
     @staticmethod
     def __get_samples(
-        *, channels: int, size: tuple[int, int], source: stream
+        channels: int, size: tuple[int, int], source: stream
     ) -> bytes | None:
         """Read a complete plane of unpredicted eight-bit samples."""
         payload = source.get("Bytes")
@@ -94,7 +94,7 @@ class FlateImageDecoder:
         return raw
 
     @staticmethod
-    def __inflate_limited(*, max_bytes: int, payload: bytes | bytearray) -> bytes:
+    def __inflate_limited(max_bytes: int, payload: bytes | bytearray) -> bytes:
         """Inflate a complete zlib stream, with a cap on decoded bytes."""
         import zlib
 

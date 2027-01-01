@@ -23,7 +23,7 @@ class FlateBlackMatteImageDecoder:
     #
 
     @staticmethod
-    def __get_pixel_dimensions(*, source: stream) -> tuple[int, int] | None:
+    def __get_pixel_dimensions(source: stream) -> tuple[int, int] | None:
         """Return positive pixel dimensions within Pillow's pixel limit."""
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -42,7 +42,7 @@ class FlateBlackMatteImageDecoder:
         return width, height
 
     @staticmethod
-    def __inflate_limited(*, max_bytes: int, payload: bytes | bytearray) -> bytes:
+    def __inflate_limited(max_bytes: int, payload: bytes | bytearray) -> bytes:
         """Inflate a complete zlib stream, with a cap on decoded bytes."""
         import zlib
 
@@ -59,11 +59,10 @@ class FlateBlackMatteImageDecoder:
 
     @staticmethod
     def __read_raw_or_flate(
-        *,
-        exact_bytes: int | None = None,
         max_bytes: int,
         payload: object,
         source: stream,
+        exact_bytes: int | None = None,
     ) -> bytes | None:
         """Read an unfiltered or single-Flate stream without a predictor."""
         if not isinstance(payload, (bytes, bytearray)):
@@ -122,7 +121,7 @@ class FlateBlackMatteImageDecoder:
         pixels = width * height
 
         def read_plane(
-            *, channels: int, payload: object, source: stream, space: str
+            channels: int, payload: object, source: stream, space: str
         ) -> bytes | None:
             # Each plane must be an image XObject.
             if source.get("Subtype") != "Image":

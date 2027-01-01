@@ -23,7 +23,7 @@ class PNGPredictorImageDecoder:
     #
 
     @staticmethod
-    def __get_pixel_dimensions(*, source: stream) -> tuple[int, int] | None:
+    def __get_pixel_dimensions(source: stream) -> tuple[int, int] | None:
         """Return positive pixel dimensions within Pillow's pixel limit."""
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -42,16 +42,14 @@ class PNGPredictorImageDecoder:
         return width, height
 
     @staticmethod
-    def __get_png_samples(
-        *, channels: int, height: int, idat: bytes, width: int
-    ) -> bytes:
+    def __get_png_samples(channels: int, height: int, idat: bytes, width: int) -> bytes:
         """Wrap predictor rows in a PNG container and let Pillow decode them."""
         import zlib
         from io import BytesIO
         from struct import pack
         from PIL import Image  # type: ignore[import-not-found]
 
-        def chunk(*, body: bytes, kind: bytes) -> bytes:
+        def chunk(body: bytes, kind: bytes) -> bytes:
             return (
                 pack(">I", len(body))
                 + kind
@@ -84,7 +82,7 @@ class PNGPredictorImageDecoder:
         return params.get("Predictor", 1) == 15
 
     @staticmethod
-    def __inflate_limited(*, max_bytes: int, payload: bytes | bytearray) -> bytes:
+    def __inflate_limited(max_bytes: int, payload: bytes | bytearray) -> bytes:
         """Inflate a complete zlib stream, with a cap on decoded bytes."""
         import zlib
 
@@ -128,7 +126,7 @@ class PNGPredictorImageDecoder:
 
         used_png = False
 
-        def samples(*, channels: int, payload: object, xobj: stream) -> bytes | None:
+        def samples(channels: int, payload: object, xobj: stream) -> bytes | None:
             nonlocal used_png
             # Sample decoding applies only to image XObjects.
             if xobj.get("Subtype") != "Image":

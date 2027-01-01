@@ -20,7 +20,7 @@ class ImageColorSpace:
 
     @staticmethod
     def __get_spot_color_image(
-        *, data: bytes, intent: str, size: tuple[int, int], space: list
+        data: bytes, intent: str, size: tuple[int, int], space: list
     ) -> typing.Any:
         """Evaluate a Separation or DeviceN tint transform into its alternate space."""
         import functools
@@ -121,7 +121,7 @@ class ImageColorSpace:
         )
 
     @staticmethod
-    def __inflate_limited(*, max_bytes: int, payload: bytes | bytearray) -> bytes:
+    def __inflate_limited(max_bytes: int, payload: bytes | bytearray) -> bytes:
         """Inflate a complete zlib stream, with a cap on decoded bytes."""
         import zlib
 
@@ -138,11 +138,10 @@ class ImageColorSpace:
 
     @staticmethod
     def __read_raw_or_flate(
-        *,
-        exact_bytes: int | None = None,
         max_bytes: int,
         payload: object,
         source: stream,
+        exact_bytes: int | None = None,
     ) -> bytes | None:
         """Read an unfiltered or single-Flate stream without a predictor."""
         if not isinstance(payload, (bytes, bytearray)):
@@ -219,11 +218,10 @@ class ImageColorSpace:
 
     @staticmethod
     def get_color_image(
-        *,
         data: bytes,
-        intent: str = "RelativeColorimetric",
         size: tuple[int, int],
         space: object,
+        intent: str = "RelativeColorimetric",
     ) -> typing.Any:
         """Convert device, ICCBased, or D65 CalRGB samples into RGBA."""
         from io import BytesIO

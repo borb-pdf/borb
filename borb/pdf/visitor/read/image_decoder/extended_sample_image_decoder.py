@@ -26,7 +26,7 @@ class ExtendedSampleImageDecoder:
     #
 
     @staticmethod
-    def __get_alpha(*, source: stream, size: tuple[int, int]) -> typing.Any:
+    def __get_alpha(size: tuple[int, int], source: stream) -> typing.Any:
         """Decode an explicit stencil or a grayscale soft mask."""
         from io import BytesIO
         from PIL import Image  # type: ignore[import-not-found]
@@ -134,7 +134,7 @@ class ExtendedSampleImageDecoder:
                 return gray.point(list(range(255, -1, -1)))
 
     @staticmethod
-    def __get_pixel_dimensions(*, source: stream) -> tuple[int, int] | None:
+    def __get_pixel_dimensions(source: stream) -> tuple[int, int] | None:
         """Return positive pixel dimensions within Pillow's pixel limit."""
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -153,7 +153,7 @@ class ExtendedSampleImageDecoder:
         return width, height
 
     @staticmethod
-    def __get_stencil_alpha(*, source: stream, payload: object) -> typing.Any:
+    def __get_stencil_alpha(payload: object, source: stream) -> typing.Any:
         """Decode a packed one-bit stencil into an alpha mask."""
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -198,7 +198,7 @@ class ExtendedSampleImageDecoder:
         return Image.frombytes("L", size, data.translate(bytes(range(255, -1, -1))))
 
     @staticmethod
-    def __inflate_limited(*, max_bytes: int, payload: bytes | bytearray) -> bytes:
+    def __inflate_limited(max_bytes: int, payload: bytes | bytearray) -> bytes:
         """Inflate a complete zlib stream, with a cap on decoded bytes."""
         import zlib
 
@@ -215,7 +215,7 @@ class ExtendedSampleImageDecoder:
 
     @staticmethod
     def __read_soft_mask_samples(
-        *, bits: int, size: tuple[int, int], source: stream
+        bits: int, size: tuple[int, int], source: stream
     ) -> bytes:
         """Read a grayscale mask, honoring its declared sample dimensions."""
         payload = source.get("Bytes")

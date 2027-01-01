@@ -23,7 +23,6 @@ class ThreeDAnnotation(Annotation):
         self,
         model: typing.Union[bytes, pathlib.Path],
         poster: typing.Union[bytes, pathlib.Path],
-        *,
         contents: typing.Optional[str] = None,
         horizontal_alignment: LayoutElement.HorizontalAlignment = LayoutElement.HorizontalAlignment.LEFT,
         size: typing.Tuple[int, int] = (240, 180),

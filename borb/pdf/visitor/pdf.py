@@ -27,7 +27,6 @@ class PDF:
     @staticmethod
     def read(
         where_from: typing.Union[str, pathlib.Path],
-        *,
         password: typing.Optional[typing.Union[str, bytes]] = None,
     ) -> typing.Optional[Document]:
         """Read a PDF file into a Document.
@@ -81,11 +80,10 @@ class PDF:
     def write(
         what: Document,
         where_to: typing.Union[pathlib.Path, str, typing.BinaryIO],
-        subset_fonts: bool = False,
-        *,
         field_name: str = "Signature",
         password: typing.Optional[bytes] = None,
         pkcs12_data: typing.Optional[bytes] = None,
+        subset_fonts: bool = False,
     ) -> None:
         """Serialize a document and write the resulting PDF bytes.
 

@@ -18,9 +18,7 @@ class CCITTGroup4Bitmap:
     #
 
     @staticmethod
-    def __get_unaligned_ccitt_payload(
-        *, height: int, payload: bytes, width: int
-    ) -> bytes:
+    def __get_unaligned_ccitt_payload(height: int, payload: bytes, width: int) -> bytes:
         """Remove zero padding after each Group 4 scanline.
 
         Use the ITU-T T.4 run-length codewords and T.6 two-dimensional
@@ -188,7 +186,7 @@ class CCITTGroup4Bitmap:
 
     @staticmethod
     def get_bitmap(
-        *, payload: object, source: stream, stencil: bool = False
+        payload: object, source: stream, stencil: bool = False
     ) -> typing.Any:
         """Decode a Group 4 image or stencil to opaque black and white pixels."""
         from PIL import Image  # type: ignore[import-not-found]

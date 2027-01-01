@@ -24,7 +24,7 @@ class RepairedJPXImageDecoder:
     #
 
     @staticmethod
-    def __get_pixel_dimensions(*, source: stream) -> tuple[int, int] | None:
+    def __get_pixel_dimensions(source: stream) -> tuple[int, int] | None:
         """Return positive pixel dimensions within Pillow's pixel limit."""
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -43,7 +43,7 @@ class RepairedJPXImageDecoder:
         return width, height
 
     @staticmethod
-    def __get_repaired_jpx_payload(*, payload: bytes) -> bytes | None:
+    def __get_repaired_jpx_payload(payload: bytes) -> bytes | None:
         """Repair an off-by-one JPEG 2000 tile-part count without changing pixels."""
         from struct import unpack_from
 

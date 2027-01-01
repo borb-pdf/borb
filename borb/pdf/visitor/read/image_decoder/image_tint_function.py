@@ -22,7 +22,7 @@ class ImageTintFunction:
     #
 
     @staticmethod
-    def __inflate_limited(*, max_bytes: int, payload: bytes | bytearray) -> bytes:
+    def __inflate_limited(max_bytes: int, payload: bytes | bytearray) -> bytes:
         """Inflate a complete zlib stream, with a cap on decoded bytes."""
         import zlib
 
@@ -39,11 +39,10 @@ class ImageTintFunction:
 
     @staticmethod
     def __read_raw_or_flate(
-        *,
-        exact_bytes: int | None = None,
         max_bytes: int,
         payload: object,
         source: stream,
+        exact_bytes: int | None = None,
     ) -> bytes | None:
         """Read an unfiltered or single-Flate stream without a predictor."""
         if not isinstance(payload, (bytes, bytearray)):

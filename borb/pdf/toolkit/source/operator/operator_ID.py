@@ -33,7 +33,7 @@ class OperatorID(Operator):
     #
 
     @staticmethod
-    def __get_ascii_bytes(*, data: bytes, filter_name: str) -> bytes:
+    def __get_ascii_bytes(data: bytes, filter_name: str) -> bytes:
         """Decode a terminated ASCII image payload."""
         if filter_name == "ASCII85Decode":
             return base64.a85decode(data[:-2], ignorechars=OperatorID.__WHITE)
@@ -41,7 +41,7 @@ class OperatorID(Operator):
         return bytes.fromhex((digits + b"0" * (len(digits) % 2)).decode("ascii"))
 
     @staticmethod
-    def __get_flate_end(*, data: bytes, offset: int, output_limit: int) -> int:
+    def __get_flate_end(data: bytes, offset: int, output_limit: int) -> int:
         """Find a zlib stream's end without inflating the rest of the page."""
         decoder = zlib.decompressobj()
         try:
@@ -58,7 +58,7 @@ class OperatorID(Operator):
         raise ValueError("Incomplete Flate inline image data.")
 
     @staticmethod
-    def __get_jpeg_end(*, data: bytes, offset: int) -> int:
+    def __get_jpeg_end(data: bytes, offset: int) -> int:
         """Read JPEG marker lengths and skip byte stuffing within scan data."""
         if data[offset : offset + 2] != b"\xff\xd8":
             raise ValueError("Missing JPEG start marker in inline image.")
@@ -104,7 +104,7 @@ class OperatorID(Operator):
 
     @staticmethod
     def __get_png(
-        *, bits: int, channels: int, data: bytes, height: int, width: int
+        bits: int, channels: int, data: bytes, height: int, width: int
     ) -> bytes:
         """Put PNG-predicted Flate bytes in an IDAT chunk without inflating them."""
         return (
@@ -122,7 +122,7 @@ class OperatorID(Operator):
         )
 
     @staticmethod
-    def __get_png_chunk(*, body: bytes, kind: bytes) -> bytes:
+    def __get_png_chunk(body: bytes, kind: bytes) -> bytes:
         """Frame a PNG chunk with its length and checksum."""
         return (
             len(body).to_bytes(4, "big")
@@ -132,7 +132,7 @@ class OperatorID(Operator):
         )
 
     @staticmethod
-    def __get_sample_layout(*, image: stream) -> tuple[int, int, int, int]:
+    def __get_sample_layout(image: stream) -> tuple[int, int, int, int]:
         """Get dimensions, bits per sample and samples per pixel."""
         width, height = image.get("Width"), image.get("Height")
         bits = image.get("BitsPerComponent", 1 if image.get("ImageMask") else None)
@@ -175,7 +175,6 @@ class OperatorID(Operator):
 
     @staticmethod
     def __get_tiff_header(
-        *,
         bits: int,
         channels: int,
         compressed: bool,
@@ -240,7 +239,7 @@ class OperatorID(Operator):
         pass
 
     @staticmethod
-    def get_data_end(*, data: bytes, image: stream, offset: int) -> int:
+    def get_data_end(data: bytes, image: stream, offset: int) -> int:
         """Locate the end from the sample count or the outer filter's own framing."""
         filters = image.get("Filter", [])
         if isinstance(filters, str):
@@ -268,7 +267,7 @@ class OperatorID(Operator):
         raise ValueError(f"Unsupported outer inline image filter: {outer}.")
 
     @staticmethod
-    def get_image_payload(*, image: stream) -> bytes | stream | None:
+    def get_image_payload(image: stream) -> bytes | stream | None:
         """Package a supported inline image for the standard lazy image decoder.
 
         Only ASCII transport filters are stripped here. JPEG and Flate data are

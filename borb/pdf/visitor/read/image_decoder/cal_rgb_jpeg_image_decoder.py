@@ -24,7 +24,7 @@ class CalRGBJPEGImageDecoder:
     #
 
     @staticmethod
-    def __get_pixel_dimensions(*, source: stream) -> tuple[int, int] | None:
+    def __get_pixel_dimensions(source: stream) -> tuple[int, int] | None:
         """Return positive pixel dimensions within Pillow's pixel limit."""
         from PIL import Image  # type: ignore[import-not-found]
 
@@ -43,7 +43,7 @@ class CalRGBJPEGImageDecoder:
         return width, height
 
     @staticmethod
-    def __read_ascii85_payload(*, payload: object) -> bytes:
+    def __read_ascii85_payload(payload: object) -> bytes:
         """Remove an ASCII85 wrapper from a PDF stream."""
         from borb.pdf.visitor.read.compression.ascii85_decode import ASCII85Decode
 
