@@ -51,7 +51,7 @@ class Event:
                 [
                     i
                     for i in range(0, document.get_number_of_pages())
-                    if document.get_page(i) == page
+                    if document.get_page(i) is page
                 ]
             ),
             -1,

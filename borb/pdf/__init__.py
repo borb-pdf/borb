@@ -189,6 +189,7 @@ from borb.pdf.toolkit.sink.get_events_as_json import GetEventsAsJSON
 from borb.pdf.toolkit.sink.get_images import GetImages
 from borb.pdf.toolkit.sink.get_keywords_by_pagewise_tf_idf import GetKeywordsByPagewiseTFIDF
 from borb.pdf.toolkit.sink.get_regular_expression import GetRegularExpression
+from borb.pdf.toolkit.sink.get_tables import GetTables
 from borb.pdf.toolkit.sink.get_text import GetText
 from borb.pdf.toolkit.sink.regex import Regex
 from borb.pdf.toolkit.sink.sink import Sink
