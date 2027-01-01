@@ -198,7 +198,7 @@ class HorizontalBreak(LayoutElement):
             page=page,
             bytes_or_string=f"{round(rgb_line_color.get_red() / 255, 7)} "
             f"{round(rgb_line_color.get_green() / 255, 7)} "
-            f"{round(rgb_line_color.get_blue() / 255, 7)} rg\n",
+            f"{round(rgb_line_color.get_blue() / 255, 7)} RG\n",
         )
 
         # set width
@@ -207,9 +207,12 @@ class HorizontalBreak(LayoutElement):
         )
 
         # set dash pattern
-        # fmt: off
-        LayoutElement._append_to_content_stream(page=page, bytes_or_string=f"{self.__dash_pattern} {self.__dash_phase}d\n")
-        # fmt: on
+        dash_pattern_str: str = (
+            "[" + " ".join(str(x) for x in self.__dash_pattern) + "]"
+        )
+        LayoutElement._append_to_content_stream(
+            page=page, bytes_or_string=f"{dash_pattern_str} {self.__dash_phase} d\n"
+        )
 
         h: int = self.__line_width + self.get_padding_top() + self.get_padding_bottom()
         background_y: int = available_space[1]

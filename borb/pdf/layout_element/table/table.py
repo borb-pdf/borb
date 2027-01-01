@@ -192,7 +192,7 @@ class Table(LayoutElement):
                     - self.get_padding_right(),
                     available_space[3]
                     - self.get_padding_top()
-                    - self.get_padding_top(),
+                    - self.get_padding_bottom(),
                 ),
                 page=page,
             )

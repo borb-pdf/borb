@@ -148,11 +148,7 @@ class CheckBox(FormField):
                                 available_space[2],
                                 available_space[3],
                             ],
-                            name(
-                                "Bytes"
-                            ): b"x\x9c\xd3\x0f\xa9Pp\xf2u\xe6r\x05b\x00\x14&\x02\xd7",
-                            name("Filter"): name("FlateDecode"),
-                            name("Length"): 18,
+                            name("DecodedBytes"): b"/Tx BMC\nEMC\n",
                             name("Resources"): document["Trailer"]["Root"]["AcroForm"][
                                 "DR"
                             ],
@@ -163,11 +159,10 @@ class CheckBox(FormField):
                     name("Yes"): stream(
                         {
                             name(
-                                "Bytes"
+                                "DecodedBytes"
                             ): f"/Tx BMC\nq BT\n{r} {g} {b} rg /{font_name} {self.__font_size} Tf\n1 2 Td [<34>] TJ\nET\nQ\nEMC\n".encode(
                                 "latin1"
                             ),
-                            name("Length"): 67,
                             name("Type"): name("XObject"),
                             name("Subtype"): name("Form"),
                             name("BBox"): [
@@ -183,25 +178,25 @@ class CheckBox(FormField):
                     ),
                 },
             },
-            name("AS"): name("Off"),
+            name("AS"): name("Yes" if self.__value else "Off"),
             name("DA"): f"{r} {g} {b} rg /{font_name} 0 Tf",
             name("DR"): document["Trailer"]["Root"]["AcroForm"]["DR"],
-            name("DV"): name("Off"),
+            name("DV"): name("Yes" if self.__default_value else "Off"),
             name("F"): 4,
             name("FT"): name("Btn"),
-            name("MK"): 8,
             name("Rect"): [],
             name("StructParent"): 1,
             name("Subtype"): name("Widget"),
             name("T"): self.__field_name
             or self._FormField__get_auto_generated_field_name(page),  # type: ignore[attr-defined]
             name("Type"): name("Annot"),
-            name("V"): name("Off"),
+            name("V"): name("Yes" if self.__value else "Off"),
         }
 
         # append field to page /Annots
         if "Annots" not in page:
-            page[name("Annots")] = [self.__widget_dictionary]
+            page[name("Annots")] = []
+        page[name("Annots")] += [self.__widget_dictionary]
 
         # append field to catalog
         catalog: typing.Dict[str, PDFType] = document["Trailer"]["Root"]  # type: ignore[attr-defined]
