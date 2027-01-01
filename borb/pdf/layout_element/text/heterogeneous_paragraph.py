@@ -149,6 +149,17 @@ class HeterogeneousParagraph(LayoutElement):
     # PRIVATE
     #
 
+    def __get_content_lines(
+        self, available_space: typing.Tuple[int, int]
+    ) -> typing.List[typing.List[typing.Union[Chunk, Image]]]:
+        return self._get_lines(
+            available_space=(
+                available_space[0] - self.get_padding_left() - self.get_padding_right(),
+                available_space[1] - self.get_padding_top() - self.get_padding_bottom(),
+            ),
+            preserve_whitespaces=self.__preserve_whitespaces,
+        )
+
     @functools.cache
     def __get_lines(
         self,
@@ -158,6 +169,14 @@ class HeterogeneousParagraph(LayoutElement):
         """Cache the line layout of the unmodified paragraph."""
         return self._get_lines_from_chunks(
             available_space, self.__chunks, preserve_whitespaces
+        )
+
+    def __get_painted_line_height(
+        self, line: typing.List[typing.Union[Chunk, Image]]
+    ) -> int:
+        height = max([l.get_size((2**64, 2**64))[1] for l in line] + [0])
+        return int(
+            height * (self.__multiplied_leading or 1) + (self.__fixed_leading or 0)
         )
 
     @staticmethod
@@ -273,6 +292,17 @@ class HeterogeneousParagraph(LayoutElement):
         """Return the split text and image fragments used for line layout."""
         return self.__chunks
 
+    def _get_first_line_baseline_offset(
+        self, available_space: typing.Tuple[int, int]
+    ) -> typing.Optional[int]:
+        """Return the distance from the paragraph's top to the first baseline."""
+        offset = self.get_padding_top()
+        for line in self.__get_content_lines(available_space):
+            offset += self.__get_painted_line_height(line)
+            if line:
+                return offset
+        return None
+
     def _get_lines(
         self,
         available_space: typing.Tuple[int, int],
@@ -327,14 +357,7 @@ class HeterogeneousParagraph(LayoutElement):
         :param available_space: Available (width, height) in points.
         :return: Element (width, height) in points.
         """
-        # figure out how to lay out the Chunk(s)
-        lines: typing.List[typing.List[typing.Union[Chunk, Image]]] = self._get_lines(
-            available_space=(
-                available_space[0] - self.get_padding_left() - self.get_padding_right(),
-                available_space[1] - self.get_padding_top() - self.get_padding_bottom(),
-            ),
-            preserve_whitespaces=self.__preserve_whitespaces,
-        )
+        lines = self.__get_content_lines(available_space)
 
         # measure width, height
         # fmt: off
@@ -349,22 +372,15 @@ class HeterogeneousParagraph(LayoutElement):
 
         # leading
         hs = [
-            int(
-                math.ceil(
-                    h * (self.__multiplied_leading or 1.0)
-                    + (self.__fixed_leading or 0.0)
-                )
+            math.ceil(
+                h * (self.__multiplied_leading or 1.0) + (self.__fixed_leading or 0.0)
             )
             for h in hs
         ]
 
-        # total height
-        h: int = int(sum(hs))
-
-        # return
         return (
             w + self.get_padding_left() + self.get_padding_right(),
-            h + self.get_padding_bottom() + self.get_padding_top(),
+            sum(hs) + self.get_padding_bottom() + self.get_padding_top(),
         )
 
     def paint(
@@ -407,26 +423,14 @@ class HeterogeneousParagraph(LayoutElement):
         )
         self._set_previous_paint_box((background_x, background_y, w, h))
 
-        # start drawing chunks
-        lines: typing.List[typing.List[typing.Union[Chunk, Image]]] = self._get_lines(
-            available_space=(
-                available_space[2] - self.get_padding_left() - self.get_padding_right(),
-                available_space[3] - self.get_padding_top() - self.get_padding_bottom(),
-            ),
-            preserve_whitespaces=self.__preserve_whitespaces,
-        )
+        lines = self.__get_content_lines((available_space[2], available_space[3]))
 
         # paint lines
         line_y: int = background_y + h - self.get_padding_top()
         for line_nr, line in enumerate(lines):
 
-            # determine line_height
-            # fmt: off
-            line_height: int = max([l.get_size(available_space=(2**64, 2**64))[1] for l in line] + [0])
-            line_height = int(line_height * (self.__multiplied_leading or 1) + (self.__fixed_leading or 0))
-            # fmt: on
+            line_height = self.__get_painted_line_height(line)
 
-            # determine line_width
             # fmt: off
             line_width: int = sum([l.get_size(available_space=(2**64, 2**64))[0] for l in line])
             # fmt: on
@@ -451,7 +455,6 @@ class HeterogeneousParagraph(LayoutElement):
                     extra_space_per_chunk = 0
             line_y -= line_height
 
-            # paint
             for chunk in line:
                 cw, ch = chunk.get_size(available_space=(2**64, 2**64))
                 chunk.paint(available_space=(line_x, line_y, cw, ch), page=page)
@@ -464,7 +467,6 @@ class HeterogeneousParagraph(LayoutElement):
                     # which is not trivial
                     line_x += extra_space_per_chunk  # type: ignore[assignment]
 
-                # move line_x
                 line_x += cw
 
         # EMC

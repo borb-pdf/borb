@@ -12,8 +12,8 @@ from borb.pdf.font.simple_font.standard_14_fonts import Standard14Fonts
 from borb.pdf.layout_element.layout_element import LayoutElement
 from borb.pdf.layout_element.list.list import List
 from borb.pdf.layout_element.text.chunk import Chunk
+from borb.pdf.layout_element.text.heterogeneous_paragraph import HeterogeneousParagraph
 from borb.pdf.layout_element.text.homogeneous_paragraph import HomogeneousParagraph
-from borb.pdf.layout_element.text.paragraph import Paragraph
 
 if typing.TYPE_CHECKING:
     from borb.pdf.color.color import Color
@@ -112,36 +112,92 @@ class UnorderedList(List):
     # PRIVATE
     #
 
+    def __append_index_element(self, element: LayoutElement) -> None:
+        index_font_size: int = 12
+        index_font_color: Color = X11Color.BLACK
+        if isinstance(element, (Chunk, HomogeneousParagraph)):
+            index_font_size = element.get_font_size()
+            index_font_color = element.get_font_color()
+        elif isinstance(element, HeterogeneousParagraph):
+            first_chunk = next(
+                (ch for ch in element._get_chunks() if isinstance(ch, Chunk)), None
+            )
+            if first_chunk is not None:
+                index_font_size = first_chunk.get_font_size()
+                index_font_color = first_chunk.get_font_color()
+
+        if isinstance(element, UnorderedList):
+            element.__nesting_level = self.__nesting_level + 1
+            element.__re_build_index_elements_for_nesting_level_update()
+
+        bullet_size = max(1, round(index_font_size * 0.6))
+        bullet_text = ["●", "❍", "✱"][self.__nesting_level % 3]
+        bullet_font = Standard14Fonts.get("ZapfDingbats")
+        assert bullet_font is not None
+        # Retain the original marker's reserved width and height so smaller
+        # bullets do not change the wrapping or indentation of existing text.
+        spare_width = bullet_font.get_width(
+            text=bullet_text, font_size=index_font_size
+        ) - bullet_font.get_width(text=bullet_text, font_size=bullet_size)
+        optical_offset = round(bullet_size / 8)
+        self.__index_items.append(
+            Chunk(
+                bullet_text,
+                font=bullet_font,
+                font_color=index_font_color,
+                font_size=bullet_size,
+                padding_bottom=optical_offset,
+                padding_left=spare_width // 2,
+                padding_right=spare_width - spare_width // 2,
+                padding_top=index_font_size - bullet_size - optical_offset,
+                horizontal_alignment=LayoutElement.HorizontalAlignment.MIDDLE,
+            )
+        )
+
+    def __get_first_item_baseline_offset(
+        self, available_space: typing.Tuple[int, int]
+    ) -> int:
+        # Measure the first row of a nested list in its actual content column.
+        w, h = self.get_size(available_space)
+        w0 = max(ch.get_size(available_space)[0] for ch in self.__index_items)
+        w1 = w - w0 - 5 - self.get_padding_left() - self.get_padding_right()
+        element = self._List__list_items[0]  # type: ignore[attr-defined]
+        index_h = self.__index_items[0].get_size((w0, h))[1]
+        elem_h = element.get_size((w1, h))[1]
+        offset = self.__get_item_baseline_offset(
+            element, w1, max(elem_h, index_h), elem_h
+        )
+        return self.get_padding_top() + (offset if offset is not None else index_h)
+
+    @staticmethod
+    def __get_item_baseline_offset(
+        element: LayoutElement, width: int, row_height: int, element_height: int
+    ) -> typing.Optional[int]:
+        # Measure from the top of the item's box to its first text baseline.
+        offset: typing.Optional[int]
+        if isinstance(element, Chunk):
+            offset = element_height - element.get_padding_bottom()
+        elif isinstance(element, HeterogeneousParagraph):
+            offset = element._get_first_line_baseline_offset((width, row_height))
+        elif isinstance(element, UnorderedList):
+            offset = element.__get_first_item_baseline_offset((width, row_height))
+        else:
+            return None
+
+        if offset is None:
+            return None
+
+        # Account for an item that is not top-aligned within its row.
+        if element.get_vertical_alignment() == LayoutElement.VerticalAlignment.BOTTOM:
+            offset += row_height - element_height
+        elif element.get_vertical_alignment() == LayoutElement.VerticalAlignment.MIDDLE:
+            offset += row_height - element_height - (row_height - element_height) // 2
+        return offset
+
     def __re_build_index_elements_for_nesting_level_update(self) -> None:
-
         self.__index_items = []
-        for e in self._List__list_items:  # type: ignore[attr-defined]
-
-            # determine font_size to use (default 12)
-            index_font_size: int = 12
-            index_font_color: Color = X11Color.BLACK
-            if isinstance(e, Chunk):
-                index_font_size = e.get_font_size()
-                index_font_color = e.get_font_color()
-            if isinstance(e, HomogeneousParagraph) or isinstance(e, Paragraph):
-                index_font_size = e.get_font_size()
-                index_font_color = e.get_font_color()
-
-            # IF the object being added is UnorderedList
-            # THEN change the nesting level of the UnorderedList being nested
-            if isinstance(e, UnorderedList):
-                e.__nesting_level = self.__nesting_level + 1
-                e.__re_build_index_elements_for_nesting_level_update()
-
-            # add Chunk as index item
-            self.__index_items.append(
-                Chunk(
-                    ["●", "❍", "✱"][self.__nesting_level % 3],
-                    font=Standard14Fonts.get("ZapfDingbats"),
-                    font_color=index_font_color,
-                    font_size=index_font_size,
-                )
-            )  # type: ignore[attr-defined]
+        for element in self._List__list_items:  # type: ignore[attr-defined]
+            self.__append_index_element(element)
 
     #
     # PUBLIC
@@ -154,36 +210,7 @@ class UnorderedList(List):
         :return: This list, for chaining.
         """
         super().append_layout_element(layout_element)
-
-        # determine font_size to use (default 12)
-        index_font_size: int = 12
-        index_font_color: Color = X11Color.BLACK
-        if isinstance(layout_element, Chunk):
-            index_font_size = layout_element.get_font_size()
-            index_font_color = layout_element.get_font_color()
-        if isinstance(layout_element, HomogeneousParagraph) or isinstance(
-            layout_element, Paragraph
-        ):
-            index_font_size = layout_element.get_font_size()
-            index_font_color = layout_element.get_font_color()
-
-        # IF the object being added is UnorderedList
-        # THEN change the nesting level of the UnorderedList being nested
-        if isinstance(layout_element, UnorderedList):
-            layout_element.__nesting_level = self.__nesting_level + 1
-            layout_element.__re_build_index_elements_for_nesting_level_update()
-
-        # add Chunk as index item
-        self.__index_items.append(
-            Chunk(
-                "●",
-                font=Standard14Fonts.get("ZapfDingbats"),
-                font_color=index_font_color,
-                font_size=index_font_size,
-            )
-        )  # type: ignore[attr-defined]
-
-        # return
+        self.__append_index_element(layout_element)
         return self
 
     @functools.cache
@@ -304,12 +331,21 @@ class UnorderedList(List):
             # paint index element
             elem_w, elem_h = el.get_size(available_space=(w1, h))
             index_w, index_h = ch.get_size(available_space=(w0, h))
+            row_height = max(elem_h, index_h)
+            baseline_offset = self.__get_item_baseline_offset(
+                el, w1, row_height, elem_h
+            )
+            index_y = (
+                bottom_y
+                + row_height
+                - (baseline_offset if baseline_offset is not None else index_h)
+            )
             ch.paint(
                 available_space=(
                     background_x + self.get_padding_left(),
-                    bottom_y,
+                    index_y,
                     w0,
-                    max(elem_h, index_h),
+                    index_h,
                 ),
                 page=page,
             )
