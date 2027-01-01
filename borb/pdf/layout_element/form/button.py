@@ -129,8 +129,13 @@ class Button(FormField):
     # PRIVATE
     #
 
-    def __get_auto_generated_field_name(self, page: Page) -> str:
-        number_of_fields: int = len(page.get("AcroForm", {}))
+    def __get_auto_generated_field_name(self, document: Document) -> str:
+        number_of_fields: int = len(
+            document.get("Trailer", {})
+            .get("Root", {})
+            .get("AcroForm", {})
+            .get("Fields", [])
+        )
         return f"field-{number_of_fields:03d}"
 
     def __get_font_resource_name(self, font: Font, page: Page):
@@ -154,14 +159,15 @@ class Button(FormField):
         page["Resources"]["Font"][name("F%d" % font_index)] = font
         return name("F%d" % font_index)
 
-    def __init_widget_dictionary(
+    def _init_widget_dictionary(
         self,
         available_space: typing.Tuple[int, int, int, int],
         document: Document,
         page: Page,
-    ):
+    ) -> typing.Dict[str, PDFType]:
+        """Initialize and return this button's widget dictionary."""
         if self.__widget_dictionary is not None:
-            return
+            return self.__widget_dictionary
 
         # fmt: off
         font_name: name = self.__get_font_resource_name(font=Standard14Fonts.get("Helvetica"), page=page) # type: ignore[arg-type]
@@ -203,14 +209,15 @@ class Button(FormField):
             name("Q"): 1,
             name("Rect"): [0, 0, 0, 0],
             name("Subtype"): name("Widget"),
-            name("T"): self.__field_name or self.__get_auto_generated_field_name(page),
+            name("T"): self.__field_name or self.__get_auto_generated_field_name(document),
             name("Type"): name("Annot"),
         }
         # fmt: on
 
         # append field to page /Annots
         if "Annots" not in page:
-            page[name("Annots")] = [self.__widget_dictionary]
+            page[name("Annots")] = []
+        page[name("Annots")] += [self.__widget_dictionary]
 
         # append field to catalog
         catalog: typing.Dict[str, PDFType] = document["Trailer"]["Root"]  # type: ignore[attr-defined]
@@ -221,6 +228,8 @@ class Button(FormField):
                 name("NeedAppearances"): True,
             }
         catalog["AcroForm"]["Fields"].append(self.__widget_dictionary)  # type: ignore[call-overload, index, union-attr]
+
+        return self.__widget_dictionary
 
     #
     # PUBLIC
@@ -263,7 +272,7 @@ class Button(FormField):
         """
         # init self._widget_dictionary
         # fmt: off
-        self.__init_widget_dictionary(available_space=available_space, document=page.get_document(), page=page) # type: ignore[arg-type]
+        self._init_widget_dictionary(available_space=available_space, document=page.get_document(), page=page) # type: ignore[arg-type]
         # fmt: on
 
         # BDC

@@ -214,7 +214,7 @@ class QRCode(Image):
                 for k in range(0, module_width):
                     for l in range(0, module_height):
                         if data[i][j]:
-                            pixels[i * module_width + k, j * module_height + l] = (
+                            pixels[j * module_width + k, i * module_height + l] = (
                                 rgb_stroke_color.get_red(),
                                 rgb_stroke_color.get_green(),
                                 rgb_stroke_color.get_blue(),

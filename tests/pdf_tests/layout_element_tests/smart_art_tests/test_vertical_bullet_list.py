@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestVerticalBulletList(TestCase):
 
-    def test_vertical_bullets_list(self) -> None:
+    def test_vertical_bullet_list(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -26,4 +26,4 @@ class TestVerticalBulletList(TestCase):
             )
         )
 
-        TestCase.write(what=d, where_to="test_vertical_bullets_list.pdf")
+        TestCase.write(what=d, where_to="test_vertical_bullet_list.pdf")

@@ -8,7 +8,7 @@ from tests.test_case import TestCase
 
 class TestVerticalBulletListColor(TestCase):
 
-    def test_vertical_bullets_list_color_red(self) -> None:
+    def test_vertical_bullet_list_color_red(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -29,9 +29,9 @@ class TestVerticalBulletListColor(TestCase):
             )
         )
 
-        TestCase.write(what=d, where_to="test_vertical_bullets_list_color_red.pdf")
+        TestCase.write(what=d, where_to="test_vertical_bullet_list_color_red.pdf")
 
-    def test_vertical_bullets_list_color_orange(self) -> None:
+    def test_vertical_bullet_list_color_orange(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -52,9 +52,9 @@ class TestVerticalBulletListColor(TestCase):
             )
         )
 
-        TestCase.write(what=d, where_to="test_vertical_bullets_list_color_orange.pdf")
+        TestCase.write(what=d, where_to="test_vertical_bullet_list_color_orange.pdf")
 
-    def test_vertical_bullets_list_color_yellow(self) -> None:
+    def test_vertical_bullet_list_color_yellow(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -75,9 +75,9 @@ class TestVerticalBulletListColor(TestCase):
             )
         )
 
-        TestCase.write(what=d, where_to="test_vertical_bullets_list_color_yellow.pdf")
+        TestCase.write(what=d, where_to="test_vertical_bullet_list_color_yellow.pdf")
 
-    def test_vertical_bullets_list_color_green(self) -> None:
+    def test_vertical_bullet_list_color_green(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -98,9 +98,9 @@ class TestVerticalBulletListColor(TestCase):
             )
         )
 
-        TestCase.write(what=d, where_to="test_vertical_bullets_list_color_green.pdf")
+        TestCase.write(what=d, where_to="test_vertical_bullet_list_color_green.pdf")
 
-    def test_vertical_bullets_list_color_blue(self) -> None:
+    def test_vertical_bullet_list_color_blue(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -121,9 +121,9 @@ class TestVerticalBulletListColor(TestCase):
             )
         )
 
-        TestCase.write(what=d, where_to="test_vertical_bullets_list_color_blue.pdf")
+        TestCase.write(what=d, where_to="test_vertical_bullet_list_color_blue.pdf")
 
-    def test_vertical_bullets_list_color_indigo(self) -> None:
+    def test_vertical_bullet_list_color_indigo(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -144,9 +144,9 @@ class TestVerticalBulletListColor(TestCase):
             )
         )
 
-        TestCase.write(what=d, where_to="test_vertical_bullets_list_color_indigo.pdf")
+        TestCase.write(what=d, where_to="test_vertical_bullet_list_color_indigo.pdf")
 
-    def test_vertical_bullets_list_color_violet(self) -> None:
+    def test_vertical_bullet_list_color_violet(self) -> None:
         d: Document = Document()
 
         p: Page = Page()
@@ -167,4 +167,4 @@ class TestVerticalBulletListColor(TestCase):
             )
         )
 
-        TestCase.write(what=d, where_to="test_vertical_bullets_list_color_violet.pdf")
+        TestCase.write(what=d, where_to="test_vertical_bullet_list_color_violet.pdf")

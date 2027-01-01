@@ -16,12 +16,13 @@ import typing
 from borb.pdf.color.x11_color import X11Color
 from borb.pdf.layout_element.form.button import Button
 from borb.pdf.layout_element.layout_element import LayoutElement
-from borb.pdf.primitives import stream, name
+from borb.pdf.primitives import name
 
 if typing.TYPE_CHECKING:
     from borb.pdf.color.color import Color
     from borb.pdf.document import Document
     from borb.pdf.page import Page
+    from borb.pdf.primitives import PDFType
 
 
 class JavascriptButton(Button):
@@ -137,35 +138,24 @@ class JavascriptButton(Button):
     # PRIVATE
     #
 
-    def __init_widget_dictionary(
+    def _init_widget_dictionary(
         self,
         available_space: typing.Tuple[int, int, int, int],
         document: Document,
         page: Page,
-    ):
-        # call to super
-        super().__init_widget_dictionary(
+    ) -> typing.Dict[str, PDFType]:
+        """Initialize the button widget and replace its action with JavaScript."""
+        widget_dictionary = super()._init_widget_dictionary(
             available_space=available_space, document=document, page=page
         )
-
-        # build JavaScript stream object
-        # fmt: off
-        import zlib
-        javascript_deflated_bytes: bytes = zlib.compress(self.__javascript.encode('latin1'), 9)
-        javascript_stream = stream({
-            name("Type"): name("JavaScript"),
-            name("Bytes"): javascript_deflated_bytes,
-            name('Length'): len(javascript_deflated_bytes),
-            name('Filter'): name('FlateDecode'),
-        })
-        # fmt: on
-
-        # modify action dictionary of PushButton (super)
-        # fmt: off
-        if self.__widget_dictionary is not None:
-            self.__widget_dictionary[name("AA")][name("D")][name("S")] = name("JavaScript")     # type: ignore[index, call-overload]
-            self.__widget_dictionary[name("AA")][name("D")][name("JS")] = javascript_stream     # type: ignore[index, call-overload]
-        # fmt: on
+        widget_dictionary[name("AA")] = {
+            name("D"): {
+                name("Type"): name("Action"),
+                name("S"): name("JavaScript"),
+                name("JS"): self.__javascript,
+            }
+        }
+        return widget_dictionary
 
     #
     # PUBLIC
